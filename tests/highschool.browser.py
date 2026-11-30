@@ -23,12 +23,12 @@ with sync_playwright() as p:
             page.locator('.map-node').first.click()
             body = page.locator('#lesson-body[aria-busy="false"]')
             body.wait_for()
-            assert body.locator(':scope > *').count() == 1
-            assert body.locator('h2').inner_text() == course['sections'][0]['title']
+            assert body.locator(':scope > :not(.lesson-tools)').count() == 1
+            assert body.locator('h1.reader-section-title').inner_text() == course['sections'][0]['title']
             assert page.locator('#reader-dock').is_visible()
             assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
         page.goto(BASE+'#course/hs-physics/wl-01-k01/definition-passage-2')
-        page.locator('#lesson-body h2', has_text='运动的描述').wait_for()
+        page.locator('#lesson-body h1.reader-section-title', has_text='运动的描述').wait_for()
         page.goto(BASE+'#practice/hs-physics')
         page.locator('[data-practice-mode="local"]').wait_for()
         page.goto(BASE+'#highschool/resources')
@@ -42,6 +42,7 @@ with sync_playwright() as p:
             page.get_by_role('link', name='专题学习').click()
             body = page.locator(f'#lesson-body[data-lesson-key="{course["id"]}/{study["id"]}"][aria-busy="false"]')
             body.wait_for()
+            assert body.locator('h1.reader-section-title').inner_text() == study['title']
             assert body.locator('h2').count() == 1
             assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'), (width, course['id'])
             launch = body.locator('a[data-open-practice]')

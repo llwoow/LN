@@ -18,7 +18,7 @@ with sync_playwright() as p:
   page.on('request',lambda r:requests.append(r.url))
   for i in range(1,19):
    page.goto(route(i));body=page.locator('#lesson-body[aria-busy=false]');body.wait_for()
-   assert body.locator('h2').inner_text().startswith(f'第{i}题')
+   assert body.locator('h1.reader-section-title').inner_text().startswith(f'第{i}题')
    assert body.locator('.katex-error').count()==0
    assert body.locator('video').count()==(2 if i in [14,18] else 1)
    assert body.locator('video[autoplay]').count()==0

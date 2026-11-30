@@ -209,7 +209,7 @@
     const seen = recent.find(item => item.course === course.id && course.sections.some(section => section.id === item.section));
     const seenTitle = seen ? course.sections.find(section => section.id === seen.section)?.title : '';
     const sub = seenTitle ? '上次 ' + seenTitle : course.topics.slice(0, 4).join(' · ');
-    return '<li class="course-row"><a class="course-link" href="#course/' + course.id + '"><span class="course-symbol" aria-hidden="true">' + escapeHTML(courseMark(course)) + '</span><div class="course-text"><h2>' + escapeHTML(course.title) + '</h2><p>' + escapeHTML(sub) + '</p></div><span class="course-category">' + escapeHTML(groupFor(course)) + '</span></a><a class="course-map-shortcut" href="#course/' + course.id + '/map" aria-label="打开' + escapeHTML(course.title) + '知识图谱">' + icon('network') + '<span>图谱</span></a>' + favoriteButton(course) + '</li>';
+    return '<li class="course-row"><a class="course-link" href="#course/' + course.id + '"><span class="course-symbol" aria-hidden="true">' + escapeHTML(courseMark(course)) + '</span><div class="course-text"><h2>' + escapeHTML(course.title) + '</h2><p>' + escapeHTML(sub) + '</p></div></a><a class="course-map-shortcut" href="#course/' + course.id + '/map" aria-label="打开' + escapeHTML(course.title) + '知识图谱">' + icon('network') + '<span>图谱</span></a>' + favoriteButton(course) + '</li>';
   }
 
   function buildKnowledgeEntries() {
@@ -747,16 +747,33 @@
     }
   }
 
+  function plainHeading(text) {
+    return String(text || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function settleReaderTitle(body, selected) {
+    const titleText = plainHeading(selected?.title);
+    if (!titleText) return null;
+    const same = [...body.querySelectorAll('h1, h2')].find(el => plainHeading(el.textContent) === titleText && !el.closest('svg, dialog'));
+    let title;
+    if (same?.tagName === 'H1') title = same;
+    else if (same) {
+      title = document.createElement('h1');
+      if (same.id) title.id = same.id;
+      title.append(...same.childNodes);
+      same.replaceWith(title);
+    } else {
+      title = document.createElement('h1');
+      title.textContent = titleText;
+    }
+    title.classList.add('reader-section-title');
+    if (title.parentElement !== body || body.firstElementChild !== title) body.prepend(title);
+    return title;
+  }
+
   function settleReaderChrome(body, selected) {
     if (!body.isConnected) return;
-    const head = body.querySelector('.section-head') || body.querySelector('h2');
-    if (head) head.classList.add('reader-section-title');
-    else if (!body.querySelector('h1, h2')) {
-      const title = document.createElement('h2');
-      title.className = 'reader-section-title';
-      title.textContent = selected.title;
-      body.prepend(title);
-    }
+    settleReaderTitle(body, selected);
     body.querySelectorAll('.section-jumplinks').forEach(box => {
       if (box.tagName === 'DETAILS') {
         box.classList.add('margin-note');

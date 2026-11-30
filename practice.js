@@ -839,6 +839,6 @@
     }
     save();return {count,persistent};
   }
-  window.LNPractice={importPaperRound,markPaper,printMistakes,exportEnglishRecords,importEnglishRecords,onRoute:()=>stopMedia(document.querySelector('[data-practice-hub]')),noteReferenceUse: id=>{const q=questions.find(q=>q.id===id);if(q){const r=record(q);r.revealed=true;r.feedbackSeen=true;save();}},button,prepareLesson,pageHtml:()=>'<h1 class="practice-page-title">练习</h1>'+hubHtml(),mount:mountHub};
+  window.LNPractice={importPaperRound,markPaper,printMistakes,exportEnglishRecords,importEnglishRecords,onRoute:()=>stopMedia(document.querySelector('[data-practice-hub]')),noteReferenceUse: id=>{const q=questions.find(q=>q.id===id);if(q){const r=record(q);r.revealed=true;r.feedbackSeen=true;save();}},button,prepareLesson,pageHtml:()=>'<div class="practice-measure"><h1 class="practice-page-title">练习</h1>'+hubHtml()+'</div>',mount:mountHub};
   window.LNEmcChapterTest?.syncAll?.();
 })();
