@@ -163,9 +163,6 @@
       '<div class="practice-question-meta"><span>'+kinds[q.type]+'</span><span>'+q.skills.map(escape).join(' · ')+'</span></div>'+
       '<h2 tabindex="-1" data-p-title>'+escape(q.title)+'</h2>'+
       '<div class="practice-prompt">'+promptHtml(q)+'</div>'+overview+options+reasoning+
-      '<div class="practice-question-tools"><label class="practice-confidence">把握度 <select data-p-confidence><option value="unsure"'+(r.confidence==='unsure'?' selected':'')+'>不确定</option><option value="sure"'+(r.confidence==='sure'?' selected':'')+'>有把握</option></select></label>'+
-      '<button type="button" class="practice-subtle-button" data-p-favorite aria-pressed="'+Boolean(r.favorite)+'">'+(r.favorite?'★ 已收藏':'☆ 收藏')+'</button>'+
-      '<button type="button" class="practice-subtle-button" data-p-mistake aria-pressed="'+Boolean(r.selfMistake)+'">'+(r.selfMistake?'✓ 已标记':'标记不会')+'</button></div>'+
       '<div class="practice-assist"><button type="button" class="practice-subtle-button" data-p-hint>提示一步</button>'+
       '<button type="button" class="practice-subtle-button" data-p-reveal>查看参考答案</button>'+
       '<p data-p-hint-text'+(r.hinted?'':' hidden')+'>'+(q.hintHtml||escape(q.hint))+'</p></div>'+
@@ -173,9 +170,12 @@
       '<nav class="practice-reading" aria-label="回查讲解">'+q.sections.map(id=>{const c=courses.find(c=>c.id===q.course),s=c.sections.find(s=>s.id===id);return '<a href="#course/'+c.id+'/'+id+
       (q.readingAnchor&&id===(q.readingSection||'transformer-homework')?'/'+encodeURIComponent(q.readingAnchor):'')+'">回查 · '+escape(s.title)+'</a>';}).join('')+'</nav>'+
       '<details class="practice-origin"><summary>题目来源与使用范围</summary>'+escape(q.origin)+'</details>'+
+      '<div class="practice-actionbar"><div class="practice-question-tools"><label class="practice-confidence">把握度 <select data-p-confidence><option value="unsure"'+(r.confidence==='unsure'?' selected':'')+'>不确定</option><option value="sure"'+(r.confidence==='sure'?' selected':'')+'>有把握</option></select></label>'+
+      '<button type="button" class="practice-subtle-button" data-p-favorite aria-pressed="'+Boolean(r.favorite)+'">'+(r.favorite?'★ 已收藏':'☆ 收藏')+'</button>'+
+      '<button type="button" class="practice-subtle-button" data-p-mistake aria-pressed="'+Boolean(r.selfMistake)+'">'+(r.selfMistake?'✓ 已标记':'标记不会')+'</button></div>'+
       '<div class="practice-pagination"><button type="button" class="practice-page-button" data-p-prev>上一题</button>'+
       '<button type="button" class="practice-primary-button" data-p-submit>'+(q.type==='open'?'保存并对照要点':r.submitted?'重新提交':'提交答案')+'</button>'+
-      '<button type="button" class="practice-page-button" data-p-next>下一题</button></div></article>';
+      '<button type="button" class="practice-page-button" data-p-next>下一题</button></div></div></article>';
   }
   function mount(root,initialCourse,initialSection,collection='',initialQuestion=''){
     if(questions.some(q=>q.promptHtml)&&!document.querySelector('link[href="assets/katex/katex.min.css"]')){
@@ -638,10 +638,10 @@
         ).join('')+'</div></details></div></header>'+
         '<article class="practice-question" data-e-question="'+escape(q.id)+'"><div class="practice-question-meta"><span>'+kinds[q.type]+'</span><span>'+q.skills.map(escape).join(' · ')+'</span></div>'+
         '<h2 tabindex="-1" data-e-title>'+escape(q.title)+'</h2><div class="practice-prompt">'+promptHtml(q,id=>session.answers[id])+'</div>'+
-        examInput(q,a)+'<div class="practice-exam-tools"><button type="button" class="practice-subtle-button" data-e-flag aria-pressed="'+session.flagged.includes(q.id)+'">'+(session.flagged.includes(q.id)?'✓ 已标记待检查':'标记待检查')+'</button></div>'+
+        examInput(q,a)+'<div class="practice-actionbar"><div class="practice-exam-tools"><button type="button" class="practice-subtle-button" data-e-flag aria-pressed="'+session.flagged.includes(q.id)+'">'+(session.flagged.includes(q.id)?'✓ 已标记待检查':'标记待检查')+'</button></div>'+
         '<div class="practice-pagination"><button type="button" class="practice-page-button" data-e-prev'+(i===0?' disabled':'')+'>上一题</button>'+
         '<button type="button" class="practice-primary-button" data-e-next'+(i===session.ids.length-1?' disabled':'')+'>下一题</button>'+
-        '<button type="button" class="practice-page-button" data-e-finish>交卷</button></div>'+
+        '<button type="button" class="practice-page-button" data-e-finish>交卷</button></div></div>'+
         '<dialog class="practice-exam-confirm" aria-label="确认交卷"><h3>确认交卷</h3><p data-e-confirm-message></p><p data-e-submit-error role="alert"></p>'+
         '<div class="practice-exam-confirm-actions"><button type="button" class="practice-page-button" data-e-cancel autofocus>继续答题</button>'+
         '<button type="button" class="practice-primary-button" data-e-confirm>确认交卷</button></div></dialog>'+

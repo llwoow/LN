@@ -93,5 +93,20 @@
 .supplement-pair-textonly{display:block!important}.supplement-pair-textonly .supplement-summary{max-width:none!important}.supplement-summary-inline{border-left:3px solid #5599a7;padding:12px 17px;background:rgba(84,153,167,.07);margin:15px 0 23px;font-size:13px;line-height:1.8}
 
 :root[data-theme=dark] .t3d-view,:root[data-theme=dark] .p3d-stage{background:var(--subtle)}
+/* Figure chrome follows the theme. The 3D stage stays a light plate so its labels stay dark. */
+.p3d-card{background:var(--surface);color:var(--text);border-color:var(--border)}
+.p3d-top,.p3d-controls,.p3d-lower,.p3d-source,.p3d-detail,.p3d-lower>div+div{border-color:var(--border)}
+.p3d-top h4,.p3d-detail strong,.p3d-principle strong,.t3d-heading h4{color:var(--text)}
+.p3d-top p,.p3d-principle p,.p3d-source,.p3d-detail p,.p3d-flux{color:var(--muted)}
+.p3d-overline{color:var(--text)}
+.p3d-status{color:var(--text);background:var(--accent-soft);border-color:var(--border)}
+.p3d-controls,.p3d-controls button{background:var(--surface);color:var(--text);border-color:var(--border)}
+.p3d-controls button:hover,.p3d-controls button.active{background:var(--accent-soft);color:var(--text);border-color:var(--accent)}
+.p3d-chip,.p3d-bottom-caption{color:#3d5568}
+.t3d-shell{background:var(--surface);color:var(--text);border-color:var(--border)}
+:root[data-theme=dark] .p3d-stage{background:radial-gradient(ellipse at 51% 52%,#f4f7fb 0%,#e7eef6 72%,#dfe8f2 100%);color:#1c2939}
+:root[data-theme=dark] .t3d-view{background:radial-gradient(circle at 51% 42%,#f6fbfe,#e6f0f8 70%,#dbe8f3);color:#1c2939}
+:root[data-theme=dark] .lesson .diagram-inner,:root[data-theme=dark] .lesson .scientific-svg{color:var(--text)}
+:root[data-theme=dark] .lesson mjx-container,:root[data-theme=dark] .lesson .katex{color:var(--text)}
 /* Shared publication labels align to the reading column, outside formula scrolling. */
 .publication-body .math-display.paper-equation{padding:0;border:0;border-radius:0;background:none;overflow:visible}

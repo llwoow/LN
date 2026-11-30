@@ -63,7 +63,15 @@
         if (this.byNode.has(edge.from) && this.byNode.has(edge.to)) this.edges.push({ ...edge, type: 'relation' });
       });
       const saved = snapshots.get(course.id);
-      this.group = saved?.group ?? (course.level === 'highschool' || matchMedia('(max-width: 720px)').matches ? 0 : -1);
+      const recentGroup = (() => {
+        try {
+          const recent = JSON.parse(localStorage.getItem('ln.recent.v1') || '[]');
+          const hit = Array.isArray(recent) ? recent.find((item) => item.course === course.id) : null;
+          const section = hit && sections.find((item) => item.id === hit.section);
+          return section ? this.groups.indexOf(section.group) : -1;
+        } catch { return -1; }
+      })();
+      this.group = saved?.group ?? (recentGroup >= 0 ? recentGroup : 0);
       this.view = saved?.view ? { ...saved.view } : { x: 0, y: 0, k: 1 };
       this.width = saved?.width || 0; this.height = saved?.height || 0;
       this.pointers = new Map(); this.gesture = null; this.query = ''; this.selected = null; this.showRelations = false;
@@ -72,10 +80,18 @@
       this.controller = new AbortController();
       const signal = this.controller.signal;
       const link = (section, text) => '<a href="' + escape(this.routeFor(section)) + '">' + escape(text || section.title) + '</a>';
+      const chip = (group) => {
+        const numbered = /^第(\d+)章\s*(.*)$/.exec(group);
+        const body = (numbered ? numbered[2] : group).split(/[、，,]/)[0];
+        const chars = Array.from(body);
+        if (!chars.length) return group;
+        if (chars.length <= 8) return body;
+        return (numbered ? numbered[1] + '·' : '') + chars.slice(0, 6).join('') + '…';
+      };
       const paths=(metadata?.paths||[]).map(path=>'<section><h3>'+escape(path.title)+'</h3>'+(path.summary?'<p>'+escape(path.summary)+'</p>':'')+'<ol>'+path.steps.map(step=>'<li>'+link(byId.get(step.section))+(step.focus?'<span>'+escape(step.focus)+'</span>':'')+'</li>').join('')+'</ol></section>').join('');
       this.innerHTML = '<section class="knowledge-map" aria-label="' + escape(course.title) + '知识图谱">' +
         (paths?'<details class="map-study-paths"><summary>学习主线 <span>'+metadata.paths.length+'条</span></summary><div class="map-path-list">'+paths+'</div></details>':'')+
-        '<div class="map-toolbar"><div class="map-groups" role="group" aria-label="' + (course.crossKnowledge ? '知识主题' : '图谱章节') + '"><button data-map-group="-1">全部</button>' + this.groups.map((group, i) => '<button title="' + escape(group) + '" data-map-group="' + i + '">' + escape(group.replace(/^第\d+章\s*/, '')) + '</button>').join('') + '</div>' +
+        '<div class="map-toolbar"><div class="map-groups" role="group" aria-label="' + (course.crossKnowledge ? '知识主题' : '图谱章节') + '"><button data-map-group="-1" title="章节总览">全部</button>' + this.groups.map((group, i) => '<button title="' + escape(group) + '" data-map-group="' + i + '">' + escape(chip(group)) + '</button>').join('') + '</div>' +
         '<label class="map-relation-toggle"><input type="checkbox" aria-label="显示全部知识联系">全部联系</label><label class="map-search"><span class="map-search-label">查找节点</span><input type="search" aria-label="查找图谱知识点" placeholder="查找知识点…"></label></div>' +
         '<div class="map-canvas-wrap"><svg class="map-canvas" tabindex="0" role="group" aria-label="可交互知识图谱，拖动画布移动，滚轮或双指缩放，点击节点阅读。方向键移动，加减号缩放，Home 适应全图。"></svg>' +
         '<div class="map-zoom" role="group" aria-label="图谱缩放"><button data-map-action="out" aria-label="缩小图谱" title="缩小">−</button><output aria-label="缩放比例">100%</output><button data-map-action="in" aria-label="放大图谱" title="放大">+</button><button data-map-action="fit" class="map-fit">适应全图</button><button data-map-action="reset" title="回到当前章节起点">归位</button></div></div>' +
@@ -101,12 +117,13 @@
       this.rootElement.append(svg('text', { x: rootCenter, y: 56, 'text-anchor': 'middle', class: 'map-root-note' }, this.groups.length + (course.crossKnowledge ? ' 个主题 · ' : course.level === 'highschool' ? ' 册 · ' : ' 章 · ') + this.nodes.length + ' 个知识点'));
       this.layer.append(this.rootElement);
       this.groupElements = this.groups.map((title, index) => {
-        const heading = svg('g', { class: 'map-group-heading' });
+        const heading = svg('g', { class: 'map-group-heading', 'data-overview-group': index });
         const x = 48 + index * 400;
         const description = metadata?.chapters?.find((chapter) => chapter.group === title)?.description || this.nodes.filter((node) => node.group === index).length + ' 个知识点 · 按章节阅读';
+        heading.append(svg('title', {}, title));
         heading.append(svg('path', { class: 'map-hierarchy-edge', d: 'M' + (x + 139) + ' 184 V222', ...(course.crossKnowledge ? {} : {'marker-end': 'url(#' + this.uid + '-order)'}) }));
         heading.append(svg('rect', { x, y: 112, width: 278, height: 72, rx: 10 }));
-        heading.append(svg('text', { x: x + 16, y: 140 }, title));
+        heading.append(svg('text', { x: x + 16, y: 140 }, short(title.replace(/^第\d+章\s*/, ''), 14)));
         heading.append(svg('text', { x: x + 16, y: 164, class: 'map-group-count' }, short(description, 21)));
         this.layer.append(heading); return heading;
       });
@@ -128,6 +145,10 @@
       });
       this.updateGeometry(); this.updateVisibility();
       this.addEventListener('click', (event) => {
+        const overview = event.target.closest('[data-overview-group]');
+        if (overview && this.group < 0 && !event.target.closest('[data-map-group]')) {
+          this.group = Number(overview.dataset.overviewGroup); this.updateVisibility(); this.fit(true); return;
+        }
         const group = event.target.closest('[data-map-group]');
         if (group) { this.group = Number(group.dataset.mapGroup); this.updateVisibility(); this.fit(true); }
         const action = event.target.closest('[data-map-action]')?.dataset.mapAction;
@@ -174,6 +195,7 @@
         this.width = box.width; this.height = box.height;
         if (!this.width || !this.height) return;
         if (!oldWidth || !oldHeight) this.fit(true);
+        else if (this.group < 0 && !this.query) this.layoutOverview();
         else { this.view.x += (this.width - oldWidth) / 2; this.view.y += (this.height - oldHeight) / 2; this.transform(); }
       });
       this.observer.observe(this.canvas);
@@ -193,8 +215,29 @@
       this.rootElement.style.display = this.group < 0 ? '' : 'none';
       this.groupElements.forEach((element, i) => { element.style.display = this.group < 0 || this.group === i ? '' : 'none'; });
       this.querySelectorAll('[data-map-group]').forEach((button) => button.setAttribute('aria-pressed', String(Number(button.dataset.mapGroup) === this.group)));
-      this.querySelector('.map-status').textContent = this.query ? (matches.length ? matches.length + ' 个匹配知识点' : '当前章节没有匹配的知识点，可切换“全部”查找。') : visible.length + ' 个知识点 · ' + this.edges.filter((edge) => visibleIds.has(edge.from) && visibleIds.has(edge.to)).length + ' 条连接';
+      this.querySelector('.map-status').textContent = this.query ? (matches.length ? matches.length + ' 个匹配知识点' : '当前章节没有匹配的知识点，可切换“全部”查找。') : this.group < 0 ? '章节总览 · 点一章查看知识点' : visible.length + ' 个知识点 · ' + this.edges.filter((edge) => visibleIds.has(edge.from) && visibleIds.has(edge.to)).length + ' 条连接';
+      this.classList.toggle('is-overview', this.group < 0 && !this.query);
+      if (this.group < 0 && !this.query) { if (this.width) this.layoutOverview(); }
+      else this.groupElements.forEach((element) => element.removeAttribute('transform'));
       this.highlight(null);
+    }
+
+    layoutOverview() {
+      const cols = Math.max(1, Math.min(4, Math.floor((this.width - 16) / 300) || 1));
+      const pitchX = 300, pitchY = 92;
+      this.nodes.forEach((node) => { node.element.style.display = 'none'; });
+      this.edges.forEach((edge) => { edge.element.style.display = 'none'; });
+      this.rootElement.style.display = 'none';
+      this.groupElements.forEach((element, index) => {
+        element.style.display = '';
+        const x = 16 + (index % cols) * pitchX, y = 12 + Math.floor(index / cols) * pitchY;
+        element.setAttribute('transform', 'translate(' + (x - (48 + index * 400)) + ' ' + (y - 112) + ')');
+      });
+      const rows = Math.ceil(this.groups.length / cols) || 1;
+      const gridW = cols * pitchX, gridH = rows * pitchY + 8;
+      const k = clamp(Math.min((this.width - 12) / gridW, (this.height - 16) / gridH, 1.05), 0.82, 1.05);
+      this.view = { k, x: Math.max(8, (this.width - gridW * k) / 2), y: 10 };
+      this.transform();
     }
 
     updateGeometry() {
@@ -249,6 +292,7 @@
       this.view.k = next; this.transform();
     }
     fit(readable) {
+      if (this.group < 0 && !this.query) { if (this.width) this.layoutOverview(); return; }
       const nodes = this.query && this.matches.length ? this.matches : this.visibleNodes();
       if (!nodes.length || !this.width) return;
       const left = Math.min(...nodes.map((node) => node.x)) - 22;

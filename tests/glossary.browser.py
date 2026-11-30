@@ -60,7 +60,7 @@ with sync_playwright() as p:
   page.screenshot(path='.preview/definition-dark-'+str(width)+'.png')
   page.locator('.definition-close').click()
   assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
-  page.locator('.course-view-nav a',has_text='知识图谱').click()
+  page.locator('#reader-dock a[aria-label="知识图谱"]').click()
   assert page.locator('#definition-popover').is_hidden()
   assert not errors,errors
   assert not bad,bad
