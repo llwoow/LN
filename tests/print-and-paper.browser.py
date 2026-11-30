@@ -56,7 +56,7 @@ def main():
                 assert frame.locator('.ln-print-question').count()==12
                 assert frame.get_by_text('参考答案与评分',exact=True).count()==0
                 assert frame.locator('.ln-answer-space').count()>12
-                page.locator('[data-mode]').select_option('combined')
+                page.locator('.ln-print-dialog [data-mode]').select_option('combined')
                 page.locator('[data-build]').click()
                 page.locator('[data-print]:enabled').wait_for(timeout=30000)
                 assert frame.locator('.ln-print-question').count()==24
