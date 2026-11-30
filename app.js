@@ -524,6 +524,25 @@
           window.LNGlossary.prepare(body, course, selected);
         }
         window.LNResources.mountLesson(body);
+        if (course.id === 'digital-signal-processing' && selected.id === 'dsp-7-3') {
+          try {
+            await loadScript('courses/digital-signal-processing/window-lab.js');
+            if (!body.isConnected || body.dataset.lessonKey !== key) return;
+            window.LNDspWindowLab?.mount(body);
+          } catch (error) { console.error('DSP window lab:', error); }
+          try {
+            await loadScript('assets/katex/katex.runtime.js');
+            if (!body.isConnected || body.dataset.lessonKey !== key) return;
+            body.querySelectorAll('[data-dsp-tex]').forEach(element => {
+              try {
+                window.katex?.render(element.dataset.dspTex, element, {
+                  displayMode: element.dataset.display === 'true', throwOnError: true,
+                  strict: 'error', trust: false, output: 'htmlAndMathml'
+                });
+              } catch (error) { console.error('DSP formula:', error); }
+            });
+          } catch (error) { /* Readable mathematical fallback remains. */ }
+        }
         if (course.id === 'automatic-control') {
           await loadStyle('courses/automatic-control/control-lab.css');
           if (!body.isConnected || body.dataset.lessonKey !== key) return;
