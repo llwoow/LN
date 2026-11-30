@@ -23,3 +23,17 @@ for(const [name,model] of Object.entries(models)){
  }
 }
 console.log('All EMC interactive models match independent baseline values and remain finite at control limits.');
+
+const choices=Object.entries(models).flatMap(([id,model])=>model.inputs.filter(s=>s.options).map(s=>[id,s]));
+assert.equal(choices.length,12,'all discrete fields must retain explicit choices');
+assert.equal(new Set(choices.map(([id])=>id)).size,10);
+for(const [id,s] of choices){
+ assert.equal(s.options.length,s.max-s.min+1);
+ assert.equal(s.options[s.value],s.format(s.value));
+ const initial=Object.fromEntries(models[id].inputs.map(p=>[p.key,p.value]));
+ for(let i=0;i<s.options.length;i++){
+  assert.equal(s.format(i),s.options[i]);
+  const state=models[id].run({...initial,[s.key]:i});
+  assert(!/NaN|Infinity|未定义/.test(state.text),id+' '+s.options[i]);
+ }
+}

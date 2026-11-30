@@ -62,13 +62,25 @@ def main():
                     if id in SELECTED:
                         assert lesson.locator(".paper-equation.is-numbered").count() >= 2, (id,"unindexed formula")
                         assert lesson.locator("figure").count() > 0, (id,"missing figures")
-                        assert lesson.locator(".emc-lab-ui input[type=range]").count() >= 2, (id,"lab missing")
+                        assert lesson.locator(".emc-lab-ui input[type=range], .emc-lab-ui [role=radiogroup]").count() >= 2, (id,"lab missing")
                         for host in lesson.locator("[data-emc-lab]").all():
                             status = host.locator(".emc-lab-result")
                             original = status.inner_text()
                             slider = host.locator(".emc-lab-field input[type=range]").first
-                            slider.evaluate("(el)=>{el.value = el.max; el.dispatchEvent(new Event('input',{bubbles:true}));}")
-                            assert status.inner_text() != original, (id,"interactive model does not respond")
+                            if slider.count():
+                                slider.evaluate("(el)=>{el.value = el.max; el.dispatchEvent(new Event('input',{bubbles:true}));}")
+                                assert status.inner_text() != original, (id,"interactive model does not respond")
+                    # Discrete mode groups use actual click and keyboard selection.
+                    for group in lesson.locator(".emc-lab-ui [role=radiogroup]").all():
+                        buttons = group.get_by_role("radio")
+                        assert buttons.count() >= 2
+                        for i in range(buttons.count()):
+                            buttons.nth(i).click()
+                            assert buttons.nth(i).get_attribute("aria-checked") == "true"
+                            assert group.locator('[aria-checked=true]').count() == 1
+                        buttons.last.press("ArrowRight")
+                        assert buttons.first.get_attribute("aria-checked") == "true"
+                        assert not page.evaluate("document.documentElement.scrollWidth > innerWidth"), (id,width,"mode overflow")
                     audit.append({"section":id, "viewport":name, "ok":True})
                 page.goto(base + "#course/electromagnetic-compatibility/map", wait_until="domcontentloaded")
                 course_reference = page.locator(".course-reference")

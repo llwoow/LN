@@ -59,6 +59,7 @@ jobs:
       - name: Verify site assets and navigation under the Pages subdirectory
         run: |
           python tests/browser_smoke_pages.py
+          python tests/emc-segmented.browser.py
           python tests/practice-v2.browser.py
           python tests/print-and-paper.browser.py
           python tests/english2027.browser.py --dist
