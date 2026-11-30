@@ -752,20 +752,20 @@
   }
 
   function settleReaderTitle(body, selected) {
-    const titleText = plainHeading(selected?.title);
+    const titleText = String(selected?.title || '').trim();
     if (!titleText) return null;
-    const same = [...body.querySelectorAll('h1, h2')].find(el => plainHeading(el.textContent) === titleText && !el.closest('svg, dialog'));
+    const key = plainHeading(titleText);
+    const same = [...body.querySelectorAll('h1, h2')].find(el => plainHeading(el.textContent) === key && !el.closest('svg, dialog'));
     let title;
     if (same?.tagName === 'H1') title = same;
     else if (same) {
       title = document.createElement('h1');
       if (same.id) title.id = same.id;
-      title.append(...same.childNodes);
       same.replaceWith(title);
     } else {
       title = document.createElement('h1');
-      title.textContent = titleText;
     }
+    title.textContent = titleText;
     title.classList.add('reader-section-title');
     if (title.parentElement !== body || body.firstElementChild !== title) body.prepend(title);
     return title;
