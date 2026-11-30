@@ -749,24 +749,13 @@
 
   function settleReaderChrome(body, selected) {
     if (!body.isConnected) return;
-    const promote = (head) => {
-      if (!head || head.tagName === 'H1') return head;
-      const h1 = document.createElement('h1');
-      h1.className = (head.className + ' reader-section-title').trim();
-      if (head.id) h1.id = head.id;
-      h1.innerHTML = head.innerHTML;
-      head.replaceWith(h1);
-      return h1;
-    };
-    if (selected.kind === 'pdf' || selected.kind === 'document' || selected.kind === 'model') {
-      if (!body.querySelector('h1')) {
-        const h1 = document.createElement('h1');
-        h1.className = 'reader-section-title';
-        h1.textContent = selected.title;
-        body.prepend(h1);
-      }
-    } else {
-      promote(body.querySelector('.section-head') || body.querySelector('h2'));
+    const head = body.querySelector('.section-head') || body.querySelector('h2');
+    if (head) head.classList.add('reader-section-title');
+    else if (!body.querySelector('h1, h2')) {
+      const title = document.createElement('h2');
+      title.className = 'reader-section-title';
+      title.textContent = selected.title;
+      body.prepend(title);
     }
     body.querySelectorAll('.section-jumplinks').forEach(box => {
       if (box.tagName === 'DETAILS') {
