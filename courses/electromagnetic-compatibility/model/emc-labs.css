@@ -20,3 +20,21 @@
 .emc-review-table { max-width:100%; overflow-x:auto; margin:12px 0; }
 .emc-review-table table { width:100%; border-collapse:collapse; }
 .emc-review-table th,.emc-review-table td { text-align:left; padding:9px 11px; border-bottom:1px solid var(--border); vertical-align:top; }
+
+/* Discrete teaching states: real click/keyboard choices, never a numeric range. */
+.ln-segmented-field { grid-column:1/-1; min-width:0; }
+.ln-segmented-track { box-sizing:border-box; padding:4px; background:var(--canvas); border:1px solid var(--border); border-radius:12px; }
+.ln-segmented { position:relative; isolation:isolate; display:grid; grid-template-columns:repeat(var(--segments),minmax(0,1fr)); grid-auto-rows:1fr; }
+.ln-segmented-marker { position:absolute; inset:0 auto 0 0; width:calc(100% / var(--segments)); background:var(--accent); border-radius:8px; transform:translateX(calc(var(--segment-index) * 100%)); transition:transform 200ms ease; pointer-events:none; z-index:-1; }
+.ln-segmented button { box-sizing:border-box; min-width:0; min-height:44px; padding:7px 5px; border:0; border-radius:8px; background:transparent; color:var(--text); font:600 13px/1.45 var(--font); cursor:pointer; overflow-wrap:anywhere; }
+.ln-segmented button[aria-checked='true'] { color:var(--on-accent); }
+.ln-segmented button[aria-checked='false']:hover { background:var(--hover); }
+.ln-segmented button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; z-index:1; }
+.ln-segmented button[aria-checked='true']:focus-visible { outline-color:var(--on-accent); outline-offset:-3px; }
+.ln-segmented-value { display:none; }
+@media (max-width:680px) {
+ .ln-segmented { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .ln-segmented-marker { inset:0 auto auto 0; width:50%; height:calc(100% / var(--segment-rows)); transform:translate(calc(var(--segment-column) * 100%),calc(var(--segment-row) * 100%)); }
+}
+@media (prefers-reduced-motion:reduce) { .ln-segmented-marker { transition:none; } }
+@media print { .ln-segmented-track { display:none; } .ln-segmented-value { display:block; } }

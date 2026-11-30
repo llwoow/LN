@@ -3,12 +3,48 @@
   const rootStyle = '--emc-plot';
   const fmt = (x, digits=3) => Number.isFinite(x) ? Number(x).toPrecision(digits).replace(/\.0+($|e)/, '$1') : '未定义';
   const field = (spec) => {
+    if (spec.options) {
+      const label=document.createElement('div'); label.className='emc-lab-field ln-segmented-field';
+      const name=document.createElement('span'); name.textContent=spec.title;
+      const track=document.createElement('div'); track.className='ln-segmented-track';
+      const group=document.createElement('div'); group.className='ln-segmented'; group.setAttribute('role','radiogroup'); group.setAttribute('aria-label',spec.title);
+      const marker=document.createElement('span'); marker.className='ln-segmented-marker'; marker.setAttribute('aria-hidden','true');
+      const output=document.createElement('output'); output.className='ln-segmented-value';
+      let value=spec.value, notify=()=>{};
+      group.style.setProperty('--segments',spec.options.length);
+      group.style.setProperty('--segment-rows',Math.ceil(spec.options.length/2));
+      const buttons=spec.options.map((option,index)=>{
+        const button=document.createElement('button'); button.type='button'; button.textContent=option;
+        button.setAttribute('role','radio');
+        button.addEventListener('click',()=>choose(index));
+        button.addEventListener('keydown',event=>{
+          let next;
+          if(event.key==='ArrowRight'||event.key==='ArrowDown')next=(index+1)%spec.options.length;
+          else if(event.key==='ArrowLeft'||event.key==='ArrowUp')next=(index+spec.options.length-1)%spec.options.length;
+          else if(event.key==='Home')next=0;
+          else if(event.key==='End')next=spec.options.length-1;
+          else return;
+          event.preventDefault(); choose(next); buttons[next].focus();
+        });
+        return button;
+      });
+      function render(){
+        group.style.setProperty('--segment-index',value);
+        group.style.setProperty('--segment-column',value%2);
+        group.style.setProperty('--segment-row',Math.floor(value/2));
+        buttons.forEach((b,i)=>{b.setAttribute('aria-checked',String(i===value));b.tabIndex=i===value?0:-1;});
+        output.textContent=spec.options[value];
+      }
+      function choose(index){if(index===value)return;value=index;render();notify();}
+      group.append(marker,...buttons);track.append(group);label.append(name,track,output);render();
+      return {key:spec.key,label,read:()=>value,bind:fn=>{notify=fn;},refresh:render};
+    }
     const label = document.createElement('label'); label.className='emc-lab-field';
     const name=document.createElement('span'); name.textContent=spec.title;
     const input=document.createElement('input'); input.type='range'; input.min=spec.min; input.max=spec.max; input.step=spec.step; input.value=spec.value; input.setAttribute('aria-label',spec.title);
     const output=document.createElement('output'); output.textContent='';
     label.append(name,input,output);
-    return {key:spec.key,input,output,format:spec.format||((v)=>fmt(v)) ,label};
+    return {key:spec.key,label,read:()=>Number(input.value),bind:fn=>input.addEventListener('input',fn),refresh:()=>{output.textContent=(spec.format||fmt)(Number(input.value));}};
   };
   const makePlot = (title, values, yAxis, xAxis) => {
     const width=710,height=205,left=57,right=24,top=20,bottom=40;
@@ -101,7 +137,7 @@
         {key:'z0',title:'线路特征阻抗 Z₀',min:30,max:120,step:5,value:50,format:v=>fmt(v)+' Ω'},
         {key:'zs',title:'驱动源阻抗 Zs',min:0,max:80,step:5,value:10,format:v=>fmt(v)+' Ω'},
         {key:'rs',title:'源端串联电阻 Rs',min:0,max:100,step:5,value:40,format:v=>fmt(v)+' Ω'},
-        {key:'load',title:'负载端 ZL（典型档位）',min:0,max:5,step:1,value:5,format:v=>['0 Ω（短路）','25 Ω','50 Ω','100 Ω','1 kΩ','理想开路'][v]},
+        {key:'load',title:'负载端 ZL（典型档位）',min:0,max:5,step:1,value:5,options:['0 Ω（短路）','25 Ω','50 Ω','100 Ω','1 kΩ','理想开路'],format:v=>['0 Ω（短路）','25 Ω','50 Ω','100 Ω','1 kΩ','理想开路'][v]},
         {key:'length',title:'线长 ℓ',min:.1,max:5,step:.1,value:.5,format:v=>fmt(v)+' m'}
       ],
       run:p=>{
@@ -220,7 +256,7 @@
   const cap=(x,y,c=blue)=>line('M'+x+' '+(y-24)+' v18 m-12 0 h24 m-24 10 h24 m-12 0 v20',c,2.5);
   const coil=(x,y,c=blue)=>line('M'+x+' '+(y-22)+' q16 5 0 10 q16 5 0 10 q16 5 0 10 q16 5 0 10',c,2.5);
   const fieldSpec=(key,title,min,max,step,value,unit='')=>({key,title,min,max,step,value,format:v=>fmt(v)+unit});
-  const modeSpec=(key,title,names,value=0)=>({key,title,min:0,max:names.length-1,step:1,value,format:v=>names[v]});
+  const modeSpec=(key,title,names,value=0)=>({key,title,min:0,max:names.length-1,step:1,value,options:names,format:v=>names[v]});
   const freqs=fieldSpec('logf','频率（Hz，对数）',1,8,.1,6);freqs.format=v=>fmt(10**v)+' Hz';
   const basePair=()=>block(25,30,'信号源')+block(411,30,'接收器')+line('M129 45 H411',orange,3)+line('M129 62 H411',blue,3)+label(270,38,'信号线',orange)+label(270,83,'信号回流线',blue);
   Object.assign(specs,{
@@ -254,12 +290,12 @@
       host.querySelector('.emc-lab-fallback')?.replaceWith(ui);
       const update=()=>{
         const values={};
-        for(const f of fields){values[f.key]=Number(f.input.value);f.output.textContent=f.format(values[f.key]);}
+        for(const f of fields){values[f.key]=f.read();f.refresh();}
         const state=config.run(values);
         result.textContent=state.text;
         plotSlot.replaceChildren(state.plot);
       };
-      fields.forEach(f=>f.input.addEventListener('input',update));
+      fields.forEach(f=>f.bind(update));
       update();
     });
   };
