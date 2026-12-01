@@ -1,5 +1,7 @@
 """静墨 · 精密仪器：黑体排版、固定公式对照、图谱聚焦、练习操作条与减少动态效果；
-普鲁士蓝主点缀 + 暖陶红对比点缀的双色令牌、实感主按钮与对照栏收起到边缘。"""
+普鲁士蓝主点缀 + 暖陶红对比点缀的双色令牌、实感主按钮与对照栏收起到边缘；
+公式表面干净（悬停无框、无浮动工具条），从「本表达式的符号」弹层固定，编号与无编号公式都能固定，
+∮ ∫ Σ 等高符号在正文、对照卡与窄屏中都不被裁切。"""
 import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -34,6 +36,56 @@ def equation(page, number):
 
 def pins(page):
     return page.evaluate('window.LNFormulaPins.pins()')
+
+
+def open_symbols(page, eq):
+    """Click the formula itself (the clean affordance) and wait for its 符号 popover."""
+    eq.scroll_into_view_if_needed()
+    eq.locator('.paper-equation-scroll').click(position={'x': 3, 'y': 3})  # the formula, not one of its symbols
+    page.wait_for_function('document.querySelector("#definition-popover").matches(":popover-open")')
+    return page.locator('#definition-popover')
+
+
+def pin_from_popover(page, eq):
+    """固定 / 取消固定 through the formula's 符号 popover footer, exactly as a reader does."""
+    popover = open_symbols(page, eq)
+    popover.locator('.definition-pin-button').click(); page.wait_for_timeout(200)
+    if popover.evaluate('e => e.matches(":popover-open")'):
+        page.keyboard.press('Escape')
+
+
+def assert_clean_popover(page, popover, eq):
+    """No formula preview, no (undefined), one footer button; the list opens right next to the formula."""
+    text = popover.inner_text()
+    assert 'undefined' not in text and 'null' not in text, text
+    assert popover.locator('.definition-formula-preview, .formula-clone').count() == 0
+    assert popover.locator('.definition-pin-actions .definition-pin-button').count() == 1
+    assert popover.locator('.definition-pin-hint').count() == 0
+    pop, frame = popover.bounding_box(), eq.locator('.paper-equation-scroll').bounding_box()
+    gap = pop['y'] - (frame['y'] + frame['height']) if pop['y'] >= frame['y'] else frame['y'] - (pop['y'] + pop['height'])
+    assert 0 <= gap <= 24, (pop, frame)
+    ink = eq.locator('.paper-equation-scroll').evaluate("""s => { const k = (s.querySelector('.katex-html') || s.querySelector('mjx-container > svg') || s).getBoundingClientRect();
+        return { x: k.x, width: k.width }; }""")
+    viewport = page.viewport_size['width']
+    centre = min(max(ink['x'] + ink['width'] / 2, 12 + pop['width'] / 2), viewport - 12 - pop['width'] / 2)
+    assert abs(pop['x'] + pop['width'] / 2 - centre) < 2, (pop, ink)
+
+
+def assert_unclipped(page):
+    """Every display formula stays overflow: visible unless it really scrolls; a scroller still contains its tallest glyphs."""
+    report = page.evaluate("""() => [...document.querySelectorAll('#lesson-body .paper-equation-scroll')].map(s => {
+        const cs = getComputedStyle(s), r = s.getBoundingClientRect();
+        const glyphs = [...s.querySelectorAll('.katex-html .op-symbol, .katex-html .mfrac, mjx-container > svg')].map(g => g.getBoundingClientRect());
+        const top = r.top + s.clientTop, bottom = top + s.clientHeight;
+        return { id: s.parentElement.id, scrollable: s.classList.contains('is-scrollable'), overflowY: cs.overflowY, contain: cs.contain,
+                 inside: glyphs.every(g => g.top >= top - .5 && g.bottom <= bottom + .5), wide: s.scrollWidth > s.clientWidth + 1 };
+    })""")
+    assert report
+    for item in report:
+        assert item['contain'] in ('none', ''), item
+        if item['scrollable']: assert item['inside'], item
+        else: assert item['overflowY'] == 'visible' and not item['wide'], item
+    return report
 
 
 PRUSSIAN, PRUSSIAN_DARK = (30, 77, 123), (106, 163, 220)
@@ -120,54 +172,62 @@ with sync_playwright() as p:
     assert 'mono' in style(number, 'fontFamily').lower()
     r, g, b, _ = rgba(style(number, 'color')); assert b > r + 25, (r, g, b)  # Prussian-tinted, not grey
     key = page.locator('#lesson-body .paper-equation.is-key[data-equation="2.2.4"]')
-    assert key.count() == 1 and '2.5px 0px 0px 0px inset' in style(key, 'boxShadow', '::after') and same(style(key, 'boxShadow', '::after'), PRUSSIAN)
+    assert key.count() == 1 and same(style(key, 'backgroundColor', '::after'), PRUSSIAN) and style(key, 'width', '::after') == '2.5px'
+    # The spine lives in the margin, left of the formula: it never overlaps a glyph.
+    spine_right = key.evaluate("e => e.getBoundingClientRect().left + parseFloat(getComputedStyle(e, '::after').left) + 2.5")
+    assert spine_right < key.locator('.paper-equation-scroll').bounding_box()['x'], spine_right
+    assert_unclipped(page)
 
-    # Hover reveals the tools; the symbol popover offers a preview and 固定到侧边.
-    eq2 = equation(page, '2.2.2'); eq2.scroll_into_view_if_needed(); eq2.hover(); page.wait_for_timeout(250)
-    tools = eq2.locator('.equation-tools')
-    assert float(tools.evaluate('e => getComputedStyle(e).opacity')) > .9
+    # Hover is clean: no box and no tool bar over the formula; the number turns Prussian and the quiet 符号 cue fades in below.
+    eq2 = equation(page, '2.2.2'); eq2.scroll_into_view_if_needed(); eq2.locator('.paper-equation-scroll').hover(); page.wait_for_timeout(250)
+    assert page.locator('#lesson-body .equation-tools, #lesson-body .equation-pin-toggle').count() == 0
+    assert rgba(style(eq2.locator('.paper-equation-scroll'), 'backgroundColor'))[3] == 0
+    assert rgba(style(eq2, 'backgroundColor', '::after'))[3] == 0 and style(eq2, 'boxShadow', '::after') == 'none'
+    assert same(style(eq2.locator('.equation-number'), 'color'), PRUSSIAN)
+    cue = eq2.locator(':scope > .definition-formula-tool')
+    assert float(cue.evaluate('e => getComputedStyle(e).opacity')) > .9 and style(cue, 'boxShadow') == 'none'
+    frame = eq2.locator('.paper-equation-scroll').bounding_box()
+    assert cue.bounding_box()['y'] >= frame['y'] + frame['height'] - 10  # below the glyphs, never over them
     number_box, eq_box = eq2.locator('.equation-number').bounding_box(), eq2.bounding_box()
     assert abs(number_box['x'] + number_box['width'] - (eq_box['x'] + eq_box['width'])) < 1.5
-    eq2.locator('.definition-formula-tool').click()
-    popover = page.locator('#definition-popover')
-    page.wait_for_function('document.querySelector("#definition-popover").matches(":popover-open")')
-    assert popover.locator('.definition-formula-preview .formula-clone').count() == 1
+    popover = open_symbols(page, eq2)
+    assert_clean_popover(page, popover, eq2)
+    assert popover.locator('.definition-pin-label').inner_text().strip() == '式 (2.2.2)'
     pin_button = popover.locator('.definition-pin-button')
     assert pin_button.inner_text().strip() == '固定到侧边'
     # Tactile Prussian primary: solid fill, crisp white label, 1px top highlight plus accent drop shadow.
     assert same(style(pin_button, 'backgroundColor'), PRUSSIAN) and same(style(pin_button, 'color'), (255, 255, 255))
     assert contrast(style(pin_button, 'backgroundColor'), style(pin_button, 'color')) >= 4.5
     shadow = style(pin_button, 'boxShadow'); assert 'inset' in shadow and 'rgba(30, 77, 123' in shadow, shadow
-    assert same(style(popover.locator('.definition-formula-number'), 'color'), PRUSSIAN)
     page.screenshot(path='.preview/jingmo-pin-popover-1440.png')
     pin_button.click(); page.wait_for_timeout(200)
-    assert pins(page) == ['2.2.2']
+    assert pins(page) == ['2.2.2'] and page.evaluate('window.LNFormulaPins.keys()') == ['equation-2-2-2']
+    assert not popover.evaluate('e => e.matches(":popover-open")')  # pinning closes the list
     card = rail.locator('.formula-pin[data-equation="2.2.2"]')
     assert card.is_visible() and card.locator('.formula-clone').count() == 1
     assert not card.locator('[id], [data-definition-list]').count()
     assert eq2.evaluate('e => e.classList.contains("is-pinned")')
-    assert eq2.locator('.equation-pin-toggle').get_attribute('aria-pressed') == 'true'
+    assert card.locator('.formula-pin-number').inner_text().strip() == '(2.2.2)' and 'undefined' not in card.inner_text()
     assert '已固定' in page.locator('#formula-pin-status').inner_text()
-    # Pinned = Terracotta: the equation spine, the number dot and the pressed toggle; the card spine and count pill too.
-    assert same(style(eq2, 'boxShadow', '::after'), TERRACOTTA) and same(style(eq2.locator('.equation-number'), 'color'), TERRACOTTA)
+    # Pinned = Terracotta: the margin spine and the number dot; the card spine and count pill too.
+    assert same(style(eq2, 'backgroundColor', '::after'), TERRACOTTA) and same(style(eq2.locator('.equation-number'), 'color'), TERRACOTTA)
     assert same(style(eq2.locator('.equation-number'), 'backgroundColor', '::before'), TERRACOTTA)
-    assert same(style(eq2.locator('.equation-pin-toggle'), 'backgroundColor'), TERRACOTTA, .09)
     assert same(style(card, 'backgroundColor', '::before'), TERRACOTTA)
     assert same(style(card.locator('.formula-pin-number'), 'color'), PRUSSIAN)  # jump back = navigation = Prussian
     assert same(style(rail.locator('.formula-pin-count'), 'backgroundColor'), TERRACOTTA, .09)
     assert 'rgb(30, 77, 123)' in style(rail.locator('.formula-pins-heading'), 'backgroundImage', '::before')
-    if popover.evaluate('e => e.matches(":popover-open")'):
-        assert pin_button.inner_text().strip() == '取消固定'
-        assert same(style(pin_button, 'color'), (150, 56, 38))  # 取消固定 is the Terracotta marked state
-        page.keyboard.press('Escape')
+    # Reopening the list shows the marked state: 取消固定 in Terracotta.
+    popover = open_symbols(page, eq2); pin_button = popover.locator('.definition-pin-button')
+    assert pin_button.inner_text().strip() == '取消固定' and pin_button.get_attribute('aria-pressed') == 'true'
+    assert same(style(pin_button, 'color'), (150, 56, 38))
+    page.keyboard.press('Escape')
 
     # A second and third pin: at most two, first in first out.
     for number in ['2.2.1', '2.2.3']:
-        target = equation(page, number); target.scroll_into_view_if_needed(); target.hover()
-        target.locator('.equation-pin-toggle').click(); page.wait_for_timeout(150)
+        pin_from_popover(page, equation(page, number))
     assert pins(page) == ['2.2.1', '2.2.3'], pins(page)
     assert rail.locator('.formula-pin').count() == 2
-    assert eq2.locator('.equation-pin-toggle').get_attribute('aria-pressed') == 'false'
+    assert not eq2.evaluate('e => e.classList.contains("is-pinned")')
     for item in rail.locator('.formula-pin').all():
         assert not overlap(item.bounding_box(), body.bounding_box())
         assert item.bounding_box()['y'] >= 60
@@ -261,7 +321,11 @@ with sync_playwright() as p:
     number_box = eq4.locator('.equation-number').bounding_box()
     assert number_box['x'] + number_box['width'] <= 390
     assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
-    eq4.locator('.equation-pin-toggle').click(); page.wait_for_timeout(200)
+    assert_unclipped(page)
+    popover = open_symbols(page, eq4)
+    text = popover.inner_text(); assert 'undefined' not in text and popover.locator('.formula-clone').count() == 0, text
+    pop = popover.bounding_box(); assert pop['x'] >= 0 and pop['x'] + pop['width'] <= 390.5, pop
+    popover.locator('.definition-pin-button').click(); page.wait_for_timeout(200)
     assert page.evaluate('window.LNFormulaPins.mode()') == 'strip'
     strip = page.locator('.formula-strip'); strip_box = strip.bounding_box()
     assert strip.is_visible() and strip_box['y'] >= 55 and strip_box['x'] >= 0 and strip_box['x'] + strip_box['width'] <= 390.5
@@ -278,12 +342,81 @@ with sync_playwright() as p:
     assert not page.errors, page.errors
     page.context.close()
 
+    # ---- Chapter 1 (1.2 磁通连续来自哪里): numbered without data-equation, and truly unnumbered formulas ----
+    page = open_page(browser, 1440, 900)
+    open_lesson(page, 'electrical-machines/magnetic-sec11')
+    eq13 = page.locator('#lesson-body #equation-1-3')
+    assert eq13.get_attribute('data-equation') is None  # the printed number comes only from the reference index
+    eq13.scroll_into_view_if_needed(); eq13.locator('.paper-equation-scroll').hover(); page.wait_for_timeout(250)
+    assert_unclipped(page)
+    scroll = eq13.locator('.paper-equation-scroll')
+    assert scroll.evaluate('e => !e.classList.contains("is-scrollable") && getComputedStyle(e).overflowY === "visible" && !e.querySelector(".katex-display").style.zoom')
+    assert rgba(style(scroll, 'backgroundColor'))[3] == 0 and rgba(style(eq13, 'backgroundColor', '::after'))[3] == 0
+    integral = eq13.locator('.op-symbol').first.bounding_box(); cue = eq13.locator(':scope > .definition-formula-tool').bounding_box()
+    assert not overlap(integral, cue), (integral, cue)
+    popover = open_symbols(page, eq13)
+    assert_clean_popover(page, popover, eq13)
+    assert popover.locator('.definition-pin-label').inner_text().strip() == '式 (1.3)'
+    assert popover.locator('.definition-choice').count() >= 1
+    popover.locator('.definition-pin-button').click(); page.wait_for_timeout(250)
+    assert pins(page) == ['1.3'] and page.evaluate('window.LNFormulaPins.keys()') == ['equation-1-3'], pins(page)
+    assert eq13.evaluate('e => e.classList.contains("is-pinned")')
+    card = page.locator('.reader-rail .formula-pin[data-pin="equation-1-3"]')
+    assert card.is_visible() and card.locator('.formula-pin-number').inner_text().strip() == '(1.3)'
+    assert 'undefined' not in card.inner_text() and card.locator('.formula-pin-source').inner_text().strip() == '磁通连续来自哪里'
+    glyph, frame = card.locator('.formula-clone .op-symbol').first.bounding_box(), card.locator('.formula-pin-math').bounding_box()
+    assert frame['y'] <= glyph['y'] and glyph['y'] + glyph['height'] <= frame['y'] + frame['height'], (glyph, frame)
+    assert not card.locator('.definition-symbol, [data-definition], [id]').count()
+    # A truly unnumbered formula with symbols: named 「式 2」 (second unnumbered display formula of the lesson).
+    plain = page.locator('#lesson-body #equation-unnumbered-5')
+    assert not plain.evaluate('e => e.classList.contains("is-numbered")')
+    popover = open_symbols(page, plain)
+    assert_clean_popover(page, popover, plain)
+    assert popover.locator('.definition-pin-label').inner_text().strip() == '式 2'
+    popover.locator('.definition-pin-button').click(); page.wait_for_timeout(250)
+    assert pins(page) == ['1.3', '式 2'], pins(page)
+    card = page.locator('.reader-rail .formula-pin[data-pin="equation-unnumbered-5"]')
+    assert card.locator('.formula-pin-number').inner_text().strip() == '式 2' and 'undefined' not in card.inner_text()
+    assert card.get_attribute('data-equation') is None and card.locator('.formula-pin-source').inner_text().strip()
+    # An unnumbered formula without glossary symbols has no popover; its quiet corner cue 「固定」 pins it (FIFO evicts (1.3)).
+    bare = page.locator('#lesson-body #equation-unnumbered-3')
+    assert bare.locator('.definition-formula-tool, [data-definition-list]').count() == 0
+    bare.scroll_into_view_if_needed(); bare.hover(); page.wait_for_timeout(250)
+    bare_cue = bare.locator(':scope > .equation-pin-cue')
+    assert float(bare_cue.evaluate('e => getComputedStyle(e).opacity')) > .9 and bare_cue.inner_text().strip() == '固定'
+    bare_cue.click(); page.wait_for_timeout(250)
+    assert pins(page) == ['式 2', '式 1'], pins(page)
+    assert bare_cue.get_attribute('aria-pressed') == 'true' and bare_cue.inner_text().strip() == '已固定'
+    assert not eq13.evaluate('e => e.classList.contains("is-pinned")')
+    assert [t.inner_text().strip() for t in page.locator('.reader-rail .formula-pin-number').all()] == ['式 2', '式 1']
+    page.evaluate('scrollTo(0, 0)'); page.wait_for_timeout(200)
+    page.locator('.reader-rail .formula-pin[data-pin="equation-unnumbered-3"] .formula-pin-number').click(); page.wait_for_timeout(400)
+    assert bare.evaluate('e => e.classList.contains("reference-target")')
+    box = bare.bounding_box(); assert 60 <= box['y'] and box['y'] + box['height'] <= 900
+    # The public API accepts the printed number, the visible name or the anchor id.
+    assert page.evaluate("window.LNFormulaPins.toggle('1.3')") is True and pins(page) == ['式 1', '1.3']
+    assert page.evaluate("window.LNFormulaPins.toggle('equation-1-3')") is False and pins(page) == ['式 1']
+    assert page.evaluate("window.LNFormulaPins.toggle('undefined')") is False
+    # Clicking one symbol inside a formula: its definition footer offers the same compact 固定到侧边 beside 查看原定义.
+    eq11 = page.locator('#lesson-body #equation-1-1'); eq11.scroll_into_view_if_needed()
+    eq11.locator('[data-definition]').first.click()
+    page.wait_for_function('document.querySelector("#definition-popover").matches(":popover-open")')
+    popover = page.locator('#definition-popover')
+    assert popover.locator('.definition-source-link').is_visible()
+    compact = popover.locator('.definition-footer.has-pin .definition-pin-button')
+    assert compact.count() == 1 and compact.inner_text().strip() == '固定到侧边' and 'undefined' not in popover.inner_text()
+    compact.click(); page.wait_for_timeout(250)
+    assert pins(page) == ['式 1', '1.1'], pins(page)
+    assert not page.errors, page.errors
+    page.context.close()
+
     # ---- Reduced motion: no flying ghost, map camera moves at once. Normal motion animates. ----
     for motion in ['reduce', 'no-preference']:
         page = open_page(browser, 1440, 900, motion)
         open_lesson(page)
-        target = equation(page, '2.2.2'); target.scroll_into_view_if_needed(); target.hover()
-        target.locator('.equation-pin-toggle').click()
+        target = equation(page, '2.2.2'); popover = open_symbols(page, target)
+        page.evaluate('document.getAnimations().forEach(a => a.finish())')
+        popover.locator('.definition-pin-button').click()
         ghosts = page.evaluate('document.querySelectorAll(".formula-pin-ghost").length')
         running = page.evaluate('document.getAnimations().filter(a => a.playState === "running").length')
         if motion == 'reduce': assert ghosts == 0 and running == 0, (ghosts, running)

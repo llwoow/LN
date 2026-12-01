@@ -296,15 +296,30 @@
       [...element.attributes].forEach((a)=>{if(a.name.startsWith('on')||['id','href','src','srcdoc','tabindex','autofocus'].includes(a.name))element.removeAttribute(a.name);});
     });return template.content;
   }
+  // A whole-formula trigger (the expression or its 符号 cue) anchors to the formula itself: the expression
+  // block spans the full column and the cue sits at its far right, so either would push the list away.
+  function anchorRect() {
+    const equation=origin.closest('.paper-equation'),scroll=equation?.querySelector('.paper-equation-scroll');
+    if(!scroll||!(origin===scroll||origin.matches('.definition-formula-tool')))return {rect:origin.getBoundingClientRect(),centre:false};
+    const frame=scroll.getBoundingClientRect(),ink=(scroll.querySelector('.katex-html')||scroll.querySelector('mjx-container > svg')||scroll.querySelector('.katex')||scroll).getBoundingClientRect();
+    const left=Math.max(frame.left,ink.left),right=Math.min(frame.right,ink.right);
+    return {rect:{left,right,width:Math.max(0,right-left),top:frame.top,bottom:frame.bottom},centre:true};
+  }
   function position() {
     if(!opened()||!origin?.isConnected)return;
-    const rect=origin.getBoundingClientRect(),width=innerWidth,height=innerHeight;
-    const box=popup.getBoundingClientRect();
-    const left=Math.max(12,Math.min(rect.left,width-box.width-12));
+    const {rect,centre}=anchorRect(),width=innerWidth,height=innerHeight;
     const topLimit=(document.querySelector('.topbar')?.getBoundingClientRect().bottom || 0)+8;
     const bottomLimit=height-12;
-    const below=rect.bottom+8;
-    const top=below+box.height<=bottomLimit?Math.max(topLimit,below):Math.max(topLimit,Math.min(rect.top-box.height-8,bottomLimit-box.height));
+    const below=rect.bottom+8,roomBelow=bottomLimit-below,roomAbove=rect.top-8-topLimit;
+    popup.style.maxHeight='';
+    const measure=()=>({width:popup.offsetWidth,height:popup.offsetHeight});
+    let box=measure();
+    // Never cover the formula: when neither side holds the whole list, use the roomier side and let the list scroll.
+    const side=box.height<=roomBelow?'below':box.height<=roomAbove?'above':roomBelow>=roomAbove?'below':'above';
+    const room=side==='below'?roomBelow:roomAbove;
+    if(box.height>room&&room>=120){popup.style.maxHeight=Math.floor(room)+'px';box=measure();}
+    const left=Math.max(12,Math.min(centre?rect.left+rect.width/2-box.width/2:rect.left,width-box.width-12));
+    const top=side==='below'?Math.max(topLimit,Math.min(below,bottomLimit-box.height)):Math.max(topLimit,rect.top-8-box.height);
     popup.style.left=left+'px';popup.style.top=top+'px';
     // Open from the trigger: the entrance scale uses the trigger as its origin.
     popup.style.setProperty('--popover-origin',Math.max(0,Math.min(box.width,rect.left+rect.width/2-left))+'px '+(rect.top<top?'0':box.height+'px'));
@@ -352,7 +367,10 @@
     source.addEventListener('click',(event)=>{
       if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
       event.preventDefault();const start=origin;close();window.LNPublication.followReference(source.getAttribute('href'),start);
-    });footer.append(source);popup.append(footer);show();
+    });footer.append(source);
+    // A symbol read inside a display equation can pin that equation from the same footer.
+    window.LNFormulaPins?.decoratePopover(popup,content,origin,footer);
+    popup.append(footer);show();
   }
   function showList(ids) {
     const content=shell('本表达式的符号');
@@ -360,7 +378,7 @@
       const button=make('button','definition-choice');button.type='button';button.append(make('strong','',entry.title),make('span','',entry.description));
       button.addEventListener('click',()=>showEntry(entry));content.append(button);
     });popup.append(content);
-    // A numbered equation's list also previews the formula and offers 固定到侧边.
+    // A display equation's list ends with one 固定到侧边 / 取消固定 footer (no preview: the formula is right there).
     window.LNFormulaPins?.decoratePopover(popup,content,origin);
     show();
   }

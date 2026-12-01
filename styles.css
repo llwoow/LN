@@ -253,7 +253,7 @@ h1 { font-size: 28px; line-height: 1.4; font-weight: 750; letter-spacing: -.5px;
 .lesson blockquote > p:last-child { margin-bottom: 0; }
 .lesson .eyebrow { color: var(--muted); font-size: 12px; }
 .lesson .katex { font-size: 1.04em; }
-.lesson .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 3px 2px 12px; }
+.lesson .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: .5em 2px .7em; }
 .lesson .math-inline, .lesson .math.inline { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-right: 2px; vertical-align: middle; scrollbar-width: none; }
 .lesson .math-inline::-webkit-scrollbar, .lesson .math.inline::-webkit-scrollbar { display: none; }
 .equation-anchor { scroll-margin-top: 24px; }
@@ -538,7 +538,7 @@ html { scroll-padding-top: calc(var(--topbar-height) + 16px); scroll-padding-bot
 .lesson .paper-equation { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; column-gap: 12px; position: relative; width: 100%; max-width: 100%; margin: 1.15em 0; padding: .25em 0; overflow: visible; }
 .lesson .paper-equation.is-numbered { grid-template-columns: minmax(0, 1fr) max-content; }
 .lesson .paper-equation[data-equation]:after { display: none; }
-.paper-equation-scroll { display: block; min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 6px 2px 9px; scrollbar-width: thin; contain: paint; }
+.paper-equation-scroll { display: block; min-width: 0; max-width: 100%; overflow: visible; padding: 6px 2px 9px; scrollbar-width: thin; }
 .lesson .paper-equation .katex-display { display: block; min-width: max-content; margin: 0; padding: 0; overflow: visible; }
 .lesson .paper-equation .katex { font-size: 1.02em; }
 .lesson .equation-number { align-self: center; justify-self: end; display: inline-flex; align-items: center; justify-content: flex-end; min-height: 36px; color: var(--text); font-family: var(--reading-font); font-size: 15px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; text-decoration: none; }
@@ -606,7 +606,7 @@ html { scroll-padding-top: calc(var(--topbar-height) + 16px); scroll-padding-bot
 /* KaTeX's empty depth-measuring row must not intercept the visible symbol above it. */
 .publication-body .katex-html .vlist-r:has(> .vlist > span:only-child:empty) { pointer-events: none; }
 .definition-symbol { text-decoration: underline dotted; text-decoration-color: var(--muted); text-underline-offset: .18em; text-decoration-thickness: 1px; }
-.definition-symbol:hover, .definition-expression:hover, .definition-term:hover { background: var(--accent-soft); border-radius: 2px; }
+.definition-symbol:hover, .definition-term:hover { background: var(--accent-soft); border-radius: 2px; }
 .definition-symbol:focus-visible, .definition-expression:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .definition-formula-tool { position: absolute; right: 0; bottom: -17px; min-height: 24px; padding: 1px 5px; border-radius: 4px; color: var(--muted); background: var(--surface); font: 12px/1.5 var(--font); opacity: 0; }
 .paper-equation:hover .definition-formula-tool, .paper-equation:focus-within .definition-formula-tool, .definition-formula-tool:focus-visible { opacity: 1; }
@@ -1131,46 +1131,42 @@ h1, h2, h3, h4, .brand { font-family: var(--font); }
 .lesson-tools a { color: var(--faint); text-decoration: none; transition: color var(--t-hover); }
 .lesson-tools a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
-/* ---------- Display equations: 18px hover zone outside the measure, tools, pinned mark ---------- */
+/* ---------- Display equations: clean surface, no hover box or tool bar over the formula ----------
+   Hover only tints the equation number Prussian and fades in the quiet corner cue (符号, or 固定 when the
+   formula has no glossary symbols). Key (boxed) and pinned equations carry a 2.5px spine in the margin. */
 .lesson .paper-equation { isolation: isolate; margin: 1.55em 0; padding: .45em 0; }
 .lesson .paper-equation::after, .lesson .paper-equation[data-equation]::after {
-  content: ''; display: block; position: absolute; inset: 0 -18px; z-index: -1; border-radius: var(--r-md); pointer-events: none;
-  transition: background-color var(--t-hover) var(--ease-standard), box-shadow var(--t-hover);
+  content: ''; display: block; position: absolute; top: .45em; bottom: .45em; left: -16px; width: 2.5px; z-index: -1; border-radius: 2px; pointer-events: none; background: transparent;
+  transition: background-color var(--t-hover) var(--ease-standard);
 }
-.lesson .paper-equation.is-numbered:hover::after { background: rgb(var(--tint) / .045); }
 .lesson .equation-number { gap: 8px; padding-left: 14px; color: color-mix(in srgb, var(--accent) 72%, var(--faint)); font: 500 13.5px/1 var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0; transition: color var(--t-hover); }
 .lesson .paper-equation:hover .equation-number { color: var(--accent); }
-/* Key (boxed) equations: a 2.5px Prussian spine; the box itself is drawn in the accent border colour. */
-.lesson .paper-equation.is-key::after { border-radius: 0 var(--r-md) var(--r-md) 0; background: rgb(var(--tint) / .03); box-shadow: inset 2.5px 0 0 var(--accent); }
+.lesson .paper-equation.is-key::after { background: var(--accent); }
 .lesson .paper-equation .katex .boxed { border-color: var(--accent-border); }
 .lesson .paper-equation mjx-container [data-mml-node='menclose'] > rect { stroke: var(--accent); }
-.lesson .paper-equation.is-pinned::after { border-radius: 0 var(--r-md) var(--r-md) 0; background: rgb(var(--warm-tint) / .035); box-shadow: inset 2.5px 0 0 var(--accent-warm); }
+.lesson .paper-equation.is-pinned::after { background: var(--accent-warm); }
 .lesson .paper-equation.is-pinned .equation-number { color: var(--accent-warm); font-weight: 600; }
 .lesson .paper-equation.is-pinned .equation-number::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-warm); box-shadow: 0 0 0 3px var(--accent-warm-soft); }
-.equation-tools {
-  position: absolute; right: 0; bottom: -15px; z-index: 2; display: flex; gap: 4px; padding: 3px; border-radius: 10px;
-  background: var(--float); box-shadow: var(--shadow-float); opacity: 0; transform: translateY(-3px); pointer-events: none;
-  transition: opacity var(--t-hover) var(--ease-standard), transform var(--t-enter) var(--ease-spring);
+/* The corner cue sits below the formula's right edge, outside the glyphs; text only, no card or shadow. */
+.lesson .definition-formula-tool, .lesson .equation-pin-cue {
+  position: absolute; right: 0; bottom: -17px; min-height: 22px; padding: 1px 6px; border-radius: 6px; opacity: 0;
+  background: transparent; box-shadow: none; color: var(--faint); font: 500 12px/1.5 var(--font);
+  transition: opacity var(--t-hover) var(--ease-standard), color var(--t-hover), background-color var(--t-hover);
 }
-.lesson .paper-equation:hover .equation-tools, .lesson .paper-equation:focus-within .equation-tools { opacity: 1; transform: none; pointer-events: auto; }
-.equation-tools button, .equation-tools .definition-formula-tool {
-  position: static; display: inline-flex; align-items: center; gap: 5px; height: 26px; min-height: 0; padding: 0 9px; border-radius: 7px; opacity: 1;
-  background: transparent; font: 600 12px/1 var(--font); color: var(--muted);
-  transition: background-color var(--t-hover), color var(--t-hover), transform var(--t-press);
-}
-.equation-tools button:hover, .equation-tools .definition-formula-tool:hover { background: rgb(var(--tint) / .08); color: var(--text); }
-.equation-tools button:active { transform: scale(.95); }
-.equation-tools button[aria-pressed='true'] { color: var(--accent-warm-ink); background: var(--accent-warm-soft); }
-.equation-tools button[aria-pressed='true']:hover { color: var(--accent-warm-ink); background: rgb(var(--warm-tint) / .16); }
-.equation-tools svg, .formula-pin-action svg, .definition-pin-button svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lesson .paper-equation:hover :is(.definition-formula-tool, .equation-pin-cue), .lesson .paper-equation:focus-within :is(.definition-formula-tool, .equation-pin-cue), .lesson :is(.definition-formula-tool, .equation-pin-cue):focus-visible { opacity: 1; }
+.lesson :is(.definition-formula-tool, .equation-pin-cue):hover { color: var(--accent); background: var(--accent-soft); }
+.lesson .equation-pin-cue[aria-pressed='true'] { opacity: 1; color: var(--accent-warm-ink); }
+.definition-expression { cursor: pointer; }
+.formula-pin-action svg, .definition-pin-button svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 720px) {
-  .lesson .paper-equation::after, .lesson .paper-equation[data-equation]::after { inset: 0 -10px; }
-  .equation-tools { opacity: 1; transform: none; pointer-events: auto; background: transparent; box-shadow: none; bottom: -14px; }
-  .equation-tools button, .equation-tools .definition-formula-tool { height: 24px; padding: 0 6px; font-size: 11.5px; color: var(--faint); }
+  .lesson .paper-equation::after, .lesson .paper-equation[data-equation]::after { left: -10px; }
+  .lesson .definition-formula-tool, .lesson .equation-pin-cue { opacity: 1; bottom: -15px; font-size: 11.5px; }
 }
 
-/* A formula still wider than the column after fitting scrolls in place; the fade marks the hidden edge. */
-.paper-equation-scroll.is-scrollable { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent); }
+/* Formulas stay overflow: visible so ∮, ∫, Σ and tall fractions are never cut. Only one still wider than the
+   column after fitting scrolls sideways (overflow-x forces overflow-y, hence the generous vertical padding
+   and matching negative margin); the fade marks the hidden edge. */
+.paper-equation-scroll.is-scrollable { overflow-x: auto; overflow-y: hidden; padding-top: 14px; padding-bottom: 16px; margin: -8px 0 -7px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent); }
 
 /* Code listings scroll inside their own block instead of widening the page on phones. */
 .lesson pre { max-width: 100%; overflow-x: auto; }
@@ -1228,12 +1224,12 @@ html.has-reader-rail .is-reading .lesson details.section-jumplinks { display: no
 .formula-pin-action:hover { background: rgb(var(--tint) / .08); color: var(--text); }
 .formula-pin-action svg { width: 14px; height: 14px; transition: transform var(--t-reflow) var(--ease-spring); }
 .formula-pin.is-collapsed [data-pin-action='collapse'] svg, .formula-strip.is-collapsed .formula-pin-action[aria-expanded] svg { transform: rotate(-90deg); }
-.formula-pin-math { display: flex; justify-content: center; padding: 4px 16px 12px; overflow: hidden; color: var(--text); }
+.formula-pin-math { display: flex; justify-content: center; padding: 8px 16px 14px; overflow: hidden; color: var(--text); }
 .formula-clone { max-width: 100%; }
 .formula-clone mjx-container { margin: 0 !important; }
 .formula-clone mjx-container[display='true'] { display: block; }
 .formula-clone svg { max-width: 100%; height: auto; }
-.formula-clone .katex-display { margin: 0; }
+.formula-clone .katex-display { margin: 0; padding: .3em 0 .4em; overflow: visible; }
 .formula-pin.is-collapsed .formula-pin-math, .formula-pin.is-collapsed .formula-pin-legend { display: none; }
 .formula-pin-legend { margin: 0 12px 10px; padding-top: 7px; border-top: 1px solid var(--rule); font: 400 12px/1.6 var(--font); color: var(--muted); }
 .formula-pin-legend summary { cursor: pointer; list-style: none; font: 600 11.5px/1.6 var(--font); letter-spacing: .06em; color: var(--faint); }
@@ -1283,7 +1279,7 @@ html.has-reader-rail .is-reading .lesson details.section-jumplinks { display: no
 .formula-strip-chip.is-on { background: var(--accent-fill); color: var(--on-accent); box-shadow: var(--shadow-primary); }
 .formula-strip-chip::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
 .formula-strip-space { flex: 1; }
-.formula-strip-math { display: flex; justify-content: center; align-items: center; max-height: 112px; padding: 2px 14px 10px; overflow: hidden; }
+.formula-strip-math { display: flex; justify-content: center; align-items: center; max-height: 124px; padding: 6px 14px 10px; overflow: hidden; }
 .formula-strip-math svg { max-width: 100%; height: auto; max-height: 96px; }
 .formula-strip.is-collapsed .formula-strip-math { display: none; }
 
@@ -1297,18 +1293,17 @@ html.has-reader-rail .is-reading .lesson details.section-jumplinks { display: no
 .definition-choice { border-radius: 10px; padding: 10px 12px; transition: background-color var(--t-hover); }
 .definition-choice:hover { background: rgb(var(--tint) / .06); }
 .definition-choice span { line-height: 1.6; }
-.definition-formula-preview { display: flex; align-items: center; gap: 8px; margin: 2px 0 8px; padding: 10px 12px; border-radius: 10px; background: rgb(var(--tint) / .045); }
-.definition-formula-number { flex: none; font: 600 12.5px/1 var(--font-mono); color: var(--accent); font-variant-numeric: tabular-nums; }
-.definition-formula-math { flex: 1; min-width: 0; display: flex; justify-content: center; overflow: hidden; }
-.definition-formula-math svg { max-width: 100%; height: auto; max-height: 92px; }
 .definition-pin-actions { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px 14px 18px; border-top: 1px solid var(--rule); }
-.definition-pin-hint { flex: 1; font: 400 12px/1.5 var(--font); color: var(--faint); }
+.definition-pin-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 500 12.5px/1.4 var(--font-mono); color: var(--faint); font-variant-numeric: tabular-nums; }
 .definition-pin-button { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px 0 12px; border-radius: 9px; font: 600 13px/1 var(--font); background: var(--accent-fill); color: var(--on-accent); box-shadow: var(--shadow-primary); transition: transform var(--t-press) var(--ease-standard), background-color var(--t-hover), box-shadow var(--t-hover); white-space: nowrap; }
 .definition-pin-button:hover { background: var(--accent-fill-hover); box-shadow: var(--shadow-primary-hover); }
 .definition-pin-button:active { transform: translateY(0) scale(.98); box-shadow: var(--shadow-primary-press); }
 .definition-pin-button.is-on { background: var(--accent-warm-soft); color: var(--accent-warm-ink); box-shadow: inset 0 0 0 1.5px var(--accent-warm-border); }
 .definition-pin-button.is-on:hover { background: rgb(var(--warm-tint) / .16); box-shadow: inset 0 0 0 1.5px var(--accent-warm); transform: none; }
 .definition-pin-button svg { width: 15px; height: 15px; }
+.definition-footer.has-pin { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; padding-bottom: 8px; }
+.definition-pin-button.is-compact { height: 30px; padding: 0 12px 0 10px; border-radius: 8px; font-size: 12.5px; }
+.definition-pin-button.is-compact svg { width: 13px; height: 13px; }
 @keyframes ln-pop-in { from { opacity: 0; transform: scale(.97) translateY(6px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
 @keyframes ln-rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @keyframes ln-fade { from { opacity: 0; } to { opacity: 1; } }
@@ -1486,7 +1481,7 @@ dialog[open]::backdrop { animation: ln-fade var(--t-enter) var(--ease-standard);
   .knowledge-map .map-node > *, .knowledge-map .map-node:hover > *, .knowledge-map .map-node.is-selected > * { transform: none; }
 }
 @media print {
-  .reader-rail, .formula-strip, .equation-tools, .reader-progress, .formula-pin-ghost { display: none !important; }
+  .reader-rail, .formula-strip, .equation-pin-cue, .reader-progress, .formula-pin-ghost { display: none !important; }
   .lesson .paper-equation::after, .lesson .paper-equation[data-equation]::after, .reference-target::before { display: none; }
   .is-reading .lesson-column { margin: 0 !important; }
 }
