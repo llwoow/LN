@@ -60,7 +60,11 @@ with sync_playwright() as p:
   page.screenshot(path='.preview/definition-dark-'+str(width)+'.png')
   page.locator('.definition-close').click()
   assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
-  page.locator('.course-view-nav a',has_text='知识图谱').click()
+  map_link=page.locator('#reader-dock a[aria-label="知识图谱"]')
+  if map_link.is_visible():map_link.click()
+  else:
+   # At <=420px the map entry moves into the reading directory (DESIGN.md, 固定阅读操作).
+   page.locator('#reader-dock [data-reader-directory]').click();page.locator('#reader-directory a.directory-narrow-only[href$="/map"]').click()
   assert page.locator('#definition-popover').is_hidden()
   assert not errors,errors
   assert not bad,bad

@@ -3,7 +3,7 @@
 .rotating-mmf-lab *{box-sizing:border-box}
 .rotating-mmf-lab .mmf-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;margin-bottom:.8rem}
 .rotating-mmf-lab button,.rotating-mmf-lab select{border:1px solid var(--border);border-radius:7px;background:var(--surface);color:var(--text);font:inherit;font-size:.83rem;padding:.52rem .55rem;cursor:pointer}
-.rotating-mmf-lab button[aria-pressed=true]{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.rotating-mmf-lab button[aria-pressed=true]{background:var(--accent-fill,var(--accent));color:var(--on-accent);border-color:var(--accent-fill,var(--accent));font-weight:700}
 .rotating-mmf-lab button:focus-visible,.rotating-mmf-lab select:focus-visible,.rotating-mmf-lab input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .rotating-mmf-lab .mmf-grid{display:grid;grid-template-columns:minmax(185px,1fr) minmax(0,1.4fr);gap:.8rem}
 .rotating-mmf-lab .mmf-panel{min-width:0;border:1px solid var(--border);border-radius:9px;padding:.75rem;background:var(--surface)}

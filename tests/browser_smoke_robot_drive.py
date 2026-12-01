@@ -18,7 +18,7 @@ def main():
     for l in D['lessons']:
      sid=l['id'];page.goto(base+'#course/'+COURSE+'/'+sid,wait_until='domcontentloaded')
      body=page.locator('#lesson-body[data-lesson-key="'+COURSE+'/'+sid+'"][aria-busy=false]');body.wait_for();page.evaluate('document.fonts.ready')
-     assert body.locator('h2').count(),sid
+     assert body.locator('h1.reader-section-title').inner_text().strip()==l['title'],sid
      assert not body.locator('.katex-error').count(),sid
      assert not body.locator('p[role=alert]').count(),sid
      assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),(sid,w,'overflow')

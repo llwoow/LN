@@ -13,6 +13,13 @@
   };
   const short = (value, length) => { const chars = Array.from(value); return chars.length > length ? chars.slice(0, length - 1).join('') + '…' : value; };
   const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+  // cubic-bezier(.22, 1, .36, 1): the shared spring curve from DESIGN.md「动效」.
+  const springEase = (t) => {
+    const bez = (a, b, u) => 3 * a * u * (1 - u) ** 2 + 3 * b * u * u * (1 - u) + u ** 3;
+    let lo = 0, hi = 1, u = t;
+    for (let i = 0; i < 24; i++) { u = (lo + hi) / 2; if (bez(.22, .36, u) < t) lo = u; else hi = u; }
+    return bez(1, 1, u);
+  };
 
   class KnowledgeMap extends HTMLElement {
     set course(value) { this._course = value; if (this.isConnected) this.mount(); }
@@ -63,7 +70,15 @@
         if (this.byNode.has(edge.from) && this.byNode.has(edge.to)) this.edges.push({ ...edge, type: 'relation' });
       });
       const saved = snapshots.get(course.id);
-      this.group = saved?.group ?? (course.level === 'highschool' || matchMedia('(max-width: 720px)').matches ? 0 : -1);
+      const recentGroup = (() => {
+        try {
+          const recent = JSON.parse(localStorage.getItem('ln.recent.v1') || '[]');
+          const hit = Array.isArray(recent) ? recent.find((item) => item.course === course.id) : null;
+          const section = hit && sections.find((item) => item.id === hit.section);
+          return section ? this.groups.indexOf(section.group) : -1;
+        } catch { return -1; }
+      })();
+      this.group = saved?.group ?? (recentGroup >= 0 ? recentGroup : 0);
       this.view = saved?.view ? { ...saved.view } : { x: 0, y: 0, k: 1 };
       this.width = saved?.width || 0; this.height = saved?.height || 0;
       this.pointers = new Map(); this.gesture = null; this.query = ''; this.selected = null; this.showRelations = false;
@@ -72,15 +87,23 @@
       this.controller = new AbortController();
       const signal = this.controller.signal;
       const link = (section, text) => '<a href="' + escape(this.routeFor(section)) + '">' + escape(text || section.title) + '</a>';
+      const chip = (group) => {
+        const numbered = /^第(\d+)章\s*(.*)$/.exec(group);
+        const body = (numbered ? numbered[2] : group).split(/[、，,]/)[0];
+        const chars = Array.from(body);
+        if (!chars.length) return group;
+        if (chars.length <= 8) return body;
+        return (numbered ? numbered[1] + '·' : '') + chars.slice(0, 6).join('') + '…';
+      };
       const paths=(metadata?.paths||[]).map(path=>'<section><h3>'+escape(path.title)+'</h3>'+(path.summary?'<p>'+escape(path.summary)+'</p>':'')+'<ol>'+path.steps.map(step=>'<li>'+link(byId.get(step.section))+(step.focus?'<span>'+escape(step.focus)+'</span>':'')+'</li>').join('')+'</ol></section>').join('');
       this.innerHTML = '<section class="knowledge-map" aria-label="' + escape(course.title) + '知识图谱">' +
         (paths?'<details class="map-study-paths"><summary>学习主线 <span>'+metadata.paths.length+'条</span></summary><div class="map-path-list">'+paths+'</div></details>':'')+
-        '<div class="map-toolbar"><div class="map-groups" role="group" aria-label="' + (course.crossKnowledge ? '知识主题' : '图谱章节') + '"><button data-map-group="-1">全部</button>' + this.groups.map((group, i) => '<button title="' + escape(group) + '" data-map-group="' + i + '">' + escape(group.replace(/^第\d+章\s*/, '')) + '</button>').join('') + '</div>' +
-        '<label class="map-relation-toggle"><input type="checkbox" aria-label="显示全部知识联系">全部联系</label><label class="map-search"><span class="map-search-label">查找节点</span><input type="search" aria-label="查找图谱知识点" placeholder="查找知识点…"></label></div>' +
-        '<div class="map-canvas-wrap"><svg class="map-canvas" tabindex="0" role="group" aria-label="可交互知识图谱，拖动画布移动，滚轮或双指缩放，点击节点阅读。方向键移动，加减号缩放，Home 适应全图。"></svg>' +
-        '<div class="map-zoom" role="group" aria-label="图谱缩放"><button data-map-action="out" aria-label="缩小图谱" title="缩小">−</button><output aria-label="缩放比例">100%</output><button data-map-action="in" aria-label="放大图谱" title="放大">+</button><button data-map-action="fit" class="map-fit">适应全图</button><button data-map-action="reset" title="回到当前章节起点">归位</button></div></div>' +
-        '<div class="map-footer"><p>拖动平移 · 滚轮 / 双指缩放 · 点击'+(course.outlineOnly?'打开章节':'进入正文')+'</p><div class="map-legend">' + (course.crossKnowledge ? '' : '<span class="map-order-key">阅读顺序</span>') + '<span class="map-relation-key">知识联系</span></div></div>' +
-        '<p class="map-status" role="status" aria-live="polite"></p><div class="map-node-context" aria-live="polite"><span>指向或聚焦节点，查看它与其他知识的联系。</span></div>' +
+        '<div class="map-canvas-wrap"><div class="map-toolbar"><div class="map-groups map-glass" role="group" aria-label="' + (course.crossKnowledge ? '知识主题' : '图谱章节') + '"><button data-map-group="-1" title="章节总览">全部</button>' + this.groups.map((group, i) => '<button title="' + escape(group) + '" data-map-group="' + i + '">' + escape(chip(group)) + '</button>').join('') + '</div>' +
+        '<div class="map-toolbar-end map-glass"><label class="map-relation-toggle"><input type="checkbox" aria-label="显示全部知识联系">全部联系</label><label class="map-search"><span class="map-search-label">查找节点</span><input type="search" aria-label="查找图谱知识点" placeholder="查找知识点…"></label></div></div>' +
+        '<svg class="map-canvas" tabindex="0" role="group" aria-label="可交互知识图谱，拖动画布移动，滚轮或双指缩放，点击节点阅读。方向键移动，加减号缩放，Home 适应全图。"></svg>' +
+        '<div class="map-zoom map-glass" role="group" aria-label="图谱缩放"><button data-map-action="out" aria-label="缩小图谱" title="缩小">−</button><output aria-label="缩放比例">100%</output><button data-map-action="in" aria-label="放大图谱" title="放大">+</button><button data-map-action="fit" class="map-fit">适应全图</button><button data-map-action="reset" title="回到当前章节起点">归位</button></div>' +
+        '<div class="map-footer map-glass"><p>拖动平移 · 滚轮 / 双指缩放 · 点击'+(course.outlineOnly?'打开章节':'进入正文')+'</p><div class="map-legend">' + (course.crossKnowledge ? '' : '<span class="map-order-key">阅读顺序</span>') + '<span class="map-relation-key">知识联系</span></div></div>' +
+        '<p class="map-status map-glass" role="status" aria-live="polite"></p><div class="map-node-context map-glass" aria-live="polite"><span>指向或聚焦节点，查看它与其他知识的联系。</span></div></div>' +
         '<details class="map-connections"><summary>跨知识联系 <span>' + (metadata?.links?.length || 0) + '</span></summary><ul>' + (metadata?.links || []).map((edge) => '<li><div>' + link(byId.get(edge.from), this.byNode.get(edge.from).title) + '<span aria-hidden="true">' + (course.crossKnowledge ? ' ↔ ' : ' → ') + '</span>' + link(byId.get(edge.to), this.byNode.get(edge.to).title) + '</div><p>' + escape(edge.description) + '</p></li>').join('') + '</ul></details>' +
         '<details class="map-directory"><summary>' + (course.crossKnowledge ? '知识点与正文入口' : '全部章节与资料') + ' <span>' + sections.length + '</span></summary><div class="map-directory-groups">' + this.groups.map((group) => '<section><h3>' + escape(group) + '</h3><ul>' + sections.filter((section) => section.group === group).map((section) => '<li>' + link(section) + '</li>').join('') + '</ul></section>').join('') + '</div></details></section>';
       if (!metadata?.links?.length) this.querySelector('.map-connections').hidden = true;
@@ -101,13 +124,19 @@
       this.rootElement.append(svg('text', { x: rootCenter, y: 56, 'text-anchor': 'middle', class: 'map-root-note' }, this.groups.length + (course.crossKnowledge ? ' 个主题 · ' : course.level === 'highschool' ? ' 册 · ' : ' 章 · ') + this.nodes.length + ' 个知识点'));
       this.layer.append(this.rootElement);
       this.groupElements = this.groups.map((title, index) => {
-        const heading = svg('g', { class: 'map-group-heading' });
+        const heading = svg('g', { class: 'map-group-heading', 'data-overview-group': index, 'data-hue': index % 3 });
         const x = 48 + index * 400;
         const description = metadata?.chapters?.find((chapter) => chapter.group === title)?.description || this.nodes.filter((node) => node.group === index).length + ' 个知识点 · 按章节阅读';
+        heading.append(svg('title', {}, title));
         heading.append(svg('path', { class: 'map-hierarchy-edge', d: 'M' + (x + 139) + ' 184 V222', ...(course.crossKnowledge ? {} : {'marker-end': 'url(#' + this.uid + '-order)'}) }));
         heading.append(svg('rect', { x, y: 112, width: 278, height: 72, rx: 10 }));
-        heading.append(svg('text', { x: x + 16, y: 140 }, title));
+        // Muted chapter hue tick (Prussian / Terracotta / slate, repeating), matching the chapter pill dot.
+        heading.append(svg('rect', { x: x + 1, y: 130, width: 2.5, height: 36, rx: 1.25, class: 'map-group-hue', 'aria-hidden': 'true' }));
+        heading.append(svg('text', { x: x + 16, y: 140 }, short(title.replace(/^第\d+章\s*/, ''), 14)));
         heading.append(svg('text', { x: x + 16, y: 164, class: 'map-group-count' }, short(description, 21)));
+        // Chapter badge (CH 02) in the card corner, only when the short title leaves room for it.
+        const chapter = title.match(/^第\s*(\d+)\s*章/), label = short(title.replace(/^第\d+章\s*/, ''), 14);
+        if (Array.from(label).length <= 8) heading.append(svg('text', { x: x + 262, y: 138, 'text-anchor': 'end', class: 'map-group-number', 'aria-hidden': 'true' }, chapter ? 'CH ' + chapter[1].padStart(2, '0') : /专题/.test(title) ? 'TOPIC' : title.startsWith('附录') ? 'APP' : ''));
         this.layer.append(heading); return heading;
       });
       this.edges.forEach((edge) => {
@@ -128,11 +157,15 @@
       });
       this.updateGeometry(); this.updateVisibility();
       this.addEventListener('click', (event) => {
+        const overview = event.target.closest('[data-overview-group]');
+        if (overview && this.group < 0 && !event.target.closest('[data-map-group]')) {
+          this.group = Number(overview.dataset.overviewGroup); this.updateVisibility(); this.fit(true); return;
+        }
         const group = event.target.closest('[data-map-group]');
         if (group) { this.group = Number(group.dataset.mapGroup); this.updateVisibility(); this.fit(true); }
         const action = event.target.closest('[data-map-action]')?.dataset.mapAction;
-        if (action === 'in') this.zoomAt(this.view.k * 1.25);
-        if (action === 'out') this.zoomAt(this.view.k / 1.25);
+        if (action === 'in') { this.easeNext = true; this.zoomAt(this.view.k * 1.25); }
+        if (action === 'out') { this.easeNext = true; this.zoomAt(this.view.k / 1.25); }
         if (action === 'fit') this.fit(false);
         if (action === 'reset') this.fit(true);
       }, { signal });
@@ -174,6 +207,7 @@
         this.width = box.width; this.height = box.height;
         if (!this.width || !this.height) return;
         if (!oldWidth || !oldHeight) this.fit(true);
+        else if (this.group < 0 && !this.query) this.layoutOverview();
         else { this.view.x += (this.width - oldWidth) / 2; this.view.y += (this.height - oldHeight) / 2; this.transform(); }
       });
       this.observer.observe(this.canvas);
@@ -193,8 +227,29 @@
       this.rootElement.style.display = this.group < 0 ? '' : 'none';
       this.groupElements.forEach((element, i) => { element.style.display = this.group < 0 || this.group === i ? '' : 'none'; });
       this.querySelectorAll('[data-map-group]').forEach((button) => button.setAttribute('aria-pressed', String(Number(button.dataset.mapGroup) === this.group)));
-      this.querySelector('.map-status').textContent = this.query ? (matches.length ? matches.length + ' 个匹配知识点' : '当前章节没有匹配的知识点，可切换“全部”查找。') : visible.length + ' 个知识点 · ' + this.edges.filter((edge) => visibleIds.has(edge.from) && visibleIds.has(edge.to)).length + ' 条连接';
+      this.querySelector('.map-status').textContent = this.query ? (matches.length ? matches.length + ' 个匹配知识点' : '当前章节没有匹配的知识点，可切换“全部”查找。') : this.group < 0 ? '章节总览 · 点一章查看知识点' : visible.length + ' 个知识点 · ' + this.edges.filter((edge) => visibleIds.has(edge.from) && visibleIds.has(edge.to)).length + ' 条连接';
+      this.classList.toggle('is-overview', this.group < 0 && !this.query);
+      if (this.group < 0 && !this.query) { if (this.width) this.layoutOverview(); }
+      else this.groupElements.forEach((element) => element.removeAttribute('transform'));
       this.highlight(null);
+    }
+
+    layoutOverview() {
+      const cols = Math.max(1, Math.min(4, Math.floor((this.width - 16) / 300) || 1));
+      const pitchX = 300, pitchY = 92;
+      this.nodes.forEach((node) => { node.element.style.display = 'none'; });
+      this.edges.forEach((edge) => { edge.element.style.display = 'none'; });
+      this.rootElement.style.display = 'none';
+      this.groupElements.forEach((element, index) => {
+        element.style.display = '';
+        const x = 16 + (index % cols) * pitchX, y = 12 + Math.floor(index / cols) * pitchY;
+        element.setAttribute('transform', 'translate(' + (x - (48 + index * 400)) + ' ' + (y - 112) + ')');
+      });
+      const rows = Math.ceil(this.groups.length / cols) || 1;
+      const gridW = cols * pitchX, gridH = rows * pitchY + 8;
+      const k = clamp(Math.min((this.width - 12) / gridW, (this.height - 16) / gridH, 1.05), 0.82, 1.05);
+      this.view = { k, x: Math.max(8, (this.width - gridW * k) / 2), y: 10 };
+      this.transform();
     }
 
     updateGeometry() {
@@ -238,17 +293,30 @@
       });
     }
 
-    transform() {
-      this.layer.setAttribute('transform', `translate(${this.view.x} ${this.view.y}) scale(${this.view.k})`);
+    // The camera eases (520ms, spring curve) when a chapter, node or zoom button moves it;
+    // dragging, pinching, wheel and resize stay immediate. Node positions never change.
+    transform(animate = false) {
+      cancelAnimationFrame(this.cameraFrame);
       this.querySelector('.map-zoom output').value = Math.round(this.view.k * 100) + '%';
+      const target = { ...this.view }, from = this.shown;
+      const paint = (v) => { this.shown = v; this.layer.setAttribute('transform', `translate(${v.x} ${v.y}) scale(${v.k})`); };
+      if (!animate || !from || matchMedia('(prefers-reduced-motion: reduce)').matches) { paint(target); return; }
+      const start = performance.now(), duration = 520;
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / duration), e = springEase(t);
+        paint({ x: from.x + (target.x - from.x) * e, y: from.y + (target.y - from.y) * e, k: from.k + (target.k - from.k) * e });
+        if (t < 1) this.cameraFrame = requestAnimationFrame(step);
+      };
+      this.cameraFrame = requestAnimationFrame(step);
     }
     zoomAt(scale, x = this.width / 2, y = this.height / 2) {
       const next = clamp(scale, 0.2, 2.5), ratio = next / this.view.k;
       this.view.x = x - (x - this.view.x) * ratio;
       this.view.y = y - (y - this.view.y) * ratio;
-      this.view.k = next; this.transform();
+      this.view.k = next; this.transform(this.easeNext); this.easeNext = false;
     }
     fit(readable) {
+      if (this.group < 0 && !this.query) { if (this.width) this.layoutOverview(); return; }
       const nodes = this.query && this.matches.length ? this.matches : this.visibleNodes();
       if (!nodes.length || !this.width) return;
       const left = Math.min(...nodes.map((node) => node.x)) - 22;
@@ -259,14 +327,14 @@
       const heightScale = (this.height - 65) / (bottom - top);
       const k = clamp(Math.min(widthScale, readable ? (heightScale >= 0.8 ? heightScale : 1) : heightScale), 0.2, readable ? 1 : 1.5);
       this.view = { k, x: (this.width - (right - left) * k) / 2 - left * k, y: 20 - top * k };
-      this.transform();
+      this.transform(true);
     }
     ensureVisible(node) {
       const left = node.x * this.view.k + this.view.x, top = node.y * this.view.k + this.view.y;
       if (left < 10 || top < 10 || left + 278 * this.view.k > this.width - 10 || top + 78 * this.view.k > this.height - 65) {
         this.view.x = this.width / 2 - (node.x + 139) * this.view.k;
         this.view.y = this.height / 2 - (node.y + 39) * this.view.k;
-        this.transform();
+        this.transform(true);
       }
     }
     highlight(id) {

@@ -25,7 +25,7 @@ def main():
     for cid in [PSD,MATERIAL,DC]:
      course=a(ROOT/'courses'/cid/'manifest.js');sections=[s for s in course['sections'] if s['kind']=='html' and (cid!=DC or s['id'] in {'dc-sec32','dc-quickref','dc-worked','dc-answers'})]
      for s in sections:
-      sid=s['id'];body=visit(cid,sid);assert body.locator('h2').count(),sid
+      sid=s['id'];body=visit(cid,sid);assert body.locator('h1.reader-section-title').inner_text().strip()==s['title'],sid
       assert not body.locator('.katex-error').count(),sid
       assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),(sid,w,'page overflow')
       for img in body.locator('img.original-diagram').all():
@@ -36,7 +36,7 @@ def main():
       page.evaluate('scrollTo(0,document.body.scrollHeight)');rect=page.locator('#reader-dock').bounding_box();assert rect and 0<=rect['y']<h,(sid,'fixed dock')
       audit.append({'course':cid,'section':sid,'viewport':name})
     # The textbook's unfinished chapter stays an empty outline, not invented prose.
-    body=visit(MATERIAL,'em-1-1');assert body.locator('h2').count()==1;assert body.locator('.math').count()==0
+    body=visit(MATERIAL,'em-1-1');assert body.locator('h1.reader-section-title').inner_text().strip()=='1.1 电力系统中的电力设备';assert body.locator('h2').count()==0;assert body.locator('.math').count()==0
     page.goto(base+'#course/'+MATERIAL+'/map');page.locator('ln-knowledge-map').wait_for();page.get_by_role('link',name='章节阅读',exact=True).click();page.locator('#lesson-body[data-lesson-key="electrical-materials/em-2-1"][aria-busy=false]').wait_for()
     # New model uses the same declared parallel-branch physics at each viewport.
     body=visit(DC,'dc-sec32');page.locator('[data-dc-value=branches]').wait_for();assert page.locator('[data-dc-value=emf]').inner_text()=='240.0 V'

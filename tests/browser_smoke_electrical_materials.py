@@ -38,7 +38,8 @@ def main():
                         '#lesson-body[data-lesson-key="' + COURSE + "/" + sid + '"][aria-busy=false]'
                     )
                     body.wait_for(timeout=30000)
-                    assert body.locator("h2").count(), sid
+                    expected = page.evaluate("(sid) => LN_COURSES.find(c => c.id === 'electrical-materials').sections.find(s => s.id === sid).title", sid)
+                    assert body.locator("h1.reader-section-title").inner_text().strip() == expected, sid
                     assert not body.locator(".katex-error").count(), sid
                     assert not body.locator("p[role=alert]").count(), sid
                     assert not page.evaluate("document.documentElement.scrollWidth > innerWidth"), (sid, name, "horizontal overflow")

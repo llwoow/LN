@@ -1,0 +1,455 @@
+'use strict';
+
+/* 固定公式对照 and the reading instrument rail.
+   - Every numbered display equation gets a small tool bar (符号 / 固定).
+   - Up to two equations can be pinned beside the text; the third pin evicts the oldest.
+   - ≥1440px: a permanent right rail holds 对照公式 / 本节速跳 / 参考资料.
+   - Medium widths: a 248px floating card column; the reading column yields left only while pins exist.
+   - Narrow widths: a frosted strip under the top bar.
+   - Rail and floating card can collapse into a slim right-edge tab (pin icon + count) without unpinning.
+   Pins are remembered per lesson for this page session; the collapsed state for the whole session. See DESIGN.md「固定公式对照」. */
+(() => {
+  const MAX_PINS = 2;
+  const RAIL_GAP = 36, SIDE_WIDTH = 248, SIDE_GAP = 28, EDGE = 16;
+  const ICON = {
+    pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 15v5"/></svg>',
+    sym: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h9M5 6l6 6-6 6h9"/><path d="M17 14l3 3m0-3-3 3"/></svg>',
+    close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    chevron: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    edge: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 5 5-5 5"/><path d="M17 5v14"/></svg>'
+  };
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const memory = new Map();
+  const make = (tag, className, html) => { const e = document.createElement(tag); if (className) e.className = className; if (html != null) e.innerHTML = html; return e; };
+  const button = (className, html, label) => { const b = make('button', className, html); b.type = 'button'; if (label) b.setAttribute('aria-label', label); return b; };
+  const root = document.documentElement;
+  let state = null;
+  let railCollapsed = false;
+
+  function equationOf(number) {
+    return state?.body.querySelector('.paper-equation.is-numbered[data-equation="' + CSS.escape(number) + '"]') || null;
+  }
+  function sourceHeading(equation) {
+    for (let node = equation; node && node !== state.body; node = node.previousElementSibling || node.parentElement) {
+      if (/^H[23]$/.test(node.tagName) && !node.classList.contains('is-duplicate-title')) {
+        const label = node.querySelector('.heading-number');
+        return (label ? node.textContent.slice(label.textContent.length) : node.textContent).replace(/\s+/g, ' ').trim();
+      }
+    }
+    return '';
+  }
+  // A visual copy of the rendered formula. Interactive and identifying attributes are removed
+  // so the copy never duplicates ids or opens the glossary a second time.
+  function mathClone(equation) {
+    const source = equation?.querySelector('mjx-container, .katex-display, .katex, .math') || equation?.querySelector('.paper-equation-scroll');
+    if (!source) return make('span');
+    const copy = source.cloneNode(true);
+    [copy, ...copy.querySelectorAll('*')].forEach(node => {
+      node.removeAttribute('id'); node.removeAttribute('tabindex');
+      if (node.getAttribute('role') === 'link') node.removeAttribute('role');
+      [...node.attributes].forEach(attr => { if (attr.name.startsWith('data-definition')) node.removeAttribute(attr.name); });
+    });
+    const frame = make('div', 'formula-clone'); frame.append(copy);
+    return frame;
+  }
+  // KaTeX HTML does not scale with max-width; shrink it to the card instead of reflowing the formula.
+  function fit(frame) {
+    if (!frame?.isConnected) return;
+    frame.style.zoom = '';
+    if (frame.querySelector('mjx-container svg')) return;
+    const room = frame.parentElement.clientWidth - 4, natural = frame.scrollWidth;
+    if (room > 0 && natural > room) frame.style.zoom = String(Math.max(.55, room / natural));
+  }
+  function legendFor(equation) {
+    const ids = (equation.querySelector('[data-definition-list]')?.dataset.definitionList || '').split(' ').filter(Boolean);
+    const entries = window.LN_GLOSSARY?.[state.course.id]?.entries || [];
+    return ids.map(id => entries.find(entry => entry.id === id)).filter(Boolean);
+  }
+
+  /* ---------- layout ---------- */
+  function measure() {
+    const column = state.body.closest('.lesson-column');
+    if (!column) return 'none';
+    column.style.marginLeft = ''; column.style.marginRight = '';
+    const width = innerWidth;
+    if (width <= 720) return 'strip';
+    root.classList.remove('has-reader-rail');
+    const box = column.getBoundingClientRect();
+    const main = column.closest('main'), styles = main && getComputedStyle(main);
+    const minLeft = main ? main.getBoundingClientRect().left + parseFloat(styles.paddingLeft) : box.left;
+    const room = main ? main.clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight) : 0;
+    if (width >= 1440 && room >= box.width + RAIL_GAP + 200) return 'rail';
+    return minLeft + box.width + SIDE_GAP + SIDE_WIDTH + EDGE <= width ? 'side' : 'strip';
+  }
+  function layout() {
+    if (!state?.body.isConnected) return;
+    const mode = measure();
+    if (mode !== state.mode) { state.mode = mode; build(); }
+    else if (mode === 'rail') root.classList.add('has-reader-rail');
+    place();
+  }
+  function place() {
+    const { rail, body, mode, pins } = state;
+    const column = body.closest('.lesson-column');
+    root.classList.toggle('has-formula-pins', pins.length > 0);
+    if (!column) return;
+    column.style.marginLeft = ''; column.style.marginRight = '';
+    if (mode === 'side' && pins.length && !railCollapsed) {
+      const parent = column.parentElement.getBoundingClientRect(), width = column.getBoundingClientRect().width;
+      const centred = parent.left + (parent.width - width) / 2, maxLeft = innerWidth - SIDE_WIDTH - EDGE - SIDE_GAP - width;
+      const left = Math.max(parent.left, Math.min(centred, maxLeft));
+      column.style.marginLeft = Math.round(left - parent.left) + 'px'; column.style.marginRight = '0';
+    }
+    if (mode === 'strip') {
+      const strip = state.strip;
+      const extra = strip && !strip.hidden ? strip.offsetHeight + 12 : 0;
+      root.style.scrollPaddingTop = extra ? 'calc(var(--topbar-height) + ' + (extra + 4) + 'px)' : '';
+    } else root.style.scrollPaddingTop = '';
+    spy();
+  }
+
+  /* ---------- rail ---------- */
+  function build() {
+    teardownChrome();
+    const { mode, body } = state;
+    if (mode === 'none') return;
+    if (mode === 'strip') { renderPins(); return; }
+    const column = body.closest('.lesson-column');
+    const rail = make('aside', 'reader-rail' + (mode === 'side' ? ' is-floating' : ''));
+    rail.setAttribute('aria-label', mode === 'rail' ? '对照与导航' : '对照公式');
+    const inner = make('div', 'reader-rail-inner');
+    const pins = make('section', 'formula-pins', '<div class="reader-rail-heading formula-pins-heading"><span class="formula-pins-title">对照公式</span><em class="formula-pin-count"></em></div><div class="formula-pin-stack"></div>');
+    pins.setAttribute('aria-label', '对照公式'); pins.hidden = true;
+    pins.id = 'formula-pins-panel';
+    const fold = button('formula-pin-action formula-pins-collapse', ICON.edge, '收起对照公式到右侧边缘');
+    fold.title = '收起到边缘（不取消固定）'; fold.setAttribute('aria-expanded', 'true'); fold.setAttribute('aria-controls', pins.id);
+    fold.addEventListener('click', () => setCollapsed(true, { focus: true }));
+    pins.querySelector('.formula-pins-heading').append(fold);
+    inner.append(pins);
+    if (mode === 'rail') {
+      const links = [...body.querySelectorAll('.section-jump-grid a')];
+      if (links.length) {
+        const nav = make('nav', 'reader-rail-toc', '<div class="reader-rail-heading"><span>本节速跳</span><em>' + links.length + '</em></div>');
+        nav.setAttribute('aria-label', '本节速跳');
+        const list = make('div', 'rail-toc-list'); list.append(make('span', 'rail-toc-thumb'));
+        links.forEach(link => {
+          const match = link.textContent.trim().match(/^(\d+)[.、]\s*(.*)$/);
+          const item = make('a');
+          item.href = link.getAttribute('href');
+          item.dataset.target = decodeURIComponent(link.getAttribute('href').split('/').pop() || '');
+          if (match) { const n = make('span', 'n'); n.textContent = match[1].padStart(2, '0'); item.append(n, document.createTextNode(match[2])); }
+          else item.textContent = link.textContent.trim();
+          list.append(item);
+        });
+        nav.append(list); inner.append(nav);
+      }
+      const tools = document.getElementById('lesson-tools');
+      if (tools && !tools.hidden) { tools.classList.add('reader-rail-links'); inner.append(tools); }
+      root.classList.add('has-reader-rail');
+    }
+    rail.append(inner);
+    (mode === 'rail' ? column : document.body).append(rail);
+    state.rail = rail;
+    const tab = button('formula-pin-tab', '', '展开对照公式');
+    tab.hidden = true; tab.setAttribute('aria-expanded', 'false'); tab.setAttribute('aria-controls', pins.id); tab.title = '展开对照公式';
+    tab.addEventListener('click', () => setCollapsed(false, { focus: true }));
+    document.body.append(tab); state.tab = tab;
+    renderPins();
+  }
+  // Collapse the docked card column into a slim right-edge tab (or expand it back). Pins are kept.
+  function setCollapsed(on, options = {}) {
+    railCollapsed = !!on;
+    if (!state || (state.mode !== 'rail' && state.mode !== 'side')) return railCollapsed;
+    renderPins();
+    if (options.focus) (railCollapsed ? state.tab : state.rail?.querySelector('.formula-pins-collapse'))?.focus({ preventScroll: true });
+    announce(railCollapsed ? '对照公式已收起到右侧边缘' : '对照公式已展开');
+    return railCollapsed;
+  }
+  function paintTab() {
+    const tab = state?.tab; if (!tab) return;
+    const { pins } = state, show = railCollapsed && pins.length > 0;
+    tab.hidden = !show;
+    root.classList.toggle('has-collapsed-pins', show);
+    if (!show) return;
+    tab.innerHTML = '<span class="formula-pin-tab-icon">' + ICON.pin + '</span><b class="formula-pin-tab-count">' + pins.length + '</b>' +
+      pins.map(n => '<span class="formula-pin-tab-tag">(' + n + ')</span>').join('');
+    tab.setAttribute('aria-label', '展开对照公式（' + pins.length + ' 条：' + pins.map(n => '(' + n + ')').join('、') + '）');
+  }
+  function teardownChrome() {
+    if (!state) return;
+    const tools = document.getElementById('lesson-tools');
+    if (tools && state.rail?.contains(tools)) {
+      tools.classList.remove('reader-rail-links');
+      const header = state.body.querySelector(':scope > .reader-section-header');
+      if (header) header.after(tools); else state.body.prepend(tools);
+    }
+    state.rail?.remove(); state.rail = null;
+    state.strip?.remove(); state.strip = null;
+    state.tab?.remove(); state.tab = null;
+    root.classList.remove('has-reader-rail', 'has-collapsed-pins');
+    root.style.scrollPaddingTop = '';
+  }
+  let spyFrame = 0;
+  function spy() {
+    if (spyFrame) return;
+    spyFrame = requestAnimationFrame(() => {
+      spyFrame = 0;
+      const list = state?.rail?.querySelector('.rail-toc-list');
+      if (!list) return;
+      const items = [...list.querySelectorAll('a')], limit = (parseFloat(getComputedStyle(root).getPropertyValue('--topbar-height')) || 60) + 140;
+      let current = items[0];
+      items.forEach(item => { const target = document.getElementById(item.dataset.target); if (target && target.getBoundingClientRect().top < limit) current = item; });
+      items.forEach(item => { item.classList.toggle('is-current', item === current); if (item === current) item.setAttribute('aria-current', 'location'); else item.removeAttribute('aria-current'); });
+      const thumb = list.querySelector('.rail-toc-thumb');
+      if (current && thumb) { thumb.style.height = Math.max(8, current.offsetHeight - 8) + 'px'; thumb.style.transform = 'translateY(' + (current.offsetTop + 4) + 'px)'; }
+    });
+  }
+
+  /* ---------- pins ---------- */
+  function card(number) {
+    const equation = equationOf(number);
+    const item = make('article', 'formula-pin');
+    item.dataset.equation = number;
+    item.setAttribute('aria-label', '对照公式 (' + number + ')');
+    const head = make('div', 'formula-pin-head');
+    const jump = button('formula-pin-number', '(' + number + ')', '回到式 (' + number + ') 原位置');
+    jump.title = '回到原式';
+    const from = make('span', 'formula-pin-source'); from.textContent = sourceHeading(equation);
+    const collapse = button('formula-pin-action', ICON.chevron, '折叠式 (' + number + ')');
+    collapse.setAttribute('aria-expanded', 'true'); collapse.dataset.pinAction = 'collapse';
+    const remove = button('formula-pin-action', ICON.close, '取消固定式 (' + number + ')'); remove.dataset.pinAction = 'unpin';
+    head.append(jump, from, collapse, remove);
+    const math = make('div', 'formula-pin-math'); math.append(mathClone(equation));
+    item.append(head, math);
+    const legend = legendFor(equation);
+    if (legend.length) {
+      const details = make('details', 'formula-pin-legend');
+      const summary = make('summary'); summary.textContent = '符号 · ' + legend.length + ' 条'; details.append(summary);
+      legend.forEach(entry => { const p = make('p'), b = make('b'); b.textContent = entry.title; p.append(b, document.createTextNode(entry.description || '')); details.append(p); });
+      item.append(details);
+    }
+    jump.addEventListener('click', () => arrive(number));
+    collapse.addEventListener('click', () => {
+      const closed = item.classList.toggle('is-collapsed');
+      collapse.setAttribute('aria-expanded', String(!closed));
+    });
+    remove.addEventListener('click', () => toggle(number, { animate: true, focusAfter: true }));
+    return item;
+  }
+  function renderPins(options = {}) {
+    const { body, pins, mode } = state;
+    body.querySelectorAll('.paper-equation.is-numbered').forEach(equation => {
+      const on = pins.includes(equation.dataset.equation);
+      equation.classList.toggle('is-pinned', on);
+      const toggleButton = equation.querySelector('.equation-pin-toggle');
+      if (toggleButton) {
+        toggleButton.setAttribute('aria-pressed', String(on));
+        toggleButton.lastChild.textContent = on ? '已固定' : '固定';
+        toggleButton.setAttribute('aria-label', (on ? '取消固定式 (' : '把式 (') + equation.dataset.equation + (on ? ')' : ') 固定到侧边'));
+      }
+    });
+    if (mode === 'none') return;
+    if (mode === 'strip') { renderStrip(); place(); return; }
+    const box = state.rail?.querySelector('.formula-pins'), stack = box?.querySelector('.formula-pin-stack');
+    if (!stack) return;
+    const before = new Map([...stack.children].map(c => [c.dataset.equation, c.getBoundingClientRect().top]));
+    const keep = new Map([...stack.children].map(c => [c.dataset.equation, c]));
+    stack.replaceChildren(...pins.map(n => keep.get(n) || card(n)));
+    box.hidden = !pins.length || railCollapsed;
+    box.querySelector('.formula-pin-count').textContent = pins.length + ' / ' + MAX_PINS;
+    state.rail.hidden = mode === 'side' && (!pins.length || railCollapsed);
+    stack.querySelectorAll('.formula-clone').forEach(fit);
+    paintTab();
+    place();
+    if (options.animate && !reducedMotion.matches) {
+      // FLIP: cards that stay slide to their new place instead of jumping.
+      [...stack.children].forEach(c => {
+        const top = before.get(c.dataset.equation); if (top == null) return;
+        const delta = top - c.getBoundingClientRect().top;
+        if (Math.abs(delta) >= 1) c.animate([{ transform: 'translateY(' + delta + 'px)' }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' });
+      });
+      const toc = state.rail.querySelector('.reader-rail-toc');
+      if (toc && options.tocTop != null) {
+        const delta = options.tocTop - toc.getBoundingClientRect().top;
+        if (Math.abs(delta) >= 1) toc.animate([{ transform: 'translateY(' + delta + 'px)' }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' });
+      }
+    }
+  }
+  function renderStrip() {
+    const { pins } = state;
+    if (!state.strip) {
+      const strip = make('div', 'formula-strip');
+      strip.setAttribute('role', 'region'); strip.setAttribute('aria-label', '对照公式');
+      strip.innerHTML = '<div class="formula-strip-bar"><span class="formula-strip-label">对照</span><span class="formula-strip-chips" role="group" aria-label="切换对照公式"></span><span class="formula-strip-space"></span></div><div class="formula-strip-math"></div>';
+      const collapse = button('formula-pin-action', ICON.chevron, '收起对照'); collapse.setAttribute('aria-expanded', 'true');
+      const jump = button('formula-pin-action formula-strip-jump', '↩', '回到当前对照公式原位置');
+      const remove = button('formula-pin-action', ICON.close, '取消固定当前公式');
+      strip.querySelector('.formula-strip-bar').append(jump, collapse, remove);
+      collapse.addEventListener('click', () => { const closed = strip.classList.toggle('is-collapsed'); collapse.setAttribute('aria-expanded', String(!closed)); place(); });
+      jump.addEventListener('click', () => state.active && arrive(state.active));
+      remove.addEventListener('click', () => state.active && toggle(state.active, { animate: true }));
+      document.body.append(strip); state.strip = strip;
+    }
+    const strip = state.strip;
+    strip.hidden = !pins.length;
+    if (!pins.length) return;
+    if (!pins.includes(state.active)) state.active = pins[pins.length - 1];
+    const chips = strip.querySelector('.formula-strip-chips');
+    chips.replaceChildren(...pins.map(n => {
+      const chip = button('formula-strip-chip' + (n === state.active ? ' is-on' : ''), '(' + n + ')', '对照式 (' + n + ')');
+      chip.setAttribute('aria-pressed', String(n === state.active));
+      chip.addEventListener('click', () => { state.active = n; renderPins(); });
+      return chip;
+    }));
+    const math = strip.querySelector('.formula-strip-math');
+    math.replaceChildren(mathClone(equationOf(state.active)));
+    fit(math.firstChild);
+  }
+  function toggle(number, options = {}) {
+    if (!state) return false;
+    number = String(number);
+    if (!state.pins.includes(number) && !equationOf(number)) return false;
+    const pins = state.pins, index = pins.indexOf(number);
+    const tocTop = state.rail?.querySelector('.reader-rail-toc')?.getBoundingClientRect().top;
+    let pinned;
+    if (index >= 0) { pins.splice(index, 1); pinned = false; }
+    else { if (pins.length >= MAX_PINS) pins.shift(); pins.push(number); state.active = number; pinned = true; railCollapsed = false; }
+    renderPins({ ...options, tocTop });
+    if (pinned && options.animate) fly(number);
+    if (!pinned && options.focusAfter) equationOf(number)?.querySelector('.equation-pin-toggle')?.focus({ preventScroll: true });
+    announce(pinned ? '已固定式 (' + number + ')' : '已取消固定式 (' + number + ')');
+    return pinned;
+  }
+  function announce(text) {
+    const live = state?.live; if (live) live.textContent = text;
+  }
+  // Shared-element flight from the source equation into its card (320ms).
+  function fly(number) {
+    if (reducedMotion.matches) return;
+    const source = equationOf(number);
+    const target = state.mode === 'strip' ? state.strip?.querySelector('.formula-strip-math') : state.rail?.querySelector('.formula-pin[data-equation="' + CSS.escape(number) + '"]');
+    if (!source || !target) return;
+    const a = (source.querySelector('mjx-container, .katex-display') || source).getBoundingClientRect(), b = target.getBoundingClientRect();
+    if (!b.width || !b.height || a.bottom < 0 || a.top > innerHeight) { target.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }); return; }
+    const ghost = make('div', 'formula-pin-ghost'); ghost.setAttribute('aria-hidden', 'true'); ghost.append(mathClone(source));
+    Object.assign(ghost.style, { left: b.left + 'px', top: b.top + 'px', width: b.width + 'px', height: b.height + 'px' });
+    document.body.append(ghost);
+    const pad = 14, from = { left: a.left - pad, top: a.top - pad, width: a.width + pad * 2, height: a.height + pad * 2 };
+    const dx = from.left - b.left, dy = from.top - b.top, sx = from.width / b.width, sy = from.height / b.height;
+    const spring = 'cubic-bezier(.22,1,.36,1)';
+    const flight = ghost.animate([
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')', opacity: 0, easing: 'cubic-bezier(.2,.8,.2,1)' },
+      { transform: 'translate(' + dx + 'px,' + (dy - 6) + 'px) scale(' + sx * 1.015 + ',' + sy * 1.015 + ')', opacity: 1, offset: .14, easing: spring },
+      { transform: 'none', opacity: 1, offset: .86, easing: 'linear' },
+      { transform: 'none', opacity: 0 }
+    ], { duration: 320, fill: 'both' });
+    target.animate([{ opacity: 0 }, { opacity: 0, offset: .78 }, { opacity: 1 }], { duration: 320 });
+    const label = source.querySelector('.equation-number');
+    label?.animate([{ color: 'var(--faint)' }, { color: 'var(--accent)' }], { duration: 320, easing: spring });
+    flight.finished.finally(() => ghost.remove());
+    state.flight = flight;
+  }
+  // Return to the source equation and play the arrival spotlight.
+  function arrive(number) {
+    const equation = equationOf(number); if (!equation) return;
+    equation.scrollIntoView({ block: 'center', behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    state.body.querySelectorAll('.reference-target').forEach(node => node.classList.remove('reference-target'));
+    void equation.offsetWidth;
+    equation.classList.add('reference-target');
+    if (!equation.hasAttribute('tabindex')) equation.tabIndex = -1;
+    equation.focus({ preventScroll: true });
+  }
+
+  /* ---------- wide display equations on narrow screens ---------- */
+  // Shrink a too-wide formula (down to 72%) so its box is never cut before the equation number;
+  // anything still wider scrolls inside its own strip with a visible edge fade.
+  function fitEquations(body) {
+    body.querySelectorAll('.paper-equation-scroll').forEach(scroll => {
+      const math = scroll.querySelector(':scope > mjx-container, :scope > .katex-display, :scope > .katex, :scope > .math') || scroll.firstElementChild;
+      if (!math) return;
+      math.style.zoom = '';
+      const room = scroll.clientWidth - 4, natural = scroll.scrollWidth;
+      if (room > 0 && natural > room + 1) math.style.zoom = String(Math.max(.72, Math.floor(room / natural * 1000) / 1000));
+      scroll.classList.toggle('is-scrollable', scroll.scrollWidth > scroll.clientWidth + 1);
+    });
+  }
+
+  /* ---------- equation tools & popover ---------- */
+  function decorateEquations(body) {
+    body.querySelectorAll('.paper-equation.is-numbered').forEach(equation => {
+      if (equation.querySelector(':scope > .equation-tools')) return;
+      if (equation.querySelector('.boxed, [data-mml-node="menclose"]')) equation.classList.add('is-key');
+      const tools = make('div', 'equation-tools');
+      const symbols = equation.querySelector(':scope > .definition-formula-tool');
+      if (symbols) { symbols.innerHTML = ICON.sym + '<span>符号</span>'; tools.append(symbols); }
+      const pin = button('equation-pin-toggle', ICON.pin + '<span>固定</span>', '把式 (' + equation.dataset.equation + ') 固定到侧边');
+      pin.setAttribute('aria-pressed', 'false');
+      pin.addEventListener('click', event => { event.stopPropagation(); toggle(equation.dataset.equation, { animate: true }); });
+      tools.append(pin);
+      equation.append(tools);
+    });
+  }
+  // Called by glossary.js when the 符号 list of a numbered equation opens.
+  function decoratePopover(popup, content, origin) {
+    const equation = origin?.closest('.paper-equation.is-numbered');
+    if (!state || !equation || !state.body.contains(equation)) return;
+    const number = equation.dataset.equation;
+    const preview = make('div', 'definition-formula-preview');
+    const label = make('span', 'definition-formula-number'); label.textContent = '(' + number + ')';
+    const math = make('div', 'definition-formula-math'); math.append(mathClone(equation));
+    preview.append(label, math); content.prepend(preview);
+    const actions = make('div', 'definition-pin-actions');
+    const paint = () => {
+      const on = state.pins.includes(number);
+      actions.replaceChildren();
+      const hint = make('span', 'definition-pin-hint'); hint.textContent = on ? '已在侧边对照。' : '固定后原式留在侧边，最多 ' + MAX_PINS + ' 条';
+      const action = button('definition-pin-button' + (on ? ' is-on' : ''), ICON.pin + '<span>' + (on ? '取消固定' : '固定到侧边') + '</span>');
+      action.setAttribute('aria-pressed', String(on));
+      action.addEventListener('click', () => {
+        const pinned = toggle(number, { animate: true });
+        if (pinned && popup.matches(':popover-open')) popup.hidePopover(); else paint();
+      });
+      actions.append(hint, action);
+    };
+    paint(); popup.append(actions);
+    requestAnimationFrame(() => fit(math.firstChild));
+  }
+
+  function mount(body, course, selected) {
+    onRoute();
+    if (!body?.isConnected || !document.body.classList.contains('is-reading')) return;
+    const key = body.dataset.lessonKey;
+    const plain = !body.classList.contains('model-lesson') && !body.classList.contains('pdf-lesson');
+    decorateEquations(body);
+    fitEquations(body);
+    let live = document.getElementById('formula-pin-status');
+    if (!live) { live = make('p', 'formula-pin-status'); live.id = 'formula-pin-status'; live.setAttribute('aria-live', 'polite'); document.body.append(live); }
+    if (!memory.has(key)) memory.set(key, []);
+    const numbers = new Set([...body.querySelectorAll('.paper-equation.is-numbered')].map(e => e.dataset.equation));
+    const pins = memory.get(key).filter(n => numbers.has(n)); memory.set(key, pins);
+    state = { body, course, selected, key, pins, active: pins.at(-1) || null, mode: null, rail: null, strip: null, live, plain };
+    if (!plain) { state.mode = 'none'; renderPins(); return; }
+    state.abort = new AbortController();
+    const signal = state.abort.signal;
+    let fitFrame = 0;
+    addEventListener('resize', () => { layout(); cancelAnimationFrame(fitFrame); fitFrame = requestAnimationFrame(() => fitEquations(body)); }, { signal });
+    addEventListener('scroll', spy, { passive: true, signal });
+    const watcher = new MutationObserver(() => requestAnimationFrame(layout));
+    watcher.observe(root, { attributes: true, attributeFilter: ['data-sidebar'] });
+    signal.addEventListener('abort', () => watcher.disconnect());
+    document.querySelector('.workspace')?.addEventListener('transitionend', layout, { signal });
+    layout();
+    document.fonts?.ready.then(() => { if (state?.body === body) { fitEquations(body); layout(); } });
+  }
+  function onRoute() {
+    if (!state) return;
+    state.abort?.abort();
+    teardownChrome();
+    const column = state.body.closest('.lesson-column');
+    if (column) { column.style.marginLeft = ''; column.style.marginRight = ''; }
+    root.classList.remove('has-formula-pins', 'has-collapsed-pins');
+    state = null;
+  }
+  window.LNFormulaPins = { mount, onRoute, decoratePopover, toggle: (n, o) => toggle(n, o), pins: () => state ? [...state.pins] : [], mode: () => state?.mode || 'none',
+    collapsed: () => railCollapsed, setCollapsed: on => setCollapsed(on) };
+})();

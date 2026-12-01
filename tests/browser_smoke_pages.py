@@ -217,7 +217,7 @@ def main():
                         page.goto(base + '#course/' + cid + '/' + lesson['id'], wait_until='networkidle')
                         body = page.locator('#lesson-body[data-lesson-key="' + cid + '/' + lesson['id'] + '"][aria-busy=false]')
                         body.wait_for(timeout=30000)
-                        assert body.locator('h2').count(), (cid, lesson['id'])
+                        assert body.locator('h1.reader-section-title').inner_text().strip() == lesson['title'], (cid, lesson['id'])
                         assert not body.locator('p[role=alert]').count(), (cid, lesson['id'])
                         assert not body.locator('.katex-error').count(), (cid, lesson['id'])
                         checked.append(cid + '/' + lesson['id'])

@@ -56,6 +56,7 @@
   <script src="reference-index.js" defer></script>
   <script src="publication.js" defer></script>
   <script src="glossary-index.js" defer></script>
+  <script src="formula-pins.js" defer></script>
   <script src="glossary.js" defer></script>
   <script src="courses/electromagnetic-compatibility/exam-review-data.js" defer></script>
   <script src="courses/electromagnetic-compatibility/exam-review.js" defer></script>
@@ -109,7 +110,7 @@
       <section class="sidebar-section" id="ln-recent" hidden><h2 class="sidebar-section-title">最近学习</h2><nav id="ln-recent-list" aria-label="最近学习"></nav></section>
       <details class="sidebar-section sidebar-courses" open>
         <summary>课程<svg class="icon"><use href="#i-chevron"/></svg></summary>
-        <div id="sidebar-nav-mode" class="ln-sidebar-modes" hidden><button data-sidebar-mode="courses" aria-pressed="true">课程</button><button data-sidebar-mode="directory" aria-pressed="false">目录</button></div>
+        <div id="sidebar-nav-mode" class="ln-sidebar-modes" hidden><button data-sidebar-mode="courses" aria-pressed="true">课程</button><button data-sidebar-mode="directory" aria-pressed="false">本课目录</button></div>
         <nav class="sidebar-course-list" id="sidebar-course-list" aria-label="课程快捷入口"></nav>
       </details>
       <details class="subject-group" open><summary>学科<svg class="icon"><use href="#i-chevron"/></svg></summary><nav id="subject-nav" aria-label="学科"></nav></details>
@@ -122,6 +123,7 @@
   <div class="workspace">
     <header class="topbar">
       <div class="topbar-left"><button class="icon-button sidebar-toggle" id="sidebar-toggle" aria-label="展开侧栏" aria-controls="sidebar" aria-expanded="true" title="展开侧栏"><svg class="icon"><use href="#i-panel"/></svg></button><span id="breadcrumb-current">课程</span></div>
+      <div class="reader-progress" aria-hidden="true" hidden></div>
       <div id="reader-question-slot" hidden></div>
       <nav class="reader-dock" id="reader-dock" aria-label="阅读快捷操作" hidden></nav>
       <div class="topbar-actions"><button class="ln-top-search icon-button" id="ln-top-search" aria-label="打开全站搜索" title="全站搜索 Ctrl+K"><svg class="icon"><use href="#i-search"/></svg><span>搜索</span></button><a class="reader-dock-item practice-return" data-practice-return hidden><svg class="icon" aria-hidden="true"><use href="#i-back"/></svg><span>返回正文</span></a><button class="icon-button" id="ln-print-open" aria-label="打印与 PDF 导出" title="打印与 PDF 导出"><span aria-hidden="true">PDF</span></button><button class="icon-button" id="quick-theme" aria-label="切换到夜间模式" title="切换日间 / 夜间"><svg class="icon"><use href="#i-moon"/></svg></button><button class="icon-button" id="top-settings" aria-label="外观设置" title="外观"><svg class="icon"><use href="#i-sliders"/></svg></button></div>

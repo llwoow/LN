@@ -66,6 +66,8 @@
   const openGroups = new Set(Array.isArray(navState?.groups) ? navState.groups : []);
   let sidebarMode = 'courses';
   let lastSidebarRoute = '';
+  let crumbHTML = '';
+  const wideMargin = matchMedia('(min-width: 1440px)');
   let recent = readStored('ln.recent.v1', []);
   if (!Array.isArray(recent)) recent = [];
   const saveGroups = () => writeStored('ln.navigation.v1', JSON.stringify({groups:[...openGroups]}));
@@ -171,10 +173,7 @@
     $('#sidebar-nav-mode').hidden = !directory.length;
     for (const btn of $$('[data-sidebar-mode]')) btn.setAttribute('aria-pressed', String(btn.dataset.sidebarMode === sidebarMode));
     $('#sidebar-course-list').innerHTML = useDirectory
-      ? '<div class="ln-sidebar-directory"><a class="sidebar-course-link" href="#course/' + selected.id + '/map">' + icon('network') + '知识图谱</a>' +
-        (selected.id === 'electromagnetic-compatibility' ? '<a class="sidebar-course-link" href="#course/' + selected.id + '/exam-review">考试复习</a>' : '') +
-        (selected.workedExercises?.length ? '<a class="sidebar-course-link" href="#course/' + selected.id + '/worked-exercises">已做题详解</a>' : '') +
-        (!selected.outlineOnly ? '<a class="sidebar-course-link" href="#practice/' + selected.id + '">习题自测</a><a class="sidebar-course-link" href="#resources/' + selected.id + '">实作与资料</a>' : '') +
+      ? '<div class="ln-sidebar-directory">' +
         [...new Set(directory.map(s => s.group))].map(group => '<details class="ln-course-group"' + (activeGroup === group ? ' open' : '') + '><summary>' + escapeHTML(group) + '</summary><nav>' + directory.filter(s => s.group === group).map(s => '<a class="ln-section-link" href="#course/' + selected.id + '/' + s.id + '"' + (sectionId === s.id ? ' aria-current="page"' : '') + '>' + escapeHTML(s.title) + '</a>').join('') + '</nav></details>').join('') + '</div>'
       : groupNames.map(group => {
         const groupCourses = courses.filter(course => groupFor(course) === group);
@@ -197,8 +196,20 @@
     return '<button class="' + (detail ? 'secondary-button' : 'icon-button bookmark-button') + '" data-favorite="' + course.id + '" aria-label="' + (saved ? '取消收藏' : '收藏') + escapeHTML(course.title) + '" aria-pressed="' + saved + '">' + icon('star') + (detail ? (saved ? '已收藏' : '收藏') : '') + '</button>';
   }
 
+  function courseMark(course) {
+    const known = {
+      'electrical-machines': '电机', 'electrical-materials': '电材', 'new-energy-materials': '新能',
+      'electromagnetic-compatibility': 'EMC', 'digital-signal-processing': 'DSP', 'automatic-control': '自控',
+      'robot-drive-engineering': '驱控', 'power-semiconductors': '功率', 'english': '英语'
+    };
+    return known[course.id] || Array.from(String(course.title).replace(/\s/g, '')).slice(0, 2).join('');
+  }
+
   function courseRow(course) {
-    return '<li class="course-row"><a class="course-link" href="#course/' + course.id + '"><span class="course-symbol">' + icon('book') + '</span><div class="course-text"><h2>' + escapeHTML(course.title) + '</h2><p>' + course.topics.map(escapeHTML).join(' · ') + '</p></div><span class="course-category">' + escapeHTML(groupFor(course)) + '</span></a><a class="course-map-shortcut" href="#course/' + course.id + '/map" aria-label="打开' + escapeHTML(course.title) + '知识图谱">' + icon('network') + '<span>图谱</span></a>' + favoriteButton(course) + '</li>';
+    const seen = recent.find(item => item.course === course.id && course.sections.some(section => section.id === item.section));
+    const seenTitle = seen ? course.sections.find(section => section.id === seen.section)?.title : '';
+    const sub = seenTitle ? '上次 ' + seenTitle : course.topics.slice(0, 4).join(' · ');
+    return '<li class="course-row"><a class="course-link" href="#course/' + course.id + '"><span class="course-symbol" aria-hidden="true">' + escapeHTML(courseMark(course)) + '</span><div class="course-text"><h2>' + escapeHTML(course.title) + '</h2><p>' + escapeHTML(sub) + '</p></div></a><a class="course-map-shortcut" href="#course/' + course.id + '/map" aria-label="打开' + escapeHTML(course.title) + '知识图谱">' + icon('network') + '<span>图谱</span></a>' + favoriteButton(course) + '</li>';
   }
 
   function buildKnowledgeEntries() {
@@ -298,7 +309,7 @@
     if (!sectionId || sectionId === 'map') renderKnowledgeMap(course);
     else if (sectionId === 'exam-review' && course.id === 'electromagnetic-compatibility') renderEmcExam(course, anchor);
     else if (sectionId === 'worked-exercises') renderWorkedExercises(course);
-    else renderReader(course, sectionId, anchor);
+    else return renderReader(course, sectionId, anchor);
     return course.title;
   }
 
@@ -366,12 +377,24 @@
       const items=sections.filter(s=>s.group===group),references=items.filter(s=>s.referenceOnly);
       return '<details class="outline-group"'+(selected?.group===group?' open':'')+'><summary>'+escapeHTML(group)+'</summary><nav aria-label="'+escapeHTML(group)+'">'+items.filter(s=>!s.referenceOnly).map(sectionLink).join('')+'</nav>'+(references.length?'<details class="outline-references"'+(selected?.group===group&&selected.referenceOnly?' open':'')+'><summary>专题、原题与资料</summary><nav aria-label="专题与资料">'+references.map(sectionLink).join('')+'</nav></details>':'')+'</details>';
     }).join('');
-    main.innerHTML = '<a class="back-link" href="' + courseHome(course) + '">' + icon('back') + (isHighSchool(course) ? '高中' : '课程') + '</a><section class="course-heading"><div><h1>' + escapeHTML(course.title) + '</h1><p class="page-meta">' + escapeHTML(course.category) + ' · ' + new Set(course.sections.filter(s=>!s.supplement).map(s=>s.group)).size + (isHighSchool(course) ? '册' : '章') + '</p></div>' + favoriteButton(course, true) + '</section>' + courseViewNav(course, 'reader') + '<div class="reader-layout"><details class="reader-outline" id="reader-outline"' + (matchMedia('(min-width: 961px)').matches ? ' open' : '') + '><summary>目录</summary>' + outline + '</details><section class="lesson-column"><div class="lesson-tools" id="lesson-tools"></div><article class="lesson" id="lesson-body" data-lesson-key="' + (selected ? course.id + '/' + selected.id : '') + '" aria-busy="true">' + (selected ? '<p class="loading-state" role="status">加载中…</p>' : '<h2>章节不存在</h2>') + '</article><nav class="lesson-pagination" id="lesson-pagination" aria-label="章节翻页"></nav></section></div>';
+    crumbHTML = '<a href="#course/' + course.id + '/map">' + escapeHTML(course.title) + '</a>' + (selected ? '<span class="crumb-sep" aria-hidden="true">›</span><span class="crumb-here" title="' + escapeHTML(selected.group + ' · ' + selected.title) + '"><span class="crumb-group">' + escapeHTML(selected.group) + '</span>' + crumbSection(selected.title) + '</span>' : '');
+    main.innerHTML = '<div class="reader-layout"><details class="reader-outline" id="reader-outline"' + (matchMedia('(min-width: 961px)').matches ? ' open' : '') + '><summary>目录</summary>' + outline + '</details><section class="lesson-column"><div class="lesson-tools" id="lesson-tools"></div><article class="lesson" id="lesson-body" data-lesson-key="' + (selected ? course.id + '/' + selected.id : '') + '" aria-busy="true">' + (selected ? '<p class="loading-state" role="status">加载中…</p>' : '<h2>章节不存在</h2>') + '</article><nav class="lesson-pagination" id="lesson-pagination" aria-label="章节翻页"></nav></section></div>';
     if (selected) {
       renderReaderDock(course, selected, outline);
       void loadLesson(course, selected, anchor);
     }
     else $('#lesson-body').setAttribute('aria-busy', 'false');
+    return selected ? selected.title : course.title;
+  }
+
+  // Narrow top bars show the section (number never truncated) instead of the chapter.
+  function crumbSection(title) {
+    const [number, rest] = splitSectionNumber(title);
+    return '<span class="crumb-section">' + (number ? '<b>' + escapeHTML(number) + '</b>' : '') + '<span>' + escapeHTML(rest.trim()) + '</span></span>';
+  }
+  function splitSectionNumber(title) {
+    const text = String(title || ''), number = (text.match(/^\d+(?:\.\d+)*(?=\s|[\u3000]|$)/) || [''])[0];
+    return [number, text.slice(number.length)];
   }
 
   function listedSections(course) {
@@ -386,13 +409,16 @@
 
   function renderReaderDock(course, selected, outline) {
     const sequence=readingSections(course,selected),index = sequence.indexOf(selected);
-    const step = (section, label, symbol) => section ? '<a class="reader-dock-item" href="#course/' + course.id + '/' + section.id + '" aria-label="' + label + '：' + escapeHTML(section.title) + '" title="' + escapeHTML(section.title) + '">' + icon(symbol) + '<span>' + label + '</span></a>' : '<button class="reader-dock-item" disabled aria-label="' + label + '，已到课程边界">' + icon(symbol) + '<span>' + label + '</span></button>';
+    const step = (section, label, symbol) => section ? '<a class="reader-dock-item reader-dock-step" href="#course/' + course.id + '/' + section.id + '" aria-label="' + label + '：' + escapeHTML(section.title) + '" title="' + escapeHTML(section.title) + '">' + icon(symbol) + '<span>' + label + '</span></a>' : '<button class="reader-dock-item reader-dock-step" disabled aria-label="' + label + '，已到课程边界">' + icon(symbol) + '<span>' + label + '</span></button>';
     readerDock.innerHTML = '<button class="reader-dock-item" data-reader-directory aria-label="目录与选题" title="目录与选题" aria-haspopup="dialog" aria-controls="reader-directory">' + icon('list') + '<span>目录</span></button><a class="reader-dock-item" href="#course/' + course.id + '/map" aria-label="知识图谱" title="知识图谱">' + icon('network') + '<span>图谱</span></a>' + step(sequence[index - 1], '上一节', 'back') + step(index >= 0 && sequence[index + 1], '下一节', 'chevron') + '<button class="reader-dock-item" data-reader-top aria-label="回到顶部" title="回到顶部">' + icon('up') + '<span>顶部</span></button>';
     readerDock.hidden = false;
     document.body.classList.add('is-reading');
     $('#reader-directory-title').textContent = course.title + ' · 目录';
     $('#reader-directory-content').innerHTML = outline;
-    $('#reader-directory-resource').innerHTML = window.LNResources.button(course, selected, '本节实作与资料') + window.LNPractice.button(course, selected, '本节练习');
+    // Narrow top bars hide 图谱 and PDF (≤420px); the directory keeps both reachable.
+    $('#reader-directory-resource').innerHTML = window.LNResources.button(course, selected, '本节实作与资料') + window.LNPractice.button(course, selected, '本节练习') +
+      '<a class="resource-nav-button directory-narrow-only" href="#course/' + course.id + '/map">' + icon('network') + '知识图谱</a>' +
+      '<button type="button" class="resource-nav-button directory-narrow-only" data-print-open aria-haspopup="dialog">打印与 PDF</button>';
   }
 
   function placeQuestionNavigation() {
@@ -403,6 +429,9 @@
     directory.hidden = wideReader.matches;
   }
   wideReader.addEventListener('change', placeQuestionNavigation);
+  wideMargin.addEventListener('change', () => {
+    $$('#lesson-body details.section-jumplinks').forEach(box => { box.open = wideMargin.matches; });
+  });
 
   function openReaderDirectory() {
     if (!readerDirectory.open) readerDirectory.showModal();
@@ -701,7 +730,7 @@
       body.classList.toggle('model-lesson', selected.kind === 'model');
       body.classList.toggle('pdf-lesson', selected.kind === 'pdf' || selected.kind === 'document');
       const resource = course.resources?.[selected.group];
-      $('#lesson-tools').innerHTML = !resource ? '<span>' + escapeHTML(selected.group) + '</span>' : resource.links ? '<span>' + escapeHTML(selected.group) + '</span>' + resource.links.map(link => '<a href="' + escapeHTML(link.href) + '"' + (link.href.startsWith('https:') ? ' target="_blank" rel="noopener"' : '') + '>' + escapeHTML(link.label) + '</a>').join('') : '<span>' + escapeHTML(selected.group) + '</span><a href="courses/electrical-machines/files/' + resource.guide + '" target="_blank" rel="noopener">' + escapeHTML(resource.guideLabel || '讲义 PDF') + '</a><a href="courses/electrical-machines/files/' + resource.quickref + '" target="_blank" rel="noopener">速查 PDF</a>';
+      $('#lesson-tools').innerHTML = !resource ? '' : resource.links ? resource.links.map(link => '<a href="' + escapeHTML(link.href) + '"' + (link.href.startsWith('https:') ? ' target="_blank" rel="noopener"' : '') + '>' + escapeHTML(link.label) + '</a>').join('') : '<a href="courses/electrical-machines/files/' + resource.guide + '" target="_blank" rel="noopener">' + escapeHTML(resource.guideLabel || '讲义 PDF') + '</a><a href="courses/electrical-machines/files/' + resource.quickref + '" target="_blank" rel="noopener">速查 PDF</a>';
       // Keep exact per-lesson technical URLs accessible without repeating a references footer in the teaching article.
       // The original elements are MOVED, not hidden or duplicated, so links and provenance remain intact.
       const specificSources = [...body.querySelectorAll(':scope > details.reading-references, :scope > details.rd-sources')];
@@ -717,7 +746,10 @@
       const sequence=readingSections(course,selected),index = sequence.indexOf(selected);
       $('#lesson-pagination').innerHTML = index < 0 ? '' : (index > 0 ? '<a href="#course/' + course.id + '/' + sequence[index - 1].id + '">' + icon('back') + '上一节</a>' : '<span></span>') + (index < sequence.length - 1 ? '<a href="#course/' + course.id + '/' + sequence[index + 1].id + '">下一节' + icon('chevron') + '</a>' : '');
       window.LNEmcExam.mountLesson(body, course, selected, loadEmcReviewMath);
+      settleReaderChrome(body, selected);
+      settleReaderHeader(body, selected, course);
       window.LNPublication.settle(body, anchor);
+      window.LNFormulaPins?.mount(body, course, selected);
       body.dataset.printReady='yes';
       restorePracticePosition(body);
     } catch (error) {
@@ -726,6 +758,130 @@
         body.setAttribute('aria-busy', 'false');
         body.innerHTML = '<p role="alert">课程加载失败。</p><button class="secondary-button" data-retry-lesson>重试</button>';
         $('[data-retry-lesson]', body).addEventListener('click', () => { void loadLesson(course, selected, anchor); });
+      }
+    }
+  }
+
+  function plainHeading(text) {
+    return String(text || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function settleReaderTitle(body, selected) {
+    const titleText = String(selected?.title || '').trim();
+    if (!titleText) return null;
+    const key = plainHeading(titleText);
+    const same = [...body.querySelectorAll('h1, h2')].find(el => plainHeading(el.textContent) === key && !el.closest('svg, dialog'));
+    let title;
+    if (same?.tagName === 'H1') title = same;
+    else if (same) {
+      title = document.createElement('h1');
+      if (same.id) title.id = same.id;
+      same.replaceWith(title);
+    } else {
+      title = document.createElement('h1');
+    }
+    // The catalog title stays the exact text content; the section number is only wrapped for tone.
+    const [number, rest] = splitSectionNumber(titleText);
+    title.replaceChildren();
+    if (number) {
+      const label = document.createElement('span');
+      label.className = 'reader-section-number'; label.textContent = number;
+      title.append(label, document.createTextNode(rest));
+    } else title.textContent = titleText;
+    title.classList.add('reader-section-title');
+    let header = body.querySelector(':scope > .reader-section-header');
+    if (!header) { header = document.createElement('header'); header.className = 'reader-section-header'; }
+    if (title.parentElement !== header) header.prepend(title);
+    if (header.parentElement !== body || body.firstElementChild !== header) body.prepend(header);
+    return title;
+  }
+
+  // Editorial opening: eyebrow, title, lede and a compact metadata line, all inside one header.
+  function settleReaderHeader(body, selected, course) {
+    const header = body.querySelector(':scope > .reader-section-header'), title = header?.querySelector('h1.reader-section-title');
+    if (!header || !title) return;
+    header.querySelectorAll('.reader-eyebrow, .reader-section-lede, .reader-meta').forEach(node => node.remove());
+    const eyebrow = document.createElement('p'); eyebrow.className = 'reader-eyebrow';
+    const chapter = String(selected.group || '').replace(/^第\s*(\d+)\s*章\s*/, '第 $1 章　');
+    eyebrow.innerHTML = '<i aria-hidden="true"></i><span>' + escapeHTML(chapter) + '</span><b>' + escapeHTML(course.title) + '</b>';
+    header.prepend(eyebrow);
+    const [number, rest] = splitSectionNumber(selected.title), name = rest.trim();
+    let lede = '';
+    const first = [...body.querySelectorAll('h2')].find(h => !h.closest('.reader-section-header, svg, dialog, details, .margin-note'));
+    if (first && number) {
+      const text = first.textContent.replace(/\s+/g, ' ').trim().replace(/^[一二三四五六七八九十]+、\s*/, '');
+      if (text.startsWith(number) && !/\d/.test(text.charAt(number.length))) {
+        const after = text.slice(number.length).trim(), colon = after.match(/^(.*?)[：:]\s*(.+)$/);
+        if (colon) { lede = colon[2].trim(); first.classList.add('is-duplicate-title'); }
+        else {
+          const extra = after.replace(name, '').trim();
+          if (!extra || String(selected.group || '').includes(extra)) first.classList.add('is-duplicate-title');
+          else lede = after;
+        }
+      }
+    }
+    if (lede) { const p = document.createElement('p'); p.className = 'reader-section-lede'; p.textContent = lede; title.after(p); }
+    const plainLesson = !body.classList.contains('model-lesson') && !body.classList.contains('pdf-lesson');
+    const textLength = (body.textContent || '').replace(/\s/g, '').length;
+    if (plainLesson && textLength > 400) {
+      const points = body.querySelectorAll('.section-jump-grid a').length, equations = body.querySelectorAll('.paper-equation.is-numbered').length;
+      const minutes = Math.max(3, Math.round(textLength / 520)), model = body.querySelector('.p3d-card, .t3d-shell');
+      const meta = document.createElement('p'); meta.className = 'reader-meta';
+      meta.innerHTML = (points ? '<span><b>' + points + '</b>个知识点</span>' : '') + (equations ? '<span><b>' + equations + '</b>个编号公式</span>' : '') + '<span>约 <b>' + minutes + '</b> 分钟</span>' + (model ? '<span>含可交互三维模型</span>' : '');
+      header.append(meta);
+    }
+  }
+
+  // ≥1100px hangs the subsection number in the left margin; the number stays in the heading text.
+  function settleHeadingNumbers(body) {
+    body.querySelectorAll('h3').forEach(heading => {
+      if (heading.querySelector('.heading-number') || heading.closest('svg, dialog, figure, table, .margin-note, details, .practice-question')) return;
+      const first = heading.firstChild;
+      if (!first || first.nodeType !== 3) return;
+      const match = first.textContent.match(/^\s*(\d{1,2})(?:\.|、)(?!\d)\s*/);
+      if (!match) return;
+      first.textContent = first.textContent.slice(match[0].length);
+      const label = document.createElement('span'); label.className = 'heading-number'; label.textContent = match[1].padStart(2, '0');
+      heading.prepend(label);
+    });
+  }
+
+  function settleReaderChrome(body, selected) {
+    if (!body.isConnected) return;
+    settleReaderTitle(body, selected);
+    settleHeadingNumbers(body);
+    body.querySelectorAll('.section-jumplinks').forEach(box => {
+      if (box.tagName === 'DETAILS') {
+        box.classList.add('margin-note');
+        box.open = wideMargin.matches;
+        return;
+      }
+      const details = document.createElement('details');
+      details.className = 'section-jumplinks margin-note';
+      details.open = wideMargin.matches;
+      const summary = document.createElement('summary');
+      const title = box.querySelector('.section-jump-title');
+      summary.textContent = (title?.textContent || '本节要点').replace(/\s+/g, ' ').trim();
+      details.append(summary);
+      const grid = box.querySelector('.section-jump-grid');
+      if (grid) details.append(grid);
+      box.replaceWith(details);
+    });
+    body.querySelectorAll('figure > figcaption').forEach(caption => {
+      if (caption.closest('.p3d-card, .t3d-shell, .diagram, .inline-model, .pdf-page, .supplement-figure, .emc-figure-scroll')) return;
+      const text = caption.textContent.replace(/\s+/g, '');
+      if (text && text.length <= 42) caption.classList.add('margin-note');
+    });
+    body.querySelectorAll('.cross-knowledge-inline').forEach(note => note.classList.add('margin-note'));
+    const tools = $('#lesson-tools');
+    if (tools) {
+      tools.classList.add('margin-note');
+      const hasContent = [...tools.childNodes].some(node => node.nodeType === 1 || (node.textContent || '').trim());
+      tools.hidden = !hasContent;
+      if (tools.parentElement !== body) {
+        const title = body.querySelector(':scope > .reader-section-header') || body.querySelector('h1.reader-section-title, h1, h2');
+        if (title) title.after(tools);
+        else body.prepend(tools);
       }
     }
   }
@@ -773,6 +929,8 @@
     window.LNResources.onRoute();
     window.LNPublication.onRoute();
     window.LNGlossary.onRoute();
+    window.LNFormulaPins?.onRoute();
+    crumbHTML = '';
     let [view, id, sectionId, rawAnchor] = location.hash.slice(1).split('/');
     if (view === 'highschool' && !id) {
       view = 'category';
@@ -815,7 +973,9 @@
     else if (currentView === 'resources') { main.innerHTML = window.LNResources.pageHtml(id); window.LNResources.bindPage(main, id, sectionId); title = '实作与资料'; }
     else if (currentView === 'highschool' && id === 'resources') { main.innerHTML = window.LNHighSchool.resourcesHtml(); title = '教材与来源'; }
     else renderOverview();
-    $('#breadcrumb-current').textContent = title;
+    const crumb = $('#breadcrumb-current');
+    if (crumbHTML) { crumb.innerHTML = crumbHTML; crumb.setAttribute('aria-label', '当前位置'); }
+    else { crumb.textContent = title; crumb.removeAttribute('aria-label'); }
     document.title = title === '课程' ? 'LN' : title + ' · LN';
     $$('[data-nav]').forEach((link) => {
       if (link.dataset.nav === currentView && category === '全部') link.setAttribute('aria-current', 'page');
@@ -940,6 +1100,28 @@
     }
   });
   $('#close-reader-directory').addEventListener('click', () => readerDirectory.close());
+  readerDirectory.addEventListener('click', event => {
+    if (!event.target.closest('[data-print-open]')) return;
+    readerDirectory.close();
+    window.LNPrint?.open();
+  });
+  // Reading progress: a 2px hairline under the top bar follows scroll position frame by frame.
+  const readerProgress = $('.reader-progress');
+  let progressFrame = 0;
+  const paintProgress = () => {
+    progressFrame = 0;
+    if (!readerProgress) return;
+    const reading = document.body.classList.contains('is-reading');
+    readerProgress.hidden = !reading;
+    if (!reading) return;
+    const room = document.documentElement.scrollHeight - innerHeight;
+    readerProgress.style.transform = 'scaleX(' + (room > 0 ? Math.min(1, Math.max(.004, scrollY / room)) : 0) + ')';
+  };
+  const queueProgress = () => { if (!progressFrame) progressFrame = requestAnimationFrame(paintProgress); };
+  addEventListener('scroll', queueProgress, { passive: true });
+  addEventListener('resize', queueProgress);
+  new MutationObserver(queueProgress).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  new ResizeObserver(queueProgress).observe(document.documentElement);
   readerDirectory.addEventListener('close', () => document.body.classList.remove('directory-open'));
   readerDirectory.addEventListener('click', (event) => {
     if (event.target.closest('a')) { readerDirectory.close(); return; }

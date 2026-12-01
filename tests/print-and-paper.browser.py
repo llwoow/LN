@@ -56,7 +56,7 @@ def main():
                 assert frame.locator('.ln-print-question').count()==12
                 assert frame.get_by_text('参考答案与评分',exact=True).count()==0
                 assert frame.locator('.ln-answer-space').count()>12
-                page.locator('[data-mode]').select_option('combined')
+                page.locator('.ln-print-dialog [data-mode]').select_option('combined')
                 page.locator('[data-build]').click()
                 page.locator('[data-print]:enabled').wait_for(timeout=30000)
                 assert frame.locator('.ln-print-question').count()==24
@@ -74,7 +74,11 @@ def main():
                 assert frame.locator('.ln-print-unit .emc-lab-result').count()>3
                 page.locator('[data-close]').click()
                 page.set_viewport_size({'width':390,'height':844})
-                page.locator('#ln-print-open').click()
+                if page.locator('#ln-print-open').is_visible(): page.locator('#ln-print-open').click()
+                else:
+                    # At <=420px the PDF entry moves into the reading directory (DESIGN.md, 固定阅读操作).
+                    page.locator('#reader-dock [data-reader-directory]').click()
+                    page.locator('#reader-directory [data-print-open]').click()
                 assert page.locator('.ln-print-dialog').evaluate('(e)=>e.getBoundingClientRect().width <= innerWidth')
                 page.locator('[data-close]').click()
                 assert not errors,errors
