@@ -18,12 +18,14 @@ with sync_playwright() as p:
         panel=page.locator('main [data-practice-panel]')
         panel.locator('[data-p-submit]').click();assert panel.locator('[data-p-error]').inner_text()
         # A confident incorrect first attempt is retained after a correct retry.
-        panel.locator('[data-p-confidence]').select_option('sure')
+        panel.locator('[data-p-confidence][value="sure"]').check()  # segmented control: native radios
         panel.locator('[name="p-answer"][value="0"]').check();panel.locator('[data-p-submit]').click()
         assert '尚不吻合' in panel.locator('.practice-feedback h3').inner_text()
         panel.locator('[name="p-answer"][value="1"]').check();panel.locator('[data-p-submit]').click()
         r=page.evaluate('JSON.parse(localStorage.getItem("ln.practice.v1"))["em-start"]')
         assert r['attempts'][0]['correct'] is False and r['attempts'][1]['assisted'] is True
+        # The review-only filter lives in the collapsible 筛选 panel.
+        if not panel.locator('[data-p-review]').is_visible():panel.locator('[data-p-filter-box]>summary').click()
         panel.locator('[data-p-review]').check();assert '自信误判' in panel.locator('[data-p-question]').inner_text()
         panel.locator('[data-p-review]').uncheck()
         panel.locator('[data-p-favorite]').click()
@@ -38,6 +40,7 @@ with sync_playwright() as p:
         panel=page.locator('main [data-practice-panel]')
         # Every authored question is answerable with its exact target and feedback.
         for q in questions:
+            if not panel.locator('[data-p-course]').is_visible():panel.locator('[data-p-filter-box]>summary').click()
             panel.locator('[data-p-course]').select_option(q['course'])
             panel.locator('[data-p-question]').select_option(q['id'])
             assert panel.locator('.practice-feedback').count()==(1 if q['id']=='em-start' else 0)
@@ -65,11 +68,12 @@ with sync_playwright() as p:
         # Selection order, drafts and self-check survive reload without changing the result.
         before=page.evaluate('JSON.parse(localStorage.getItem("ln.practice.v1"))["em-test-design"]')
         page.reload();page.locator('[data-practice-mode="local"]').click();panel=page.locator('main [data-practice-panel]')
+        if not panel.locator('[data-p-course]').is_visible():panel.locator('[data-p-filter-box]>summary').click()
         panel.locator('[data-p-course]').select_option('electrical-machines');panel.locator('[data-p-question]').select_option('em-test-design')
         assert panel.locator('[data-p-reason]').input_value()==before['reason']
         assert panel.locator('[data-p-rubric]:checked').count()==1
         # Filter by kind and capability rather than awarding a fake mastery score.
-        panel.locator('[data-p-filter-box] summary').click();panel.locator('[data-p-type]').select_option('open');panel.locator('[data-p-skill]').select_option('迁移设计')
+        (None if panel.locator('[data-p-type]').is_visible() else panel.locator('[data-p-filter-box] summary').click());panel.locator('[data-p-type]').select_option('open');panel.locator('[data-p-skill]').select_option('迁移设计')
         assert panel.locator('[data-p-question] option').count()>0
         # Hints/direct reference analysis do not create independent first-answer evidence.
         page.goto('http://127.0.0.1:8765/#practice/electrical-machines');page.evaluate('localStorage.removeItem("ln.practice.v1")');page.reload();page.locator('[data-practice-mode="local"]').click()

@@ -306,6 +306,8 @@
     const below=rect.bottom+8;
     const top=below+box.height<=bottomLimit?Math.max(topLimit,below):Math.max(topLimit,Math.min(rect.top-box.height-8,bottomLimit-box.height));
     popup.style.left=left+'px';popup.style.top=top+'px';
+    // Open from the trigger: the entrance scale uses the trigger as its origin.
+    popup.style.setProperty('--popover-origin',Math.max(0,Math.min(box.width,rect.left+rect.width/2-left))+'px '+(rect.top<top?'0':box.height+'px'));
   }
   function close(restore=false) {
     if(opened())popup.hidePopover();
@@ -357,7 +359,10 @@
     ids.map(entryById).filter(Boolean).forEach((entry)=>{
       const button=make('button','definition-choice');button.type='button';button.append(make('strong','',entry.title),make('span','',entry.description));
       button.addEventListener('click',()=>showEntry(entry));content.append(button);
-    });popup.append(content);show();
+    });popup.append(content);
+    // A numbered equation's list also previews the formula and offers 固定到侧边.
+    window.LNFormulaPins?.decoratePopover(popup,content,origin);
+    show();
   }
   function activate(trigger) {
     const body=trigger.closest('#lesson-body');context=sectionData.get(body);

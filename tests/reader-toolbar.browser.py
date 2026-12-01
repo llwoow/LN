@@ -16,19 +16,21 @@ with sync_playwright() as p:
   page.locator('#lesson-body[aria-busy="false"]').wait_for();page.evaluate('document.fonts.ready')
   page.locator('#problem-2-2 .paper-equation').first.scroll_into_view_if_needed();page.mouse.wheel(0,120)
   header=page.locator('.topbar');dock=page.locator('#reader-dock')
-  assert abs(header.bounding_box()['height']-(58 if width<=720 else 64))<1
+  assert abs(header.bounding_box()['height']-(56 if width<=720 else 60))<1
   assert header.bounding_box()['y']==0
   assert dock.evaluate('e=>e.parentElement.classList.contains("topbar")')
   for button in dock.locator(':scope > *').all():
+   if width<=420 and not button.is_visible():continue  # top/map move into the directory at <=420px
    rect=button.bounding_box();assert 0<=rect['x'] and rect['x']+rect['width']<=width+.5
    assert rect['y']>=0 and rect['y']+rect['height']<=64
    assert button.get_attribute('aria-label')
   assert not page.locator('#lesson-body .homework-navigation').count()
   assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
   # No second fixed/sticky control bar floats over the page while reading.
+  # The >=1440px margin rail (速跳 / 对照公式) and the pinned-formula strip are content, not controls (DESIGN.md 静墨).
   extras=page.evaluate('''()=>[...document.querySelectorAll('.workspace *')].filter(e=>{
    const s=getComputedStyle(e),r=e.getBoundingClientRect();
-   return s.display!=='none'&&s.visibility!=='hidden'&&r.width&&r.height&&['fixed','sticky'].includes(s.position)&&!e.closest('.topbar,.reader-outline')&&r.top<innerHeight&&r.bottom>0&&e.getAttribute('role')!=='status';
+   return s.display!=='none'&&s.visibility!=='hidden'&&r.width&&r.height&&['fixed','sticky'].includes(s.position)&&!e.closest('.topbar,.reader-outline,.reader-rail,.formula-strip')&&r.top<innerHeight&&r.bottom>0&&e.getAttribute('role')!=='status';
   }).map(e=>e.id||e.className)''')
   assert not extras,(width,extras)
   if width in [1280,390,640]:page.screenshot(path='.preview/reader-header-'+str(width)+'.png')
@@ -55,8 +57,13 @@ with sync_playwright() as p:
   assert abs(page.evaluate('scrollY')-origin)<4
   dock.locator('[data-reader-directory]').click();page.locator('#reader-directory[open]').wait_for();page.keyboard.press('Escape')
   assert dock.locator('[data-reader-directory]').evaluate('e=>e===document.activeElement')
-  dock.locator('[data-reader-top]').click();page.wait_for_function('scrollY===0')
-  dock.locator('a[aria-label="知识图谱"]').click();page.locator('ln-knowledge-map').wait_for()
+  if width>420:
+   dock.locator('[data-reader-top]').click();page.wait_for_function('scrollY===0')
+   dock.locator('a[aria-label="知识图谱"]').click()
+  else:
+   # At <=420px the map entry lives in the reading directory (DESIGN.md, 固定阅读操作).
+   dock.locator('[data-reader-directory]').click();page.locator('#reader-directory a.directory-narrow-only[href$="/map"]').click()
+  page.locator('ln-knowledge-map').wait_for()
   assert not dock.is_visible();assert not page.locator('#reader-question-slot').is_visible()
   assert not page.locator('#homework-question').count()
   # The same five controls work in ordinary course and high-school reading.

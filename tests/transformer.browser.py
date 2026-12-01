@@ -26,7 +26,8 @@ with sync_playwright() as p:
                 assert first_winding and all(n['key']=='N_1' for n in first_winding)
             if i<14:assert 'transformer-sec2'+str(i+1) in page.locator('#lesson-pagination a').last.get_attribute('href')
             else:assert 'transformer-formulas' in page.locator('#lesson-pagination a').last.get_attribute('href')
-            assert not page.locator('#reader-outline .outline-references').evaluate('e=>e.open')
+            # Chapters 2 and 3 each keep a collapsed 专题、原题与资料 group.
+            assert not any(page.locator('#reader-outline .outline-references').evaluate_all('es=>es.map(e=>e.open)'))
             if i in [1,4,10]:page.screenshot(path='.preview/transformer-'+str(i)+'-'+str(width)+'.png')
         page.goto('http://127.0.0.1:4173/#course/electrical-machines/transformer-sec210')
         page.locator('#lesson-body[aria-busy="false"]').wait_for()
@@ -51,7 +52,7 @@ with sync_playwright() as p:
         page.locator('[data-practice-return]').click();page.wait_for_function('y => Math.abs(scrollY-y)<3 && document.activeElement.hasAttribute("data-reader-directory")',arg=position)
         page.goto('http://127.0.0.1:4173/#course/electrical-machines/transformer-9')
         page.locator('#lesson-body[aria-busy="false"]').wait_for()
-        assert page.locator('#reader-outline .outline-references').evaluate('e=>e.open')
+        assert page.locator('#reader-outline .outline-references').first.evaluate('e=>e.open')  # chapter 2 group holds transformer-9
         assert page.locator('.paper-reference[href*="basechange"]').count()==1
         page.evaluate('document.documentElement.dataset.theme="dark"')
         assert not errors,errors

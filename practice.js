@@ -170,12 +170,18 @@
       '<nav class="practice-reading" aria-label="回查讲解">'+q.sections.map(id=>{const c=courses.find(c=>c.id===q.course),s=c.sections.find(s=>s.id===id);return '<a href="#course/'+c.id+'/'+id+
       (q.readingAnchor&&id===(q.readingSection||'transformer-homework')?'/'+encodeURIComponent(q.readingAnchor):'')+'">回查 · '+escape(s.title)+'</a>';}).join('')+'</nav>'+
       '<details class="practice-origin"><summary>题目来源与使用范围</summary>'+escape(q.origin)+'</details>'+
-      '<div class="practice-actionbar"><div class="practice-question-tools"><label class="practice-confidence">把握度 <select data-p-confidence><option value="unsure"'+(r.confidence==='unsure'?' selected':'')+'>不确定</option><option value="sure"'+(r.confidence==='sure'?' selected':'')+'>有把握</option></select></label>'+
-      '<button type="button" class="practice-subtle-button" data-p-favorite aria-pressed="'+Boolean(r.favorite)+'">'+(r.favorite?'★ 已收藏':'☆ 收藏')+'</button>'+
+      '<div class="practice-actionbar"><div class="practice-question-tools"><span class="practice-dock-separator" aria-hidden="true"></span>'+confidenceControl(r)+
+      '<button type="button" class="practice-subtle-button" data-p-favorite aria-pressed="'+Boolean(r.favorite)+'">'+(r.favorite?'★ 已收藏':'收藏')+'</button>'+
       '<button type="button" class="practice-subtle-button" data-p-mistake aria-pressed="'+Boolean(r.selfMistake)+'">'+(r.selfMistake?'✓ 已标记':'标记不会')+'</button></div>'+
       '<div class="practice-pagination"><button type="button" class="practice-page-button" data-p-prev>上一题</button>'+
       '<button type="button" class="practice-primary-button" data-p-submit>'+(q.type==='open'?'保存并对照要点':r.submitted?'重新提交':'提交答案')+'</button>'+
       '<button type="button" class="practice-page-button" data-p-next>下一题</button></div></div></article>';
+  }
+  // 把握度 is a two-option segmented control built from native radios (keyboard arrows, labels, form semantics).
+  function confidenceControl(r){
+    const sure=r.confidence==='sure';
+    const option=(value,label,on)=>'<label><input type="radio" name="p-confidence" value="'+value+'" data-p-confidence'+(on?' checked':'')+'><span>'+label+'</span></label>';
+    return '<fieldset class="practice-confidence"><legend>把握度</legend><span class="practice-segmented" data-confidence="'+(sure?'sure':'unsure')+'"><span class="practice-segmented-thumb" aria-hidden="true"></span>'+option('unsure','不确定',!sure)+option('sure','有把握',sure)+'</span></fieldset>';
   }
   function mount(root,initialCourse,initialSection,collection='',initialQuestion=''){
     if(questions.some(q=>q.promptHtml)&&!document.querySelector('link[href="assets/katex/katex.min.css"]')){
@@ -249,7 +255,7 @@
       if(t.matches('[name="p-answer"]'))r.selected=Array.from(body.querySelectorAll('[name="p-answer"]:checked'),e=>e.value);
       else if(t.matches('[data-p-value]'))r.value=t.value;
       else if(t.matches('[data-p-reason]'))r.reason=t.value;
-      else if(t.matches('[data-p-confidence]'))r.confidence=t.value;
+      else if(t.matches('[data-p-confidence]')){r.confidence=t.value;const seg=t.closest('.practice-segmented');if(seg)seg.dataset.confidence=t.value;}
       else if(t.matches('[data-p-rubric]'))r.checks=Array.from(body.querySelectorAll('[data-p-rubric]:checked'),e=>Number(e.value));
       else return;
       if(!t.matches('[data-p-rubric]')&&t.matches('[name="p-answer"],[data-p-value],[data-p-reason]')){

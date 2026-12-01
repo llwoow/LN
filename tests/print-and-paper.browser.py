@@ -74,7 +74,11 @@ def main():
                 assert frame.locator('.ln-print-unit .emc-lab-result').count()>3
                 page.locator('[data-close]').click()
                 page.set_viewport_size({'width':390,'height':844})
-                page.locator('#ln-print-open').click()
+                if page.locator('#ln-print-open').is_visible(): page.locator('#ln-print-open').click()
+                else:
+                    # At <=420px the PDF entry moves into the reading directory (DESIGN.md, 固定阅读操作).
+                    page.locator('#reader-dock [data-reader-directory]').click()
+                    page.locator('#reader-directory [data-print-open]').click()
                 assert page.locator('.ln-print-dialog').evaluate('(e)=>e.getBoundingClientRect().width <= innerWidth')
                 page.locator('[data-close]').click()
                 assert not errors,errors
