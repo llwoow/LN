@@ -13,6 +13,50 @@
     if (/^[′']+$/.test(text)) return "'".repeat(text.length);
     return /^[+*-]$/.test(text) ? '^'+text : '';
   };
+  // Glossary prose is plain text that writes subscripts and powers the way the source tables do
+  // (U_1, L_μ, Λ_m, R_thC_th, X_{ab}, e^(j120°), m^2). Show them as real <sub>/<sup>; everything else
+  // (units such as A/m or Wb·匝, Chinese punctuation, identifiers like snake_case or paths) stays literal text.
+  const SCRIPT_LETTER = /[A-Za-z\u0391-\u03a9\u03b1-\u03c9\u03d5\u00b5]/;
+  const SCRIPT_BLOCKER = /[A-Za-z_.\\@#%&?~:]/;
+  function scriptBody(text, at, mark) {
+    const open = text[at], close = open === '{' ? '}' : open === '(' && mark === '^' ? ')' : '';
+    if (close) { const end = text.indexOf(close, at + 1); return end > at + 1 ? { body: text.slice(at + 1, end), end: end + 1 } : null; }
+    const rest = text.slice(at);
+    if (mark === '^') { const m = rest.match(/^(?:[+\-\u2212]?[0-9]+|[A-Za-z])/); return m ? { body: m[0], end: at + m[0].length } : null; }
+    const m = rest.match(/^(?:[A-Za-z]+|[\u0391-\u03a9\u03b1-\u03c9\u03d5\u00b5])[0-9]*|^[0-9]+/);
+    if (!m) return null;
+    let body = m[0];
+    const letters = body.match(/^[A-Za-z]+/)?.[0] || '';
+    const fn = letters.slice(1).search(/cos|sin|tan|exp|ln/);
+    if (fn >= 0) body = letters.slice(0, fn + 1);                          // S_Ncosφ₂ → S<sub>N</sub>cosφ₂
+    else if (text[at + body.length] === '_' && /^[A-Za-z]{2,}$/.test(body)) body = body.slice(0, -1); // R_thC_th
+    return { body, end: at + body.length };
+  }
+  function richText(value) {
+    const text = String(value ?? ''), out = document.createDocumentFragment();
+    let plain = '', last = -1;
+    const literal = [...text.matchAll(/(?:[a-z][a-z0-9+.-]*:\/\/|www\.)\S+|\S+\.(?:pdf|html?|js|json|py|css|png|svg)\b/gi)].map(m => [m.index, m.index + m[0].length]);
+    for (let i = 0; i < text.length; i++) {
+      const mark = text[i];
+      if ((mark === '_' || mark === '^') && !literal.some(([from, to]) => i >= from && i < to)) {
+        const base = text[i - 1] || '', before = text[i - 2] || '';
+        const baseOk = SCRIPT_LETTER.test(base) || (mark === '^' && /[0-9)]/.test(base));
+        const freeStart = i - 1 === last || !before || !SCRIPT_BLOCKER.test(before);
+        const part = baseOk && freeStart ? scriptBody(text, i + 1, mark) : null;
+        if (part && part.body) {
+          if (plain) out.append(plain); plain = '';
+          const node = document.createElement(mark === '_' ? 'sub' : 'sup');
+          node.append(richText(part.body)); out.append(node);
+          i = part.end - 1; last = part.end; continue;
+        }
+      }
+      plain += mark;
+    }
+    if (plain) out.append(plain);
+    return out;
+  }
+  const rich = (tag, className, text) => { const e = make(tag, className); e.append(richText(text)); return e; };
+  window.LNGlossaryText = richText;
   const popup = make('div', 'definition-popover');
   popup.id = 'definition-popover'; popup.setAttribute('popover', 'auto'); popup.setAttribute('role', 'dialog'); popup.setAttribute('aria-labelledby', 'definition-title');
   document.querySelector('.workspace').append(popup);
@@ -321,8 +365,6 @@
     const left=Math.max(12,Math.min(centre?rect.left+rect.width/2-box.width/2:rect.left,width-box.width-12));
     const top=side==='below'?Math.max(topLimit,Math.min(below,bottomLimit-box.height)):Math.max(topLimit,rect.top-8-box.height);
     popup.style.left=left+'px';popup.style.top=top+'px';
-    // Open from the trigger: the entrance scale uses the trigger as its origin.
-    popup.style.setProperty('--popover-origin',Math.max(0,Math.min(box.width,rect.left+rect.width/2-left))+'px '+(rect.top<top?'0':box.height+'px'));
   }
   function close(restore=false) {
     if(opened())popup.hidePopover();
@@ -330,7 +372,7 @@
   }
   function shell(title) {
     popup.replaceChildren();
-    const header=make('div','definition-header'),heading=make('h2','',title);heading.id='definition-title';
+    const header=make('div','definition-header'),heading=rich('h2','',title);heading.id='definition-title';
     const dismiss=make('button','definition-close','×');dismiss.type='button';dismiss.setAttribute('aria-label','关闭解释');dismiss.addEventListener('click',()=>close(true));
     header.append(heading,dismiss);popup.append(header);
     return make('div','definition-content');
@@ -350,7 +392,7 @@
     if(entry.kind!=='term') {
       const symbol=make('div','definition-symbol-title');symbol.append(safeHtml(entry.symbolHtml));content.append(symbol);
       if (entry.source.passage !== undefined && entry.description) {
-        content.append(make('p','definition-copy',entry.description));
+        content.append(rich('p','definition-copy',entry.description));
         content.append(sourceExcerpt(entry,'原文定义'));
       } else {
         content.append(make('p','definition-label','原文定义'));
@@ -358,7 +400,7 @@
       }
       if(entry.unitHtml){content.append(make('p','definition-label','单位与约定'));const unit=make('div','definition-copy');unit.append(safeHtml(entry.unitHtml));content.append(unit);}
     } else {
-      content.append(make('p','definition-english',entry.english));content.append(make('p','definition-copy',entry.description));
+      content.append(rich('p','definition-english',entry.english));content.append(rich('p','definition-copy',entry.description));
       content.append(sourceExcerpt(entry,'相关原文'));
     }
     content.append(make('p','definition-context',entry.group));popup.append(content);
@@ -367,20 +409,18 @@
     source.addEventListener('click',(event)=>{
       if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
       event.preventDefault();const start=origin;close();window.LNPublication.followReference(source.getAttribute('href'),start);
-    });footer.append(source);
-    // A symbol read inside a display equation can pin that equation from the same footer.
-    window.LNFormulaPins?.decoratePopover(popup,content,origin,footer);
-    popup.append(footer);show();
+    });footer.append(source);popup.append(footer);
+    // The only addition to the original popover: a quiet 固定 beside × when the symbol sits in a display equation.
+    window.LNFormulaPins?.decoratePopover(popup,origin);show();
   }
   function showList(ids) {
     const content=shell('本表达式的符号');
     ids.map(entryById).filter(Boolean).forEach((entry)=>{
-      const button=make('button','definition-choice');button.type='button';button.append(make('strong','',entry.title),make('span','',entry.description));
+      const button=make('button','definition-choice');button.type='button';button.append(rich('strong','',entry.title),rich('span','',entry.description));
       button.addEventListener('click',()=>showEntry(entry));content.append(button);
     });popup.append(content);
-    // A display equation's list ends with one 固定到侧边 / 取消固定 footer (no preview: the formula is right there).
-    window.LNFormulaPins?.decoratePopover(popup,content,origin);
-    show();
+    // The only addition to the original popover: a quiet 固定 beside × for the display equation.
+    window.LNFormulaPins?.decoratePopover(popup,origin);show();
   }
   function activate(trigger) {
     const body=trigger.closest('#lesson-body');context=sectionData.get(body);

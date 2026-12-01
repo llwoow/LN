@@ -1,7 +1,7 @@
 'use strict';
 
 /* 固定公式对照 and the reading instrument rail.
-   - Any display equation (numbered or not) is pinned from its 符号 popover (「固定到侧边」 in the footer).
+   - Any display equation (numbered or not) is pinned from its 符号 popover (a quiet 「固定」 beside ×).
      The reading surface stays clean: no hover box or tool bar over formulas. An equation without
      glossary symbols keeps only the small corner cue 「固定」 (same quiet style as the old 「符号」 cue).
    - Pins are keyed by the equation's anchor id; the visible label is its printed number, or 「式 n」.
@@ -262,7 +262,7 @@
     if (legend.length) {
       const details = make('details', 'formula-pin-legend');
       const summary = make('summary'); summary.textContent = '符号 · ' + legend.length + ' 条'; details.append(summary);
-      legend.forEach(entry => { const p = make('p'), b = make('b'); b.textContent = entry.title; p.append(b, document.createTextNode(entry.description || '')); details.append(p); });
+      legend.forEach(entry => { const p = make('p'), b = make('b'); b.append(richText(entry.title)); p.append(b, richText(entry.description || '')); details.append(p); });
       item.append(details);
     }
     jump.addEventListener('click', () => arrive(key));
@@ -438,46 +438,31 @@
   }
   // Called by glossary.js whenever a popover opens from a display equation: its 符号 list gets one footer with
   // one button; a single symbol's definition (footer already holds 查看原定义) gets the button beside that link.
-  function decoratePopover(popup, content, origin, footer) {
+  // The symbol popover keeps its original layout; the only addition is one quiet 固定 / 已固定 toggle
+  // beside its × (same size and hover as ×), for whole-formula lists and single symbols inside a display equation.
+  function decoratePopover(popup, origin) {
     const equation = origin?.closest('.paper-equation');
-    if (!state || !equation || !state.body.contains(equation)) return;
+    const header = popup.querySelector('.definition-header'), dismiss = header?.querySelector('.definition-close');
+    if (!state || !equation || !state.body.contains(equation) || !dismiss) return;
     const key = keyOf(equation), label = labelOf(equation);
-    if (footer) {
-      footer.classList.add('has-pin');
-      const slot = make('span', 'definition-pin-slot');
-      const paintSlot = () => {
-        const on = state.pins.includes(key);
-        const action = button('definition-pin-button is-compact' + (on ? ' is-on' : ''), ICON.pin + '<span>' + (on ? '取消固定' : '固定到侧边') + '</span>');
-        action.setAttribute('aria-pressed', String(on));
-        action.setAttribute('aria-label', (on ? '取消固定 ' : '把 ') + label + (on ? '' : ' 固定到侧边'));
-        action.addEventListener('click', event => {
-          event.preventDefault(); event.stopPropagation();
-          const pinned = toggle(key, { animate: true });
-          if (pinned && popup.matches(':popover-open')) popup.hidePopover(); else paintSlot();
-        });
-        slot.replaceChildren(action);
-      };
-      paintSlot(); footer.append(slot);
-      return;
-    }
-    const actions = make('div', 'definition-pin-actions');
+    const action = button('definition-pin', '');
     const paint = () => {
       const on = state.pins.includes(key);
-      actions.replaceChildren();
-      const name = make('span', 'definition-pin-label');
-      name.textContent = (numberOf(equation) ? '式 ' : '') + label;
-      const action = button('definition-pin-button' + (on ? ' is-on' : ''), ICON.pin + '<span>' + (on ? '取消固定' : '固定到侧边') + '</span>');
+      action.innerHTML = ICON.pin + '<span>' + (on ? '已固定' : '固定') + '</span>';
+      action.classList.toggle('is-on', on);
       action.setAttribute('aria-pressed', String(on));
-      action.title = on ? '从侧边对照中移除' : '原式留在侧边对照，最多 ' + MAX_PINS + ' 条';
-      action.addEventListener('click', event => {
-        event.preventDefault(); event.stopPropagation();
-        const pinned = toggle(key, { animate: true });
-        if (pinned && popup.matches(':popover-open')) popup.hidePopover(); else paint();
-      });
-      actions.append(name, action);
+      action.setAttribute('aria-label', on ? '取消固定 ' + label : '把 ' + label + ' 固定到侧边对照');
+      action.title = on ? '从侧边对照中移除 ' + label : '把 ' + label + ' 固定到侧边对照（最多 ' + MAX_PINS + ' 条）';
     };
-    paint(); popup.append(actions);
+    action.addEventListener('click', event => {
+      event.preventDefault(); event.stopPropagation();
+      const pinned = toggle(key, { animate: true });
+      if (pinned && popup.matches(':popover-open')) popup.hidePopover(); else paint();
+    });
+    paint(); header.insertBefore(action, dismiss);
   }
+  // Glossary prose → real sub/superscripts (glossary.js defines the formatter; it loads after this file).
+  const richText = text => window.LNGlossaryText ? window.LNGlossaryText(text) : document.createTextNode(text || '');
 
   function mount(body, course, selected) {
     onRoute();

@@ -1,6 +1,7 @@
 """静墨 · 精密仪器：黑体排版、固定公式对照、图谱聚焦、练习操作条与减少动态效果；
 普鲁士蓝主点缀 + 暖陶红对比点缀的双色令牌、实感主按钮与对照栏收起到边缘；
-公式表面干净（悬停无框、无浮动工具条），从「本表达式的符号」弹层固定，编号与无编号公式都能固定，
+公式表面干净（悬停无框、无浮动工具条）；符号弹层保持 c8dc903 原样，只在 × 旁多一个安静的「固定」，
+编号与无编号公式都能固定，词条里的 U_1、L_μ、Λ_m 显示为真正的下标，
 ∮ ∫ Σ 等高符号在正文、对照卡与窄屏中都不被裁切。"""
 import re
 from pathlib import Path
@@ -47,20 +48,22 @@ def open_symbols(page, eq):
 
 
 def pin_from_popover(page, eq):
-    """固定 / 取消固定 through the formula's 符号 popover footer, exactly as a reader does."""
+    """固定 / 已固定 through the quiet toggle beside the popover's ×, exactly as a reader does."""
     popover = open_symbols(page, eq)
-    popover.locator('.definition-pin-button').click(); page.wait_for_timeout(200)
+    popover.locator('.definition-header .definition-pin').click(); page.wait_for_timeout(200)
     if popover.evaluate('e => e.matches(":popover-open")'):
         page.keyboard.press('Escape')
 
 
 def assert_clean_popover(page, popover, eq):
-    """No formula preview, no (undefined), one footer button; the list opens right next to the formula."""
+    """The c8dc903 popover exactly (header + list, no footer strip, no preview), plus one quiet 固定 right before ×;
+    no (undefined); the list opens right next to the formula."""
     text = popover.inner_text()
     assert 'undefined' not in text and 'null' not in text, text
-    assert popover.locator('.definition-formula-preview, .formula-clone').count() == 0
-    assert popover.locator('.definition-pin-actions .definition-pin-button').count() == 1
-    assert popover.locator('.definition-pin-hint').count() == 0
+    assert popover.locator('.definition-formula-preview, .formula-clone, .definition-pin-actions, .definition-pin-label, .definition-pin-button, .definition-pin-hint, .has-pin').count() == 0
+    assert popover.evaluate('e => [...e.children].map(c => c.className)') == ['definition-header', 'definition-content']
+    assert popover.locator('.definition-header').evaluate('h => [...h.children].map(c => c.className.split(" ")[0])') == ['', 'definition-pin', 'definition-close']
+    assert_c8_popover(page, popover)
     pop, frame = popover.bounding_box(), eq.locator('.paper-equation-scroll').bounding_box()
     gap = pop['y'] - (frame['y'] + frame['height']) if pop['y'] >= frame['y'] else frame['y'] - (pop['y'] + pop['height'])
     assert 0 <= gap <= 24, (pop, frame)
@@ -69,6 +72,34 @@ def assert_clean_popover(page, popover, eq):
     viewport = page.viewport_size['width']
     centre = min(max(ink['x'] + ink['width'] / 2, 12 + pop['width'] / 2), viewport - 12 - pop['width'] / 2)
     assert abs(pop['x'] + pop['width'] / 2 - centre) < 2, (pop, ink)
+
+
+C8_LIGHT = {'surface': (255, 255, 255), 'border': (210, 211, 204), 'text': (17, 18, 15), 'muted': (60, 62, 56)}
+C8_DARK = {'surface': (37, 37, 37), 'border': (76, 78, 71), 'text': (255, 255, 255), 'muted': (212, 214, 206)}
+
+
+def assert_c8_popover(page, popover, dark=False):
+    """Geometry, type and colours of the pre-静墨 (c8dc903) popover; the 固定 toggle borrows ×'s size and stays quiet."""
+    c8 = C8_DARK if dark else C8_LIGHT
+    css = popover.evaluate("""e => { const g = (s, p) => getComputedStyle(s ? e.querySelector(s) : e)[p];
+        return { radius: g(null, 'borderRadius'), shadow: g(null, 'boxShadow'), border: g(null, 'borderTopWidth') + ' ' + g(null, 'borderTopStyle'),
+                 borderColor: g(null, 'borderTopColor'), bg: g(null, 'backgroundColor'), color: g(null, 'color'), font: g(null, 'fontSize') + '/' + g(null, 'lineHeight'),
+                 family: g(null, 'fontFamily'), width: e.getBoundingClientRect().width, anim: g(null, 'animationName'),
+                 header: g('.definition-header', 'padding'), headerLine: g('.definition-header', 'borderBottomColor'),
+                 h2: g('.definition-header h2', 'fontSize') + ' ' + g('.definition-header h2', 'fontWeight'),
+                 close: g('.definition-close', 'width') + ' ' + g('.definition-close', 'fontSize'), content: g('.definition-content', 'padding'),
+                 pinHeight: g('.definition-pin', 'height'), pinBg: g('.definition-pin', 'backgroundColor'), pinShadow: g('.definition-pin', 'boxShadow'),
+                 pinColor: g('.definition-pin', 'color'), pinFont: g('.definition-pin', 'fontSize') }; }""")
+    assert css['radius'] == '12px' and css['shadow'] == 'rgba(0, 0, 0, 0.2) 0px 8px 40px 0px' and css['border'] in ('1px solid', '1.5px solid'), css  # var(--line-width) 1.5px; snaps to 1px at 1x
+    assert same(css['borderColor'], c8['border']) and same(css['bg'], c8['surface']) and same(css['color'], c8['text']), css
+    assert css['font'] == '14px/23.8px' and css['family'].startswith('-apple-system') and css['anim'] == 'none', css
+    assert abs(css['width'] - 380) < 1 and css['header'] == '10px 12px 9px 16px' and same(css['headerLine'], c8['border']), css
+    assert css['h2'] == '16px 700' and css['close'] == '32px 24px' and css['content'] == '12px 16px', css
+    assert css['pinHeight'] == '32px' and rgba(css['pinBg'])[3] == 0 and css['pinShadow'] == 'none' and css['pinFont'] == '13px', css
+    pin = popover.locator('.definition-pin')
+    if pin.get_attribute('aria-pressed') == 'false': assert same(css['pinColor'], c8['muted']), css
+    close, pin_box = popover.locator('.definition-close').bounding_box(), pin.bounding_box()
+    assert 0 <= close['x'] - (pin_box['x'] + pin_box['width']) <= 6 and abs(close['y'] - pin_box['y']) < 1, (pin_box, close)
 
 
 def assert_unclipped(page):
@@ -192,13 +223,17 @@ with sync_playwright() as p:
     assert abs(number_box['x'] + number_box['width'] - (eq_box['x'] + eq_box['width'])) < 1.5
     popover = open_symbols(page, eq2)
     assert_clean_popover(page, popover, eq2)
-    assert popover.locator('.definition-pin-label').inner_text().strip() == '式 (2.2.2)'
-    pin_button = popover.locator('.definition-pin-button')
-    assert pin_button.inner_text().strip() == '固定到侧边'
-    # Tactile Prussian primary: solid fill, crisp white label, 1px top highlight plus accent drop shadow.
-    assert same(style(pin_button, 'backgroundColor'), PRUSSIAN) and same(style(pin_button, 'color'), (255, 255, 255))
-    assert contrast(style(pin_button, 'backgroundColor'), style(pin_button, 'color')) >= 4.5
-    shadow = style(pin_button, 'boxShadow'); assert 'inset' in shadow and 'rgba(30, 77, 123' in shadow, shadow
+    pin_button = popover.locator('.definition-pin')
+    assert pin_button.inner_text().strip() == '固定' and pin_button.get_attribute('aria-pressed') == 'false'
+    assert '(2.2.2)' in pin_button.get_attribute('aria-label')
+    # Glossary prose shows real subscripts: U_1 → U<sub>1</sub>, L_μ → L<sub>μ</sub>, Λ_m → Λ<sub>m</sub>; units stay literal.
+    units = popover.locator('.definition-choice', has_text='本页其他符号与量纲').first
+    copy = units.locator('span'); html = copy.inner_html(); plain = copy.inner_text()
+    for sub in ['U<sub>1</sub>', 'E<sub>1</sub>', 'I<sub>2</sub>', 'N<sub>1</sub>', 'L<sub>μ</sub>', 'Λ<sub>m</sub>', 'R<sub>2</sub>']:
+        assert sub in html, (sub, html)
+    assert '_' not in plain and 'A/m' in plain and 'Wb·匝' in plain and 'm²' in plain, plain
+    sub = copy.locator('sub').first
+    assert float(style(sub, 'fontSize')[:-2]) < float(style(copy, 'fontSize')[:-2])
     page.screenshot(path='.preview/jingmo-pin-popover-1440.png')
     pin_button.click(); page.wait_for_timeout(200)
     assert pins(page) == ['2.2.2'] and page.evaluate('window.LNFormulaPins.keys()') == ['equation-2-2-2']
@@ -216,10 +251,10 @@ with sync_playwright() as p:
     assert same(style(card.locator('.formula-pin-number'), 'color'), PRUSSIAN)  # jump back = navigation = Prussian
     assert same(style(rail.locator('.formula-pin-count'), 'backgroundColor'), TERRACOTTA, .09)
     assert 'rgb(30, 77, 123)' in style(rail.locator('.formula-pins-heading'), 'backgroundImage', '::before')
-    # Reopening the list shows the marked state: 取消固定 in Terracotta.
-    popover = open_symbols(page, eq2); pin_button = popover.locator('.definition-pin-button')
-    assert pin_button.inner_text().strip() == '取消固定' and pin_button.get_attribute('aria-pressed') == 'true'
-    assert same(style(pin_button, 'color'), (150, 56, 38))
+    # Reopening the list shows the marked state: 已固定 in the popover's own (c8dc903) accent.
+    popover = open_symbols(page, eq2); pin_button = popover.locator('.definition-pin')
+    assert pin_button.inner_text().strip() == '已固定' and pin_button.get_attribute('aria-pressed') == 'true'
+    assert same(style(pin_button, 'color'), (41, 41, 41)) and rgba(style(pin_button, 'backgroundColor'))[3] == 0
     page.keyboard.press('Escape')
 
     # A second and third pin: at most two, first in first out.
@@ -325,7 +360,7 @@ with sync_playwright() as p:
     popover = open_symbols(page, eq4)
     text = popover.inner_text(); assert 'undefined' not in text and popover.locator('.formula-clone').count() == 0, text
     pop = popover.bounding_box(); assert pop['x'] >= 0 and pop['x'] + pop['width'] <= 390.5, pop
-    popover.locator('.definition-pin-button').click(); page.wait_for_timeout(200)
+    popover.locator('.definition-pin').click(); page.wait_for_timeout(200)
     assert page.evaluate('window.LNFormulaPins.mode()') == 'strip'
     strip = page.locator('.formula-strip'); strip_box = strip.bounding_box()
     assert strip.is_visible() and strip_box['y'] >= 55 and strip_box['x'] >= 0 and strip_box['x'] + strip_box['width'] <= 390.5
@@ -356,9 +391,9 @@ with sync_playwright() as p:
     assert not overlap(integral, cue), (integral, cue)
     popover = open_symbols(page, eq13)
     assert_clean_popover(page, popover, eq13)
-    assert popover.locator('.definition-pin-label').inner_text().strip() == '式 (1.3)'
+    assert '(1.3)' in popover.locator('.definition-pin').get_attribute('aria-label')
     assert popover.locator('.definition-choice').count() >= 1
-    popover.locator('.definition-pin-button').click(); page.wait_for_timeout(250)
+    popover.locator('.definition-pin').click(); page.wait_for_timeout(250)
     assert pins(page) == ['1.3'] and page.evaluate('window.LNFormulaPins.keys()') == ['equation-1-3'], pins(page)
     assert eq13.evaluate('e => e.classList.contains("is-pinned")')
     card = page.locator('.reader-rail .formula-pin[data-pin="equation-1-3"]')
@@ -372,8 +407,8 @@ with sync_playwright() as p:
     assert not plain.evaluate('e => e.classList.contains("is-numbered")')
     popover = open_symbols(page, plain)
     assert_clean_popover(page, popover, plain)
-    assert popover.locator('.definition-pin-label').inner_text().strip() == '式 2'
-    popover.locator('.definition-pin-button').click(); page.wait_for_timeout(250)
+    assert '式 2' in popover.locator('.definition-pin').get_attribute('aria-label')
+    popover.locator('.definition-pin').click(); page.wait_for_timeout(250)
     assert pins(page) == ['1.3', '式 2'], pins(page)
     card = page.locator('.reader-rail .formula-pin[data-pin="equation-unnumbered-5"]')
     assert card.locator('.formula-pin-number').inner_text().strip() == '式 2' and 'undefined' not in card.inner_text()
@@ -397,14 +432,18 @@ with sync_playwright() as p:
     assert page.evaluate("window.LNFormulaPins.toggle('1.3')") is True and pins(page) == ['式 1', '1.3']
     assert page.evaluate("window.LNFormulaPins.toggle('equation-1-3')") is False and pins(page) == ['式 1']
     assert page.evaluate("window.LNFormulaPins.toggle('undefined')") is False
-    # Clicking one symbol inside a formula: its definition footer offers the same compact 固定到侧边 beside 查看原定义.
+    # Clicking one symbol inside a formula: the c8dc903 definition card (footer = 查看原定义 only) with the same 固定 beside ×.
     eq11 = page.locator('#lesson-body #equation-1-1'); eq11.scroll_into_view_if_needed()
     eq11.locator('[data-definition]').first.click()
     page.wait_for_function('document.querySelector("#definition-popover").matches(":popover-open")')
     popover = page.locator('#definition-popover')
     assert popover.locator('.definition-source-link').is_visible()
-    compact = popover.locator('.definition-footer.has-pin .definition-pin-button')
-    assert compact.count() == 1 and compact.inner_text().strip() == '固定到侧边' and 'undefined' not in popover.inner_text()
+    assert popover.evaluate('e => [...e.children].map(c => c.className)') == ['definition-header', 'definition-content', 'definition-footer']
+    assert popover.locator('.definition-footer').evaluate('f => [...f.children].map(c => c.className)') == ['definition-source-link']
+    assert popover.locator('.definition-header h2').inner_text().strip() == '符号定义'
+    compact = popover.locator('.definition-header .definition-pin')
+    assert compact.count() == 1 and compact.inner_text().strip() == '固定' and 'undefined' not in popover.inner_text()
+    assert_c8_popover(page, popover)
     compact.click(); page.wait_for_timeout(250)
     assert pins(page) == ['式 1', '1.1'], pins(page)
     assert not page.errors, page.errors
@@ -416,7 +455,7 @@ with sync_playwright() as p:
         open_lesson(page)
         target = equation(page, '2.2.2'); popover = open_symbols(page, target)
         page.evaluate('document.getAnimations().forEach(a => a.finish())')
-        popover.locator('.definition-pin-button').click()
+        popover.locator('.definition-pin').click()
         ghosts = page.evaluate('document.querySelectorAll(".formula-pin-ghost").length')
         running = page.evaluate('document.getAnimations().filter(a => a.playState === "running").length')
         if motion == 'reduce': assert ghosts == 0 and running == 0, (ghosts, running)
@@ -554,6 +593,15 @@ with sync_playwright() as p:
     active = page.locator('#lesson-body .p3d-controls button.active').first
     active.wait_for(state='attached')
     assert same(style(active, 'boxShadow'), PRUSSIAN_DARK) and same(style(active, 'color'), PRUSSIAN_DARK)
+    assert not page.errors, page.errors
+    page.context.close()
+
+    # ---- Dark mode: the symbol popover is the c8dc903 dark card, subscripts included ----
+    page = open_page(browser, 1440, 900, mode='dark')
+    open_lesson(page)
+    popover = open_symbols(page, equation(page, '2.2.2'))
+    assert_c8_popover(page, popover, dark=True)
+    assert 'L<sub>μ</sub>' in popover.locator('.definition-choice', has_text='本页其他符号与量纲').first.inner_html()
     assert not page.errors, page.errors
     page.context.close()
     browser.close()
