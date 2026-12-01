@@ -30,7 +30,7 @@
 .audit-form .audit-checkbox{align-content:end;display:flex;align-items:center;gap:7px}
 .audit-checkbox input{width:auto}
 .audit-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.audit-actions button,.audit-import{border:1px solid var(--border);border-radius:7px;padding:8px 12px;background:var(--surface);font-weight:650;font-size:13px}
-.audit-actions .audit-primary{background:var(--accent);color:var(--on-accent)}
+.audit-actions .audit-primary{background:var(--accent-fill,var(--accent));color:var(--on-accent)}
 .audit-import input{display:none}
 .audit-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .audit-card-grid .audit-panel{margin:0}

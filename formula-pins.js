@@ -6,7 +6,8 @@
    - ≥1440px: a permanent right rail holds 对照公式 / 本节速跳 / 参考资料.
    - Medium widths: a 248px floating card column; the reading column yields left only while pins exist.
    - Narrow widths: a frosted strip under the top bar.
-   Pins are remembered per lesson for this page session. See DESIGN.md「固定公式对照」. */
+   - Rail and floating card can collapse into a slim right-edge tab (pin icon + count) without unpinning.
+   Pins are remembered per lesson for this page session; the collapsed state for the whole session. See DESIGN.md「固定公式对照」. */
 (() => {
   const MAX_PINS = 2;
   const RAIL_GAP = 36, SIDE_WIDTH = 248, SIDE_GAP = 28, EDGE = 16;
@@ -14,7 +15,8 @@
     pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 15v5"/></svg>',
     sym: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h9M5 6l6 6-6 6h9"/><path d="M17 14l3 3m0-3-3 3"/></svg>',
     close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
-    chevron: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
+    chevron: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    edge: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 5 5-5 5"/><path d="M17 5v14"/></svg>'
   };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const memory = new Map();
@@ -22,6 +24,7 @@
   const button = (className, html, label) => { const b = make('button', className, html); b.type = 'button'; if (label) b.setAttribute('aria-label', label); return b; };
   const root = document.documentElement;
   let state = null;
+  let railCollapsed = false;
 
   function equationOf(number) {
     return state?.body.querySelector('.paper-equation.is-numbered[data-equation="' + CSS.escape(number) + '"]') || null;
@@ -91,7 +94,7 @@
     root.classList.toggle('has-formula-pins', pins.length > 0);
     if (!column) return;
     column.style.marginLeft = ''; column.style.marginRight = '';
-    if (mode === 'side' && pins.length) {
+    if (mode === 'side' && pins.length && !railCollapsed) {
       const parent = column.parentElement.getBoundingClientRect(), width = column.getBoundingClientRect().width;
       const centred = parent.left + (parent.width - width) / 2, maxLeft = innerWidth - SIDE_WIDTH - EDGE - SIDE_GAP - width;
       const left = Math.max(parent.left, Math.min(centred, maxLeft));
@@ -115,8 +118,13 @@
     const rail = make('aside', 'reader-rail' + (mode === 'side' ? ' is-floating' : ''));
     rail.setAttribute('aria-label', mode === 'rail' ? '对照与导航' : '对照公式');
     const inner = make('div', 'reader-rail-inner');
-    const pins = make('section', 'formula-pins', '<div class="reader-rail-heading"><span>对照公式</span><em class="formula-pin-count"></em></div><div class="formula-pin-stack"></div>');
+    const pins = make('section', 'formula-pins', '<div class="reader-rail-heading formula-pins-heading"><span class="formula-pins-title">对照公式</span><em class="formula-pin-count"></em></div><div class="formula-pin-stack"></div>');
     pins.setAttribute('aria-label', '对照公式'); pins.hidden = true;
+    pins.id = 'formula-pins-panel';
+    const fold = button('formula-pin-action formula-pins-collapse', ICON.edge, '收起对照公式到右侧边缘');
+    fold.title = '收起到边缘（不取消固定）'; fold.setAttribute('aria-expanded', 'true'); fold.setAttribute('aria-controls', pins.id);
+    fold.addEventListener('click', () => setCollapsed(true, { focus: true }));
+    pins.querySelector('.formula-pins-heading').append(fold);
     inner.append(pins);
     if (mode === 'rail') {
       const links = [...body.querySelectorAll('.section-jump-grid a')];
@@ -142,7 +150,30 @@
     rail.append(inner);
     (mode === 'rail' ? column : document.body).append(rail);
     state.rail = rail;
+    const tab = button('formula-pin-tab', '', '展开对照公式');
+    tab.hidden = true; tab.setAttribute('aria-expanded', 'false'); tab.setAttribute('aria-controls', pins.id); tab.title = '展开对照公式';
+    tab.addEventListener('click', () => setCollapsed(false, { focus: true }));
+    document.body.append(tab); state.tab = tab;
     renderPins();
+  }
+  // Collapse the docked card column into a slim right-edge tab (or expand it back). Pins are kept.
+  function setCollapsed(on, options = {}) {
+    railCollapsed = !!on;
+    if (!state || (state.mode !== 'rail' && state.mode !== 'side')) return railCollapsed;
+    renderPins();
+    if (options.focus) (railCollapsed ? state.tab : state.rail?.querySelector('.formula-pins-collapse'))?.focus({ preventScroll: true });
+    announce(railCollapsed ? '对照公式已收起到右侧边缘' : '对照公式已展开');
+    return railCollapsed;
+  }
+  function paintTab() {
+    const tab = state?.tab; if (!tab) return;
+    const { pins } = state, show = railCollapsed && pins.length > 0;
+    tab.hidden = !show;
+    root.classList.toggle('has-collapsed-pins', show);
+    if (!show) return;
+    tab.innerHTML = '<span class="formula-pin-tab-icon">' + ICON.pin + '</span><b class="formula-pin-tab-count">' + pins.length + '</b>' +
+      pins.map(n => '<span class="formula-pin-tab-tag">(' + n + ')</span>').join('');
+    tab.setAttribute('aria-label', '展开对照公式（' + pins.length + ' 条：' + pins.map(n => '(' + n + ')').join('、') + '）');
   }
   function teardownChrome() {
     if (!state) return;
@@ -154,7 +185,8 @@
     }
     state.rail?.remove(); state.rail = null;
     state.strip?.remove(); state.strip = null;
-    root.classList.remove('has-reader-rail');
+    state.tab?.remove(); state.tab = null;
+    root.classList.remove('has-reader-rail', 'has-collapsed-pins');
     root.style.scrollPaddingTop = '';
   }
   let spyFrame = 0;
@@ -223,10 +255,11 @@
     const before = new Map([...stack.children].map(c => [c.dataset.equation, c.getBoundingClientRect().top]));
     const keep = new Map([...stack.children].map(c => [c.dataset.equation, c]));
     stack.replaceChildren(...pins.map(n => keep.get(n) || card(n)));
-    stack.querySelectorAll('.formula-clone').forEach(fit);
-    box.hidden = !pins.length;
+    box.hidden = !pins.length || railCollapsed;
     box.querySelector('.formula-pin-count').textContent = pins.length + ' / ' + MAX_PINS;
-    state.rail.hidden = mode === 'side' && !pins.length;
+    state.rail.hidden = mode === 'side' && (!pins.length || railCollapsed);
+    stack.querySelectorAll('.formula-clone').forEach(fit);
+    paintTab();
     place();
     if (options.animate && !reducedMotion.matches) {
       // FLIP: cards that stay slide to their new place instead of jumping.
@@ -280,7 +313,7 @@
     const tocTop = state.rail?.querySelector('.reader-rail-toc')?.getBoundingClientRect().top;
     let pinned;
     if (index >= 0) { pins.splice(index, 1); pinned = false; }
-    else { if (pins.length >= MAX_PINS) pins.shift(); pins.push(number); state.active = number; pinned = true; }
+    else { if (pins.length >= MAX_PINS) pins.shift(); pins.push(number); state.active = number; pinned = true; railCollapsed = false; }
     renderPins({ ...options, tocTop });
     if (pinned && options.animate) fly(number);
     if (!pinned && options.focusAfter) equationOf(number)?.querySelector('.equation-pin-toggle')?.focus({ preventScroll: true });
@@ -345,6 +378,7 @@
   function decorateEquations(body) {
     body.querySelectorAll('.paper-equation.is-numbered').forEach(equation => {
       if (equation.querySelector(':scope > .equation-tools')) return;
+      if (equation.querySelector('.boxed, [data-mml-node="menclose"]')) equation.classList.add('is-key');
       const tools = make('div', 'equation-tools');
       const symbols = equation.querySelector(':scope > .definition-formula-tool');
       if (symbols) { symbols.innerHTML = ICON.sym + '<span>符号</span>'; tools.append(symbols); }
@@ -413,8 +447,9 @@
     teardownChrome();
     const column = state.body.closest('.lesson-column');
     if (column) { column.style.marginLeft = ''; column.style.marginRight = ''; }
-    root.classList.remove('has-formula-pins');
+    root.classList.remove('has-formula-pins', 'has-collapsed-pins');
     state = null;
   }
-  window.LNFormulaPins = { mount, onRoute, decoratePopover, toggle: (n, o) => toggle(n, o), pins: () => state ? [...state.pins] : [], mode: () => state?.mode || 'none' };
+  window.LNFormulaPins = { mount, onRoute, decoratePopover, toggle: (n, o) => toggle(n, o), pins: () => state ? [...state.pins] : [], mode: () => state?.mode || 'none',
+    collapsed: () => railCollapsed, setCollapsed: on => setCollapsed(on) };
 })();

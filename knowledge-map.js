@@ -124,12 +124,14 @@
       this.rootElement.append(svg('text', { x: rootCenter, y: 56, 'text-anchor': 'middle', class: 'map-root-note' }, this.groups.length + (course.crossKnowledge ? ' 个主题 · ' : course.level === 'highschool' ? ' 册 · ' : ' 章 · ') + this.nodes.length + ' 个知识点'));
       this.layer.append(this.rootElement);
       this.groupElements = this.groups.map((title, index) => {
-        const heading = svg('g', { class: 'map-group-heading', 'data-overview-group': index });
+        const heading = svg('g', { class: 'map-group-heading', 'data-overview-group': index, 'data-hue': index % 3 });
         const x = 48 + index * 400;
         const description = metadata?.chapters?.find((chapter) => chapter.group === title)?.description || this.nodes.filter((node) => node.group === index).length + ' 个知识点 · 按章节阅读';
         heading.append(svg('title', {}, title));
         heading.append(svg('path', { class: 'map-hierarchy-edge', d: 'M' + (x + 139) + ' 184 V222', ...(course.crossKnowledge ? {} : {'marker-end': 'url(#' + this.uid + '-order)'}) }));
         heading.append(svg('rect', { x, y: 112, width: 278, height: 72, rx: 10 }));
+        // Muted chapter hue tick (Prussian / Terracotta / slate, repeating), matching the chapter pill dot.
+        heading.append(svg('rect', { x: x + 1, y: 130, width: 2.5, height: 36, rx: 1.25, class: 'map-group-hue', 'aria-hidden': 'true' }));
         heading.append(svg('text', { x: x + 16, y: 140 }, short(title.replace(/^第\d+章\s*/, ''), 14)));
         heading.append(svg('text', { x: x + 16, y: 164, class: 'map-group-count' }, short(description, 21)));
         // Chapter badge (CH 02) in the card corner, only when the short title leaves room for it.

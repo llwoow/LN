@@ -1,4 +1,6 @@
-"""静墨 · 精密仪器：黑体排版、固定公式对照、图谱聚焦、练习操作条与减少动态效果。"""
+"""静墨 · 精密仪器：黑体排版、固定公式对照、图谱聚焦、练习操作条与减少动态效果；
+普鲁士蓝主点缀 + 暖陶红对比点缀的双色令牌、实感主按钮与对照栏收起到边缘。"""
+import re
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -34,6 +36,46 @@ def pins(page):
     return page.evaluate('window.LNFormulaPins.pins()')
 
 
+PRUSSIAN, PRUSSIAN_DARK = (30, 77, 123), (106, 163, 220)
+TERRACOTTA, TERRACOTTA_DARK = (181, 73, 55), (224, 122, 104)
+
+
+def rgba(value):
+    """Parse a computed CSS colour (rgb()/rgba() or color(srgb …) from color-mix) into 0–255 floats + alpha."""
+    srgb = re.search(r'color\(srgb ([^)]*)\)', value)
+    if srgb:
+        parts = [float(x) for x in re.split(r'[ /]+', srgb.group(1).strip()) if x]
+        return tuple(x * 255 for x in parts[:3]) + ((parts[3],) if len(parts) > 3 else (1.0,))
+    match = re.search(r'rgba?\(([^)]*)\)', value)
+    assert match, value
+    parts = [float(x) for x in re.split(r'[ ,/]+', match.group(1).strip()) if x]
+    return tuple(parts[:3]) + ((parts[3],) if len(parts) > 3 else (1.0,))
+
+
+def same(value, rgb, alpha=None):
+    color = rgba(value)
+    return all(abs(a - b) <= 1 for a, b in zip(color[:3], rgb)) and (alpha is None or abs(color[3] - alpha) < .01)
+
+
+def contrast(a, b):
+    def lum(c):
+        c = [x / 255 for x in c[:3]]
+        c = [x / 12.92 if x <= .03928 else ((x + .055) / 1.055) ** 2.4 for x in c]
+        return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]
+    la, lb = lum(rgba(a) if isinstance(a, str) else a), lum(rgba(b) if isinstance(b, str) else b)
+    return (max(la, lb) + .05) / (min(la, lb) + .05)
+
+
+def token(page, name, prop='color'):
+    """Resolve a colour token by painting it on a probe element (custom properties are not resolved by getPropertyValue)."""
+    return page.evaluate("""([name, prop]) => { const e = document.createElement('i'); e.style[prop] = 'var(' + name + ')';
+        document.body.append(e); const v = getComputedStyle(e)[prop]; e.remove(); return v; }""", [name, prop])
+
+
+def style(locator, prop, pseudo=None):
+    return locator.evaluate('(e, [p, s]) => getComputedStyle(e, s)[p]', [prop, pseudo])
+
+
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path='/usr/bin/chromium', headless=True, args=['--no-sandbox'])
 
@@ -56,6 +98,30 @@ with sync_playwright() as p:
     assert rail.is_visible() and rail.locator('.reader-rail-toc a').count() >= 3
     assert not overlap(rail.bounding_box(), body.bounding_box())
 
+    # Dual-accent tokens (ink, light): Prussian Blue primary, Warm Terracotta contrast.
+    assert same(token(page, '--accent'), PRUSSIAN) and same(token(page, '--accent-fill', 'backgroundColor'), PRUSSIAN)
+    assert same(token(page, '--accent-ink'), (22, 59, 95)) and same(token(page, '--accent-fill-hover', 'backgroundColor'), (22, 59, 95))
+    assert same(token(page, '--accent-soft', 'backgroundColor'), PRUSSIAN, .08)
+    assert same(token(page, '--accent-border', 'backgroundColor'), PRUSSIAN, .24)
+    assert same(token(page, '--accent-warm'), TERRACOTTA)
+    assert same(token(page, '--accent-warm-soft', 'backgroundColor'), TERRACOTTA, .09)
+    assert same(token(page, '--accent-warm-border', 'backgroundColor'), TERRACOTTA, .28)
+    assert same(token(page, '--on-accent'), (255, 255, 255))
+    # Reading surface micro-anchors: eyebrow rule, sidebar indicator, TOC thumb, progress, glossary underline, equation numbers.
+    assert same(style(header.locator('.reader-eyebrow i'), 'backgroundColor'), PRUSSIAN)
+    current = page.locator('.sidebar a[aria-current="page"]').first
+    assert current.is_visible() and same(style(current, 'color'), PRUSSIAN)
+    assert '2.5px 0px 0px 0px inset' in style(current, 'boxShadow') and same(style(current, 'boxShadow'), PRUSSIAN)
+    assert same(style(rail.locator('.rail-toc-thumb'), 'backgroundColor'), PRUSSIAN)
+    assert 'rgb(30, 77, 123)' in style(page.locator('.reader-progress'), 'backgroundImage')
+    term = page.locator('#lesson-body .definition-term').first
+    assert style(term, 'textDecorationStyle') == 'dotted' and same(style(term, 'textDecorationColor'), PRUSSIAN, .38)
+    number = equation(page, '2.2.1').locator('.equation-number')
+    assert 'mono' in style(number, 'fontFamily').lower()
+    r, g, b, _ = rgba(style(number, 'color')); assert b > r + 25, (r, g, b)  # Prussian-tinted, not grey
+    key = page.locator('#lesson-body .paper-equation.is-key[data-equation="2.2.4"]')
+    assert key.count() == 1 and '2.5px 0px 0px 0px inset' in style(key, 'boxShadow', '::after') and same(style(key, 'boxShadow', '::after'), PRUSSIAN)
+
     # Hover reveals the tools; the symbol popover offers a preview and 固定到侧边.
     eq2 = equation(page, '2.2.2'); eq2.scroll_into_view_if_needed(); eq2.hover(); page.wait_for_timeout(250)
     tools = eq2.locator('.equation-tools')
@@ -68,6 +134,11 @@ with sync_playwright() as p:
     assert popover.locator('.definition-formula-preview .formula-clone').count() == 1
     pin_button = popover.locator('.definition-pin-button')
     assert pin_button.inner_text().strip() == '固定到侧边'
+    # Tactile Prussian primary: solid fill, crisp white label, 1px top highlight plus accent drop shadow.
+    assert same(style(pin_button, 'backgroundColor'), PRUSSIAN) and same(style(pin_button, 'color'), (255, 255, 255))
+    assert contrast(style(pin_button, 'backgroundColor'), style(pin_button, 'color')) >= 4.5
+    shadow = style(pin_button, 'boxShadow'); assert 'inset' in shadow and 'rgba(30, 77, 123' in shadow, shadow
+    assert same(style(popover.locator('.definition-formula-number'), 'color'), PRUSSIAN)
     page.screenshot(path='.preview/jingmo-pin-popover-1440.png')
     pin_button.click(); page.wait_for_timeout(200)
     assert pins(page) == ['2.2.2']
@@ -77,8 +148,17 @@ with sync_playwright() as p:
     assert eq2.evaluate('e => e.classList.contains("is-pinned")')
     assert eq2.locator('.equation-pin-toggle').get_attribute('aria-pressed') == 'true'
     assert '已固定' in page.locator('#formula-pin-status').inner_text()
+    # Pinned = Terracotta: the equation spine, the number dot and the pressed toggle; the card spine and count pill too.
+    assert same(style(eq2, 'boxShadow', '::after'), TERRACOTTA) and same(style(eq2.locator('.equation-number'), 'color'), TERRACOTTA)
+    assert same(style(eq2.locator('.equation-number'), 'backgroundColor', '::before'), TERRACOTTA)
+    assert same(style(eq2.locator('.equation-pin-toggle'), 'backgroundColor'), TERRACOTTA, .09)
+    assert same(style(card, 'backgroundColor', '::before'), TERRACOTTA)
+    assert same(style(card.locator('.formula-pin-number'), 'color'), PRUSSIAN)  # jump back = navigation = Prussian
+    assert same(style(rail.locator('.formula-pin-count'), 'backgroundColor'), TERRACOTTA, .09)
+    assert 'rgb(30, 77, 123)' in style(rail.locator('.formula-pins-heading'), 'backgroundImage', '::before')
     if popover.evaluate('e => e.matches(":popover-open")'):
         assert pin_button.inner_text().strip() == '取消固定'
+        assert same(style(pin_button, 'color'), (150, 56, 38))  # 取消固定 is the Terracotta marked state
         page.keyboard.press('Escape')
 
     # A second and third pin: at most two, first in first out.
@@ -92,6 +172,39 @@ with sync_playwright() as p:
         assert not overlap(item.bounding_box(), body.bounding_box())
         assert item.bounding_box()['y'] >= 60
     page.screenshot(path='.preview/jingmo-pin-docked-1440.png')
+
+    # Collapse the docked cards into a slim right-edge tab without unpinning; one click brings them back.
+    fold = rail.locator('.formula-pins-collapse')
+    assert fold.get_attribute('aria-expanded') == 'true'
+    fold.click(); page.wait_for_timeout(200)
+    tab = page.locator('.formula-pin-tab')
+    assert page.evaluate('window.LNFormulaPins.collapsed()') is True
+    assert pins(page) == ['2.2.1', '2.2.3'] and not rail.locator('.formula-pins').is_visible()
+    assert rail.locator('.reader-rail-toc').is_visible()  # 本节速跳 stays
+    assert tab.is_visible() and tab.get_attribute('aria-expanded') == 'false'
+    tab_box = tab.bounding_box()
+    assert abs(tab_box['x'] + tab_box['width'] - 1440) < 1 and tab_box['width'] <= 44 and tab_box['y'] >= 60, tab_box
+    assert not overlap(tab_box, body.bounding_box())
+    assert tab.locator('.formula-pin-tab-count').inner_text().strip() == '2'
+    assert [t.inner_text().strip() for t in tab.locator('.formula-pin-tab-tag').all()] == ['(2.2.1)', '(2.2.3)']
+    assert '2 条' in tab.get_attribute('aria-label')
+    assert same(style(tab.locator('.formula-pin-tab-count'), 'backgroundColor'), TERRACOTTA)
+    assert page.evaluate('document.activeElement === document.querySelector(".formula-pin-tab")')
+    assert equation(page, '2.2.1').evaluate('e => e.classList.contains("is-pinned")')
+    page.screenshot(path='.preview/jingmo-pin-collapsed-1440.png')
+    tab.click(); page.wait_for_timeout(200)
+    assert page.evaluate('window.LNFormulaPins.collapsed()') is False
+    assert not tab.is_visible() and rail.locator('.formula-pin').count() == 2 and pins(page) == ['2.2.1', '2.2.3']
+    assert rail.locator('.formula-pins-collapse').get_attribute('aria-expanded') == 'true'
+    for item in rail.locator('.formula-pin').all():
+        assert item.is_visible() and not overlap(item.bounding_box(), body.bounding_box())
+    # A new pin while collapsed reopens the cards so the new formula is visible at once.
+    fold.click(); page.wait_for_timeout(150)
+    page.evaluate("window.LNFormulaPins.toggle('2.2.2')"); page.wait_for_timeout(200)
+    assert page.evaluate('window.LNFormulaPins.collapsed()') is False and not tab.is_visible()
+    assert pins(page) == ['2.2.3', '2.2.2']
+    page.evaluate("window.LNFormulaPins.toggle('2.2.2')"); page.evaluate("window.LNFormulaPins.toggle('2.2.1')"); page.wait_for_timeout(200)
+    assert pins(page) == ['2.2.3', '2.2.1']
 
     # Jump back from the pinned card: original formula is centered and spotlit.
     page.evaluate('scrollTo(0, document.body.scrollHeight)'); page.wait_for_timeout(200)
@@ -121,6 +234,17 @@ with sync_playwright() as p:
     assert abs(rail_box['width'] - 248) < 2 and card_box['x'] + card_box['width'] <= 1280, (rail_box, card_box)
     assert not overlap(card_box, body_box), (card_box, body_box)
     assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+    # Collapsing the floating card hands the space back: the column re-centres and only the edge tab remains.
+    column = page.locator('.lesson-column')
+    shifted = column.evaluate('e => e.style.marginLeft')
+    page.locator('.reader-rail .formula-pins-collapse').click(); page.wait_for_timeout(200)
+    assert page.locator('.reader-rail').is_hidden() and page.locator('.formula-pin-tab').is_visible()
+    assert column.evaluate('e => e.style.marginLeft') == '' and shifted != ''
+    tab_box = page.locator('.formula-pin-tab').bounding_box()
+    assert abs(tab_box['x'] + tab_box['width'] - 1280) < 1 and not overlap(tab_box, page.locator('#lesson-body > .article-section').bounding_box())
+    page.locator('.formula-pin-tab').click(); page.wait_for_timeout(200)
+    assert card.is_visible() and not overlap(card.bounding_box(), page.locator('#lesson-body > .article-section').bounding_box())
+    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
     assert not page.errors, page.errors
     page.context.close()
 
@@ -142,6 +266,11 @@ with sync_playwright() as p:
     strip = page.locator('.formula-strip'); strip_box = strip.bounding_box()
     assert strip.is_visible() and strip_box['y'] >= 55 and strip_box['x'] >= 0 and strip_box['x'] + strip_box['width'] <= 390.5
     page.screenshot(path='.preview/jingmo-pin-390.png')
+    # The edge tab is a desktop affordance only: collapsing never hides or replaces the narrow strip.
+    page.evaluate('window.LNFormulaPins.setCollapsed(true)'); page.wait_for_timeout(150)
+    assert strip.is_visible() and page.locator('.formula-pin-tab').count() == 0
+    assert same(style(strip.locator('.formula-strip-chip.is-on'), 'backgroundColor'), PRUSSIAN)
+    page.evaluate('window.LNFormulaPins.setCollapsed(false)')
     page.locator('#reader-dock [data-reader-directory]').click()
     directory = page.locator('#reader-directory')
     assert directory.locator('[data-print-open]').is_visible()
@@ -189,6 +318,22 @@ with sync_playwright() as p:
     assert context.locator('strong').count() == 1 and context.is_visible()
     status, zoom = page.locator('ln-knowledge-map .map-status').bounding_box(), page.locator('ln-knowledge-map .map-zoom').bounding_box()
     assert not overlap(status, zoom) and not overlap(context.bounding_box(), zoom)
+    # Three layers: structure in quiet grey, focus in Prussian Blue, cross-chapter links in Terracotta.
+    assert same(style(page.locator('[data-map-group="2"]'), 'backgroundColor'), PRUSSIAN)
+    assert same(style(node.locator('rect').first, 'stroke'), PRUSSIAN)
+    assert same(style(context, 'backgroundColor', '::before'), PRUSSIAN)
+    assert context.locator('li').count() >= 1 and same(style(context.locator('li').first, 'backgroundColor', '::before'), TERRACOTTA)
+    related = page.locator('ln-knowledge-map .map-edge-relation.is-related path')
+    assert related.count() >= 1 and same(style(related.first, 'stroke'), TERRACOTTA)
+    order = page.locator('ln-knowledge-map .map-hierarchy-edge').first
+    r, g, b, _ = rgba(style(order, 'stroke')); assert max(r, g, b) - min(r, g, b) < 24, (r, g, b)  # neutral grey
+    assert same(style(page.locator('ln-knowledge-map .map-legend .map-relation-key'), 'borderTopColor', '::before'), TERRACOTTA)
+    toggle = page.locator('ln-knowledge-map .map-relation-toggle')
+    toggle.locator('input').check(); page.wait_for_timeout(150)
+    assert same(style(toggle, 'color'), (150, 56, 38))
+    dots = [style(page.locator('[data-map-group="%d"]' % i), 'backgroundColor', '::before') for i in (0, 1, 5)]
+    assert same(dots[0], PRUSSIAN) and same(dots[1], TERRACOTTA) and same(dots[2], (91, 107, 122)), dots  # Prussian / Terracotta / slate
+    assert page.locator('ln-knowledge-map .map-group-heading[data-hue] .map-group-hue').count() >= 3
     assert not page.errors, page.errors
     page.context.close()
 
@@ -220,8 +365,63 @@ with sync_playwright() as p:
         assert radios.count() == 2
         radios.nth(1).check(force=True)
         assert radios.nth(1).is_checked()
+        # Selected option: Prussian ring and filled A/B/C badge; submit is the tactile Prussian primary.
+        choice = page.locator('.practice-question .practice-choice').nth(1)
+        choice.click(); page.wait_for_timeout(150)
+        assert choice.locator('input').is_checked()
+        assert same(style(choice.locator('.practice-choice-letter'), 'backgroundColor'), PRUSSIAN)
+        assert same(style(choice, 'boxShadow'), PRUSSIAN)
+        submit = page.locator('.practice-question [data-p-submit]')
+        assert same(style(submit, 'backgroundColor'), PRUSSIAN) and contrast(style(submit, 'backgroundColor'), style(submit, 'color')) >= 4.5
+        assert 'inset' in style(submit, 'boxShadow')
+        assert same(style(page.locator('.practice-question-meta span').first, 'backgroundColor'), PRUSSIAN, .08)
+        thumb = page.locator('.practice-segmented-thumb')
+        if page.locator('.practice-segmented').get_attribute('data-confidence') == 'sure':
+            r, g, b, _ = rgba(style(thumb, 'backgroundColor')); assert g > r and g > b, (r, g, b)  # soft emerald
+        box = choice.bounding_box(); assert box['x'] >= 0 and box['x'] + box['width'] <= width
         assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+        # 收藏 is a marked state: Terracotta.
+        favorite = page.locator('.practice-question [data-p-favorite]')
+        favorite.click(); page.wait_for_timeout(150)
+        favorite = page.locator('.practice-question [data-p-favorite]')
+        assert favorite.get_attribute('aria-pressed') == 'true' and same(style(favorite, 'color'), (150, 56, 38))
+        favorite.click()
         assert not page.errors, page.errors
         page.context.close()
+
+    # ---- Every palette, day and night: legible primary fills, accents and contrast accents (WCAG AA) ----
+    for mode in ['light', 'dark']:
+        for palette in ['ink', 'sage', 'indigo', 'sand', 'rose']:
+            context = browser.new_context(viewport={'width': 1280, 'height': 800}, reduced_motion='reduce')
+            context.add_init_script("localStorage.setItem('ln.preferences', JSON.stringify({mode:'%s',palette:'%s'}))" % (mode, palette))
+            page = context.new_page(); page.errors = []; page.on('pageerror', lambda error: page.errors.append(str(error)))
+            page.goto(BASE + '#practice/electrical-machines')
+            page.locator('.practice-question .practice-choice').first.wait_for()
+            surface, fill = token(page, '--surface', 'backgroundColor'), token(page, '--accent-fill', 'backgroundColor')
+            for name in ['--accent', '--accent-warm']:
+                assert contrast(token(page, name), surface) >= 4.5, (mode, palette, name)
+            assert contrast(fill, token(page, '--on-accent')) >= 4.5, (mode, palette)
+            assert rgba(token(page, '--accent'))[:3] != rgba(token(page, '--accent-warm'))[:3]
+            if palette == 'ink':
+                assert same(token(page, '--accent'), PRUSSIAN if mode == 'light' else PRUSSIAN_DARK)
+                assert same(token(page, '--accent-warm'), TERRACOTTA if mode == 'light' else TERRACOTTA_DARK)
+                if mode == 'dark':
+                    assert same(fill, (43, 100, 155)) and same(token(page, '--accent-soft', 'backgroundColor'), PRUSSIAN_DARK, .14)
+                    assert same(token(page, '--accent-border', 'backgroundColor'), PRUSSIAN_DARK, .30)
+                    assert same(token(page, '--accent-warm-soft', 'backgroundColor'), TERRACOTTA_DARK, .14)
+                    assert same(token(page, '--accent-warm-border', 'backgroundColor'), TERRACOTTA_DARK, .32)
+            submit = page.locator('.practice-question [data-p-submit]')
+            assert contrast(style(submit, 'backgroundColor'), style(submit, 'color')) >= 4.5, (mode, palette)
+            assert not page.errors, page.errors
+            context.close()
+
+    # ---- 3D panel: the active view / part button carries the Prussian ring, not a white-only outline ----
+    page = open_page(browser, 1440, 900, mode='dark')
+    open_lesson(page, 'electrical-machines/transformer-sec21')
+    active = page.locator('#lesson-body .p3d-controls button.active').first
+    active.wait_for(state='attached')
+    assert same(style(active, 'boxShadow'), PRUSSIAN_DARK) and same(style(active, 'color'), PRUSSIAN_DARK)
+    assert not page.errors, page.errors
+    page.context.close()
     browser.close()
 print('jingmo ui ok')

@@ -113,7 +113,10 @@
 .p3d-controls{background:transparent;border-left-color:var(--rule,var(--border))}
 .p3d-controls button{border:0;border-radius:9px;background:rgb(var(--tint,0 0 0)/.05);font-weight:600;transition:background-color var(--t-hover,160ms),box-shadow var(--t-hover,160ms)}
 .p3d-controls button:hover{background:rgb(var(--tint,0 0 0)/.1)}
-.p3d-controls button.active{background:var(--float,var(--surface));box-shadow:0 0 0 1.5px var(--accent),0 4px 12px -6px rgb(var(--tint,0 0 0)/.5);color:var(--text)}
+.p3d-controls button.active{background:var(--accent-soft,var(--float,var(--surface)));box-shadow:0 0 0 1.5px var(--accent),0 4px 12px -6px var(--accent-glow,rgb(var(--tint,0 0 0)/.5));color:var(--accent)}
+/* Active view / part buttons: the Prussian primary (pressed) fill, never a white-only outline. */
+.t3d-mini.active,.night .t3d-mini.active{background:var(--accent-fill,#1c697e);border-color:var(--accent-fill,#1c697e);color:var(--on-accent,#fff);box-shadow:var(--shadow-primary,none)}
+.t3d-mini:hover:not(.active){background:var(--accent-fill-hover,#1c697e);border-color:var(--accent-fill-hover,#1c697e);color:var(--on-accent,#fff)}
 .p3d-top,.p3d-lower,.p3d-source,.p3d-detail,.p3d-lower>div+div{border-color:var(--rule,var(--border))}
 .p3d-status{border:0;background:rgb(var(--tint,0 0 0)/.08);color:var(--accent)}
 :root[data-theme=dark] .lesson .diagram-inner,:root[data-theme=dark] .lesson .scientific-svg{color:var(--text)}

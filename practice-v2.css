@@ -1,12 +1,13 @@
 /* LN universal practice workspace — shared by every course and all question types. */
 :root{
-  --practice-positive:#166534;--practice-positive-soft:#edf7ef;
-  --practice-negative:#ae2727;--practice-negative-soft:#fff2f0;
+  /* 语义色：答对 = 祖母绿，答错 = 暖陶红 / 砖红（与 --accent-warm 同族），部分 = 琥珀。 */
+  --practice-positive:#17724A;--practice-positive-soft:#eaf5ee;
+  --practice-negative:#A63D2C;--practice-negative-soft:#fbefec;
   --practice-partial:#8a540d;--practice-partial-soft:#fff8e8;
 }
 :root[data-theme='dark']{
-  --practice-positive:#9ae3ad;--practice-positive-soft:#223a2b;
-  --practice-negative:#ffb4ad;--practice-negative-soft:#422b2b;
+  --practice-positive:#6FD3A0;--practice-positive-soft:#1c3328;
+  --practice-negative:#F0937F;--practice-negative-soft:#3d2621;
   --practice-partial:#ffda90;--practice-partial-soft:#403629;
 }
 .practice-measure{width:min(100%,38em);margin-inline:auto;font:400 18px/1.86 var(--reading-font);letter-spacing:.012em;min-width:0;}
@@ -266,10 +267,12 @@
 }
 .practice-primary-button{
   display:inline-flex;justify-content:center;align-items:center;min-height:44px;
-  border-radius:10px;padding:10px 18px;background:var(--accent);color:var(--on-accent);
+  border-radius:10px;padding:10px 18px;background:var(--accent-fill,var(--accent));color:var(--on-accent);
   font-weight:760;font-size:14px;line-height:1.45;
 }
-.practice-primary-button:hover{filter:brightness(.92);}
+.practice-primary-button{box-shadow:var(--shadow-primary);transition:transform var(--t-press,90ms),background-color var(--t-hover,160ms),box-shadow var(--t-hover,160ms);}
+.practice-primary-button:hover:not(:disabled){background:var(--accent-fill-hover,var(--accent));box-shadow:var(--shadow-primary-hover);}
+.practice-primary-button:active:not(:disabled){transform:translateY(0) scale(.98);box-shadow:var(--shadow-primary-press);}
 .practice-session-foot{font-size:12px;color:var(--muted);padding-top:12px;}
 .practice-session-foot>p{margin:6px 0;}
 .practice-evidence{margin:12px 0;padding-top:10px;border-top:1px solid var(--border);}
@@ -421,14 +424,14 @@
 .practice-hub .practice-modes{display:inline-flex;gap:2px;padding:3px;border:0;border-radius:12px;background:rgb(var(--tint)/.05);margin:0 0 16px;}
 .practice-hub .practice-modes button{border:0;border-radius:9px;padding:7px 14px;min-height:0;font:500 13.5px/1.2 var(--font);color:var(--muted);background:transparent;transition:background-color var(--t-hover),color var(--t-hover),box-shadow var(--t-hover);}
 .practice-hub .practice-modes button:hover{background:rgb(var(--tint)/.06);color:var(--text);}
-.practice-hub .practice-modes button[aria-pressed="true"]{background:var(--float);color:var(--text);font-weight:700;box-shadow:0 1px 2px rgb(0 0 0/.06),0 0 0 1px var(--rule);}
+.practice-hub .practice-modes button[aria-pressed="true"]{background:var(--float);color:var(--accent);font-weight:700;box-shadow:0 1px 2px rgb(0 0 0/.06),0 0 0 1px var(--accent-border);}
 .practice-session-head{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 12px;padding:0;margin:0 0 12px;border:0;}
 .practice-session-head>*{grid-column:1/-1;}
 .practice-session-title{display:contents;}
 .practice-session-title h2{grid-column:1;grid-row:1;font:700 17px/1.3 var(--font);margin:0;}
 .practice-progress-value{grid-column:2;grid-row:1;font:600 13px/1 var(--font-num);font-variant-numeric:tabular-nums;color:var(--muted);}
 .practice-progress-track{grid-row:2;height:3px;border-radius:3px;background:rgb(var(--tint)/.1);margin:6px 0 4px;}
-.practice-progress-track>span{min-width:3px;border-radius:3px;background:linear-gradient(90deg,rgb(var(--tint)/.6),rgb(var(--tint)));transition:width 420ms var(--ease-spring);}
+.practice-progress-track>span{min-width:3px;border-radius:3px;background:linear-gradient(90deg,rgb(var(--tint)/.6),var(--accent));transition:width 420ms var(--ease-spring);}
 .practice-session-head [data-p-scope],.practice-note{margin:0;font:400 12.5px/1.4 var(--font);color:var(--faint);}
 .practice-workspace-tools{margin:0 0 12px;}
 .practice-question-meta{display:flex;gap:8px;margin:0 0 6px;}
@@ -444,7 +447,7 @@
 }
 .practice-options .practice-choice:hover{background:var(--surface);box-shadow:0 0 0 1px rgb(var(--tint)/.32),0 4px 14px -8px rgb(var(--tint)/.35);}
 .practice-options .practice-choice:active{transform:scale(.992);}
-.practice-options .practice-choice:has(input:checked){background:linear-gradient(90deg,rgb(var(--tint)/.09),rgb(var(--tint)/.04));box-shadow:0 0 0 1.5px var(--accent),0 6px 18px -10px rgb(var(--tint)/.55);}
+.practice-options .practice-choice:has(input:checked){background:linear-gradient(90deg,rgb(var(--tint)/.09),rgb(var(--tint)/.035));box-shadow:0 0 0 1.5px var(--accent),0 6px 18px -10px var(--accent-glow);}
 /* The native input stays focusable and announced; the letter badge is its visible state. */
 /* The native input stays the hit target (covers the whole row) so clicks, labels and tests reach it; the letter badge shows its state. */
 .practice-options .practice-choice input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1;}
@@ -453,7 +456,7 @@
 .practice-options .practice-choice:has(input:focus-visible){box-shadow:0 0 0 2px var(--accent),0 0 0 6px rgb(var(--tint)/.15);}
 .practice-choice-letter{flex:0 0 30px;width:30px;height:30px;border:0;border-radius:9px;font:600 13px/1 var(--font-num);color:var(--muted);background:rgb(var(--tint)/.07);
   transition:background-color var(--t-hover) var(--ease-standard),color var(--t-hover),transform var(--t-reflow) var(--ease-spring);}
-.practice-choice:has(input:checked) .practice-choice-letter{background:var(--accent);color:var(--on-accent);transform:scale(1.04);box-shadow:0 3px 10px -3px rgb(var(--tint)/.6);}
+.practice-choice:has(input:checked) .practice-choice-letter{background:var(--accent-fill);color:var(--on-accent);transform:scale(1.04);box-shadow:inset 0 1px 0 rgb(255 255 255/.18),0 3px 10px -3px var(--accent-glow);}
 .practice-choice-main{font:400 16.5px/1.6 var(--font);}
 .practice-thinking,.practice-assist,.practice-reading,.practice-origin{font-family:var(--font);}
 .practice-subtle-button{border-radius:8px;font:500 13px/1 var(--font);}
@@ -467,6 +470,12 @@
 .practice-segmented input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1;}
 .practice-segmented label span{display:block;padding:6px 11px;border-radius:7px;font:500 12.5px/1 var(--font);color:var(--muted);text-align:center;white-space:nowrap;transition:color var(--t-hover);}
 .practice-segmented input:checked+span{color:var(--text);font-weight:700;}
+/* 有把握 = soft emerald; 不确定 = soft amber. */
+.practice-segmented-thumb{transition:transform var(--t-reflow) var(--ease-spring),background-color var(--t-hover),box-shadow var(--t-hover);}
+.practice-segmented[data-confidence="sure"] .practice-segmented-thumb{background:color-mix(in srgb,var(--practice-positive) 12%,var(--float));box-shadow:0 1px 2px rgb(0 0 0/.06),0 0 0 1px color-mix(in srgb,var(--practice-positive) 34%,transparent);}
+.practice-segmented[data-confidence="sure"] input:checked+span{color:var(--practice-positive);}
+.practice-segmented[data-confidence="unsure"] .practice-segmented-thumb{background:color-mix(in srgb,var(--practice-partial) 9%,var(--float));box-shadow:0 1px 2px rgb(0 0 0/.06),0 0 0 1px color-mix(in srgb,var(--practice-partial) 26%,transparent);}
+.practice-segmented[data-confidence="unsure"] input:checked+span{color:var(--practice-partial);}
 .practice-segmented input:focus-visible+span{outline:2px solid rgb(var(--tint)/.9);outline-offset:1px;}
 .practice-dock-separator{display:none;}
 @media(min-width:721px){
@@ -485,7 +494,7 @@
   .practice-pagination [data-p-next]{order:4;}
   .practice-dock-separator{display:block;width:1px;height:20px;margin:0 4px;background:var(--rule);}
   .practice-actionbar .practice-primary-button{height:38px;min-height:38px;padding:0 18px;border-radius:10px;font:700 13.5px/1 var(--font);
-    box-shadow:0 1px 0 rgb(255 255 255/.18) inset,0 6px 16px -6px rgb(var(--tint)/.6);transition:transform var(--t-press),filter var(--t-hover);}
+    box-shadow:var(--shadow-primary);transition:transform var(--t-press),background-color var(--t-hover),box-shadow var(--t-hover);}
   .practice-actionbar .practice-primary-button:active{transform:scale(.97);}
   .practice-actionbar .practice-page-button{height:38px;min-height:38px;padding:0 12px;border:0;border-radius:10px;background:transparent;font:600 13px/1 var(--font);color:var(--muted);}
   .practice-actionbar .practice-page-button:hover:not(:disabled){background:rgb(var(--tint)/.07);color:var(--text);}
@@ -494,8 +503,8 @@
   .practice-actionbar .practice-subtle-button:hover{background:rgb(var(--tint)/.07);color:var(--text);}
   .practice-actionbar .practice-subtle-button:active{transform:scale(.97);}
 }
-.practice-question-meta span{font:600 11.5px/1 var(--font);letter-spacing:.1em;color:var(--accent);padding:5px 8px;border-radius:6px;background:rgb(var(--tint)/.07);}
-.practice-question-meta span+span{color:var(--faint);background:none;padding-left:0;letter-spacing:.04em;}
+.practice-question-meta span{font:600 11.5px/1 var(--font);letter-spacing:.1em;color:var(--accent-ink);padding:5px 9px;border-radius:999px;background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent-border);}
+.practice-question-meta span+span{color:var(--faint);background:none;box-shadow:none;padding-left:0;letter-spacing:.04em;}
 @media(max-width:650px){
   /* Narrow: all five practice modes stay visible as an equal-width segmented row. */
   .practice-hub .practice-modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;box-sizing:border-box;margin:0 0 10px;}
@@ -542,3 +551,8 @@
   .practice-segmented-thumb,.practice-choice-letter,.practice-options .practice-choice{transition:none;}
   .practice-options .practice-choice:active{transform:none;}
 }
+/* 收藏 / 标记不会 are "marked" states: Terracotta, never the Prussian commit colour. */
+.practice-subtle-button:is([data-p-favorite],[data-p-mistake],[data-e-flag])[aria-pressed="true"]{color:var(--accent-warm-ink);background:var(--accent-warm-soft);box-shadow:inset 0 0 0 1px var(--accent-warm-border);font-weight:650;}
+.practice-actionbar .practice-subtle-button:is([data-p-favorite],[data-p-mistake],[data-e-flag])[aria-pressed="true"]:hover{color:var(--accent-warm-ink);background:rgb(var(--warm-tint)/.16);}
+.practice-hub .practice-modes button[aria-pressed="true"]::before{content:'';display:inline-block;width:5px;height:5px;margin:0 6px 2px 0;border-radius:50%;background:var(--accent);vertical-align:middle;}
+@media(max-width:650px){.practice-hub .practice-modes button[aria-pressed="true"]::before{display:none;}}
