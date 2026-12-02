@@ -61,9 +61,9 @@ with sync_playwright() as p:
    dock.locator('[data-reader-top]').click();page.wait_for_function('scrollY===0')
    dock.locator('a[aria-label="知识图谱"]').click()
   else:
-   dock.get_by_role('button',name='更多阅读操作').click()
+   dock.locator('.reader-more summary').click()
    dock.get_by_role('button',name='回到顶部').click();page.wait_for_function('scrollY===0')
-   dock.get_by_role('button',name='更多阅读操作').click()
+   dock.locator('.reader-more summary').click()
    dock.get_by_role('link',name='知识图谱',exact=True).click()
   page.locator('ln-knowledge-map').wait_for()
   assert not dock.is_visible();assert not page.locator('#reader-question-slot').is_visible()
