@@ -48,7 +48,7 @@ def main():
       for opt in q['answer']:panel.locator('[name=p-answer][value="'+opt+'"]').check()
      elif q['type']=='numeric':panel.locator('[data-p-value]').fill(str(q['answer']));panel.locator('[data-p-reason]').fill('核对物理模型、单位与适用条件。')
      else:panel.locator('[data-p-reason]').fill('写出推理、边界与可检验的结论。')
-     panel.locator('[data-p-submit]').click();assert panel.locator('.practice-feedback ol li').count()>=3,q['id']
+     panel.locator('[data-p-submit]').click();panel.locator('.practice-feedback').wait_for();assert panel.locator('.practice-feedback ol li').count()>=3,q['id']
      assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),(q['id'],w)
     page.screenshot(path=str(OUT/('practice-'+name+'.png')),full_page=True)
     page.goto(base+'#course/'+COURSE+'/map');page.locator('ln-knowledge-map').wait_for();page.screenshot(path=str(OUT/('map-'+name+'.png')),full_page=True)

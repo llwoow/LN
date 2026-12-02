@@ -54,6 +54,7 @@ def run():
                         panel.locator("[data-p-reason]").fill("先建立模型并说明适用条件，再逐项核对答案要点。")
                     panel.locator("[data-p-submit]").click()
                     feedback=panel.locator(".practice-feedback")
+                    feedback.wait_for()
                     assert feedback.count()==1,q["id"]
                     if q["type"]=="open":
                         assert "逐项自评" in feedback.locator("h3").inner_text(),q["id"]

@@ -119,7 +119,7 @@ with tempfile.TemporaryDirectory(prefix='ln-english-') as folder:
             # Existing physics/electrical records continue to function with unchanged IDs/version.
             page.goto(base+'#practice/hs-physics');page.locator('main [data-practice-mode=local]').click();page.locator('main [data-p-question]').select_option('hs-physics001-13')
             for id in ['A','B','D']:page.locator('main [name=p-answer][value='+id+']').check()
-            page.locator('main [data-p-submit]').click();assert page.evaluate('JSON.parse(localStorage.getItem("ln.practice.v1"))["hs-physics001-13"].attempts[0].correct')
+            page.locator('main [data-p-submit]').click();panel().locator('.practice-feedback').wait_for();assert page.evaluate('JSON.parse(localStorage.getItem("ln.practice.v1"))["hs-physics001-13"].attempts[0].correct')
             checks.append('existing physics multi-select still uses stable IDs')
             for width in [390,320]:
                 page.set_viewport_size({'width':width,'height':844})
