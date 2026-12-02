@@ -79,7 +79,7 @@ with tempfile.TemporaryDirectory(prefix='ln-english-') as folder:
                 assert record(id)['attempts'][-1]['correct']
             checks.append('91 entries submit, valid alternatives accepted, writing remains open')
             # Revealing then hiding feedback never restores independent conditions.
-            practice('M24');box=panel();box.locator('[data-p-reveal]').click();box.locator('[data-p-redo]').click();box.locator('[data-p-value]').fill("haven't");box.locator('[data-p-submit]').click();assert record('M24')['attempts'][-1]['assisted']
+            practice('M24');box=panel();box.locator('[data-p-reveal]').click();box.locator('[data-p-redo]').click();box.locator('[data-p-value]').fill("haven't");box.locator('[data-p-submit]').click();box.locator('.practice-verdict h3').wait_for();assert record('M24')['attempts'][-1]['assisted']
             practice('S01');panel().locator('[name=p-answer][value=B]').check();assert 'S01 This makes' in panel().locator('.practice-prompt').inner_text()
             read('home')
             read('P17');practice('G01');assert record('G01')['feedbackSeen'];read('home')
