@@ -50,6 +50,7 @@ with sync_playwright() as p:
   practice.locator('[data-p-redo]').click()
   for option in ['A','B','D']:practice.locator('[name=p-answer][value='+option+']').check()
   practice.locator('[data-p-submit]').click()
+  practice.locator('.practice-feedback').wait_for()
   r=page.evaluate('JSON.parse(localStorage.getItem("ln.practice.v1"))["hs-physics001-13"]')
   assert r['attempts'][0]['correct'] is True and r['attempts'][0]['assisted'] is True
   practice.locator('[data-p-favorite]').click();practice.locator('[data-p-mistake]').click()
