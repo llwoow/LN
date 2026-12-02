@@ -11,6 +11,9 @@ on:
       - 'scripts/build-course-audit.py'
       - 'tests/test_course_audit.py'
       - 'tests/practice-v2.browser.py'
+      - 'tests/usage-audit.browser.py'
+      - 'formula-pins.js'
+      - 'knowledge-map.js'
       - 'practice.js'
       - 'practice-v2.css'
       - 'styles.css'
@@ -65,6 +68,7 @@ jobs:
           python tests/browser_smoke_pages.py
           python tests/emc-segmented.browser.py
           python tests/practice-v2.browser.py
+          python tests/usage-audit.browser.py
           python tests/print-and-paper.browser.py
           python tests/english2027.browser.py --dist
       - name: Attach audit review screenshots to the PR run

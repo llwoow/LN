@@ -59,7 +59,7 @@ def check():
                 panel.locator("[data-p-question]").select_option("em-power")
                 panel.locator("[data-p-value]").fill("0")
                 panel.locator("[data-p-submit]").click()
-                assert panel.locator(".practice-numeric-compare").count()==1
+                panel.locator(".practice-numeric-compare").wait_for()
                 assert "参考答案" in panel.locator(".practice-numeric-compare").inner_text()
                 assert "88" in panel.locator(".practice-numeric-compare").inner_text()
                 panel.locator("[data-p-question]").select_option("em-flux")
@@ -156,7 +156,7 @@ def check():
                 correct_id=page.evaluate("LN_PRACTICE_BANK.questions.find(q=>q.id==='em-load').answer[0]")
                 panel.locator('[name="p-answer"][value="'+correct_id+'"]').check()
                 panel.locator("[data-p-submit]").click()
-                assert page.evaluate("JSON.parse(localStorage.getItem('ln.practice.v1'))['em-load'].attempts[0].assisted")
+                page.wait_for_function("JSON.parse(localStorage.getItem('ln.practice.v1'))['em-load'].attempts[0]?.assisted")
                 page.reload(wait_until="domcontentloaded")
                 page.locator("[data-practice-mode=exam]").click()
                 exam.locator(".practice-exam-review").wait_for()

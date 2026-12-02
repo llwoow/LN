@@ -124,7 +124,7 @@
       this.rootElement.append(svg('text', { x: rootCenter, y: 56, 'text-anchor': 'middle', class: 'map-root-note' }, this.groups.length + (course.crossKnowledge ? ' 个主题 · ' : course.level === 'highschool' ? ' 册 · ' : ' 章 · ') + this.nodes.length + ' 个知识点'));
       this.layer.append(this.rootElement);
       this.groupElements = this.groups.map((title, index) => {
-        const heading = svg('g', { class: 'map-group-heading', 'data-overview-group': index, 'data-hue': index % 3 });
+        const heading = svg('g', { class: 'map-group-heading', 'data-overview-group': index, 'data-hue': index % 3, 'aria-label': title });
         const x = 48 + index * 400;
         const description = metadata?.chapters?.find((chapter) => chapter.group === title)?.description || this.nodes.filter((node) => node.group === index).length + ' 个知识点 · 按章节阅读';
         heading.append(svg('title', {}, title));
@@ -158,8 +158,8 @@
       this.updateGeometry(); this.updateVisibility();
       this.addEventListener('click', (event) => {
         const overview = event.target.closest('[data-overview-group]');
-        if (overview && this.group < 0 && !event.target.closest('[data-map-group]')) {
-          this.group = Number(overview.dataset.overviewGroup); this.updateVisibility(); this.fit(true); return;
+        if (overview && this.group < 0 && !this.query) {
+          this.openChapterCard(overview); return;
         }
         const group = event.target.closest('[data-map-group]');
         if (group) { this.group = Number(group.dataset.mapGroup); this.updateVisibility(); this.fit(true); }
@@ -181,6 +181,19 @@
       this.canvas.addEventListener('focusin', (event) => {
         const node = event.target.closest('[data-node]');
         if (node) { this.highlight(node.dataset.node); this.ensureVisible(this.byNode.get(node.dataset.node)); }
+        const card = event.target.closest('[data-overview-group]');
+        if (card && this.group < 0 && !this.query) {
+          const frame = this.canvas.getBoundingClientRect(), box = card.querySelector('rect').getBoundingClientRect();
+          if (box.top < frame.top + 8 || box.bottom > frame.bottom - 36) {
+            this.view.y += (frame.top + frame.height / 2) - (box.top + box.height / 2);
+            this.transform();
+          }
+        }
+      }, { signal });
+      this.canvas.addEventListener('keydown', event => {
+        const card = event.target.closest('[data-overview-group]');
+        if (!card || this.group >= 0 || this.query || !['Enter', ' '].includes(event.key)) return;
+        event.preventDefault(); this.openChapterCard(card);
       }, { signal });
       this.canvas.addEventListener('wheel', (event) => {
         event.preventDefault();
@@ -213,6 +226,13 @@
       this.observer.observe(this.canvas);
     }
 
+    openChapterCard(card) {
+      const hadFocus = document.activeElement === card;
+      this.group = Number(card.dataset.overviewGroup);
+      this.updateVisibility(); this.fit(true);
+      if (hadFocus) this.querySelector('[data-map-group="' + this.group + '"]')?.focus({ preventScroll: true });
+    }
+
     visibleNodes() { return this.nodes.filter((node) => this.group < 0 || node.group === this.group); }
     updateVisibility() {
       const visible = this.visibleNodes();
@@ -225,7 +245,12 @@
       });
       this.edges.forEach((edge) => { edge.element.style.display = visibleIds.has(edge.from) && visibleIds.has(edge.to) ? '' : 'none'; });
       this.rootElement.style.display = this.group < 0 ? '' : 'none';
-      this.groupElements.forEach((element, i) => { element.style.display = this.group < 0 || this.group === i ? '' : 'none'; });
+      const overview = this.group < 0 && !this.query;
+      this.groupElements.forEach((element, i) => {
+        element.style.display = this.group < 0 || this.group === i ? '' : 'none';
+        if (overview) { element.setAttribute('tabindex', '0'); element.setAttribute('role', 'button'); }
+        else { element.removeAttribute('tabindex'); element.removeAttribute('role'); }
+      });
       this.querySelectorAll('[data-map-group]').forEach((button) => button.setAttribute('aria-pressed', String(Number(button.dataset.mapGroup) === this.group)));
       this.querySelector('.map-status').textContent = this.query ? (matches.length ? matches.length + ' 个匹配知识点' : '当前章节没有匹配的知识点，可切换“全部”查找。') : this.group < 0 ? '章节总览 · 点一章查看知识点' : visible.length + ' 个知识点 · ' + this.edges.filter((edge) => visibleIds.has(edge.from) && visibleIds.has(edge.to)).length + ' 条连接';
       this.classList.toggle('is-overview', this.group < 0 && !this.query);

@@ -134,7 +134,12 @@
       writeStored('ln.sidebar', collapsed ? 'collapsed' : 'expanded');
     }
     updateSidebar();
-    if (open && mobile.matches) $('#collapse-sidebar').focus();
+    if (open && mobile.matches) {
+      const content = $('.sidebar-content', sidebar);
+      const current = $('.ln-sidebar-directory [aria-current="page"]', content);
+      if (current) content.scrollTop += current.getBoundingClientRect().top - content.getBoundingClientRect().top - content.clientHeight / 2;
+      $('#collapse-sidebar').focus({ preventScroll: true });
+    }
     else if (!open) $('#sidebar-toggle').focus();
   }
 
@@ -180,15 +185,19 @@
         return '<details class="ln-course-group" data-library-group="' + escapeHTML(group) + '"' + (openGroups.has(group) ? ' open' : '') + '><summary>' + escapeHTML(group) + '<small>' + groupCourses.length + '</small></summary><nav>' + groupCourses.map(c => row(c) + models(c)).join('') + '</nav></details>';
       }).join('');
     $('#subject-nav').closest('.subject-group').hidden = true;
+    renderRecent();
+    const saved = courses.filter((course) => favorites.has(course.id));
+    $('#sidebar-favorites').hidden = !saved.length;
+    $('#sidebar-favorite-list').innerHTML = saved.map(row).join('');
+  }
+
+  function renderRecent() {
     const historyList = $('#ln-recent-list');
     historyList.innerHTML = recent.filter(r => courses.some(c => c.id === r.course && c.sections.some(s => s.id === r.section))).slice(0,3).map(r => {
       const c = courses.find(c => c.id === r.course), s = c.sections.find(s => s.id === r.section);
       return '<a class="ln-section-link" href="#course/' + c.id + '/' + s.id + '"><strong>' + escapeHTML(c.title) + '</strong><small>' + escapeHTML(s.title) + '</small></a>';
     }).join('');
     $('#ln-recent').hidden = !historyList.children.length;
-    const saved = courses.filter((course) => favorites.has(course.id));
-    $('#sidebar-favorites').hidden = !saved.length;
-    $('#sidebar-favorite-list').innerHTML = saved.map(row).join('');
   }
 
   function favoriteButton(course, detail = false) {
@@ -281,6 +290,14 @@
       if (active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     });
+  }
+
+  function setLibraryCategory(value) {
+    category = value;
+    if (currentView !== 'overview') return;
+    const slug = Object.entries({...categories, ...libraryGroups}).find(([, label]) => label === value)?.[0];
+    const hash = slug ? '#category/' + slug : '#overview';
+    if (location.hash !== hash) history.pushState(null, '', hash);
   }
 
   function renderOverview() {
@@ -411,6 +428,7 @@
     const sequence=readingSections(course,selected),index = sequence.indexOf(selected);
     const step = (section, label, symbol) => section ? '<a class="reader-dock-item reader-dock-step" href="#course/' + course.id + '/' + section.id + '" aria-label="' + label + '：' + escapeHTML(section.title) + '" title="' + escapeHTML(section.title) + '">' + icon(symbol) + '<span>' + label + '</span></a>' : '<button class="reader-dock-item reader-dock-step" disabled aria-label="' + label + '，已到课程边界">' + icon(symbol) + '<span>' + label + '</span></button>';
     readerDock.innerHTML = '<button class="reader-dock-item" data-reader-directory aria-label="目录与选题" title="目录与选题" aria-haspopup="dialog" aria-controls="reader-directory">' + icon('list') + '<span>目录</span></button><a class="reader-dock-item" href="#course/' + course.id + '/map" aria-label="知识图谱" title="知识图谱">' + icon('network') + '<span>图谱</span></a>' + step(sequence[index - 1], '上一节', 'back') + step(index >= 0 && sequence[index + 1], '下一节', 'chevron') + '<button class="reader-dock-item" data-reader-top aria-label="回到顶部" title="回到顶部">' + icon('up') + '<span>顶部</span></button>';
+    readerDock.insertAdjacentHTML('beforeend', '<details class="reader-more"><summary aria-label="更多阅读操作">更多</summary><div><a href="#course/' + course.id + '/map">知识图谱</a><button type="button" data-reader-more-top>回到顶部</button><button type="button" data-print-open>打印与 PDF</button></div></details>');
     readerDock.hidden = false;
     document.body.classList.add('is-reading');
     $('#reader-directory-title').textContent = course.title + ' · 目录';
@@ -960,7 +978,8 @@
     if (currentView === 'course') {
       title = renderCourse(id, sectionId, anchor);
       if (window.name!=='LN_PRINT_SOURCE' && courses.find(c => c.id === id)?.sections.some(s => s.id === sectionId)) {
-        recent = [{course:id, section:sectionId}, ...recent.filter(r => r.course !== id || r.section !== sectionId)].slice(0,12);
+        const savedRecent = readStored('ln.recent.v1', recent);
+        recent = [{course:id, section:sectionId}, ...(Array.isArray(savedRecent) ? savedRecent : []).filter(r => r && (r.course !== id || r.section !== sectionId))].slice(0,12);
         writeStored('ln.recent.v1', JSON.stringify(recent));
       }
     }
@@ -1094,10 +1113,27 @@
 
   readerDock.addEventListener('click', (event) => {
     if (event.target.closest('[data-reader-directory]')) openReaderDirectory();
-    if (event.target.closest('[data-reader-top]')) {
+    const more = event.target.closest('.reader-more');
+    if (more && event.target.closest('button, a')) more.open = false;
+    if (event.target.closest('[data-print-open]')) {
+      $('summary', more)?.focus();
+      window.LNPrint?.open();
+    }
+    if (event.target.closest('[data-reader-top], [data-reader-more-top]')) {
       window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       main.focus({ preventScroll: true });
     }
+  });
+  document.addEventListener('click', event => {
+    if (!event.target.closest('.reader-more')) {
+      const more = $('.reader-more[open]', readerDock);
+      if (more) more.open = false;
+    }
+  });
+  readerDock.addEventListener('keydown', event => {
+    const more = event.target.closest('.reader-more[open]');
+    if (event.key !== 'Escape' || !more) return;
+    event.preventDefault(); more.open = false; $('summary', more).focus();
   });
   $('#close-reader-directory').addEventListener('click', () => readerDirectory.close());
   readerDirectory.addEventListener('click', event => {
@@ -1145,6 +1181,31 @@
   $('#open-settings').addEventListener('click', openSettings);
   $('#top-settings').addEventListener('click', openSettings);
   $('#close-settings').addEventListener('click', () => dialog.close());
+  addEventListener('storage', event => {
+    if (event.key === 'ln.recent.v1') {
+      const saved = readStored(event.key, []);
+      recent = Array.isArray(saved) ? saved.filter(Boolean) : [];
+      renderRecent();
+    }
+    if (event.key === 'ln.favorites') {
+      refreshFavorites();
+      updateFavoritesCount();
+      if (currentView === 'favorites') renderRows();
+      $$('[data-favorite]', main).forEach(button => paintFavorite(button, courses.find(course => course.id === button.dataset.favorite)));
+    }
+  });
+  function refreshFavorites() {
+    const saved = readStored('ln.favorites', [...favorites]);
+    if (!Array.isArray(saved)) return;
+    favorites.clear();
+    saved.forEach(id => { if (courses.some(course => course.id === id)) favorites.add(id); });
+  }
+  function paintFavorite(button, course) {
+    const saved = favorites.has(course.id);
+    button.setAttribute('aria-pressed', String(saved));
+    button.setAttribute('aria-label', (saved ? '取消收藏' : '收藏') + course.title);
+    if (currentView === 'course') button.innerHTML = icon('star') + (saved ? '已收藏' : '收藏');
+  }
   dialog.addEventListener('click', (event) => {
     if (event.target !== dialog) return;
     const box = dialog.getBoundingClientRect();
@@ -1171,10 +1232,11 @@
   });
   main.addEventListener('click', (event) => {
     const filter = event.target.closest('[data-filter]');
-    if (filter) { category = filter.dataset.filter; knowledgeLimit = knowledgePageSize; renderRows(); }
+    if (filter) { setLibraryCategory(filter.dataset.filter); knowledgeLimit = knowledgePageSize; renderRows(); }
     const button = event.target.closest('[data-favorite]');
     if (button) {
       const course = courses.find((course) => course.id === button.dataset.favorite);
+      refreshFavorites();
       const saved = !favorites.has(course.id);
       saved ? favorites.add(course.id) : favorites.delete(course.id);
       writeStored('ln.favorites', JSON.stringify([...favorites]));
@@ -1182,15 +1244,11 @@
       if (currentView === 'favorites') {
         renderRows();
         ($('[data-favorite]', main) || $('.empty-state a', main) || $('#course-search')).focus();
-      } else {
-        button.setAttribute('aria-pressed', String(saved));
-        button.setAttribute('aria-label', (saved ? '取消收藏' : '收藏') + course.title);
-        if (currentView === 'course') button.innerHTML = icon('star') + (saved ? '已收藏' : '收藏');
-      }
+      } else paintFavorite(button, course);
       notify(saved ? '已收藏' : '已取消收藏');
     }
     if (event.target.closest('[data-clear-search]')) {
-      category = '全部';
+      setLibraryCategory('全部');
       query = '';
       knowledgeKind = '';
       knowledgeLimit = knowledgePageSize;
