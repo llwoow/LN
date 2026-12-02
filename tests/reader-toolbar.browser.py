@@ -19,11 +19,11 @@ with sync_playwright() as p:
   assert abs(header.bounding_box()['height']-(56 if width<=720 else 60))<1
   assert header.bounding_box()['y']==0
   assert dock.evaluate('e=>e.parentElement.classList.contains("topbar")')
-  for button in dock.locator(':scope > *').all():
-   if width<=420 and not button.is_visible():continue  # top/map move into the directory at <=420px
+  for button in dock.locator(':scope > :visible').all():
    rect=button.bounding_box();assert 0<=rect['x'] and rect['x']+rect['width']<=width+.5
    assert rect['y']>=0 and rect['y']+rect['height']<=64
-   assert button.get_attribute('aria-label')
+   control=button.locator('summary') if button.evaluate('e=>e.tagName==="DETAILS"') else button
+   assert control.get_attribute('aria-label')
   assert not page.locator('#lesson-body .homework-navigation').count()
   assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
   # No second fixed/sticky control bar floats over the page while reading.
@@ -61,8 +61,10 @@ with sync_playwright() as p:
    dock.locator('[data-reader-top]').click();page.wait_for_function('scrollY===0')
    dock.locator('a[aria-label="知识图谱"]').click()
   else:
-   # At <=420px the map entry lives in the reading directory (DESIGN.md, 固定阅读操作).
-   dock.locator('[data-reader-directory]').click();page.locator('#reader-directory a.directory-narrow-only[href$="/map"]').click()
+   dock.locator('.reader-more summary').click()
+   dock.get_by_role('button',name='回到顶部').click();page.wait_for_function('scrollY===0')
+   dock.locator('.reader-more summary').click()
+   dock.get_by_role('link',name='知识图谱',exact=True).click()
   page.locator('ln-knowledge-map').wait_for()
   assert not dock.is_visible();assert not page.locator('#reader-question-slot').is_visible()
   assert not page.locator('#homework-question').count()
@@ -71,7 +73,7 @@ with sync_playwright() as p:
    if route.startswith('hs-'):
     route=page.evaluate('''()=>{const c=window.LN_COURSES.find(c=>c.level==='highschool');return c.id+'/'+c.sections[0].id}''')
    page.goto('http://127.0.0.1:4173/#course/'+route);page.locator('#lesson-body[aria-busy="false"]').wait_for()
-   assert dock.is_visible() and dock.locator(':scope > *').count()==5
+   assert dock.is_visible() and dock.locator(':scope > :visible').count()==(4 if width<=420 else 5)
    assert not page.locator('#homework-question').count()
    assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
   assert not errors,errors

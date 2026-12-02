@@ -4,19 +4,41 @@
   const kinds={single:'单选',multi:'多选',numeric:'计算',fill:'填空',open:'问答'};
   const skills=['建模','因果与证据','推导计算','边界与反例','迁移设计','解释表达'];
   const escape=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const key='ln.practice.v1';let records={},persistent=true;
+  const key='ln.practice.v1';let records={},baseline={},persistent=true;
+  const draftKey='ln.practice.tab-drafts.v1';
+  let tabDrafts={};
+  try {tabDrafts=JSON.parse(sessionStorage.getItem(draftKey)||'{}')||{};}catch{}
+  function rememberDraft(q,r){
+    tabDrafts[q.id]={version:bank.version,selected:[...r.selected],value:r.value,reason:r.reason,confidence:r.confidence,checks:[...r.checks],submitted:r.submitted,revealed:r.revealed,lastCorrect:r.lastCorrect};
+    try {sessionStorage.setItem(draftKey,JSON.stringify(tabDrafts));}catch{}
+  }
+  function ownDraft(q,r){const draft=tabDrafts[q.id];return draft?.version===bank.version?{...r,...draft}:r;}
   const normalize=v=>String(v??'').trim().replace(/[’‘]/g,"'").replace(/\s+/g,' ').toLowerCase();
   function stopMedia(root){root?.querySelectorAll('audio').forEach(a=>{a.pause();a.removeAttribute('src');a.load();});}
   function readStored(key) {
     const value=JSON.parse(localStorage.getItem(key)||'{}');
     return value && typeof value==='object' && !Array.isArray(value) ? value : {};
   }
-  try {records=readStored(key);}catch{persistent=false;}
+  function refresh(){records=readStored(key);baseline=structuredClone(records);}
+  try {refresh();}catch{persistent=false;}
   window.addEventListener('storage',event=>{
     if(event.key!==key)return;
-    try {records=readStored(key);}catch{persistent=false;}
+    try {refresh();}catch{persistent=false;}
   });
-  function save(){try{localStorage.setItem(key,JSON.stringify(records));persistent=true;}catch{persistent=false;}}
+  function save(){
+    try {
+      const latest=readStored(key);
+      // A tab editing one answer must leave unrelated records and remote attempts intact.
+      for(const [id,value] of Object.entries(records)){
+        const before=baseline[id];
+        if(JSON.stringify(value)===JSON.stringify(before))continue;
+        if(!before || typeof latest[id]!=='object' || !latest[id] || Array.isArray(value)){latest[id]=value;continue;}
+        for(const [field,current] of Object.entries(value))if(JSON.stringify(current)!==JSON.stringify(before[field]))latest[id][field]=current;
+      }
+      localStorage.setItem(key,JSON.stringify(latest));
+      records=latest;baseline=structuredClone(latest);persistent=true;
+    }catch{persistent=false;}
+  }
   function record(q){
     let r=records[q.id];
     const optionIds=(q.options||[]).map(o=>o.id);
@@ -222,7 +244,8 @@
         const r=record(t),status=needsReview(t,r)?'review':r.attempts.length?'done':'new';
         return '<button type="button" data-p-jump="'+escape(t.id)+'" class="practice-number" data-p-number-state="'+status+'"'+(t.id===selected?' aria-current="step"':'')+' aria-label="第'+(i+1)+'题：'+escape(t.title)+'">'+(i+1)+'</button>';
       }).join('');
-      stopMedia(body);body.innerHTML=q?questionHtml(q):'<p class="practice-empty">这个范围暂无题目。你可以调整筛选或查看其他课程。</p>';
+      if(q && !tabDrafts[q.id])rememberDraft(q,record(q));
+      stopMedia(body);body.innerHTML=q?questionHtml(q,ownDraft(q,record(q))):'<p class="practice-empty">这个范围暂无题目。你可以调整筛选或查看其他课程。</p>';
       if(q){
         body.querySelector('[data-p-prev]').disabled=index===0;
         body.querySelector('[data-p-next]').disabled=index===matches.length-1;
@@ -249,15 +272,20 @@
       }
       draft(event);
     });
+    function readVisibleDraft(r){
+      r.selected=[...body.querySelectorAll('[name="p-answer"]:checked')].map(input=>input.value);
+      r.value=body.querySelector('[data-p-value]')?.value||'';
+      r.reason=body.querySelector('[data-p-reason]')?.value||'';
+      r.confidence=body.querySelector('[data-p-confidence]:checked')?.value||'unsure';
+      r.checks=[...body.querySelectorAll('[data-p-rubric]:checked')].map(input=>Number(input.value));
+    }
     function draft(event){
       const q=matches.find(q=>q.id===selected);if(!q)return;
       const r=record(q),t=event.target;
-      if(t.matches('[name="p-answer"]'))r.selected=Array.from(body.querySelectorAll('[name="p-answer"]:checked'),e=>e.value);
-      else if(t.matches('[data-p-value]'))r.value=t.value;
-      else if(t.matches('[data-p-reason]'))r.reason=t.value;
-      else if(t.matches('[data-p-confidence]')){r.confidence=t.value;const seg=t.closest('.practice-segmented');if(seg)seg.dataset.confidence=t.value;}
-      else if(t.matches('[data-p-rubric]'))r.checks=Array.from(body.querySelectorAll('[data-p-rubric]:checked'),e=>Number(e.value));
-      else return;
+      if(!t.matches('[name="p-answer"],[data-p-value],[data-p-reason],[data-p-confidence],[data-p-rubric]'))return;
+      Object.assign(r,ownDraft(q,r));
+      readVisibleDraft(r);
+      if(t.matches('[data-p-confidence]')){const seg=t.closest('.practice-segmented');if(seg)seg.dataset.confidence=t.value;}
       if(!t.matches('[data-p-rubric]')&&t.matches('[name="p-answer"],[data-p-value],[data-p-reason]')){
         r.submitted=false;r.checks=[];
         // Keep the option appearance in sync without replacing the active input or caret.
@@ -268,7 +296,7 @@
       if(t.matches('[data-p-rubric]')){ /* the answer remains in review mode */ }
       body.querySelector('[data-p-error]').textContent='';
       if(q.collection==='english-2027'){r.updatedAt=new Date().toISOString();if(t.matches('[name="p-answer"]')&&q.passage==='S')body.querySelector('.practice-prompt').innerHTML=promptHtml(q);}
-      summary();save();storage();
+      rememberDraft(q,r);summary();save();storage();
     }
     panel.addEventListener('toggle',event=>{if(event.target.matches('[data-practice-transcript]')&&event.target.open)noteTranscript(matches.find(q=>q.id===selected));},true);
     panel.addEventListener('input',draft);
@@ -282,24 +310,33 @@
       const q=matches.find(q=>q.id===selected);if(!q)return;
       const r=record(q),target=event.target;
       if(target.closest('[data-p-submit]')){
-        const value=evaluate(q,r),error=body.querySelector('[data-p-error]');
-        if(q.type==='open'&&!r.reason.trim()){error.textContent='请先写下你的分析，再对照参考要点。';return;}
+        const visible=ownDraft(q,{...r});readVisibleDraft(visible);
+        const value=evaluate(q,visible),error=body.querySelector('[data-p-error]');
+        if(q.type==='open'&&!visible.reason.trim()){error.textContent='请先写下你的分析，再对照参考要点。';return;}
         if(value===undefined){error.textContent=q.type==='numeric'?'请填写有限的纯数值；单位见输入框标签。':q.type==='fill'?'请先填写答案。':'请先选择答案。';return;}
-        r.submitted=true;r.lastCorrect=value;
-        appendAttempt(r,attemptFor(r,value,r.confidence,q));
-        render();
-        const resultAnchor=body.querySelector(q.type==='open'?'.practice-verdict':'[data-p-overview]');
-        resultAnchor?.scrollIntoView({block:'start',behavior:'instant'});
-        resultAnchor?.focus({preventScroll:true});
+        const submit=()=>{
+          try {refresh();}catch{persistent=false;}
+          const current=record(q);
+          const {selected:options,value:answer,reason,confidence,checks,revealed}=visible;
+          Object.assign(current,{selected:options,value:answer,reason,confidence,checks,revealed,submitted:true,lastCorrect:value});
+          appendAttempt(current,attemptFor(current,value,confidence,q));
+          rememberDraft(q,current);save();
+          if(!body.isConnected || selected!==q.id)return;
+          render();
+          const resultAnchor=body.querySelector(q.type==='open'?'.practice-verdict':'[data-p-overview]');
+          resultAnchor?.scrollIntoView({block:'start',behavior:'instant'});
+          resultAnchor?.focus({preventScroll:true});
+        };
+        if(navigator.locks)navigator.locks.request(key,submit);else submit();
       }else if(target.closest('[data-p-hint]')){
         r.hinted=true;body.querySelector('[data-p-hint-text]').hidden=false;save();summary();
       }else if(target.closest('[data-p-reveal]')){
-        r.revealed=true;r.feedbackSeen=true;render();
+        readVisibleDraft(r);r.revealed=true;r.feedbackSeen=true;rememberDraft(q,r);render();
         const revealAnchor=body.querySelector(q.type==='open'?'.practice-verdict':'[data-p-overview]');
         revealAnchor?.scrollIntoView({block:'start',behavior:'instant'});
         revealAnchor?.focus({preventScroll:true});
       }else if(target.closest('[data-p-redo]')){
-        r.submitted=false;r.revealed=false;r.selected=[];r.value='';r.reason='';r.checks=[];render();
+        r.submitted=false;r.revealed=false;r.selected=[];r.value='';r.reason='';r.checks=[];rememberDraft(q,r);render();
       }else if(target.closest('[data-p-favorite]')){
         r.favorite=!r.favorite;if(collection)filter();else render();
       }else if(target.closest('[data-p-mistake]')){
@@ -330,7 +367,7 @@
   const paperId=(version,id)=>'emc-ch1-'+version+'-'+id;
   function importPaperRound(version,round,results){
     if(!['A','B2'].includes(version)||typeof round!=='string'||!round||!Array.isArray(results))return false;
-    try{records=readStored(key);}catch{return false;}
+    try{refresh();}catch{return false;}
     const items=paperItems();
     for(const result of results){
       if(!/^Q\d{2}$/.test(result.id)||!['auto','self','pending'].includes(result.evidence))continue;
@@ -348,7 +385,7 @@
     save();return persistent;
   }
   function markPaper(version,id,action){
-    try{records=readStored(key);}catch{return false;}
+    try{refresh();}catch{return false;}
     const k=paperId(version,id),r=paperItems()[k]||(paperItems()[k]={version,id,course:paperCourse,attempts:[],mistake:false,favorite:false,reviewed:false});
     if(action==='favorite')r.favorite=!r.favorite;
     if(action==='mistake'){r.mistake=true;r.reviewed=false;}
@@ -367,7 +404,7 @@
     }).join('');
   }
   function printMistakes(course,answers){
-    try{records=readStored(key);}catch{}
+    try{refresh();}catch{}
     const match=c=>!course||c===course;
     let html=questions.filter(q=>match(q.course)&&isMistake(records[q.id])).map(q=>{
       const r=records[q.id];
@@ -472,7 +509,7 @@
     function syncHistory(){
       const submission=session.submission;
       if(!submission || submission.historySynced)return true;
-      try {records=readStored(key);}catch{return false;}
+      try {refresh();}catch{return false;}
       for(const [id,result] of Object.entries(submission.results)){
         const r=record(byId.get(id));
         if(!r.attempts.some(a=>a.examId===submission.id))appendAttempt(r,{...result,examId:submission.id});
@@ -493,7 +530,7 @@
           session=saved;
           return true;
         }
-        records=readStored(key);
+        refresh();
       }catch{return false;}
 
       const results={};

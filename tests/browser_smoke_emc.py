@@ -120,6 +120,7 @@ def main():
                     else:
                         panel.locator("[data-p-reason]").fill("写出模型、条件与可检验的工程结论。")
                     panel.locator("[data-p-submit]").click()
+                    panel.locator(".practice-feedback").wait_for()
                     assert panel.locator(".practice-feedback").count() == 1, (q["id"],name)
                     assert panel.locator(".practice-feedback ol li").count() >= 3, (q["id"],"missing steps")
                     assert not page.evaluate("document.documentElement.scrollWidth > innerWidth"), (q["id"],width)

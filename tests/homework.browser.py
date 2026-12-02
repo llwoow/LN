@@ -60,7 +60,7 @@ with sync_playwright() as p:
   button=page.locator('#problem-2-22 [data-practice-question="hw-2-22"]');button.scroll_into_view_if_needed();y=page.evaluate('scrollY');button.click()
   practice=page.locator('main.practice-main');practice.wait_for();assert practice.locator('[data-p-question]').input_value()=='hw-2-22'
   practice.locator('[data-p-reason]').fill('用空载和短路数据区分励磁支路与串联阻抗，再统一基准并复算效率。')
-  practice.locator('[data-p-submit]').click();practice.locator('[data-p-favorite]').click();practice.locator('[data-p-mistake]').click()
+  practice.locator('[data-p-submit]').click();practice.locator('.practice-feedback').wait_for();practice.locator('[data-p-favorite]').click();practice.locator('[data-p-mistake]').click()
   record=page.evaluate('JSON.parse(localStorage.getItem("ln.practice.v1"))["hw-2-22"]');assert record['favorite'] and record['selfMistake'] and len(record['attempts'])==1
   practice.locator('[data-p-redo]').click();assert practice.locator('[data-p-reason]').input_value()==''
   assert len(page.evaluate('JSON.parse(localStorage.getItem("ln.practice.v1"))["hw-2-22"].attempts'))==1

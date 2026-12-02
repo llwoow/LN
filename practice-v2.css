@@ -543,6 +543,7 @@
   .practice-actionbar .practice-primary-button,.practice-actionbar .practice-page-button{min-height:32px;padding:4px 8px;font-size:13px;}
 }
 @media(max-width:720px){
+  .practice-actionbar .practice-primary-button,.practice-actionbar .practice-page-button{min-height:44px;}
   .practice-actionbar{background:color-mix(in srgb,var(--canvas) 88%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-top:1px solid var(--rule);}
   .practice-question-tools{flex-wrap:wrap;}
   .practice-question .practice-prompt{font-size:17px;}

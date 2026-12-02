@@ -22,6 +22,7 @@ with sync_playwright() as p:
         panel.locator('[name="p-answer"][value="0"]').check();panel.locator('[data-p-submit]').click()
         assert '尚不吻合' in panel.locator('.practice-feedback h3').inner_text()
         panel.locator('[name="p-answer"][value="1"]').check();panel.locator('[data-p-submit]').click()
+        page.wait_for_function('JSON.parse(localStorage.getItem("ln.practice.v1"))["em-start"].attempts.length === 2')
         r=page.evaluate('JSON.parse(localStorage.getItem("ln.practice.v1"))["em-start"]')
         assert r['attempts'][0]['correct'] is False and r['attempts'][1]['assisted'] is True
         # The review-only filter lives in the collapsible 筛选 panel.
@@ -34,6 +35,7 @@ with sync_playwright() as p:
         page.locator('[data-p-redo]').click()
         assert page.locator('.practice-feedback').count()==0
         page.locator('[name="p-answer"][value="1"]').check();page.locator('[data-p-submit]').click()
+        panel.locator('.practice-feedback').wait_for()
         page.locator('[data-practice-mode="mistakes"]').click()
         assert page.locator('[data-p-question] option').count()==1
         page.locator('[data-practice-mode="local"]').click()
@@ -58,7 +60,7 @@ with sync_playwright() as p:
                 panel.locator('[data-p-submit]').click();assert panel.locator('[data-p-error]').inner_text()
                 panel.locator('[data-p-reason]').fill('区分已给观察、假设与竞争解释，并提出可检验的新证据。')
             panel.locator('[data-p-submit]').click()
-            assert panel.locator('.practice-feedback').count()==1
+            panel.locator('.practice-feedback').wait_for()
             if q['type']!='open':assert '吻合' in panel.locator('.practice-feedback h3').inner_text() and '尚不吻合' not in panel.locator('.practice-feedback h3').inner_text()
             else:
                 assert '逐项自评' in panel.locator('.practice-feedback h3').inner_text()
@@ -79,10 +81,10 @@ with sync_playwright() as p:
         page.goto('http://127.0.0.1:8765/#practice/electrical-machines');page.evaluate('localStorage.removeItem("ln.practice.v1")');page.reload();page.locator('[data-practice-mode="local"]').click()
         panel=page.locator('main [data-practice-panel]');panel.locator('[data-p-hint]').click()
         panel.locator('[name="p-answer"][value="1"]').check();panel.locator('[data-p-submit]').click()
-        assert page.evaluate('JSON.parse(localStorage.getItem("ln.practice.v1"))["em-start"].attempts[0].assisted')
+        page.wait_for_function('JSON.parse(localStorage.getItem("ln.practice.v1"))["em-start"].attempts[0]?.assisted')
         panel.locator('[data-p-question]').select_option('em-load');panel.locator('[data-p-reveal]').click()
         panel.locator('[name="p-answer"][value="1"]').check();panel.locator('[data-p-submit]').click()
-        assert page.evaluate('JSON.parse(localStorage.getItem("ln.practice.v1"))["em-load"].attempts[0].assisted')
+        page.wait_for_function('JSON.parse(localStorage.getItem("ln.practice.v1"))["em-load"].attempts[0]?.assisted')
         page.screenshot(path='.preview/practice-'+str(width)+'.png')
         page.locator('[data-practice-mode="sources"]').click()
         page.locator('[data-source-course]').select_option('electrical-machines')

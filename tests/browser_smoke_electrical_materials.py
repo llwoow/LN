@@ -71,6 +71,7 @@ def main():
                 panel.locator("[data-p-value]").fill("2")
                 panel.locator("[data-p-reason]").fill("Rth=L/(lambda*A), dimensions in SI, steady 1D case.")
                 panel.locator("[data-p-submit]").click()
+                panel.locator(".practice-feedback").wait_for()
                 assert panel.locator(".practice-feedback ol li").count() >= 3
                 page.screenshot(path=str(OUT / ("practice-" + name + ".png")), full_page=True)
                 assert not errors, errors

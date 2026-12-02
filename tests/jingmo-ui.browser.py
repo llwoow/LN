@@ -449,6 +449,30 @@ with sync_playwright() as p:
     assert not page.errors, page.errors
     page.context.close()
 
+    # ---- The magnetic-circuit equation (1.4) stays readable from first to last term in every pin layout. ----
+    for width, mode in [(1440, 'rail'), (1280, 'side'), (390, 'strip'), (320, 'strip')]:
+        page = open_page(browser, width, 900 if width >= 720 else 844, mode='dark')
+        open_lesson(page, 'electrical-machines/magnetic-sec11')
+        pin_from_popover(page, page.locator('#lesson-body #equation-1-4'))
+        assert page.evaluate('window.LNFormulaPins.mode()') == mode
+        if mode == 'strip': page.get_by_role('button', name='展开对照', exact=True).click()
+        selector = '.formula-strip-math' if mode == 'strip' else '[data-pin="equation-1-4"] .formula-pin-math'
+        formula = page.locator(selector)
+        start, end = formula.evaluate('e => [e.scrollLeft, e.scrollWidth - e.clientWidth]')
+        assert start == 0 and end > 0, (width, start, end)
+        assert formula.evaluate('e => e.firstElementChild.getBoundingClientRect().left >= e.getBoundingClientRect().left')
+        formula.press('ArrowRight')
+        page.wait_for_function('(selector) => document.querySelector(selector).scrollLeft > 0', arg=selector)
+        formula.evaluate('e => e.scrollLeft = e.scrollWidth')
+        assert formula.evaluate('e => e.firstElementChild.getBoundingClientRect().right <= e.getBoundingClientRect().right + 1')
+        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+        if mode == 'rail':
+            rail = page.locator('.reader-rail').bounding_box()
+            body = page.locator('#lesson-body').bounding_box()
+            assert rail['width'] > 300 and body['x'] + body['width'] <= rail['x']
+        assert not page.errors, page.errors
+        page.context.close()
+
     # ---- Reduced motion: no flying ghost, map camera moves at once. Normal motion animates. ----
     for motion in ['reduce', 'no-preference']:
         page = open_page(browser, 1440, 900, motion)

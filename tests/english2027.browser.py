@@ -38,13 +38,19 @@ with tempfile.TemporaryDirectory(prefix='ln-english-') as folder:
             def practice(id):
                 page.goto(base+'#practice/hs-english//hs-english2027-'+id)
                 panel().locator('[data-question-id="hs-english2027-'+id+'"]').wait_for()
+            def submit(id):
+                previous = len(record(id)['attempts'])
+                panel().locator('[data-p-submit]').click()
+                page.wait_for_function('''([id, previous]) =>
+                    JSON.parse(localStorage.getItem('ln.practice.v1'))[id].attempts.length > previous
+                ''', arg=['hs-english2027-'+id, previous])
             def answer(q,value=None):
                 box=panel()
                 if q['type'] in ['single','multi']:
                     for option in q['answer']:box.locator('[name=p-answer][value="'+option+'"]').check()
                 elif q['type']=='fill':box.locator('[data-p-value]').fill(value or q['answer'][0])
                 else:box.locator('[data-p-reason]').fill('A draft for human review of content, structure and language.')
-                box.locator('[data-p-submit]').click();box.locator('.practice-feedback').wait_for()
+                submit(q['sourceQuestion']);box.locator('.practice-feedback').wait_for()
             # Existing course entry, native graph and all supplied chapters.
             page.goto(base+'#category/highschool');page.locator('#course-list a[href="#course/hs-english"]').click()
             page.locator('ln-knowledge-map svg').wait_for()
@@ -57,8 +63,8 @@ with tempfile.TemporaryDirectory(prefix='ln-english-') as folder:
                 assert body.locator('img').evaluate_all('(xs)=>xs.every(x=>x.complete&&x.naturalWidth>0)'),section['id']
             checks.append('all 55 reading units, native graph and entry load')
             read('home');page.evaluate('localStorage.removeItem("ln.practice.v1")');page.reload();page.locator('[data-english-records]').wait_for()
-            practice('G08');box=panel();box.locator('[data-p-value]').fill('and');box.locator('[data-p-submit]').click()
-            box.locator('[data-p-redo]').click();box.locator('[data-p-value]').fill('but');box.locator('[data-p-submit]').click()
+            practice('G08');box=panel();box.locator('[data-p-value]').fill('and');submit('G08')
+            box.locator('[data-p-redo]').click();box.locator('[data-p-value]').fill('but');submit('G08')
             r=record('G08');assert r['attempts'][0]['correct'] is False and not r['attempts'][0]['assisted'] and r['attempts'][1]['correct'] and r['attempts'][1]['assisted']
             checks.append('wrong first response preserved after correction')
             box.locator('[data-p-favorite]').click();read('home')
@@ -79,7 +85,7 @@ with tempfile.TemporaryDirectory(prefix='ln-english-') as folder:
                 assert record(id)['attempts'][-1]['correct']
             checks.append('91 entries submit, valid alternatives accepted, writing remains open')
             # Revealing then hiding feedback never restores independent conditions.
-            practice('M24');box=panel();box.locator('[data-p-reveal]').click();box.locator('[data-p-redo]').click();box.locator('[data-p-value]').fill("haven't");box.locator('[data-p-submit]').click();assert record('M24')['attempts'][-1]['assisted']
+            practice('M24');box=panel();box.locator('[data-p-reveal]').click();box.locator('[data-p-redo]').click();box.locator('[data-p-value]').fill("haven't");submit('M24');assert record('M24')['attempts'][-1]['assisted']
             practice('S01');panel().locator('[name=p-answer][value=B]').check();assert 'S01 This makes' in panel().locator('.practice-prompt').inner_text()
             read('home')
             read('P17');practice('G01');assert record('G01')['feedbackSeen'];read('home')
@@ -113,7 +119,7 @@ with tempfile.TemporaryDirectory(prefix='ln-english-') as folder:
             # Existing physics/electrical records continue to function with unchanged IDs/version.
             page.goto(base+'#practice/hs-physics');page.locator('main [data-practice-mode=local]').click();page.locator('main [data-p-question]').select_option('hs-physics001-13')
             for id in ['A','B','D']:page.locator('main [name=p-answer][value='+id+']').check()
-            page.locator('main [data-p-submit]').click();assert page.evaluate('JSON.parse(localStorage.getItem("ln.practice.v1"))["hs-physics001-13"].attempts[0].correct')
+            page.locator('main [data-p-submit]').click();panel().locator('.practice-feedback').wait_for();assert page.evaluate('JSON.parse(localStorage.getItem("ln.practice.v1"))["hs-physics001-13"].attempts[0].correct')
             checks.append('existing physics multi-select still uses stable IDs')
             for width in [390,320]:
                 page.set_viewport_size({'width':width,'height':844})
