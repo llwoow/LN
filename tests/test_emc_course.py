@@ -25,7 +25,8 @@ class EMCCourseIntegrity(unittest.TestCase):
                          {s["id"] for s in self.curriculum["sections"]})
         ids = [s["id"] for s in self.course["sections"]]
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(ids[ids.index("emc-4-5") + 1], "emc-4-training")
+        self.assertEqual(ids[ids.index("emc-4-5") + 1], "emc-4-review")
+        self.assertEqual(ids[ids.index("emc-4-review") + 1], "emc-4-training")
         for entry in self.curriculum["sections"]:
             self.assertRegex(entry["number"], r"^\d{1,2}\.\d{1,2}$")
             section = next(s for s in self.course["sections"] if s["id"] == entry["id"])
