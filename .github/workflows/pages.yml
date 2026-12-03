@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/pages.yml'
       - 'tests/browser_smoke_pages.py'
+      - 'tests/emc-review.browser.py'
       - 'courses/electromagnetic-compatibility/**'
       - 'audit/**'
       - 'scripts/build-course-audit.py'
@@ -68,6 +69,7 @@ jobs:
         run: |
           python tests/browser_smoke_pages.py
           python tests/emc-segmented.browser.py
+          python tests/emc-review.browser.py
           python tests/practice-v2.browser.py
           python tests/usage-audit.browser.py
           python tests/print-and-paper.browser.py
