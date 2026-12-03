@@ -50,6 +50,23 @@ def main():
                     page.locator('#lesson-body .emc-review-inline').wait_for()
                     page.locator('#lesson-body .emc-review-inline').get_by_role('link', name='本节公式、考试重点与章末自测', exact=False).click()
                     page.locator('#exam-emc-2-3').wait_for()
+                    shield = '#course/electromagnetic-compatibility/'
+                    page.goto(base + shield + 'emc-4-5')
+                    lesson = page.locator('#lesson-body[aria-busy=false]')
+                    lesson.locator('#emc-evanescent-mode').wait_for()
+                    page.locator('#reader-dock').get_by_role('link', name='下一节').click()
+                    lesson.locator('#emc-4-q5').wait_for()
+                    assert lesson.locator('h3[id^="emc-4-q"]').count() == 5
+                    review = lesson.locator('details').filter(has_text='验算与常见错因')
+                    assert review.get_attribute('open') is None
+                    review.locator('summary').click()
+                    assert '0.1996 V' in review.inner_text()
+                    assert '阶段得分' not in review.inner_text()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth'), width
+                    lesson.get_by_role('link', name='固定总磁通的简化磁路').click()
+                    lesson.locator('#emc-fixed-flux-model.reference-target').wait_for()
+                    page.locator('.reference-return').click()
+                    lesson.locator('#emc-4-q2').wait_for()
                 # Historical EMC chapter 1 tests: no answers in DOM until submission.
                 page.on('dialog', lambda dialog: dialog.accept())
                 page.goto(base + '#course/electromagnetic-compatibility/exam-review/test-a')

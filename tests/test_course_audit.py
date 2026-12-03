@@ -1,4 +1,5 @@
 """Evidence discipline and real-manifest coverage for LN audit inventory."""
+import json
 from pathlib import Path
 import runpy
 import unittest
@@ -41,7 +42,9 @@ class CourseAuditTests(unittest.TestCase):
 
     def test_emc_entries_are_file_checked_not_declared_complete(self):
         emc = [row for row in self.rows if row['courseId'] == 'electromagnetic-compatibility']
-        self.assertEqual(len(emc), 40)
+        curriculum = json.loads((ROOT / 'courses/electromagnetic-compatibility/curriculum.json').read_text())
+        self.assertEqual({row['id'] for row in emc},
+                         {section['id'] for section in curriculum['sections']} | {'emc-4-training'})
         self.assertTrue(any(row['signals']['图示标记'] for row in emc))
         self.assertTrue(all(row['status'] != '已验证' for row in emc))
 
