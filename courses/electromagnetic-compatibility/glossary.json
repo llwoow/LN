@@ -2,6 +2,15 @@
   "lazy": true,
   "terms": [
     {
+      "id": "evanescent-field",
+      "title": "倏逝场",
+      "aliases": ["倏逝场", "evanescent field"],
+      "section": "emc-4-5",
+      "match": "倏逝场的幅值沿某一方向指数衰减",
+      "description": "幅值沿某一方向指数衰减的场，例如低于截止频率的无耗波导内的衰减模。",
+      "english": "Evanescent field"
+    },
+    {
       "id": "emc",
       "title": "电磁兼容（EMC）",
       "aliases": [

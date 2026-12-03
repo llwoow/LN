@@ -21,9 +21,11 @@ class EMCCourseIntegrity(unittest.TestCase):
         self.assertEqual(len(self.curriculum["chapters"]), 10)
         self.assertEqual(len(self.curriculum["sections"]), 40)
         self.assertEqual(sum(len(section["subsections"]) for section in self.curriculum["sections"]), 107)
-        self.assertEqual(len(self.course["sections"]), 40)
-        self.assertEqual({s["id"] for s in self.course["sections"]}, {s["id"] for s in self.curriculum["sections"]})
-        self.assertEqual(len({s["id"] for s in self.course["sections"]}), 40)
+        self.assertEqual({s["id"] for s in self.course["sections"] if s.get("textbookSection")},
+                         {s["id"] for s in self.curriculum["sections"]})
+        ids = [s["id"] for s in self.course["sections"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(ids[ids.index("emc-4-5") + 1], "emc-4-training")
         for entry in self.curriculum["sections"]:
             self.assertRegex(entry["number"], r"^\d{1,2}\.\d{1,2}$")
             section = next(s for s in self.course["sections"] if s["id"] == entry["id"])
@@ -51,7 +53,7 @@ class EMCCourseIntegrity(unittest.TestCase):
         self.assertEqual(self.course["reference"], "《电磁兼容原理及应用》及课程资料")
 
     def test_knowledge_map_only_links_real_reading_sections(self):
-        ids = {s["id"] for s in self.course["sections"]}
+        ids = {s["id"] for s in self.course["sections"] if s.get("textbookSection")}
         nodes = self.graph["nodes"]
         self.assertEqual(len(nodes), 40)
         self.assertEqual({n["section"] for n in nodes}, ids)

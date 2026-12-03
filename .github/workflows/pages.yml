@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/pages.yml'
       - 'tests/browser_smoke_pages.py'
+      - 'courses/electromagnetic-compatibility/**'
       - 'audit/**'
       - 'scripts/build-course-audit.py'
       - 'tests/test_course_audit.py'
