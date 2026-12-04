@@ -12207,6 +12207,211 @@
       "answer": [
         "haven't"
       ]
+    },
+    {
+      "id": "materials-dec04-excited",
+      "course": "electrical-materials",
+      "sections": [
+        "em-exam-20261204"
+      ],
+      "title": "原子激发态",
+      "type": "single",
+      "prompt": "原子处于激发态时，能否出现较低能级未填满而较高能级已有电子？",
+      "options": [
+        {
+          "id": "0",
+          "text": "能",
+          "feedback": "能量最低原则描述基态，激发态可以具有较高能量。"
+        },
+        {
+          "id": "1",
+          "text": "不能",
+          "feedback": "请复核：能量最低原则描述基态，激发态可以具有较高能量。"
+        },
+        {
+          "id": "2",
+          "text": "只有半导体原子能发生这种情况",
+          "feedback": "激发态并非半导体原子独有。"
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "steps": [
+        "能量最低原则描述基态，激发态可以具有较高能量。"
+      ],
+      "transfer": "解释该结论的物理条件，并举出不适用的情形。",
+      "skills": [
+        "边界与反例",
+        "解释表达"
+      ],
+      "hint": "先识别适用条件。",
+      "origin": "根据课堂测试知识点原创巩固题"
+    },
+    {
+      "id": "materials-dec04-wet",
+      "course": "electrical-materials",
+      "sections": [
+        "em-exam-20261204"
+      ],
+      "title": "接触角",
+      "type": "single",
+      "prompt": "绝缘材料水滴接触角为120°，说明什么？",
+      "options": [
+        {
+          "id": "0",
+          "text": "亲水",
+          "feedback": "请复核：接触角大于90°通常憎水；表面润湿不决定体积电导率。"
+        },
+        {
+          "id": "1",
+          "text": "憎水",
+          "feedback": "接触角大于90°通常憎水；表面润湿不决定体积电导率。"
+        },
+        {
+          "id": "2",
+          "text": "体积电导率必定高",
+          "feedback": "请复核：接触角大于90°通常憎水；表面润湿不决定体积电导率。"
+        }
+      ],
+      "answer": [
+        "1"
+      ],
+      "steps": [
+        "接触角大于90°通常憎水；表面润湿不决定体积电导率。"
+      ],
+      "transfer": "解释该结论的物理条件，并举出不适用的情形。",
+      "skills": [
+        "边界与反例",
+        "解释表达"
+      ],
+      "hint": "先识别适用条件。",
+      "origin": "根据课堂测试知识点原创巩固题"
+    },
+    {
+      "id": "materials-dec04-donor",
+      "course": "electrical-materials",
+      "sections": [
+        "em-exam-20261204"
+      ],
+      "title": "施主能级",
+      "type": "single",
+      "prompt": "浅施主能级一般位于哪里？",
+      "options": [
+        {
+          "id": "0",
+          "text": "价带顶附近",
+          "feedback": "请复核：施主电子容易热激发到导带。"
+        },
+        {
+          "id": "1",
+          "text": "导带底附近",
+          "feedback": "施主电子容易热激发到导带。"
+        },
+        {
+          "id": "2",
+          "text": "禁带中央",
+          "feedback": "请复核：施主电子容易热激发到导带。"
+        }
+      ],
+      "answer": [
+        "1"
+      ],
+      "steps": [
+        "施主电子容易热激发到导带。"
+      ],
+      "transfer": "解释该结论的物理条件，并举出不适用的情形。",
+      "skills": [
+        "边界与反例",
+        "解释表达"
+      ],
+      "hint": "先识别适用条件。",
+      "origin": "根据课堂测试知识点原创巩固题"
+    },
+    {
+      "id": "materials-dec04-fermi",
+      "course": "electrical-materials",
+      "sections": [
+        "em-exam-20261204"
+      ],
+      "title": "费米能级",
+      "type": "single",
+      "prompt": "300 K时，取 kT=0.026 eV，n=100ni，EF−Ei是多少？",
+      "options": [
+        {
+          "id": "0",
+          "text": "−0.120 eV",
+          "feedback": "请复核：EF−Ei=kT ln(n/ni)=0.026 ln100≈0.120 eV。"
+        },
+        {
+          "id": "1",
+          "text": "0.052 eV",
+          "feedback": "请复核：EF−Ei=kT ln(n/ni)=0.026 ln100≈0.120 eV。"
+        },
+        {
+          "id": "2",
+          "text": "0.120 eV",
+          "feedback": "EF−Ei=kT ln(n/ni)=0.026 ln100≈0.120 eV。"
+        },
+        {
+          "id": "3",
+          "text": "2.60 eV",
+          "feedback": "请复核：EF−Ei=kT ln(n/ni)=0.026 ln100≈0.120 eV。"
+        }
+      ],
+      "answer": [
+        "2"
+      ],
+      "steps": [
+        "EF−Ei=kT ln(n/ni)=0.026 ln100≈0.120 eV。"
+      ],
+      "transfer": "解释该结论的物理条件，并举出不适用的情形。",
+      "skills": [
+        "边界与反例",
+        "推导计算"
+      ],
+      "hint": "先识别适用条件。",
+      "origin": "根据课堂测试知识点原创巩固题"
+    },
+    {
+      "id": "materials-dec04-polar",
+      "course": "electrical-materials",
+      "sections": [
+        "em-exam-20261204"
+      ],
+      "title": "均匀极化",
+      "type": "single",
+      "prompt": "均匀极化的电介质内部宏观体束缚电荷密度是多少？",
+      "options": [
+        {
+          "id": "0",
+          "text": "零",
+          "feedback": "ρb=−∇·P，均匀极化时散度为零。"
+        },
+        {
+          "id": "1",
+          "text": "一定大于零",
+          "feedback": "请复核：ρb=−∇·P，均匀极化时散度为零。"
+        },
+        {
+          "id": "2",
+          "text": "一定小于零",
+          "feedback": "请复核：ρb=−∇·P，均匀极化时散度为零。"
+        }
+      ],
+      "answer": [
+        "0"
+      ],
+      "steps": [
+        "ρb=−∇·P，均匀极化时散度为零。"
+      ],
+      "transfer": "解释该结论的物理条件，并举出不适用的情形。",
+      "skills": [
+        "边界与反例",
+        "解释表达"
+      ],
+      "hint": "先识别适用条件。",
+      "origin": "根据课堂测试知识点原创巩固题"
     }
   ]
 }
