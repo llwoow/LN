@@ -666,6 +666,24 @@
             console.error('LN DC homework KaTeX rendering failed', error);
           }
         }
+        if (course.id === 'electrical-materials' && ['em-thermoelectric','em-exam-20261204'].includes(selected.id)) {
+          try {
+            await loadScript('courses/electrical-materials/materials-dec04-labs.js');
+            if (!body.isConnected || body.dataset.lessonKey !== key) return;
+            window.LNMaterialsDec04?.mount(body);
+          } catch (error) { console.error('Electrical materials December lab:', error); }
+          try {
+            await loadScript('assets/katex/katex.runtime.js');
+            if (!body.isConnected || body.dataset.lessonKey !== key) return;
+            body.querySelectorAll('[data-dec-tex]').forEach(element => {
+              try { window.katex?.render(element.dataset.decTex, element, {
+                displayMode: element.dataset.decDisplay === 'block', throwOnError: true,
+                strict: 'error', trust: false, output: 'htmlAndMathml'
+              }); } catch (error) { console.error('Electrical materials formula:', error); }
+            });
+            window.LNGlossary.prepare(body, course, selected);
+          } catch (error) { /* Retain the text fallback if typesetting cannot load. */ }
+        }
         if (course.id === 'electrical-materials' && selected.id === 'em-4-3') {
           try {
             await loadScript('courses/electrical-materials/mobility-lab.js');
