@@ -13,8 +13,8 @@ const map = ctx.window.LN_ELECTRICAL_MATERIALS_MAP;
 const bookIds=new Set(course.sections.filter(s=>s.textbookSection).map(s=>s.id));
 assert.equal(bookIds.size,29);
 assert.equal(course.sections.filter(s=>s.kind==='outline').length,16);
-for(const id of ['em-test-summary','em-test-fill','em-test-short','em-test-review'])assert(course.sections.some(s=>s.id===id&&s.kind==='html'));
-assert.equal(course.sections.length,33);
+for(const id of ['em-test-summary','em-test-fill','em-test-short','em-test-review','em-thermoelectric','em-exam-20261204'])assert(course.sections.some(s=>s.id===id&&s.kind==='html'));
+assert.equal(course.sections.length,35);
 const found = new Set();
 for(const s of course.sections) {
   if(s.kind==='outline'){assert(!s.src);found.add(s.id);continue;}
@@ -53,3 +53,20 @@ const a=calculate(defaults),z=calculate({...defaults,E:0}),r=calculate({...defau
 assert(Math.abs(a.vn+135)<1e-10);assert(Math.abs(a.vp-48)<1e-10);assert(Math.abs(a.sigma-0.000293198324022)<1e-12);
 assert.equal(z.j,0);assert.equal(z.sigma,a.sigma);assert.equal(r.j,-a.j);assert.equal(r.vn,-a.vn);assert.equal(r.sigma,a.sigma);assert.equal(b.vn,a.vn);assert(b.sigma>a.sigma);assert(Math.abs(a.rho*a.sigma-1)<1e-12);
 console.log('Mobility direction, SI conversion, zero field and density invariants verified.');
+
+// Verify the new computational models independently of their DOM controls.
+const decCtx=vm.createContext({window:{}});
+vm.runInContext(fs.readFileSync(path.join(root,'courses/electrical-materials/materials-dec04-labs.js'),'utf8'),decCtx);
+const {carrier,contact}=decCtx.window.LNMaterialsDec04;
+const N=carrier('n',16),P=carrier('p',16);
+assert(Math.abs(N.n*N.p/2.25e20-1)<1e-12);
+assert(Math.abs(N.n-N.p-1e16)<10);
+assert(Math.abs(P.p-P.n-1e16)<10);
+assert.equal(N.n,P.p);assert.equal(N.p,P.n);
+assert.equal(N.shift,-P.shift);assert(Math.abs(N.shift-0.34866)<1e-5);
+assert(Math.abs(carrier('n',10).shift)<0.02);
+assert(carrier('n',17).shift>N.shift);
+assert(contact(30).d.includes(' A64 64 0 0 1 '));
+assert(contact(165).d.includes(' A64 64 0 1 1 '));
+assert.equal(materialQs.filter(q=>q.id.startsWith('materials-dec04-')).length,5);
+console.log('December thermoelectric and semiconductor review routes, mass-action/electroneutrality, Fermi shift, wetting geometry and native practice verified.');
