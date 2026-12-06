@@ -339,8 +339,20 @@
     slot.append(result,submit,reset);
   });
 
+
+  const mountCh9Exam=body=>{
+    const copy=body.querySelector('[data-ch9-copy]');if(!copy||copy.dataset.bound)return;copy.dataset.bound='1';
+    const fields=Array.from(body.querySelectorAll('[data-ch9-written]')),host=body.querySelector('[data-ch6-quiz="ch9-all"]'),status=body.querySelector('[data-ch9-status]'),key='ln.emc.ch9.exam.v1';
+    let stored={};try{stored=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch(_){}
+    fields.forEach(f=>{f.value=stored[f.dataset.ch9Written]||'';f.addEventListener('input',()=>{stored[f.dataset.ch9Written]=f.value;try{localStorage.setItem(key,JSON.stringify(stored));}catch(_){}});});
+    copy.addEventListener('click',async()=>{const choices=Array.from({length:5},(_,i)=>{const v=host?.querySelector('input[name="ch9-all-'+i+'"]:checked');return (i+1)+'题：'+(v?String.fromCharCode(65+Number(v.value)):'未作答');});
+      const message='请严格批改第九章综合测试，满分100分，逐题核对计算过程、概念及适用条件，标明错误并原位修正。我的答案：\n'+choices.concat(fields.map(f=>f.dataset.ch9Written+'题：'+(f.value.trim()||'未作答'))).join('\n');
+      try{await navigator.clipboard.writeText(message);status.textContent='答卷已复制。可粘贴到对话中批改。';}catch(_){const area=document.createElement('textarea');area.value=message;status.replaceChildren(area);area.select();}});
+  };
+
   const mount = (body) => {
     mountCh6Quiz(body);
+    mountCh9Exam(body);
     if(window.katex?.render) body.querySelectorAll('[data-emc-tex]').forEach(el=>{try{window.katex.render(el.dataset.emcTex,el,{throwOnError:true,trust:false,output:'htmlAndMathml'});}catch(_){/* readable fallback remains */}});
     body.querySelectorAll('[data-emc-lab]').forEach(host => {
       if(host.dataset.emcMounted==='yes')return;
