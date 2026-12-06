@@ -399,6 +399,18 @@
       "aliases": [
         "开环环路增益"
       ]
+    },
+    {
+      "id": "cdn",
+      "title": "耦合与去耦合网络（CDN）",
+      "aliases": [
+        "CDN",
+        "耦合与去耦合网络"
+      ],
+      "section": "emc-6-4",
+      "match": "耦合与去耦合网络（CDN）把规定的干扰",
+      "description": "将规定干扰施加至EUT端口，同时降低向电源或辅助设备传播的网络。",
+      "english": "Coupling/Decoupling Network"
     }
   ],
   "symbolDefinitions": [
