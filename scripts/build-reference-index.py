@@ -4,6 +4,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote
 import argparse
 import collections
+import difflib
 import json
 import re
 
@@ -146,7 +147,12 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(); parser.add_argument('--output', type=Path, default=ROOT/'reference-index.js'); parser.add_argument('--check', action='store_true'); args=parser.parse_args()
     source = render_index()
     if args.check:
-        if not args.output.exists() or args.output.read_text() != source: raise SystemExit('Reference index is stale. Run python scripts/build-reference-index.py.')
+        actual = args.output.read_text() if args.output.exists() else ''
+        if actual != source:
+            diff = difflib.unified_diff(actual.splitlines(True), source.splitlines(True),
+                                        fromfile=str(args.output), tofile='generated reference index')
+            print(''.join(diff))
+            raise SystemExit('Reference index is stale. Run python scripts/build-reference-index.py.')
         print('Reference index matches current material.')
     else:
         args.output.write_text(source)
