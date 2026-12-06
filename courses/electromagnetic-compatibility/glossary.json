@@ -2,6 +2,40 @@
   "lazy": true,
   "terms": [
     {
+      "id": "emc-pen",
+      "title": "保护接地中性导体（PEN）",
+      "aliases": [
+        "PEN"
+      ],
+      "section": "emc-9-2",
+      "match": "PEN 是兼具保护接地和中性线功能的导体",
+      "description": "在规定的供电系统中兼作保护导体和中性导体。断线可能使下游外壳带有危险电位。",
+      "english": "Protective Earthing and Neutral conductor"
+    },
+    {
+      "id": "emc-spd",
+      "title": "浪涌保护器（SPD）",
+      "aliases": [
+        "SPD",
+        "浪涌保护器"
+      ],
+      "section": "emc-9-4",
+      "match": "浪涌保护器（SPD）在浪涌期间",
+      "description": "在浪涌期间提供暂态分流并约束端口过电压的装置。实际设备端电压还受连接导线压降影响。",
+      "english": "Surge Protective Device"
+    },
+    {
+      "id": "emc-surge-initial-capacitance",
+      "title": "冲击初始电容分压",
+      "aliases": [
+        "电容分压",
+        "静电感应电压"
+      ],
+      "section": "emc-9-1",
+      "match": "设C₁₂为绕组间总电容",
+      "description": "冲击初始时，绕组间电容和二次侧对地电容决定开路二次侧的感应电压。"
+    },
+    {
       "id": "evanescent-field",
       "title": "倏逝场",
       "aliases": [
@@ -414,6 +448,78 @@
     }
   ],
   "symbolDefinitions": [
+    {
+      "id": "emc-ch9-c12",
+      "title": "绕组间总电容 C₁₂",
+      "keys": [
+        "C_12"
+      ],
+      "unitHtml": "F",
+      "section": "emc-9-1",
+      "sections": [
+        "emc-9-1"
+      ],
+      "equations": [
+        "U.9.1.2",
+        "U.9.1.3"
+      ],
+      "match": "设C₁₂为绕组间总电容",
+      "description": "绕组间总电容，用于冲击初始的开路电容分压模型。"
+    },
+    {
+      "id": "emc-ch9-c20",
+      "title": "二次侧对地总电容 C₂₀",
+      "keys": [
+        "C_20"
+      ],
+      "unitHtml": "F",
+      "section": "emc-9-1",
+      "sections": [
+        "emc-9-1"
+      ],
+      "equations": [
+        "U.9.1.2",
+        "U.9.1.3"
+      ],
+      "match": "设C₁₂为绕组间总电容",
+      "description": "二次侧对地总电容，用于冲击初始的开路电容分压模型。"
+    },
+    {
+      "id": "emc-ch9-u0",
+      "title": "一次侧侵入电压 u₀",
+      "keys": [
+        "u_0"
+      ],
+      "unitHtml": "V",
+      "section": "emc-9-1",
+      "sections": [
+        "emc-9-1"
+      ],
+      "equations": [
+        "U.9.1.2",
+        "U.9.1.3"
+      ],
+      "match": "设C₁₂为绕组间总电容",
+      "description": "一次侧侵入电压，用于冲击初始的开路电容分压模型。"
+    },
+    {
+      "id": "emc-ch9-u2",
+      "title": "开路二次侧感应电压 u₂",
+      "keys": [
+        "u_2"
+      ],
+      "unitHtml": "V",
+      "section": "emc-9-1",
+      "sections": [
+        "emc-9-1"
+      ],
+      "equations": [
+        "U.9.1.2",
+        "U.9.1.3"
+      ],
+      "match": "设C₁₂为绕组间总电容",
+      "description": "开路二次侧感应电压，用于冲击初始的开路电容分压模型。"
+    },
     {
       "id": "emc-symbol-c12",
       "title": "互电容 C₁₂",

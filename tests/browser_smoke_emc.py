@@ -56,7 +56,7 @@ def main():
                             assert svg.locator("title").count() > 0, (id,"SVG lacks text alternative")
                     if id in VISUAL_REVIEW:
                         if width <= 390:
-                            for pan in lesson.locator(".emc-figure-scroll").all():
+                            for pan in lesson.locator(".emc-figure-scroll:has(svg)").all():
                                 sizes = pan.evaluate("(n)=>({content:n.scrollWidth,viewport:n.clientWidth})")
                                 assert sizes["content"] > sizes["viewport"], (id,width,"diagram not pannable",sizes)
                         page.screenshot(path=str(OUT / (id+"-"+name+".png")), full_page=True)
@@ -103,6 +103,47 @@ def main():
                 page.wait_for_function('document.querySelector(".reference-return").hidden')
                 page.wait_for_timeout(100)
                 assert abs(symbol.bounding_box()['y'] - y) < 4
+                # Chapter 7: preserve the dialog's real continuous controls and quiz feedback.
+                for sid in ("emc-7-1", "emc-7-4", "emc-7-review", "emc-7-training"):
+                    page.goto(base + "#course/electromagnetic-compatibility/" + sid)
+                    chapter = page.locator('#lesson-body[data-lesson-key="electromagnetic-compatibility/'+sid+'"][aria-busy="false"]')
+                    chapter.wait_for(timeout=30000)
+                    assert not page.evaluate("document.documentElement.scrollWidth > innerWidth"), (sid,width)
+                    if sid == "emc-7-4":
+                        lab=chapter.locator("#emc74-rc-lab")
+                        assert lab.locator("[data-tau]").inner_text()=="100 μs"
+                        lab.locator("[data-r]").press("ArrowRight")
+                        assert lab.locator("[data-tau]").inner_text()=="1000 μs"
+                        assert lab.locator("[data-five]").inner_text()=="5 ms"
+                    if sid == "emc-7-review":
+                        lab=chapter.locator("#emc7-qc-lab")
+                        assert lab.locator("[data-u]").inner_text()=="1.00 kV"
+                        lab.locator("[data-q]").press("ArrowRight")
+                        assert lab.locator("[data-u]").inner_text()=="1.20 kV"
+                        assert lab.locator("[data-w]").inner_text()=="0.072 mJ"
+                    if sid != "emc-7-training":
+                        quiz=chapter.locator(".emc-interactive-card").filter(has=page.locator("[data-emc7-submit]"))
+                        assert quiz.count()==1
+                        submit=quiz.locator("[data-emc7-submit]")
+                        assert submit.is_disabled()
+                        for field in quiz.locator("fieldset").all():
+                            answer=field.locator("[data-answer]").get_attribute("data-answer")
+                            field.locator('input[value="'+answer+'"]').check()
+                        assert submit.is_enabled()
+                        submit.click()
+                        count=quiz.locator("fieldset").count()
+                        assert f"正确 {count}/{count}" in quiz.locator("output").inner_text()
+                        assert quiz.locator("input[type=radio]").first.is_disabled()
+                        quiz.locator("[data-emc7-reset]").click()
+                        assert submit.is_disabled()
+                        assert quiz.locator("input:checked").count()==0
+                    else:
+                        assert chapter.locator("h3[id^=emc7-q]").count()==5
+                        answers=chapter.locator("details")
+                        assert answers.count()==1 and answers.get_attribute("open") is None
+                        answers.locator("summary").click()
+                        assert "0.04605 s" in answers.inner_text()
+                    page.screenshot(path=str(OUT / (sid+"-"+name+".png")), full_page=True)
                 # Exercise every new EMC diagnostic through actual radio/checkbox/numeric controls.
                 emc_questions = [q for q in json.loads((ROOT / "courses/practice/bank.json").read_text())["questions"]
                                  if q["course"] == "electromagnetic-compatibility"]

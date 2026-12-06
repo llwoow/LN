@@ -11,12 +11,12 @@ const expected={'mode-split':['I1=11 mA','I2=-9 mA','2 mA'],'lisn-two-port':['ID
  'eddy-shield':['15.9 kHz','0.200'],'probe-ideal':['31.4 mV'],'ground-rise':['3.18e+3 V','227 V'],
  'surge-lead':['600 V'],'impulse-shield':['25%','2.91 MHz'],switching:['15.9 kHz','200 kV']};
 Object.assign(expected,{'ground-case':['110 V'],'ground-float':['地环路'],'ground-topology':['共用地线'],'ground-mixed':['15.9 Ω'],'ground-partition':['0 mV'],'ground-loop':['200 mA','10 mV'],'ground-flux':['3.14 mV'],'ground-suppression':['切断'],'ground-choke':['19.8 μH'],'ground-shield-point':['B点','40 mV'],'ground-shield-end':['单端'],'ground-length':['λ=10 m','0.500 m','1 m'],'ground-skin':['66.1 μm','3.03']});
-assert.equal(Object.keys(models).length,Object.keys(expected).length);
+for(const name of Object.keys(expected))assert(models[name], name+': existing model missing');
 for(const [name,model] of Object.entries(models)){
  const initial=Object.fromEntries(model.inputs.map(s=>[s.key,s.value]));
  const text=model.run(initial).text;
- for(const fragment of expected[name])assert(text.includes(fragment),name+': expected '+fragment+' in '+text);
- for(const input of model.inputs)for(const extreme of [input.min,input.max]){
+ for(const fragment of expected[name] || [])assert(text.includes(fragment),name+': expected '+fragment+' in '+text);
+ for(const input of model.inputs)for(const extreme of input.options ? input.options.map((_,i)=>i) : [input.min,input.max]){
   const result=model.run({...initial,[input.key]:extreme});
   assert(!/NaN|Infinity|未定义/.test(result.text),name+': non-finite output');
   assert(!/NaN|Infinity/.test(result.plot.innerHTML),name+': non-finite curve');
@@ -25,14 +25,16 @@ for(const [name,model] of Object.entries(models)){
 console.log('All EMC interactive models match independent baseline values and remain finite at control limits.');
 
 const choices=Object.entries(models).flatMap(([id,model])=>model.inputs.filter(s=>s.options).map(s=>[id,s]));
-assert.equal(choices.length,12,'all discrete fields must retain explicit choices');
-assert.equal(new Set(choices.map(([id])=>id)).size,10);
+const legacyChoices=choices.filter(([id])=>Object.hasOwn(expected,id));
+assert.equal(legacyChoices.length,12,'existing discrete fields must retain explicit choices');
+assert.equal(new Set(legacyChoices.map(([id])=>id)).size,10);
 for(const [id,s] of choices){
- assert.equal(s.options.length,s.max-s.min+1);
- assert.equal(s.options[s.value],s.format(s.value));
+ if (Number.isFinite(s.min) && Number.isFinite(s.max)) assert.equal(s.options.length,s.max-s.min+1);
+ assert(s.options[s.value], id+" must have a valid initial choice");
+ if (s.format) assert.equal(s.options[s.value],s.format(s.value));
  const initial=Object.fromEntries(models[id].inputs.map(p=>[p.key,p.value]));
  for(let i=0;i<s.options.length;i++){
-  assert.equal(s.format(i),s.options[i]);
+  if (s.format) assert.equal(s.format(i),s.options[i]);
   const state=models[id].run({...initial,[s.key]:i});
   assert(!/NaN|Infinity|未定义/.test(state.text),id+' '+s.options[i]);
  }

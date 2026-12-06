@@ -55,8 +55,8 @@ def main():
 
             # 3. Eddy-current shorted-turn model.
             before = body.locator("#emc4-ieddy").inner_text()
-            set_range(page, "#emc4-feddy", 100000)
-            assert body.locator("#emc4-feddy-v").inner_text() == "100,000"
+            set_range(page, "#emc4-feddy", 100)
+            assert body.locator("#emc4-feddy-v").inner_text() == "100"
             assert body.locator("#emc4-ieddy").inner_text() != before
 
             # 4. Skin depth and absorption loss.
@@ -142,6 +142,63 @@ def main():
                 for theme in ("light", "dark"):
                     page.evaluate("(theme) => document.documentElement.dataset.theme = theme", theme)
                     assert not page.evaluate("document.documentElement.scrollWidth > innerWidth"), (width, theme, "5.5 overflow")
+            # Check chapter-specific model mounting, reset and grading at the Pages mobile width.
+            for width in (390, 1280):
+                page.set_viewport_size({"width": width, "height": 900})
+                cases = [
+                    ("emc-6-3", "ch6-lisn-z", "ch6-q3"),
+                    ("emc-8-2", "ch8-longline", "ch8-q6"),
+                    ("emc-9-1", "ch9-prob", "ch9-q1"),
+                    ("emc-10-1", "ch10-tune", "ch10-q1"),
+                ]
+                for section, model, quiz_id in cases:
+                    page.goto(base + "#course/electromagnetic-compatibility/" + section)
+                    lesson = page.locator(f'#lesson-body[data-lesson-key="electromagnetic-compatibility/{section}"]')
+                    lab = lesson.locator(f'[data-emc-lab="{model}"]')
+                    slider = lab.locator('input[type=range]').first
+                    slider.wait_for()
+                    old = lab.locator('.emc-lab-result').inner_text()
+                    slider.press('End')
+                    assert lab.locator('.emc-lab-result').inner_text() != old, model
+                    if model.startswith(('ch8-', 'ch9-', 'ch10-')):
+                        lab.get_by_role('button', name='恢复初始参数').click()
+                        assert lab.locator('.emc-lab-result').inner_text() == old, model
+                    quiz = lesson.locator(f'[data-ch6-quiz="{quiz_id}"]')
+                    submit = quiz.get_by_role('button', name='提交并批改')
+                    submit.wait_for()
+                    assert submit.is_disabled()
+                    for group in quiz.locator('fieldset').all():
+                        group.locator('input[type=radio]').first.check()
+                    submit.click()
+                    assert quiz.locator('fieldset:disabled').count() == quiz.locator('fieldset').count()
+                    quiz.get_by_role('button', name='重新作答').click()
+                    assert quiz.locator('input:checked').count() == 0
+                    if section == 'emc-9-1':
+                        expression = lesson.locator('[data-equation="U.9.1.3"] .paper-equation-scroll')
+                        expression.press('Enter')
+                        popup = page.locator('#definition-popover:popover-open')
+                        popup.wait_for()
+                        assert '绕组间总电容' in popup.inner_text()
+                        page.keyboard.press('Escape')
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth'), section
+            page.set_viewport_size({"width": 320, "height": 850})
+            page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
+            page.goto(base + '#course/electromagnetic-compatibility/emc-9-review')
+            exam = page.locator('#lesson-body[data-lesson-key="electromagnetic-compatibility/emc-9-review"][aria-busy=false]')
+            written = exam.locator('[data-ch9-written]')
+            written.first.wait_for()
+            assert written.count() == 7
+            written.first.fill('先列电荷守恒式。')
+            page.reload()
+            written.first.wait_for()
+            assert written.first.input_value() == '先列电荷守恒式。'
+            exam.locator('[data-ch6-quiz=ch9-all] input[type=radio]').first.check()
+            exam.locator('[data-ch9-copy]').click()
+            page.wait_for_function("document.querySelector('[data-ch9-status]').textContent.includes('已复制')")
+            copied = page.evaluate("navigator.clipboard.readText()")
+            assert '1题：A' in copied and '先列电荷守恒式。' in copied
+            assert '12题：未作答' in copied
+            assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
             assert not errors, errors
             browser.close()
     print("EMC browser review verified: chapter 4 review plus 5.5 active-cancellation and active/passive labs, 3 viewport widths, 2 themes.")

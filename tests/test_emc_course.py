@@ -55,9 +55,11 @@ class EMCCourseIntegrity(unittest.TestCase):
 
     def test_knowledge_map_only_links_real_reading_sections(self):
         ids = {s["id"] for s in self.course["sections"] if s.get("textbookSection")}
+        ids.add("emc-9-review")
         nodes = self.graph["nodes"]
-        self.assertEqual(len(nodes), 40)
+        self.assertEqual(len(nodes), len(ids))
         self.assertEqual({n["section"] for n in nodes}, ids)
+        self.assertTrue(ids <= {s["id"] for s in self.course["sections"]})
         for link in self.graph["links"]:
             self.assertIn(link["from"], ids)
             self.assertIn(link["to"], ids)
