@@ -146,7 +146,7 @@ def main():
             for width in (390, 1280):
                 page.set_viewport_size({"width": width, "height": 900})
                 cases = [
-                    ("emc-6-2", "ch6-lisn-z", "ch6-q2"),
+                    ("emc-6-3", "ch6-lisn-z", "ch6-q3"),
                     ("emc-8-2", "ch8-longline", "ch8-q6"),
                     ("emc-10-1", "ch10-tune", "ch10-q1"),
                 ]
