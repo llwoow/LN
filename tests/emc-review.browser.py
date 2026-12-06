@@ -1,4 +1,4 @@
-"""Exercise every interactive control on the EMC chapter 4 review page."""
+"""Exercise EMC chapter 4 review and chapter 5.5 active-filter interactions."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -114,9 +114,37 @@ def main():
                     page.evaluate("(theme) => document.documentElement.dataset.theme = theme", theme)
                     assert not page.evaluate("document.documentElement.scrollWidth > innerWidth"), (width, theme)
 
+            # 5.5 active cancellation and active/passive combination labs.
+            page.goto(base + "#course/electromagnetic-compatibility/emc-5-5")
+            body = page.locator('#lesson-body[data-lesson-key="electromagnetic-compatibility/emc-5-5"][aria-busy="false"]')
+            body.locator("#sec-5-5").wait_for()
+            assert page.evaluate("typeof window.LN_MOUNT_EMC55_LABS") == "function"
+            before = body.locator("#emc55-residual").inner_text()
+            set_range(page, "#emc55-phase", 30)
+            assert body.locator("#emc55-residual").inner_text() != before
+            before = body.locator("#emc55-residual").inner_text()
+            set_range(page, "#emc55-ratio", 1.25)
+            assert body.locator("#emc55-residual").inner_text() != before
+            mode_buttons = body.locator("[data-emc55-mode]")
+            assert mode_buttons.count() == 3
+            for i in range(mode_buttons.count()):
+                mode_buttons.nth(i).click()
+                assert mode_buttons.nth(i).get_attribute("aria-checked") == "true"
+            mode_buttons.last.press("ArrowRight")
+            assert mode_buttons.first.get_attribute("aria-checked") == "true"
+            before = body.locator("#emc55-combination-lab .emc-lab-result").inner_text()
+            set_range(page, "#emc55-frequency", 1000)
+            assert body.locator("#emc55-combination-lab .emc-lab-result").inner_text() != before
+            assert body.locator("#emc55-curve-active").get_attribute("points")
+            # 5.5 desktop/mobile layout and theme regression.
+            for width in (320, 390, 1440):
+                page.set_viewport_size({"width": width, "height": 900})
+                for theme in ("light", "dark"):
+                    page.evaluate("(theme) => document.documentElement.dataset.theme = theme", theme)
+                    assert not page.evaluate("document.documentElement.scrollWidth > innerWidth"), (width, theme, "5.5 overflow")
             assert not errors, errors
             browser.close()
-    print("EMC chapter 4 review verified: 10 interactive groups, 4.1-4.5 routes, 3 viewport widths, 2 themes.")
+    print("EMC browser review verified: chapter 4 review plus 5.5 active-cancellation and active/passive labs, 3 viewport widths, 2 themes.")
 
 
 if __name__ == "__main__":

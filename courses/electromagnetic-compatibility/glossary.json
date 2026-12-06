@@ -4,7 +4,10 @@
     {
       "id": "evanescent-field",
       "title": "倏逝场",
-      "aliases": ["倏逝场", "evanescent field"],
+      "aliases": [
+        "倏逝场",
+        "evanescent field"
+      ],
       "section": "emc-4-5",
       "match": "倏逝场的幅值沿某一方向指数衰减",
       "description": "幅值沿某一方向指数衰减的场，例如低于截止频率的无耗波导内的衰减模。",
@@ -328,6 +331,73 @@
       "description": "GIS操作重燃和行波多次反射形成的陡峭过电压，单次开路2倍模型不提供全系统上限。",
       "aliases": [
         "VFTO"
+      ]
+    },
+    {
+      "id": "active-filter",
+      "title": "有源滤波器",
+      "english": "Active Filter",
+      "section": "emc-5-5",
+      "match": "有源滤波器是含有有源器件的滤波网络。",
+      "description": "含有晶体管或运算放大器等有源器件，可通过模拟阻抗或主动补偿实现滤波的网络。",
+      "aliases": [
+        "有源滤波"
+      ]
+    },
+    {
+      "id": "active-inductor-filter",
+      "title": "有源电感滤波器",
+      "english": "Active Inductor Filter",
+      "section": "emc-5-5",
+      "match": "有源电感滤波器用有源元件模拟电感线圈的频率特性，对干扰信号形成高阻抗通路。",
+      "description": "利用有源电路模拟电感的端口频率特性，使目标干扰看到较高阻抗。",
+      "aliases": [
+        "有源电感"
+      ]
+    },
+    {
+      "id": "active-capacitor-filter",
+      "title": "有源电容滤波器",
+      "english": "Active Capacitor Filter",
+      "section": "emc-5-5",
+      "match": "有源电容滤波器用有源元件模拟电容器的频率特性，将干扰信号旁路到地。",
+      "description": "利用有源电路模拟电容的端口频率特性，为目标干扰提供旁路。",
+      "aliases": [
+        "有源电容"
+      ]
+    },
+    {
+      "id": "active-cancellation-filter",
+      "title": "有源对消滤波器",
+      "english": "Active Cancellation Filter",
+      "section": "emc-5-5",
+      "match": "有源对消滤波器产生与干扰电流振幅相等、相位相反的补偿电流，通过高增益反馈通道降低残余干扰。",
+      "description": "检测干扰并注入反相补偿分量，降低特定通道中的残余干扰。",
+      "aliases": [
+        "主动对消",
+        "有源消噪"
+      ]
+    },
+    {
+      "id": "afc",
+      "title": "自动频率控制（AFC）",
+      "english": "Automatic Frequency Control",
+      "section": "emc-5-5",
+      "match": "自动频率控制（AFC）在有限调节范围内调整带阻滤波器，使其谐振频率跟随电源基波频率。",
+      "description": "在有限调节范围内修正带阻滤波器的调谐频率，使陷波中心跟随电源基波。",
+      "aliases": [
+        "AFC"
+      ]
+    },
+    {
+      "id": "loop-gain",
+      "title": "环路增益",
+      "english": "Loop Gain",
+      "section": "emc-5-5",
+      "match": "环路增益是反馈环路中检测、放大、补偿执行与反馈路径的复数传递函数乘积，随频率变化。",
+      "description": "反馈环路各环节复数传递函数的乘积，决定特定频率下的反馈抑制能力并参与稳定性判断。",
+      "aliases": [
+        "开环环路增益"
       ]
     }
   ],
@@ -6789,6 +6859,105 @@
       "match": "由 P′＝",
       "description": "等效导电截面积",
       "sourceAnchor": "emc-def-effective"
+    },
+    {
+      "id": "emc-local-5-5-2",
+      "title": "干扰电流 Iₙ",
+      "symbolHtml": "<span>I<sub>n</sub></span>",
+      "keys": [
+        "I_n"
+      ],
+      "description": "原始干扰电流相量的幅值，和补偿电流采用同一幅值口径。",
+      "unitHtml": "A",
+      "section": "emc-5-5",
+      "sections": [
+        "emc-5-5"
+      ],
+      "equations": [
+        "D.5.5.2",
+        "D.5.5.4"
+      ],
+      "match": "式中，Iₙ为原始干扰电流相量幅值（A）；I꜀为补偿电流相量幅值（A）；Iᵣ为叠加后的剩余电流相量幅值（A）；k=I꜀/Iₙ为补偿幅值比（无量纲）；ε为补偿电流相对于理想反相方向的相位误差（rad，交互输入可用°表示）。",
+      "sourceAnchor": "symbols-D-5-5-2"
+    },
+    {
+      "id": "emc-local-5-5-3",
+      "title": "补偿电流 I꜀",
+      "symbolHtml": "<span>I<sub>c</sub></span>",
+      "keys": [
+        "I_c"
+      ],
+      "description": "有源滤波器注入的补偿电流相量幅值。",
+      "unitHtml": "A",
+      "section": "emc-5-5",
+      "sections": [
+        "emc-5-5"
+      ],
+      "equations": [
+        "D.5.5.2",
+        "D.5.5.3"
+      ],
+      "match": "式中，Iₙ为原始干扰电流相量幅值（A）；I꜀为补偿电流相量幅值（A）；Iᵣ为叠加后的剩余电流相量幅值（A）；k=I꜀/Iₙ为补偿幅值比（无量纲）；ε为补偿电流相对于理想反相方向的相位误差（rad，交互输入可用°表示）。",
+      "sourceAnchor": "symbols-D-5-5-2"
+    },
+    {
+      "id": "emc-local-5-5-4",
+      "title": "剩余电流 Iᵣ",
+      "symbolHtml": "<span>I<sub>r</sub></span>",
+      "keys": [
+        "I_r"
+      ],
+      "description": "干扰电流与补偿电流相量叠加后的残余幅值。",
+      "unitHtml": "A",
+      "section": "emc-5-5",
+      "sections": [
+        "emc-5-5"
+      ],
+      "equations": [
+        "D.5.5.2",
+        "D.5.5.4"
+      ],
+      "match": "式中，Iₙ为原始干扰电流相量幅值（A）；I꜀为补偿电流相量幅值（A）；Iᵣ为叠加后的剩余电流相量幅值（A）；k=I꜀/Iₙ为补偿幅值比（无量纲）；ε为补偿电流相对于理想反相方向的相位误差（rad，交互输入可用°表示）。",
+      "sourceAnchor": "symbols-D-5-5-2"
+    },
+    {
+      "id": "emc-local-5-5-5",
+      "title": "补偿幅值比 k",
+      "symbolHtml": "<span>k</span>",
+      "keys": [
+        "k"
+      ],
+      "description": "补偿电流幅值与原始干扰电流幅值之比，k=I꜀/Iₙ。",
+      "unitHtml": "无量纲",
+      "section": "emc-5-5",
+      "sections": [
+        "emc-5-5"
+      ],
+      "equations": [
+        "D.5.5.2",
+        "D.5.5.3"
+      ],
+      "match": "式中，Iₙ为原始干扰电流相量幅值（A）；I꜀为补偿电流相量幅值（A）；Iᵣ为叠加后的剩余电流相量幅值（A）；k=I꜀/Iₙ为补偿幅值比（无量纲）；ε为补偿电流相对于理想反相方向的相位误差（rad，交互输入可用°表示）。",
+      "sourceAnchor": "symbols-D-5-5-2"
+    },
+    {
+      "id": "emc-local-5-5-6",
+      "title": "相位误差 ε",
+      "symbolHtml": "<span>ε</span>",
+      "keys": [
+        "ε"
+      ],
+      "description": "补偿电流相对于理想180°反相方向的偏差角。",
+      "unitHtml": "rad（交互可用°）",
+      "section": "emc-5-5",
+      "sections": [
+        "emc-5-5"
+      ],
+      "equations": [
+        "D.5.5.2"
+      ],
+      "match": "式中，Iₙ为原始干扰电流相量幅值（A）；I꜀为补偿电流相量幅值（A）；Iᵣ为叠加后的剩余电流相量幅值（A）；k=I꜀/Iₙ为补偿幅值比（无量纲）；ε为补偿电流相对于理想反相方向的相位误差（rad，交互输入可用°表示）。",
+      "sourceAnchor": "symbols-D-5-5-2"
     }
   ]
 }

@@ -112,5 +112,27 @@ class EMCCourseIntegrity(unittest.TestCase):
                 ET.fromstring(display.group(0))
             self.assertIn("<figure ", html)
 
+
+    def test_active_filter_lesson_has_three_types_cancellation_and_combination(self):
+        section = next(s for s in self.course["sections"] if s["id"] == "emc-5-5")
+        html = ASSIGN(ROOT / section["src"])["html"]
+        for phrase in ("有源电感滤波器", "有源电容滤波器", "有源对消滤波器",
+                       "自动频率控制（AFC）", "环路增益"):
+            with self.subTest(phrase=phrase):
+                self.assertIn(phrase, html)
+        self.assertIn('data-equation="D.5.5.2"', html)
+        self.assertIn('data-equation="D.5.5.4"', html)
+        self.assertIn('data-emc-lab', html)
+        self.assertIn('id="emc55-cancellation-figure"', html)
+        ref = ASSIGN(ROOT / "reference-index.js")["electromagnetic-compatibility"]
+        self.assertEqual([x["number"] for x in ref["sections"]["emc-5-5"]["equations"]],
+                         ["D.5.5.1", "D.5.5.2", "D.5.5.3", "D.5.5.4", "D.5.5.5"])
+        self.assertEqual([x["number"] for x in ref["sections"]["emc-5-5"]["figures"]],
+                         ["5.5.1", "5.5.2", "5.5.3", "5.5.4"])
+        glossary = json.loads((DIR / "glossary.json").read_text(encoding="utf-8"))
+        self.assertTrue({"active-filter", "active-inductor-filter", "active-capacitor-filter",
+                         "active-cancellation-filter", "afc", "loop-gain"}.issubset(
+                             {x["id"] for x in glossary["terms"]}))
+
 if __name__ == "__main__":
     unittest.main()
