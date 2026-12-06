@@ -127,10 +127,18 @@ def lazy_bundles(index=None):
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,default=ROOT/'glossary-index.js');parser.add_argument('--check',action='store_true');args=parser.parse_args();data=build();text=render(data)
     if args.check:
-        if not args.output.exists() or args.output.read_text()!=text:raise SystemExit('Glossary index is stale. Run python scripts/build-glossary.py.')
+        actual = args.output.read_text() if args.output.exists() else ''
+        if actual != text:
+            print(''.join(difflib.unified_diff(actual.splitlines(True), text.splitlines(True),
+                                               fromfile=str(args.output), tofile='generated glossary index')))
+            raise SystemExit('Glossary index is stale. Run python scripts/build-glossary.py.')
         for course_id,bundle in lazy_bundles(data).items():
             path=args.output.parent/'courses'/course_id/'glossary-index.js'
-            if not path.exists() or path.read_text()!=bundle:raise SystemExit('Glossary bundle is stale: '+course_id)
+            actual_bundle = path.read_text() if path.exists() else ''
+            if actual_bundle != bundle:
+                print(''.join(difflib.unified_diff(actual_bundle.splitlines(True), bundle.splitlines(True),
+                                                   fromfile=str(path), tofile='generated glossary bundle')))
+                raise SystemExit('Glossary bundle is stale: '+course_id)
         print('Glossary index matches definition sources.')
     else:
         args.output.write_text(text)
