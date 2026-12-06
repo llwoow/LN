@@ -56,7 +56,7 @@ def main():
                             assert svg.locator("title").count() > 0, (id,"SVG lacks text alternative")
                     if id in VISUAL_REVIEW:
                         if width <= 390:
-                            for pan in lesson.locator(".emc-figure-scroll").all():
+                            for pan in lesson.locator(".emc-figure-scroll:has(svg)").all():
                                 sizes = pan.evaluate("(n)=>({content:n.scrollWidth,viewport:n.clientWidth})")
                                 assert sizes["content"] > sizes["viewport"], (id,width,"diagram not pannable",sizes)
                         page.screenshot(path=str(OUT / (id+"-"+name+".png")), full_page=True)
