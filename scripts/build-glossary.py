@@ -1,6 +1,7 @@
 """Build source-backed symbol definitions and explicitly reviewed terminology."""
 from pathlib import Path
 import argparse
+import difflib
 import html
 import json
 import re
