@@ -142,7 +142,7 @@ def main():
                         answers=chapter.locator("details")
                         assert answers.count()==1 and answers.get_attribute("open") is None
                         answers.locator("summary").click()
-                        assert "46.05" in answers.inner_text()
+                        assert "0.04605 s" in answers.inner_text()
                     page.screenshot(path=str(OUT / (sid+"-"+name+".png")), full_page=True)
                 # Exercise every new EMC diagnostic through actual radio/checkbox/numeric controls.
                 emc_questions = [q for q in json.loads((ROOT / "courses/practice/bank.json").read_text())["questions"]
