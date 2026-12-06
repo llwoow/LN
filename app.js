@@ -751,7 +751,7 @@
             // The static derivation stays usable if the optional model fails to load.
           }
         }
-        if (course.id === 'electromagnetic-compatibility' && body.querySelector('[data-emc-lab]')) {
+        if (course.id === 'electromagnetic-compatibility' && body.querySelector('[data-emc-lab], [data-ch6-quiz]')) {
           // Educational models are optional; keep the static lesson readable if loading fails.
           try {
             await Promise.all([
