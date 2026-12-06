@@ -531,6 +531,7 @@
       if (selected.supplement === 'english-2027') await Promise.all([loadScript('courses/hs-english/review-2027/reader.js'), loadStyle('courses/hs-english/review-2027/reader.css')]);
       if (selected.supplement === 'emc-4-review') await loadScript('courses/electromagnetic-compatibility/lessons/emc-4-review-interactions.js');
       if (selected.id === 'emc-5-5') await loadScript('courses/electromagnetic-compatibility/lessons/emc-5-5-interactions.js');
+      if (['emc-7-1','emc-7-4','emc-7-review'].includes(selected.id)) await loadScript('courses/electromagnetic-compatibility/lessons/emc-7-interactions.js');
       if (selected.id === 'nem-2-6') await loadScript('courses/new-energy-materials/lessons/nem-2-6-interactions.js');
       const body = $('#lesson-body');
       if (!body || body.dataset.lessonKey !== key) return;
@@ -551,6 +552,7 @@
       window.LNCrossKnowledge.mountLesson(body, course, selected);
       if (selected.supplement === 'emc-4-review') window.LN_MOUNT_EMC4_REVIEW?.(body);
       if (selected.id === 'emc-5-5') window.LN_MOUNT_EMC55_LABS?.(body);
+      if (['emc-7-1','emc-7-4','emc-7-review'].includes(selected.id)) window.LN_MOUNT_EMC7?.(body);
       window.LNPractice.prepareLesson(body);
       body.querySelectorAll(':scope > [role="tabpanel"][hidden]').forEach(panel => { panel.hidden = false; });
       if (selected.id === 'transformer-sec21' || selected.id === 'transformer-sec28') {
