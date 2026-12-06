@@ -682,7 +682,8 @@
             await loadScript('assets/katex/katex.runtime.js');
             if (!body.isConnected || body.dataset.lessonKey !== key) return;
             body.querySelectorAll('[data-dec-tex]').forEach(element => {
-              try { window.katex?.render(element.dataset.decTex, element, {
+              const surface = element.querySelector(':scope > .paper-equation-scroll') || element;
+              try { window.katex?.render(element.dataset.decTex, surface, {
                 displayMode: element.dataset.decDisplay === 'block', throwOnError: true,
                 strict: 'error', trust: false, output: 'htmlAndMathml'
               }); } catch (error) { console.error('Electrical materials formula:', error); }
