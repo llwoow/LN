@@ -12,6 +12,11 @@ assert.ok(c.sections.every(s=>s.kind==='html'&&s.src));
 assert.ok(m.nodes.every(n=>ids.has(n.section)));
 assert.ok(m.links.every(l=>ids.has(l.from)&&ids.has(l.to)&&l.description));
 for(const file of new Set(c.sections.map(s=>s.src)))load(file);
+const nem26Source=fs.readFileSync(path.join(root,'courses/new-energy-materials/lessons/nem-2-6.js'),'utf8');
+const nem26Interactions=fs.readFileSync(path.join(root,'courses/new-energy-materials/lessons/nem-2-6-interactions.js'),'utf8');
+assert.ok(!nem26Source.includes('MutationObserver'),'lesson data file must remain a single JSON assignment');
+assert.ok(nem26Interactions.includes('MutationObserver')&&nem26Interactions.includes('LNNemReviewBound'),'interaction logic is kept in its dedicated loader');
+
 for(const s of c.sections){const key=c.id+'/'+s.id;const html=context.window.LN_LESSONS[key]?.html||'';assert.ok(html.length>100,key);assert.ok(html.includes('id="'+s.id+'"'),key);}
 const q=context.window.LN_LESSONS['new-energy-materials/nem-homework'].html;
 assert.ok(q.includes('第1题')&&q.includes('第2题')&&q.includes('机械能')&&q.includes('化学能'));
