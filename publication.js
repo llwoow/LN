@@ -71,7 +71,8 @@
         }
         const first = caption.firstChild;
         // An existing printed label remains authoritative; avoid printing it twice.
-        if (first?.nodeType === Node.TEXT_NODE) first.textContent = first.textContent.replace(/^\s*(?:图|表)\s*(?:\d+|[A-Za-z])(?:[.\-]\d+)+\s*[：:.、]?\s*/, '');
+        // Also drop a lesson-local label such as 「图2 ·」 when the paper label (图 2.2.1) is prepended.
+        if (first?.nodeType === Node.TEXT_NODE) first.textContent = first.textContent.replace(/^\s*(?:图|表)\s*(?:\d+|[A-Za-z])(?:(?:[.\-]\d+)+\s*[：:.、·•]?|\s*[：:、·•])\s*/, '');
         caption.prepend(targetLabel(body, target, course, prefix), document.createTextNode('　'));
       });
     });

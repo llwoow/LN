@@ -104,7 +104,8 @@ def main():
                 page.set_viewport_size({'width': 1280, 'height': 900})
                 page.goto(base + '#overview', wait_until='networkidle')
                 # New universal search: works from any route without leaving it.
-                page.get_by_role('button', name='打开全站搜索').click()
+                # Search has one entry per layout: the sidebar (desktop), the slim rail (collapsed) or the ⋯ menu / topbar (phones).
+                page.locator('#search-shortcut, [data-rail-search], #ln-top-search').locator('visible=true').first.click()
                 universal = page.get_by_role('searchbox', name='全站搜索关键词')
                 universal.fill('FFT')
                 page.locator('#ln-search-results a').first.wait_for()

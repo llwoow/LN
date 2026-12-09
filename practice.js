@@ -238,7 +238,7 @@
       picker.disabled=!matches.length;
       panel.querySelector('[data-p-course-title]').textContent=courses.find(c=>c.id===panel.querySelector('[data-p-course]').value)?.title||'课程练习';
       panel.querySelector('[data-p-progress]').textContent=q?(index+1)+' / '+matches.length:'0 / 0';
-      panel.querySelector('[data-p-progress-bar]').style.width=matches.length?(done/matches.length*100)+'%':'0%';
+      panel.querySelector('[data-p-progress-bar]').style.transform='scaleX('+(matches.length?done/matches.length:0)+')';
       panel.querySelector('[data-p-map-summary]').textContent='已作答 '+done+' / '+matches.length;
       panel.querySelector('[data-p-grid]').innerHTML=matches.map((t,i)=>{
         const r=record(t),status=needsReview(t,r)?'review':r.attempts.length?'done':'new';
@@ -622,7 +622,7 @@
       const status=content.querySelector('[data-e-progress]');
       const message='已答 '+answered+' / '+session.ids.length+' · 标记 '+session.flagged.length;
       if(status.textContent!==message)status.textContent=message;
-      content.querySelector('[data-e-progress-bar]').style.width=answered/session.ids.length*100+'%';
+      content.querySelector('[data-e-progress-bar]').style.transform='scaleX('+(answered/session.ids.length)+')';
       content.querySelector('[data-e-storage]').textContent=storageOK?'草稿自动保存于本浏览器':'草稿暂未保存';
       content.querySelectorAll('[data-e-jump]').forEach(button=>{
         const id=session.ids[Number(button.dataset.eJump)];

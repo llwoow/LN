@@ -21,6 +21,8 @@
     edge: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 5 5-5 5"/><path d="M17 5v14"/></svg>'
   };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  // Shared motion tokens (styles.css :root) so cards, ghosts and the TOC move on the same rhythm as the CSS.
+  const ms = (name, fallback) => { const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)); return Number.isFinite(v) ? v : fallback; };
   const pinStorage = 'ln.formula-pins.v1';
   const memory = new Map(), positions = new Map();
   try {
@@ -247,8 +249,9 @@
     const tools = document.getElementById('lesson-tools');
     if (tools && state.rail?.contains(tools)) {
       tools.classList.remove('reader-rail-links');
-      const header = state.body.querySelector(':scope > .reader-section-header');
-      if (header) header.after(tools); else state.body.prepend(tools);
+      const header = state.body.querySelector(':scope > .reader-section-header'), meta = header?.querySelector(':scope > .reader-meta');
+      if (meta && tools.classList.contains('reader-meta-links')) meta.append(tools);
+      else if (header) header.after(tools); else state.body.prepend(tools);
     }
     state.rail?.remove(); state.rail = null;
     state.strip?.remove(); state.strip = null;
@@ -269,7 +272,8 @@
       items.forEach(item => { const target = document.getElementById(item.dataset.target); if (target && target.getBoundingClientRect().top < limit) current = item; });
       items.forEach(item => { item.classList.toggle('is-current', item === current); if (item === current) item.setAttribute('aria-current', 'location'); else item.removeAttribute('aria-current'); });
       const thumb = list.querySelector('.rail-toc-thumb');
-      if (current && thumb) { thumb.style.height = Math.max(8, current.offsetHeight - 8) + 'px'; thumb.style.transform = 'translateY(' + (current.offsetTop + 4) + 'px)'; }
+      // The thumb is a fixed 16px bar; position and length are both transforms (no height animation).
+      if (current && thumb) thumb.style.transform = 'translateY(' + (current.offsetTop + 4) + 'px) scaleY(' + (Math.max(8, current.offsetHeight - 8) / 16).toFixed(3) + ')';
     });
   }
 
@@ -341,12 +345,12 @@
       [...stack.children].forEach(c => {
         const top = before.get(c.dataset.pin); if (top == null) return;
         const delta = top - c.getBoundingClientRect().top;
-        if (Math.abs(delta) >= 1) c.animate([{ transform: 'translateY(' + delta + 'px)' }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' });
+        if (Math.abs(delta) >= 1) c.animate([{ transform: 'translateY(' + delta + 'px)' }, { transform: 'none' }], { duration: ms('--t-reflow', 220), easing: 'cubic-bezier(.22,1,.36,1)' });
       });
       const toc = state.rail.querySelector('.reader-rail-toc');
       if (toc && options.tocTop != null) {
         const delta = options.tocTop - toc.getBoundingClientRect().top;
-        if (Math.abs(delta) >= 1) toc.animate([{ transform: 'translateY(' + delta + 'px)' }, { transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' });
+        if (Math.abs(delta) >= 1) toc.animate([{ transform: 'translateY(' + delta + 'px)' }, { transform: 'none' }], { duration: ms('--t-reflow', 220), easing: 'cubic-bezier(.22,1,.36,1)' });
       }
     }
   }
@@ -428,7 +432,7 @@
     const target = state.mode === 'strip' ? state.strip?.querySelector('.formula-strip-math') : state.rail?.querySelector('.formula-pin[data-pin="' + CSS.escape(number) + '"]');
     if (!source || !target) return;
     const a = (source.querySelector('mjx-container, .katex-display') || source).getBoundingClientRect(), b = target.getBoundingClientRect();
-    if (!b.width || !b.height || a.bottom < 0 || a.top > innerHeight) { target.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' }); return; }
+    if (!b.width || !b.height || a.bottom < 0 || a.top > innerHeight) { target.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms('--t-enter', 220), easing: 'ease-out' }); return; }
     const ghost = make('div', 'formula-pin-ghost'); ghost.setAttribute('aria-hidden', 'true'); ghost.append(mathClone(source));
     Object.assign(ghost.style, { left: b.left + 'px', top: b.top + 'px', width: b.width + 'px', height: b.height + 'px' });
     document.body.append(ghost);
@@ -440,10 +444,10 @@
       { transform: 'translate(' + dx + 'px,' + (dy - 6) + 'px) scale(' + sx * 1.015 + ',' + sy * 1.015 + ')', opacity: 1, offset: .14, easing: spring },
       { transform: 'none', opacity: 1, offset: .86, easing: 'linear' },
       { transform: 'none', opacity: 0 }
-    ], { duration: 320, fill: 'both' });
-    target.animate([{ opacity: 0 }, { opacity: 0, offset: .78 }, { opacity: 1 }], { duration: 320 });
+    ], { duration: ms('--t-fly', 320), fill: 'both' });
+    target.animate([{ opacity: 0 }, { opacity: 0, offset: .78 }, { opacity: 1 }], { duration: ms('--t-fly', 320) });
     const label = source.querySelector('.equation-number');
-    label?.animate([{ color: 'var(--faint)' }, { color: 'var(--accent)' }], { duration: 320, easing: spring });
+    label?.animate([{ color: 'var(--faint)' }, { color: 'var(--accent)' }], { duration: ms('--t-fly', 320), easing: spring });
     flight.finished.finally(() => ghost.remove());
     state.flight = flight;
   }

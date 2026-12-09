@@ -53,7 +53,13 @@ with sync_playwright() as p:
   if page.locator('#reader-directory').is_visible():page.keyboard.press('Escape')
   page.set_viewport_size({'width':width,'height':height})
   page.wait_for_timeout(100);origin=page.evaluate('scrollY')
-  page.locator('#top-settings').click();page.locator('#settings-dialog[open]').wait_for();page.keyboard.press('Escape')
+  # 外观 lives once: sidebar (expanded), the slim rail (collapsed) or the ⋯ menu (phones); no topbar duplicate.
+  assert not page.locator('#top-settings').is_visible() and not page.locator('#ln-top-search').is_visible()
+  if width<=720:
+   dock.locator('.reader-more summary').click();dock.locator('[data-more-settings]').click()
+  elif page.evaluate("document.documentElement.dataset.sidebar")=='collapsed':page.locator('[data-rail-settings]').click()
+  else:page.locator('#open-settings').click()
+  page.locator('#settings-dialog[open]').wait_for();page.keyboard.press('Escape')
   assert abs(page.evaluate('scrollY')-origin)<4
   dock.locator('[data-reader-directory]').click();page.locator('#reader-directory[open]').wait_for();page.keyboard.press('Escape')
   assert dock.locator('[data-reader-directory]').evaluate('e=>e===document.activeElement')
@@ -73,7 +79,8 @@ with sync_playwright() as p:
    if route.startswith('hs-'):
     route=page.evaluate('''()=>{const c=window.LN_COURSES.find(c=>c.level==='highschool');return c.id+'/'+c.sections[0].id}''')
    page.goto('http://127.0.0.1:4173/#course/'+route);page.locator('#lesson-body[aria-busy="false"]').wait_for()
-   assert dock.is_visible() and dock.locator(':scope > :visible').count()==(4 if width<=420 else 5)
+   # >720: 目录 图谱 ‹ › ↑ ; 421–720: the same + ⋯ ; ≤420: 目录 ‹ › ⋯
+   assert dock.is_visible() and dock.locator(':scope > :visible').count()==(4 if width<=420 else 6 if width<=720 else 5)
    assert not page.locator('#homework-question').count()
    assert not page.evaluate('document.documentElement.scrollWidth>innerWidth')
   assert not errors,errors

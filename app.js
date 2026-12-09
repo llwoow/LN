@@ -52,6 +52,9 @@
   let questionNavigation = null;
   let collapsed = document.documentElement.dataset.sidebar === 'collapsed';
   let mobileOpen = false;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  // Durations come from the CSS motion tokens so JS and CSS share one rhythm.
+  const motionMs = (name, fallback) => { const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)); return Number.isFinite(v) ? v : fallback; };
   let currentView = 'overview';
   let category = '全部';
   let query = '';
@@ -103,6 +106,14 @@
     return styleLoads.get(href);
   }
 
+  // One compositor cross-fade of two snapshots instead of transitioning colours on every element.
+  function withThemeTransition(change) {
+    if (!document.startViewTransition || reducedMotion.matches || document.hidden) { change(); return; }
+    document.documentElement.classList.add('is-theme-switching');
+    const transition = document.startViewTransition(change);
+    transition.finished.finally(() => document.documentElement.classList.remove('is-theme-switching'));
+  }
+
   function applyTheme() {
     const theme = preferences.mode === 'system' ? (systemTheme.matches ? 'dark' : 'light') : preferences.mode;
     document.documentElement.dataset.theme = theme;
@@ -121,6 +132,9 @@
     document.body.classList.toggle('sidebar-open', mobile.matches && mobileOpen);
     $('#sidebar-backdrop').hidden = !(mobile.matches && mobileOpen);
     sidebar.inert = !open;
+    // Collapsed desktop keeps a 56px icon rail (search, main routes, appearance) instead of hiding everything.
+    const rail = $('#sidebar-rail');
+    if (rail) { rail.inert = mobile.matches || !collapsed; rail.toggleAttribute('aria-hidden', rail.inert); }
     $('.workspace').inert = mobile.matches && mobileOpen;
     $('#sidebar-toggle').setAttribute('aria-expanded', String(open));
     $('#collapse-sidebar').setAttribute('aria-expanded', String(open));
@@ -128,12 +142,18 @@
   }
 
   function setSidebar(open) {
+    const moving = [main, $('.topbar')], before = moving.map(el => el.getBoundingClientRect().left);
     if (mobile.matches) mobileOpen = open;
     else {
       collapsed = !open;
       writeStored('ln.sidebar', collapsed ? 'collapsed' : 'expanded');
     }
     updateSidebar();
+    // The column jumps to its new margin at once and is played back from the old position: transform only.
+    if (!mobile.matches && !reducedMotion.matches) moving.forEach((el, i) => {
+      const delta = before[i] - el.getBoundingClientRect().left;
+      if (Math.abs(delta) > 1 && el.animate) el.animate([{ transform: 'translateX(' + delta + 'px)' }, { transform: 'none' }], { duration: motionMs('--t-reflow', 220), easing: 'cubic-bezier(.22,1,.36,1)' });
+    });
     if (open && mobile.matches) {
       const content = $('.sidebar-content', sidebar);
       const current = $('.ln-sidebar-directory [aria-current="page"]', content);
@@ -428,7 +448,7 @@
     const sequence=readingSections(course,selected),index = sequence.indexOf(selected);
     const step = (section, label, symbol) => section ? '<a class="reader-dock-item reader-dock-step" href="#course/' + course.id + '/' + section.id + '" aria-label="' + label + '：' + escapeHTML(section.title) + '" title="' + escapeHTML(section.title) + '">' + icon(symbol) + '<span>' + label + '</span></a>' : '<button class="reader-dock-item reader-dock-step" disabled aria-label="' + label + '，已到课程边界">' + icon(symbol) + '<span>' + label + '</span></button>';
     readerDock.innerHTML = '<button class="reader-dock-item" data-reader-directory aria-label="目录与选题" title="目录与选题" aria-haspopup="dialog" aria-controls="reader-directory">' + icon('list') + '<span>目录</span></button><a class="reader-dock-item" href="#course/' + course.id + '/map" aria-label="知识图谱" title="知识图谱">' + icon('network') + '<span>图谱</span></a>' + step(sequence[index - 1], '上一节', 'back') + step(index >= 0 && sequence[index + 1], '下一节', 'chevron') + '<button class="reader-dock-item" data-reader-top aria-label="回到顶部" title="回到顶部">' + icon('up') + '<span>顶部</span></button>';
-    readerDock.insertAdjacentHTML('beforeend', '<details class="reader-more"><summary aria-label="更多阅读操作">更多</summary><div><a href="#course/' + course.id + '/map">知识图谱</a><button type="button" data-reader-more-top>回到顶部</button><button type="button" data-print-open>打印与 PDF</button></div></details>');
+    readerDock.insertAdjacentHTML('beforeend', '<details class="reader-more"><summary aria-label="更多阅读操作" title="更多">' + icon('more') + '</summary><div><a class="more-tight" href="#course/' + course.id + '/map">知识图谱</a><button type="button" class="more-tight" data-reader-more-top>回到顶部</button><button type="button" data-more-search>全站搜索</button><button type="button" data-print-open>打印与 PDF</button><button type="button" data-more-settings>外观</button></div></details>');
     readerDock.hidden = false;
     document.body.classList.add('is-reading');
     $('#reader-directory-title').textContent = course.title + ' · 目录';
@@ -448,7 +468,7 @@
   }
   wideReader.addEventListener('change', placeQuestionNavigation);
   wideMargin.addEventListener('change', () => {
-    $$('#lesson-body details.section-jumplinks').forEach(box => { box.open = wideMargin.matches; });
+    $$('#lesson-body details.section-jumplinks:not(.reader-jump)').forEach(box => { box.open = wideMargin.matches; });
   });
 
   function openReaderDirectory() {
@@ -796,7 +816,8 @@
       window.LNPublication.settle(body, anchor);
       window.LNFormulaPins?.mount(body, course, selected);
       body.dataset.printReady='yes';
-      restorePracticePosition(body);
+      // Returning to a remembered reading position is instant: no enter rise to shift the restored offset.
+      if (!restorePracticePosition(body)) playEnter(body);
     } catch (error) {
       const body = $('#lesson-body');
       if (body?.dataset.lessonKey === key) {
@@ -841,7 +862,8 @@
     return title;
   }
 
-  // Editorial opening: eyebrow, title, lede and a compact metadata line, all inside one header.
+  // Compact opening: one eyebrow line, the title, an optional lede and one metadata line that also carries
+  // the 本节速跳 toggle and the short reference links, so the first paragraph starts high on every screen.
   function settleReaderHeader(body, selected, course) {
     const header = body.querySelector(':scope > .reader-section-header'), title = header?.querySelector('h1.reader-section-title');
     if (!header || !title) return;
@@ -869,15 +891,29 @@
     const plainLesson = !body.classList.contains('model-lesson') && !body.classList.contains('pdf-lesson');
     const textLength = (body.textContent || '').replace(/\s/g, '').length;
     if (plainLesson && textLength > 400) {
+      const jump = body.querySelector('details.section-jumplinks');
       const points = body.querySelectorAll('.section-jump-grid a').length, equations = body.querySelectorAll('.paper-equation.is-numbered').length;
       const minutes = Math.max(3, Math.round(textLength / 520)), model = body.querySelector('.p3d-card, .t3d-shell');
-      const meta = document.createElement('p'); meta.className = 'reader-meta';
-      meta.innerHTML = (points ? '<span><b>' + points + '</b>个知识点</span>' : '') + (equations ? '<span><b>' + equations + '</b>个编号公式</span>' : '') + '<span>约 <b>' + minutes + '</b> 分钟</span>' + (model ? '<span>含可交互三维模型</span>' : '');
+      const meta = document.createElement('div'); meta.className = 'reader-meta';
+      meta.innerHTML = (points && !jump ? '<span><b>' + points + '</b>知识点</span>' : '') + (equations ? '<span><b>' + equations + '</b>公式</span>' : '') + '<span>约 <b>' + minutes + '</b> 分钟</span>' + (model ? '<span>含三维模型</span>' : '');
+      if (jump && points) {
+        // The jump list opens as a small floating panel from the count; it no longer costs its own row.
+        jump.classList.add('reader-jump'); jump.classList.remove('margin-note'); jump.open = false;
+        const summary = jump.querySelector(':scope > summary') || jump.insertBefore(document.createElement('summary'), jump.firstChild);
+        summary.innerHTML = '<b>' + points + '</b>知识点';
+        summary.setAttribute('aria-label', '本节速跳：' + points + ' 个知识点');
+        meta.prepend(jump);
+      }
+      const tools = $('#lesson-tools');
+      // Short reference links ride on the same line; a long 本节资料 list keeps its own shelf.
+      if (tools && !tools.hidden && tools.parentElement === body && !tools.querySelector('details') && tools.children.length <= 3) {
+        tools.classList.add('reader-meta-links'); meta.append(tools);
+      }
       header.append(meta);
     }
   }
 
-  // ≥1100px hangs the subsection number in the left margin; the number stays in the heading text.
+  // Subsection numbers sit inline in the accent tone; nothing hangs into the sidebar gutter.
   function settleHeadingNumbers(body) {
     body.querySelectorAll('h3').forEach(heading => {
       if (heading.querySelector('.heading-number') || heading.closest('svg, dialog, figure, table, .margin-note, details, .practice-question')) return;
@@ -918,6 +954,7 @@
       if (text && text.length <= 42) caption.classList.add('margin-note');
     });
     body.querySelectorAll('.cross-knowledge-inline').forEach(note => note.classList.add('margin-note'));
+    markFixedArt(body);
     const tools = $('#lesson-tools');
     if (tools) {
       tools.classList.add('margin-note');
@@ -931,9 +968,38 @@
     }
   }
 
+  // Figures drawn with hard-coded light paper (e.g. fill="#f4f7fb" panels, #334155 labels) would stay white
+  // boards in dark mode. Mark them so dark mode re-maps them as a whole (invert + hue-rotate keeps hues);
+  // theme-aware SVGs (currentColor / CSS variables) are left alone.
+  function markFixedArt(body) {
+    const lum = value => {
+      const v = String(value || '').trim().toLowerCase();
+      if (v === 'white') return 1; if (v === 'black') return 0;
+      let m = v.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/), rgb;
+      if (m) { const h = m[1].length === 3 ? m[1].replace(/./g, c => c + c) : m[1]; rgb = [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); }
+      else if ((m = v.match(/^rgba?\(([\d.]+)[ ,]+([\d.]+)[ ,]+([\d.]+)/))) rgb = [m[1], m[2], m[3]].map(Number);
+      else return null;
+      return (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255;
+    };
+    body.querySelectorAll('figure svg, .diagram svg, svg.scientific-svg').forEach(svg => {
+      if (svg.closest('.p3d-card, .t3d-shell, .is-fixed-art, motor-winding-viewer') || svg.classList.contains('icon')) return;
+      const box = svg.viewBox?.baseVal, area = box && box.width * box.height;
+      let paper = false, ink = 0;
+      svg.querySelectorAll('rect, path, polygon, circle, ellipse').forEach(shape => {
+        if (paper) return;
+        const l = lum(shape.getAttribute('fill') || shape.style.fill);
+        if (l === null || l < .86 || !area || shape.tagName.toLowerCase() !== 'rect') return;
+        const w = parseFloat(shape.getAttribute('width')) || 0, h = parseFloat(shape.getAttribute('height')) || 0;
+        if (w * h > area * .12) paper = true;
+      });
+      svg.querySelectorAll('text, tspan').forEach(text => { const l = lum(text.getAttribute('fill') || text.style.fill); if (l !== null && l < .32) ink++; });
+      if (paper || ink >= 2) svg.classList.add('is-fixed-art');
+    });
+  }
+
   function restorePracticePosition(root) {
     const frame = history.state?.practiceReadingPosition;
-    if (frame?.hash !== location.hash) return;
+    if (frame?.hash !== location.hash) return false;
     document.fonts.ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => {
       if (!root.isConnected || history.state?.practiceReadingPosition?.hash !== frame.hash || location.hash !== frame.hash) return;
       const trigger = frame.directory ? $('[data-reader-directory]', readerDock) : $$('[data-open-practice]', main)[frame.triggerIndex];
@@ -949,6 +1015,7 @@
       }
       if (trigger?.getClientRects().length) trigger.focus({ preventScroll: true });
     })));
+    return true;
   }
 
   function renderPractice(id, sectionId, questionId) {
@@ -1036,10 +1103,29 @@
     if (currentView === 'course' && !$('#lesson-body', main)) restorePracticePosition(main.firstElementChild);
   }
 
+  // Page and course switches: a short opacity + 6px rise (transform/opacity only). Lessons play it when
+  // their body has settled, so the loading line never animates; reduced motion skips it entirely.
+  // Page enter: a short opacity-only fade. Nothing moves, so restored scroll offsets, anchors and hit targets
+  // are exact from the first frame.
+  function playEnter(element) {
+    if (!element?.animate || reducedMotion.matches) return;
+    element.animate([{ opacity: 0 }, { opacity: 1 }], { duration: motionMs('--t-enter', 220), easing: 'cubic-bezier(.4,0,.2,1)' });
+  }
+
+  function markRail() {
+    const head = (location.hash.slice(1).split('/')[0] || 'overview');
+    $$('[data-rail-nav]').forEach((link) => {
+      if (link.dataset.railNav === head) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
   function navigateRoute() {
     renderRoute();
+    markRail();
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     main.focus({ preventScroll: true });
+    if (!$('#lesson-body', main)) playEnter(main);
   }
 
   function openSettings() {
@@ -1146,16 +1232,25 @@
       $('summary', more)?.focus();
       window.LNPrint?.open();
     }
+    if (event.target.closest('[data-more-search]')) focusSearch();
+    if (event.target.closest('[data-more-settings]')) openSettings();
     if (event.target.closest('[data-reader-top], [data-reader-more-top]')) {
       window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       main.focus({ preventScroll: true });
     }
   });
   document.addEventListener('click', event => {
+    const jump = $('#lesson-body .reader-jump[open]');
+    if (jump && (!jump.contains(event.target) || event.target.closest('.section-jump-grid a'))) jump.open = false;
     if (!event.target.closest('.reader-more')) {
       const more = $('.reader-more[open]', readerDock);
       if (more) more.open = false;
     }
+  });
+  main.addEventListener('keydown', event => {
+    const jump = event.target.closest('.reader-jump[open]');
+    if (event.key !== 'Escape' || !jump) return;
+    event.preventDefault(); jump.open = false; $('summary', jump).focus();
   });
   readerDock.addEventListener('keydown', event => {
     const more = event.target.closest('.reader-more[open]');
@@ -1205,6 +1300,11 @@
     }
   });
   $('#search-shortcut').addEventListener('click', focusSearch);
+  $('#sidebar-rail').addEventListener('click', (event) => {
+    if (event.target.closest('[data-rail-expand]')) setSidebar(true);
+    else if (event.target.closest('[data-rail-search]')) focusSearch();
+    else if (event.target.closest('[data-rail-settings]')) openSettings();
+  });
   $('#open-settings').addEventListener('click', openSettings);
   $('#top-settings').addEventListener('click', openSettings);
   $('#close-settings').addEventListener('click', () => dialog.close());
@@ -1240,21 +1340,21 @@
   });
   $('#quick-theme').addEventListener('click', () => {
     preferences.mode = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    applyTheme();
+    withThemeTransition(applyTheme);
     writeStored('ln.preferences', JSON.stringify(preferences));
   });
   $('#mode-options').addEventListener('click', (event) => {
     const button = event.target.closest('[data-mode]');
     if (!button) return;
     preferences.mode = button.dataset.mode;
-    applyTheme();
+    withThemeTransition(applyTheme);
     writeStored('ln.preferences', JSON.stringify(preferences));
   });
   $('#palette-options').addEventListener('click', (event) => {
     const button = event.target.closest('[data-palette-choice]');
     if (!button) return;
     preferences.palette = button.dataset.paletteChoice;
-    applyTheme();
+    withThemeTransition(applyTheme);
     writeStored('ln.preferences', JSON.stringify(preferences));
   });
   main.addEventListener('click', (event) => {
@@ -1334,4 +1434,5 @@
   updateFavoritesCount();
   applyTheme();
   renderRoute();
+  markRail();
 })();
