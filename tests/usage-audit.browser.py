@@ -142,8 +142,12 @@ def wide_pins(browser, base):
         page.evaluate("LNFormulaPins.toggle('1.4')")
         rail = page.locator('.reader-rail')
         frame = rail.bounding_box()
-        assert 0 <= 2560 - frame['x'] - frame['width'] <= 60
-        assert page.locator('#lesson-body').bounding_box()['width'] <= 780
+        # Balanced columns (静墨 精修): text + rail are one centred group; the rail stays next to the text and capped.
+        body = page.locator('#lesson-body').bounding_box()
+        column = page.locator('.is-reading .lesson-column').bounding_box()
+        assert 260 <= frame['width'] <= 341 and 40 <= frame['x'] - (body['x'] + body['width']) <= 56, (frame, body)
+        assert abs((body['x'] - column['x']) - (column['x'] + column['width'] - frame['x'] - frame['width'])) < 2, (body, frame, column)
+        assert body['width'] <= 780
         math = rail.locator('.formula-pin-math')
         math.evaluate('e => e.scrollLeft = e.scrollWidth')
         if math.evaluate('e => e.scrollWidth > e.clientWidth'):

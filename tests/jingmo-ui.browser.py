@@ -203,10 +203,12 @@ with sync_playwright() as p:
     assert 'mono' in style(number, 'fontFamily').lower()
     r, g, b, _ = rgba(style(number, 'color')); assert b > r + 25, (r, g, b)  # Prussian-tinted, not grey
     key = page.locator('#lesson-body .paper-equation.is-key[data-equation="2.2.4"]')
-    assert key.count() == 1 and same(style(key, 'backgroundColor', '::after'), PRUSSIAN) and style(key, 'width', '::after') == '2.5px'
-    # The spine lives in the margin, left of the formula: it never overlaps a glyph.
-    spine_right = key.evaluate("e => e.getBoundingClientRect().left + parseFloat(getComputedStyle(e, '::after').left) + 2.5")
-    assert spine_right < key.locator('.paper-equation-scroll').bounding_box()['x'], spine_right
+    # Key = its hairline Prussian box only (no margin spine), so it can never be confused with a pinned formula.
+    assert key.count() == 1 and rgba(style(key, 'backgroundColor', '::after'))[3] == 0
+    frame_rect = key.locator('[data-mml-node="menclose"] > rect, .katex .boxed').first
+    assert frame_rect.count() == 1
+    frame_color = style(frame_rect, 'stroke' if frame_rect.evaluate('e => e.tagName.toLowerCase()') == 'rect' else 'borderTopColor')
+    assert same(frame_color, PRUSSIAN), frame_color
     assert_unclipped(page)
 
     # Hover is clean: no box and no tool bar over the formula; the number turns Prussian and the quiet 符号 cue fades in below.
@@ -244,13 +246,18 @@ with sync_playwright() as p:
     assert eq2.evaluate('e => e.classList.contains("is-pinned")')
     assert card.locator('.formula-pin-number').inner_text().strip() == '(2.2.2)' and 'undefined' not in card.inner_text()
     assert '已固定' in page.locator('#formula-pin-status').inner_text()
-    # Pinned = Terracotta: the margin spine and the number dot; the card spine and count pill too.
+    # Pinned = Terracotta (the one meaning of Terracotta: your marks): margin spine + number, and the card spine.
+    # Everything else in the rail is neutral; no dots, no dual micro-bar.
     assert same(style(eq2, 'backgroundColor', '::after'), TERRACOTTA) and same(style(eq2.locator('.equation-number'), 'color'), TERRACOTTA)
-    assert same(style(eq2.locator('.equation-number'), 'backgroundColor', '::before'), TERRACOTTA)
+    assert style(eq2.locator('.equation-number'), 'content', '::before') in ('none', 'normal')
+    # The spine lives in the margin, left of the formula: it never overlaps a glyph.
+    spine_right = eq2.evaluate("e => e.getBoundingClientRect().left + parseFloat(getComputedStyle(e, '::after').left) + 2.5")
+    assert spine_right < eq2.locator('.paper-equation-scroll').bounding_box()['x'], spine_right
     assert same(style(card, 'backgroundColor', '::before'), TERRACOTTA)
-    assert same(style(card.locator('.formula-pin-number'), 'color'), PRUSSIAN)  # jump back = navigation = Prussian
-    assert same(style(rail.locator('.formula-pin-count'), 'backgroundColor'), TERRACOTTA, .09)
-    assert 'rgb(30, 77, 123)' in style(rail.locator('.formula-pins-heading'), 'backgroundImage', '::before')
+    assert same(style(card.locator('.formula-pin-number'), 'color'), (41, 41, 41)) or same(style(card.locator('.formula-pin-number'), 'color'), rgba(token(page, '--text')))
+    assert style(card.locator('.formula-pin-number'), 'content', '::before') in ('none', 'normal')
+    count_bg = rgba(style(rail.locator('.formula-pin-count'), 'backgroundColor')); assert not same(style(rail.locator('.formula-pin-count'), 'backgroundColor'), TERRACOTTA), count_bg
+    assert style(rail.locator('.formula-pins-heading'), 'content', '::before') in ('none', 'normal')
     # Reopening the list shows the marked state: 已固定 in the popover's own (c8dc903) accent.
     popover = open_symbols(page, eq2); pin_button = popover.locator('.definition-pin')
     assert pin_button.inner_text().strip() == '已固定' and pin_button.get_attribute('aria-pressed') == 'true'
@@ -283,7 +290,8 @@ with sync_playwright() as p:
     assert tab.locator('.formula-pin-tab-count').inner_text().strip() == '2'
     assert [t.inner_text().strip() for t in tab.locator('.formula-pin-tab-tag').all()] == ['(2.2.1)', '(2.2.3)']
     assert '2 条' in tab.get_attribute('aria-label')
-    assert same(style(tab.locator('.formula-pin-tab-count'), 'backgroundColor'), TERRACOTTA)
+    # The edge tab keeps one Terracotta edge (your marks); its count is neutral, not a second warm badge.
+    assert 'inset' in style(tab, 'boxShadow') and not same(style(tab.locator('.formula-pin-tab-count'), 'backgroundColor'), TERRACOTTA)
     assert page.evaluate('document.activeElement === document.querySelector(".formula-pin-tab")')
     assert equation(page, '2.2.1').evaluate('e => e.classList.contains("is-pinned")')
     page.screenshot(path='.preview/jingmo-pin-collapsed-1440.png')
@@ -514,21 +522,24 @@ with sync_playwright() as p:
     assert context.locator('strong').count() == 1 and context.is_visible()
     status, zoom = page.locator('ln-knowledge-map .map-status').bounding_box(), page.locator('ln-knowledge-map .map-zoom').bounding_box()
     assert not overlap(status, zoom) and not overlap(context.bounding_box(), zoom)
-    # Three layers: structure in quiet grey, focus in Prussian Blue, cross-chapter links in Terracotta.
+    # Three layers: structure in quiet grey, focus in Prussian Blue, cross-chapter links in slate
+    # (Terracotta is reserved for the reader's own marks, so the map never uses it).
+    SLATE = (91, 107, 122)
     assert same(style(page.locator('[data-map-group="2"]'), 'backgroundColor'), PRUSSIAN)
     assert same(style(node.locator('rect').first, 'stroke'), PRUSSIAN)
     assert same(style(context, 'backgroundColor', '::before'), PRUSSIAN)
-    assert context.locator('li').count() >= 1 and same(style(context.locator('li').first, 'backgroundColor', '::before'), TERRACOTTA)
+    assert context.locator('li').count() >= 1 and same(style(context.locator('li').first, 'backgroundColor', '::before'), SLATE)
     related = page.locator('ln-knowledge-map .map-edge-relation.is-related path')
-    assert related.count() >= 1 and same(style(related.first, 'stroke'), TERRACOTTA)
+    assert related.count() >= 1 and same(style(related.first, 'stroke'), SLATE)
     order = page.locator('ln-knowledge-map .map-hierarchy-edge').first
     r, g, b, _ = rgba(style(order, 'stroke')); assert max(r, g, b) - min(r, g, b) < 24, (r, g, b)  # neutral grey
-    assert same(style(page.locator('ln-knowledge-map .map-legend .map-relation-key'), 'borderTopColor', '::before'), TERRACOTTA)
+    assert same(style(page.locator('ln-knowledge-map .map-legend .map-relation-key'), 'borderTopColor', '::before'), SLATE)
     toggle = page.locator('ln-knowledge-map .map-relation-toggle')
     toggle.locator('input').check(); page.wait_for_timeout(150)
-    assert same(style(toggle, 'color'), (150, 56, 38))
+    assert same(style(toggle, 'color'), rgba(token(page, '--text'))[:3])
     dots = [style(page.locator('[data-map-group="%d"]' % i), 'backgroundColor', '::before') for i in (0, 1, 5)]
-    assert same(dots[0], PRUSSIAN) and same(dots[1], TERRACOTTA) and same(dots[2], (91, 107, 122)), dots  # Prussian / Terracotta / slate
+    assert same(dots[0], PRUSSIAN) and same(dots[1], SLATE) and same(dots[2], rgba(token(page, '--faint'))[:3]), dots  # Prussian / slate / grey
+    assert not any(same(d, TERRACOTTA) for d in dots)
     assert page.locator('ln-knowledge-map .map-group-heading[data-hue] .map-group-hue').count() >= 3
     assert not page.errors, page.errors
     page.context.close()
