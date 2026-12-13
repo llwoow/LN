@@ -62,7 +62,7 @@ with sync_playwright() as p:
     assert page.evaluate('document.documentElement.dataset.sidebar') == 'expanded' and not rail.is_visible()
 
     # ---- 3: one meaning for Terracotta; key and pinned differ ----
-    css = (ROOT / 'styles.css').read_text()
+    css = (ROOT / 'src/styles/styles.css').read_text()
     plain = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
     warm_selectors = [sel.strip() for sel, body in re.findall(r'([^{}]+)\{([^{}]*)\}', plain) if 'var(--accent-warm' in body and ':root' not in sel]
     allowed = ('bookmark-button', 'data-favorite', 'is-pinned', 'equation-pin-cue', 'formula-pin', 'formula-strip-label')

@@ -1,6 +1,6 @@
 """Build original answer figures and offline HTML. PDFs are printed from the HTML.
 
-Run from the repository root: python answers/power-semiconductors/chapter-2/build.py
+Run from the repository root: python courses/power-semiconductors/studies/chapter-2/build.py
 No textbook images or full textbook text are embedded in the deliverable.
 """
 from pathlib import Path
@@ -12,8 +12,9 @@ import subprocess
 import hashlib
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-ASSETS = HERE / 'assets'
+ROOT = HERE.parents[3]
+PUBLIC = ROOT / 'answers/power-semiconductors/chapter-2'
+ASSETS = PUBLIC / 'assets'
 ASSETS.mkdir(exist_ok=True)
 
 COLORS = {'n': '#edf4fb', 'np': '#b7d4ef', 'p': '#f7e6e7', 'pp': '#dfafb7',
@@ -232,5 +233,5 @@ jobs = [{'tex':m.group(1) if m.group(1) is not None else m.group(2), 'display':m
 proc = subprocess.run(['node', str(ROOT/'scripts/render-math.cjs')], input=json.dumps(jobs), text=True, encoding='utf-8', capture_output=True, check=True, cwd=ROOT)
 rendered = iter(json.loads(proc.stdout))
 source = pattern.sub(lambda m: next(rendered), source)
-(HERE/'答案.html').write_text(source, encoding='utf-8')
+(PUBLIC/'答案.html').write_text(source, encoding='utf-8')
 print(f'Built 5 original SVGs and HTML; rendered {len(jobs)} math expressions.')

@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..');
 const context = vm.createContext({ window: {} });
 const entry = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const courseScripts = Array.from(entry.matchAll(/<script src="(courses\/[^"]+\/(?:manifest|knowledge-map|courses)\.js)" defer><\/script>/g), match => match[1]);
-for (const file of [...courseScripts, 'courses.js']) {
+for (const file of [...courseScripts, 'src/core/courses.js']) {
   vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), context, { filename: file });
 }
 for (const course of context.window.LN_COURSES) {
@@ -51,7 +51,7 @@ const uiContext = vm.createContext({
   customElements: { define: (_name, element) => { MapElement = element; } },
   location: navigation
 });
-vm.runInContext(fs.readFileSync(path.join(root, 'knowledge-map.js'), 'utf8'), uiContext);
+vm.runInContext(fs.readFileSync(path.join(root, 'src/components/knowledge-map.js'), 'utf8'), uiContext);
 const viewer = new MapElement();
 const point = { id: 'magnetic-sec11', section: { id: 'magnetic-sec11' }, x: 48, y: 222 };
 const captures = new Set();

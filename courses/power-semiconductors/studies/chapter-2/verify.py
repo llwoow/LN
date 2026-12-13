@@ -11,7 +11,8 @@ import re
 import subprocess
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
+ROOT = HERE.parents[3]
+PUBLIC = ROOT / 'answers/power-semiconductors/chapter-2'
 checks = []
 
 def check(condition, label):
@@ -36,7 +37,7 @@ for m in [1.0, 1.2, 1.6]:
         check(math.isclose(overdrive-m*vsat, 0, abs_tol=1e-12), f'zero charge at drain-side pinch-off M={m}, Vov={overdrive}')
 
 # Check that the plotted boundary shares the actual knee of each plotted curve.
-output = (HERE/'assets/output.svg').read_text(encoding='utf-8')
+output = (PUBLIC/'assets/output.svg').read_text(encoding='utf-8')
 polylines = re.findall(r'<polyline points="([^"]+)"', output)
 check(len(polylines) == 5 and 'stroke-dasharray="8 6"' in output, 'four output curves with a dashed region boundary')
 boundary_points = set(polylines[-1].split())
@@ -82,7 +83,7 @@ check(all(f"{r['depth_over_W']:.6f}"==s for r,s in zip(levels[1:],rounded)), 're
 check(all(x in source for x in rounded), 'answer contains independently checked depth values')
 
 # Check the plotted levels against the independently solved depth fractions.
-blocking=(HERE/'assets/blocking.svg').read_text(encoding='utf-8')
+blocking=(PUBLIC/'assets/blocking.svg').read_text(encoding='utf-8')
 levels_y=[float(y) for y in re.findall(r'<path d="M60 (\d+\.\d+) H650"',blocking)]
 check(len(levels_y)==3, 'three interior one-dimensional contours')
 for row,y in zip(levels[1:4],levels_y):
@@ -97,7 +98,7 @@ check(len(terminal_curves)==3 and all(321<float(end)<float(control)<float(start)
 check(all([float(curve[i]) for curve in terminal_curves]==sorted({float(curve[i]) for curve in terminal_curves}) for i in range(3)),
       'terminal curves preserve contour ordering at every control depth')
 check(blocking.count('stop-opacity="0"')==4, 'three terminal contours and the near-neutral tint fade toward the right')
-current=(HERE/'assets/current.svg').read_text(encoding='utf-8')
+current=(PUBLIC/'assets/current.svg').read_text(encoding='utf-8')
 branches=re.findall(r'M(\d+) 303 Q\1 (\d+) \d+ \2 H(\d+) V220',current)
 check(len(branches)==4 and all(int(y)>280 for _,y,_ in branches), 'four orange branches bend and run inside silicon before rising into S metal')
 check(sorted(int(contact) for _,_,contact in branches)==[220,350,430,560], 'branches enter the intended n+ source contacts')
@@ -105,11 +106,11 @@ check(all(f'M{x} 849 V303' in current for x in (285,495)), 'current trunks begin
 
 # The same shallow source diffusions must appear in all three operating-state drawings.
 for name in ('structure', 'blocking', 'current'):
-    svg=(HERE/f'assets/{name}.svg').read_text(encoding='utf-8')
+    svg=(PUBLIC/f'assets/{name}.svg').read_text(encoding='utf-8')
     sources=re.findall(r'<rect x="(\d+)" y="280" width="30" height="(\d+)" fill="#b7d4ef"',svg)
     check(sources==[(str(x), '21') for x in (115,215,325,425,535,635)], f'{name}: six shallow n+ sources at the source-contact overlaps')
     check('y="280" width="1180" height="490" fill="#edf4fb"' in svg, f'{name}: shared extended drift layer')
-zoom=(HERE/'assets/zoom.svg').read_text(encoding='utf-8')
+zoom=(PUBLIC/'assets/zoom.svg').read_text(encoding='utf-8')
 check('y="220" width="135" height="33" fill="#b7d4ef"' in zoom, 'local view shows a source depth of about one quarter of the body depth')
 check('M335 223 L405 223' in zoom and 'M405 223 L670 223' in zoom, 'local inversion layer connects the n+ source to the accumulation layer at the p-base surface edge')
 

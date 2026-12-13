@@ -53,6 +53,6 @@ for (const [section, anchor] of expected) {
   assert.ok(entry && entry.html.includes('id="' + anchor + '"'));
   assert.ok(entry.html.includes('</section>'));
 }
-const app = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
+const app = fs.readFileSync(path.join(__dirname, '..', 'src/core/app.js'), 'utf8');
 assert.ok(app.includes("window.LN_DCMachinesLabs?.mount(body)"));
 console.log('DC reasoning: winding comparisons, power identity, diagnostics and lesson integration passed.');

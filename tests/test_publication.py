@@ -13,7 +13,7 @@ class PublicationReferences(unittest.TestCase):
     def setUpClass(cls): cls.index = BUILDER['build_index']()
 
     def test_index_tracks_current_material(self):
-        self.assertEqual((ROOT / 'reference-index.js').read_text(), BUILDER['render_index']())
+        self.assertEqual((ROOT / 'generated/reference-index.js').read_text(), BUILDER['render_index']())
 
     def test_targets_are_unique_within_each_lesson(self):
         for course in self.index.values():

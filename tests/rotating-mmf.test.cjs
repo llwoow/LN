@@ -35,7 +35,7 @@ const base = path.resolve(__dirname, '..');
 const manifest = fs.readFileSync(path.join(base, 'courses/electrical-machines/manifest.js'), 'utf8');
 const lesson = fs.readFileSync(path.join(base, 'courses/electrical-machines/lessons/mmf-sec47.js'), 'utf8');
 const script = fs.readFileSync(path.join(base, 'courses/electrical-machines/model/rotating-mmf-lab.js'), 'utf8');
-const app = fs.readFileSync(path.join(base, 'app.js'), 'utf8');
+const app = fs.readFileSync(path.join(base, 'src/core/app.js'), 'utf8');
 assert.match(manifest, /"id":"mmf-sec47"/);
 assert.match(lesson, /data-mmf-lab/);
 assert.match(lesson, /三相合成基波磁动势/);

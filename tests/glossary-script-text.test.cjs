@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 
-const source = fs.readFileSync(path.join(__dirname, '..', 'glossary.js'), 'utf8');
+const source = fs.readFileSync(path.join(__dirname, '..', 'src/components/glossary.js'), 'utf8');
 const start = source.indexOf('  const SCRIPT_LETTER'), end = source.indexOf('  const rich =');
 assert.ok(start > 0 && end > start, 'richText block not found in glossary.js');
 
@@ -40,7 +40,7 @@ for (const [input, expected] of cases) assert.equal(html(input), expected, input
 
 // Every glossary entry on the site: no raw subscript/superscript markers survive in titles or descriptions.
 global.window = {};
-require(path.join(__dirname, '..', 'glossary-index.js'));
+require(path.join(__dirname, '..', 'generated/glossary-index.js'));
 let converted = 0;
 for (const course of Object.values(window.LN_GLOSSARY)) for (const entry of course.entries)
   for (const field of ['title', 'description', 'english']) {

@@ -9,7 +9,7 @@ with sync_playwright() as pw:
         for dark in (False,True):
             page=browser.new_page(viewport={"width":width,"height":800},reduced_motion="reduce")
             page.set_content('<main style="max-width:760px;margin:auto"></main>')
-            page.add_style_tag(path=str(ROOT/"styles.css"))
+            page.add_style_tag(path=str(ROOT/"src/styles/styles.css"))
             page.add_style_tag(path=str(MODEL/"emc-labs.css"))
             page.evaluate("(dark)=>{document.documentElement.dataset.theme=dark?'dark':'light';document.querySelector('main').innerHTML="+
                           "['ground-case','ground-float','ground-topology','ground-mixed','ground-partition','ground-suppression','ground-choke','ground-shield-point','ground-shield-end','line-reflection'].map(id=>'<div class=emc-lab data-emc-lab='+id+'><p class=emc-lab-fallback></p></div>').join('')}",dark)

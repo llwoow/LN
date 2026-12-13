@@ -3,7 +3,7 @@ name: Electrical machines rotating MMF
 on:
   pull_request:
     paths:
-      - 'app.js'
+      - 'src/core/app.js'
       - 'courses/electrical-machines/**'
       - 'tests/rotating-mmf.test.cjs'
       - '.github/workflows/electrical-machines-rotating-mmf.yml'

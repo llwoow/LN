@@ -28,7 +28,7 @@ class HighSchoolIntegrity(unittest.TestCase):
             self.assertEqual(assignment(folder/'manifest.js'), course)
 
     def test_outline_nodes_have_no_teaching_payload(self):
-        index = assignment(ROOT/'reference-index.js')
+        index = assignment(ROOT/'generated/reference-index.js')
         for course in self.courses:
             self.assertFalse(course['outlineOnly'])
             studies = [s for s in course['sections'] if s.get('supplement') == 'study']
@@ -58,8 +58,8 @@ class HighSchoolIntegrity(unittest.TestCase):
             self.assertEqual(len(data[key]), count)
         sources=data['来源目录']
         self.assertTrue(all(s['网址'].startswith('https://') for s in sources))
-        self.assertIn('source-citation',(ROOT/'highschool-library.js').read_text())
-        self.assertNotIn('hainan-2027-report.pdf',(ROOT/'highschool-library.js').read_text())
+        self.assertIn('source-citation',(ROOT/'src/library/highschool-library.js').read_text())
+        self.assertNotIn('hainan-2027-report.pdf',(ROOT/'src/library/highschool-library.js').read_text())
 
     def test_learning_paths_keep_their_titles_and_valid_ordered_nodes(self):
         self.assertEqual(sum(len(c['knowledgeMap']['paths']) for c in self.courses), 17)
