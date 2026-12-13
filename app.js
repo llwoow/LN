@@ -553,6 +553,7 @@
       if (selected.id === 'emc-5-5') await loadScript('courses/electromagnetic-compatibility/lessons/emc-5-5-interactions.js');
       if (['emc-7-1','emc-7-4','emc-7-review'].includes(selected.id)) await loadScript('courses/electromagnetic-compatibility/lessons/emc-7-interactions.js');
       if (selected.id === 'nem-2-6') await loadScript('courses/new-energy-materials/lessons/nem-2-6-interactions.js');
+      if (['nem-1-4','nem-3-1','nem-3-7','nem-6-1'].includes(selected.id)) await loadScript('courses/new-energy-materials/lessons/nem-discussion-interactions.js');
       const body = $('#lesson-body');
       if (!body || body.dataset.lessonKey !== key) return;
       const payload = outline ? {} : window.LN_LESSONS[key];
@@ -570,6 +571,7 @@
         body.innerHTML = (payload.html || '') + '<h2>' + escapeHTML(selected.title) + '</h2><p><a class="secondary-button" href="' + payload.pdf + '" target="_blank" rel="noopener">原 PDF</a> <a class="secondary-button" href="' + payload.pdf + '" download>下载</a></p>' + payload.pages.map((page, index) => '<figure class="pdf-page pdf-reference-page"><a href="' + page.src + '" target="_blank" rel="noopener" aria-label="打开原尺寸速查页"><img src="' + page.src + '" width="' + page.width + '" height="' + page.height + '" loading="lazy" decoding="async" alt="变压器公式速查，第' + (index + 1) + '页"></a></figure>').join('');
       } else body.innerHTML = payload.html;
       window.LNCrossKnowledge.mountLesson(body, course, selected);
+      if (course.id === 'new-energy-materials') window.LN_MOUNT_NEM_DISCUSSION?.(body);
       if (selected.supplement === 'emc-4-review') window.LN_MOUNT_EMC4_REVIEW?.(body);
       if (selected.id === 'emc-5-5') window.LN_MOUNT_EMC55_LABS?.(body);
       if (['emc-7-1','emc-7-4','emc-7-review'].includes(selected.id)) window.LN_MOUNT_EMC7?.(body);
