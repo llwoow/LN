@@ -17,7 +17,7 @@ const context=vm.createContext({
   document:{createElement:()=>({setAttribute(){}}),querySelector:()=>({append(){}}),addEventListener(){}},
   addEventListener(){}
 });
-vm.runInContext(fs.readFileSync(path.join(__dirname,'../glossary.js'),'utf8'),context);
+vm.runInContext(fs.readFileSync(path.join(__dirname,'../src/components/glossary.js'),'utf8'),context);
 const glossary=context.window.LNGlossary;
 let aliases=glossary.termAliases({id:'demo'},{id:'another',group:'one'});
 assert.equal(aliases.find(a=>a.text==='DNA').entry.id,'dna','A reviewed term should reuse its original definition');

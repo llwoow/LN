@@ -75,7 +75,7 @@ class PublicationBoundaries(unittest.TestCase):
         entry={'path':name,'rights':rights,'owner':'Example author','evidence':'Explicit ownership and public supplement decision for this synthetic fixture.',
                'publish':publish,'reviewed':True,'web_path':'lesson.html',
                'sha256':hashlib.sha256((self.root/name).read_bytes()).hexdigest()}
-        self.track('publication-rights.json', json.dumps({'documents':[entry]}))
+        self.track('config/publication-rights.json', json.dumps({'documents':[entry]}))
 
     def test_owned_pdf_is_not_rejected_for_its_format(self):
         self.track('notes.pdf', '%PDF-1.7 owned synthetic fixture')

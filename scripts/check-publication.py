@@ -25,7 +25,7 @@ personal_mail = re.compile(r'\b[A-Z0-9._%+-]+@(?:gmail\.com|qq\.com|163\.com|126
 text_exts = {'.py', '.js', '.cjs', '.mjs', '.json', '.html', '.css', '.md', '.txt', '.yml', '.yaml', '.toml', '.csv', '.xml', '.svg', '.c', '.m'}
 issues = []
 rights = {}
-rights_file = ROOT / 'publication-rights.json'
+rights_file = ROOT / 'config/publication-rights.json'
 if rights_file.exists():
     try:
         declarations = json.loads(rights_file.read_text(encoding='utf-8'))['documents']
@@ -45,7 +45,7 @@ if rights_file.exists():
                 raise ValueError('missing reviewed rights or publication decision')
             rights[rel.as_posix()] = entry
     except (ValueError, KeyError, TypeError) as error:
-        issues.append(('publication-rights.json', 'invalid document rights record: '+str(error)))
+        issues.append(('config/publication-rights.json', 'invalid document rights record: '+str(error)))
 
 def cleared_document(path, rel):
     """Check a recorded decision, not independently determine copyright."""

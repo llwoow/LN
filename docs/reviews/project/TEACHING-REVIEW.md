@@ -10,16 +10,16 @@
 
 | 课程 | 单元 | 逐节正文与审查 |
 | --- | ---: | --- |
-| 电机学 | 39 | [understanding.json](courses/electrical-machines/understanding.json) |
-| 语文 | 31 | [understanding.json](courses/hs-chinese/understanding.json) |
-| 数学 | 18 | [understanding.json](courses/hs-math/understanding.json) |
-| 英语 | 36 | [understanding.json](courses/hs-english/understanding.json) |
-| 物理 | 27 | [understanding.json](courses/hs-physics/understanding.json) |
-| 化学 | 20 | [understanding.json](courses/hs-chemistry/understanding.json) |
-| 生物 | 25 | [understanding.json](courses/hs-biology/understanding.json) |
-| 政治 | 26 | [understanding.json](courses/hs-politics/understanding.json) |
-| 历史 | 28 | [understanding.json](courses/hs-history/understanding.json) |
-| 地理 | 24 | [understanding.json](courses/hs-geography/understanding.json) |
+| 电机学 | 39 | `courses/electrical-machines/understanding.json`（已撤下） |
+| 语文 | 31 | `courses/hs-chinese/understanding.json`（已撤下） |
+| 数学 | 18 | `courses/hs-math/understanding.json`（已撤下） |
+| 英语 | 36 | `courses/hs-english/understanding.json`（已撤下） |
+| 物理 | 27 | `courses/hs-physics/understanding.json`（已撤下） |
+| 化学 | 20 | `courses/hs-chemistry/understanding.json`（已撤下） |
+| 生物 | 25 | `courses/hs-biology/understanding.json`（已撤下） |
+| 政治 | 26 | `courses/hs-politics/understanding.json`（已撤下） |
+| 历史 | 28 | `courses/hs-history/understanding.json`（已撤下） |
+| 地理 | 24 | `courses/hs-geography/understanding.json`（已撤下） |
 
 另修正语文旧信示例的证据越界：代收他人信件不足以反驳邻居未收到自己信件的判断；修正必要与充分条件定义的重复语病。数学与物理的新主关系以数学排版表达；波形函数和频率采用不同记号，避免同名异义。高中列表按语言、数理化生、政史地分组，考试与选科类别只在原资料证据中保留。
 

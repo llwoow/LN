@@ -31,7 +31,7 @@ class Physics001(unittest.TestCase):
     for folder,key in [('gifs','gif'),('video','video'),('posters','poster')]:self.assertTrue((BASE/'animations'/folder/c[key]).is_file())
   self.assertEqual(len(set(clips)),20)
  def test_original_chinese_equation_labels_are_preserved(self):
-  equations=A(ROOT/'reference-index.js')['hs-physics']['sections']['physics-001-q07']['equations']
+  equations=A(ROOT/'generated/reference-index.js')['hs-physics']['sections']['physics-001-q07']['equations']
   self.assertEqual([e['number'] for e in equations if e['number']],['甲','乙'])
  def test_local_symbol_k_has_separate_source_backed_meanings(self):
   entries=A(ROOT/'courses/hs-physics/glossary-index.js')['entries']

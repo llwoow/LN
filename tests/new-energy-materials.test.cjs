@@ -26,7 +26,11 @@ const pv=context.window.LN_LESSONS['new-energy-materials/nem-3-1'].html;
 for(const id of ['pv-mode-0','pv-mode-1','pv-mode-2','pv-formation-figure','pv-circuit-figure','pv-field-table','pv-eq-gauss'])assert.ok(pv.includes('id="'+id+'"'),id);
 assert.equal((pv.match(/type="radio" name="pv-stage"/g)||[]).length,3);
 assert.ok(pv.includes('value="2" checked')&&pv.includes('#pv-mode-1:checked')&&pv.includes('#pv-mode-2:checked'));
-assert.equal((pv.match(/<svg /g)||[]).length,2);
+// Check the two original diagrams and the six extensions independently.
+const diagrams = [...pv.matchAll(/<svg [^>]*aria-label="([^"]+)"/g)].map(match => match[1]);
+for (const label of ['P区在左','负载中电流','单结详细平衡','叠层电池','单二极管','少数载流子','伏安曲线','SRH缺陷']) {
+  assert.equal(diagrams.filter(title => title.startsWith(label)).length, 1, label);
+}
 assert.equal((pv.match(/<math /g)||[]).length,5);
 assert.ok(pv.includes('外部电流为零，不表示内部电场为零'));
 console.log('photoinduced field: three states, SVGs, equations and boundary checks PASS');

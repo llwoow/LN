@@ -4,7 +4,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/dc-reasoning.yml'
-      - 'app.js'
+      - 'src/core/app.js'
       - 'courses/electrical-machines/lessons/dc-*.js'
       - 'courses/electrical-machines/model/dc-learning-lab.*'
       - 'courses/electrical-machines/model/dc-reaction-lab.*'

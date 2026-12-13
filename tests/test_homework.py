@@ -70,4 +70,4 @@ class SolvedHomework(unittest.TestCase):
             self.assertEqual(q['type'],'open')
             self.assertEqual(q['rubric'],source['rubric'])
             self.assertIn('用户提供',q['origin'])
-        self.assertIn("ln.practice.v1",(ROOT/'practice.js').read_text())
+        self.assertIn("ln.practice.v1",(ROOT/'src/practice/practice.js').read_text())

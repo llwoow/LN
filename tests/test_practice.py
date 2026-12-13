@@ -87,6 +87,6 @@ class PracticeContent(unittest.TestCase):
                 self.assertNotIn('以上都',q['prompt'])
             elif q['type']=='fill':self.assertTrue(all(isinstance(a,str) and a.strip() for a in q['answer']))
             else:self.assertGreaterEqual(len(q['rubric']),3)
-        self.assertIn('尚未覆盖274个阅读单元全部目标',(ROOT/'PRACTICE.md').read_text())
+        self.assertIn('尚未覆盖274个阅读单元全部目标',(ROOT/'docs/history/practice.md').read_text())
 
 if __name__=='__main__':unittest.main()

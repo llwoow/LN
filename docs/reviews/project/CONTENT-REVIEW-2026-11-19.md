@@ -1,18 +1,18 @@
 # LN 内容整改与验收 · 2026-11-19
 
-基线为 `0e16c04`。本批选取容易因套用结论而误判的知识，优先考虑它们在不同课程和问题中的复用。整改保留原课程、章节及学习数据标识。规范见 [REQUIREMENTS.md](REQUIREMENTS.md)。
+基线为 `0e16c04`。本批选取容易因套用结论而误判的知识，优先考虑它们在不同课程和问题中的复用。整改保留原课程、章节及学习数据标识。规范见 [REQUIREMENTS.md](../../standards/REQUIREMENTS.md)。
 
 ## 已修改并核读的正文
 
 | 正文 | 发现的问题及处理 | 核验范围 |
 | --- | --- | --- |
-| [高阶系统的动态响应](courses/automatic-control/lessons/ac-3-4.js) | 原节用二阶例子讲高阶近似，未展示弱留数会怎样影响可用区间。加入具有三个不同实极点的算例，逐项求留数、比较 0.2 s 和交叉时间、绘制三项贡献，再联系串级调速。 | 用原传递函数对照部分分式，核对初值、终值和交叉点。算例只覆盖零初态、所定义输入和输出；重极点与其他通道需另算。 |
-| [变压器空载与短路试验](courses/electrical-machines/lessons/transformer-sec25.js) | 一组空载量分别还原串联、并联等效，再以功率和端口电流验算；用同侧短路数据交叉检查标幺值。 | 比较两种表示的复电流和有功；短路数据仅辨识折算总阻抗。保留用户整理的原公式和图。 |
-| [直流电机基本方程](courses/electrical-machines/lessons/dc-sec35.js) · [机器人电驱参数辨识](courses/robot-drive-engineering/lessons/rd-identification.js) | 原文已包含端口方程和厂商数据对照。补上从 0 A 起动到 2 A 限流的时刻，回算小反电势以检查早期近似；用 6 V/4 V 两条记录区分绕组响应和主动限流。 | 时刻、未限流曲线积分与反电势作独立复算；选用教学参数，没有硬件测量。 |
-| [反射式滤波器](courses/electromagnetic-compatibility/lessons/emc-5-2.js) | 原文给出 LC 分母、定性提到谐振。加入约 +14 dB 算例和阻尼判据，并解释固有频率与峰值频点、理想增益与插入损耗的区别。 | 按复阻抗独立求分压。恒功率增量阻抗只用于变换器能维持功率的小信号频带。 |
-| [电气材料导电性](courses/electrical-materials/lessons/em-2-3.js) · [SiC、GaN 与反向导通](courses/power-semiconductors/devices.html) | 把载流子浓度、迁移率推到漂移层电阻和功耗，再连接关断耐压。加入 GaN 动态导通电阻的测量问题及分时损耗算例。 | 核对均匀低场推导与 2.0 W、2.4 W 的教学算例。研究证据限论文测试样品、公开摘要所述的实验及条件。 |
-| [电驱逆变](courses/robot-drive-engineering/lessons/rd-inverter.js) · [串级控制](courses/robot-drive-engineering/lessons/rd-cascade-control.js) | 用回流路径解释开关边沿为什么同时影响损耗和 EMC。串级控制补上如何用闭环幅相核对快环近似。 | IEC 仅核对公开适用范围和勘误；未开展符合性测试或硬件试验。 |
-| [物理001第11题](courses/hs-physics/physics-001/content.json) · [工程英语进展汇报](courses/english/lessons/day-5.js) | 用牵引力上限接上原恒功率例题的零速边界，补充明确速度分界。用同一汇报情境区分完成的工作、观察到的结果与尚未验证的工况。 | 核对两段牵引力在切换点相等，保留原题、答案、解题步骤与练习数据；英语例句针对一般过去时和现在完成时的具体语境。 |
+| [高阶系统的动态响应](../../../courses/automatic-control/lessons/ac-3-4.js) | 原节用二阶例子讲高阶近似，未展示弱留数会怎样影响可用区间。加入具有三个不同实极点的算例，逐项求留数、比较 0.2 s 和交叉时间、绘制三项贡献，再联系串级调速。 | 用原传递函数对照部分分式，核对初值、终值和交叉点。算例只覆盖零初态、所定义输入和输出；重极点与其他通道需另算。 |
+| [变压器空载与短路试验](../../../courses/electrical-machines/lessons/transformer-sec25.js) | 一组空载量分别还原串联、并联等效，再以功率和端口电流验算；用同侧短路数据交叉检查标幺值。 | 比较两种表示的复电流和有功；短路数据仅辨识折算总阻抗。保留用户整理的原公式和图。 |
+| [直流电机基本方程](../../../courses/electrical-machines/lessons/dc-sec35.js) · [机器人电驱参数辨识](../../../courses/robot-drive-engineering/lessons/rd-identification.js) | 原文已包含端口方程和厂商数据对照。补上从 0 A 起动到 2 A 限流的时刻，回算小反电势以检查早期近似；用 6 V/4 V 两条记录区分绕组响应和主动限流。 | 时刻、未限流曲线积分与反电势作独立复算；选用教学参数，没有硬件测量。 |
+| [反射式滤波器](../../../courses/electromagnetic-compatibility/lessons/emc-5-2.js) | 原文给出 LC 分母、定性提到谐振。加入约 +14 dB 算例和阻尼判据，并解释固有频率与峰值频点、理想增益与插入损耗的区别。 | 按复阻抗独立求分压。恒功率增量阻抗只用于变换器能维持功率的小信号频带。 |
+| [电气材料导电性](../../../courses/electrical-materials/lessons/em-2-3.js) · [SiC、GaN 与反向导通](../../../courses/power-semiconductors/devices.html) | 把载流子浓度、迁移率推到漂移层电阻和功耗，再连接关断耐压。加入 GaN 动态导通电阻的测量问题及分时损耗算例。 | 核对均匀低场推导与 2.0 W、2.4 W 的教学算例。研究证据限论文测试样品、公开摘要所述的实验及条件。 |
+| [电驱逆变](../../../courses/robot-drive-engineering/lessons/rd-inverter.js) · [串级控制](../../../courses/robot-drive-engineering/lessons/rd-cascade-control.js) | 用回流路径解释开关边沿为什么同时影响损耗和 EMC。串级控制补上如何用闭环幅相核对快环近似。 | IEC 仅核对公开适用范围和勘误；未开展符合性测试或硬件试验。 |
+| [物理001第11题](../../../courses/hs-physics/physics-001/content.json) · [工程英语进展汇报](../../../courses/english/lessons/day-5.js) | 用牵引力上限接上原恒功率例题的零速边界，补充明确速度分界。用同一汇报情境区分完成的工作、观察到的结果与尚未验证的工况。 | 核对两段牵引力在切换点相等，保留原题、答案、解题步骤与练习数据；英语例句针对一般过去时和现在完成时的具体语境。 |
 
 ## 来源与练习
 

@@ -15,7 +15,7 @@ class DefinitionIndex(unittest.TestCase):
             ROOT / 'courses/electrical-machines/manifest.js')['sections']}
 
     def test_generated_index_matches_sources(self):
-        self.assertEqual((ROOT / 'glossary-index.js').read_text(), BUILDER['render']())
+        self.assertEqual((ROOT / 'generated/glossary-index.js').read_text(), BUILDER['render']())
 
     def test_every_link_reaches_its_exact_source(self):
         self.assertEqual(len(self.entries), len({e['id'] for e in self.entries}))

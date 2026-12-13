@@ -17,9 +17,9 @@
       document.documentElement.dataset.sidebar = localStorage.getItem('ln.sidebar') === 'collapsed' ? 'collapsed' : 'expanded';
     } catch {}
   </script>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="practice-v2.css">
-  <link rel="stylesheet" href="print.css">
+  <link rel="stylesheet" href="src/styles/styles.css">
+  <link rel="stylesheet" href="src/practice/practice-v2.css">
+  <link rel="stylesheet" href="src/print/print.css">
   <link rel="stylesheet" href="courses/electrical-machines/assessment/dc-chapter.css">
   <script src="courses/electrical-machines/manifest.js" defer></script>
   <script src="courses/electrical-machines/knowledge-map.js" defer></script>
@@ -41,27 +41,27 @@
   <script src="courses/highschool/catalog.js" defer></script>
   <script src="courses/digital-signal-processing/manifest.js" defer></script>
   <script src="courses/digital-signal-processing/knowledge-map.js" defer></script>
-  <script src="courses.js" defer></script>
+  <script src="src/core/courses.js" defer></script>
   <script src="courses/resources/catalog.js" defer></script>
-  <script src="resource-library.js" defer></script>
+  <script src="src/library/resource-library.js" defer></script>
   <script src="courses/practice/bank.js" defer></script>
   <script src="courses/electrical-machines/assessment/dc-chapter.js" defer></script>
   <script src="courses/electromagnetic-compatibility/chapter1-tests-data.js" defer></script>
   <script src="courses/electromagnetic-compatibility/chapter1-tests.js" defer></script>
-  <script src="practice.js" defer></script>
-  <script src="highschool-library.js" defer></script>
-  <script src="knowledge-map.js" defer></script>
+  <script src="src/practice/practice.js" defer></script>
+  <script src="src/library/highschool-library.js" defer></script>
+  <script src="src/components/knowledge-map.js" defer></script>
   <script src="courses/cross-knowledge-data.js" defer></script>
   <script src="courses/cross-knowledge.js" defer></script>
-  <script src="reference-index.js" defer></script>
-  <script src="publication.js" defer></script>
-  <script src="glossary-index.js" defer></script>
-  <script src="formula-pins.js" defer></script>
-  <script src="glossary.js" defer></script>
+  <script src="generated/reference-index.js" defer></script>
+  <script src="src/components/publication.js" defer></script>
+  <script src="generated/glossary-index.js" defer></script>
+  <script src="src/components/formula-pins.js" defer></script>
+  <script src="src/components/glossary.js" defer></script>
   <script src="courses/electromagnetic-compatibility/exam-review-data.js" defer></script>
   <script src="courses/electromagnetic-compatibility/exam-review.js" defer></script>
-  <script src="app.js" defer></script>
-  <script src="print.js" defer></script>
+  <script src="src/core/app.js" defer></script>
+  <script src="src/print/print.js" defer></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">

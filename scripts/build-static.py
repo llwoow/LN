@@ -22,8 +22,22 @@ out = root / 'dist'
 if out.exists():
     shutil.rmtree(out)
 out.mkdir()
-for name in ('index.html', 'styles.css', 'app.js', 'courses.js', 'knowledge-map.js', 'publication.js', 'glossary.js', 'formula-pins.js', 'highschool-library.js', 'resource-library.js', 'practice.js', 'practice-v2.css', 'print.js', 'print.css'):
-    shutil.copy2(root / name, out / name)
+# Keep the existing public URLs while grouping sources by feature.
+entry = (root / 'index.html').read_text()
+for folder in ('src', 'generated'):
+    for path in sorted((root / folder).rglob('*')):
+        if path.suffix not in ('.js', '.css'):
+            continue
+        ref = '"' + path.relative_to(root).as_posix() + '"'
+        if ref not in entry:
+            continue
+        target = out / path.name
+        if target.exists():
+            raise ValueError(f'Duplicate site asset: {target.name}')
+        entry = entry.replace(ref, '"' + path.name + '"')
+        if folder == 'src':
+            shutil.copy2(path, target)
+(out / 'index.html').write_text(entry)
 shutil.copytree(root / 'audit', out / 'audit', ignore=shutil.ignore_patterns('*.md', 'inventory.json'))
 subprocess.run([sys.executable, str(root / 'scripts/build-course-audit.py'), '--output', str(out / 'audit/inventory.json')], check=True)
 for name in ('assets', 'courses'):
@@ -39,8 +53,8 @@ model = Path('courses/hs-physics/physics-001/verification/motion_models.py')
 (out/model).parent.mkdir(parents=True,exist_ok=True)
 shutil.copy2(root/model,out/model)
 # Original documents are optional reviewed supplements, not the reader.
-rights = json.loads((root / 'publication-rights.json').read_text())
-shutil.copy2(root / 'publication-rights.json', out / 'publication-rights.json')
+rights = json.loads((root / 'config/publication-rights.json').read_text())
+shutil.copy2(root / 'config/publication-rights.json', out / 'publication-rights.json')
 for entry in rights['documents']:
     path = Path(entry['path'])
     if path.is_absolute() or '..' in path.parts:

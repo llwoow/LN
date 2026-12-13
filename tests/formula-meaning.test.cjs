@@ -2,7 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const ctx=vm.createContext({window:{},document:{createElement:()=>({setAttribute(){}}),querySelector:()=>({append(){}}),addEventListener(){}},addEventListener(){}});
-for(const file of ['glossary-index.js','courses/electromagnetic-compatibility/glossary-index.js','courses/robot-drive-engineering/glossary-index.js','courses/automatic-control/glossary-index.js','glossary.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),ctx);
+for(const file of ['generated/glossary-index.js','courses/electromagnetic-compatibility/glossary-index.js','courses/robot-drive-engineering/glossary-index.js','courses/automatic-control/glossary-index.js','src/components/glossary.js'])vm.runInContext(fs.readFileSync(path.join(root,file),'utf8'),ctx);
 const resolve=(cid,sid,key,eq)=>ctx.window.LNGlossary.resolveSymbol({id:cid},{id:sid},key,'symbol',eq);
 const checks=[
  ['electromagnetic-compatibility','emc-1-1','M','D.1.1.1','互感'],

@@ -30,7 +30,7 @@ class AutomaticControlTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.course = assignment(ROOT / "courses/automatic-control/manifest.js")
-        cls.index = assignment(ROOT / "reference-index.js")
+        cls.index = assignment(ROOT / "generated/reference-index.js")
         cls.bank = json.loads((ROOT/"courses/practice/bank.json").read_text(encoding="utf-8"))
         cls.compiled = assignment(ROOT/"courses/practice/bank.js")
 
@@ -129,7 +129,7 @@ class AutomaticControlTests(unittest.TestCase):
         root = (ROOT / "courses/automatic-control/root-locus-synthesis.js").read_text(encoding="utf-8")
         self.assertIn("LN_MOUNT_AC_SYNTHESIS", root)
         self.assertIn("Math.cbrt", root)
-        app = (ROOT / "app.js").read_text(encoding="utf-8")
+        app = (ROOT / "src/core/app.js").read_text(encoding="utf-8")
         self.assertIn("selected.id === 'ac-4-3-1'", app)
 
     def test_homework_source_and_anchors(self):
@@ -246,7 +246,7 @@ class AutomaticControlTests(unittest.TestCase):
         self.assertAlmostEqual(-0.3 + 0.3*exp(-20)*cos(60) + 0.1*exp(-20)*sin(60),-0.3,places=7)
 
     def test_labs_connected(self):
-        app=(ROOT/"app.js").read_text(encoding="utf-8")
+        app=(ROOT/"src/core/app.js").read_text(encoding="utf-8")
         self.assertIn("LN_MOUNT_CONTROL_LABS",app)
         lab=(ROOT/"courses/automatic-control/control-lab.js").read_text(encoding="utf-8")
         for name in ("data-ac-routh","data-ac-damping","data-ac-error"):

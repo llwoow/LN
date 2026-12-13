@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - 'print.js'
-      - 'print.css'
+      - 'src/print/print.js'
+      - 'src/print/print.css'
       - 'courses/electromagnetic-compatibility/chapter1-tests*.js'
       - 'scripts/export-standard-papers.py'
       - '.github/workflows/standard-pdfs.yml'

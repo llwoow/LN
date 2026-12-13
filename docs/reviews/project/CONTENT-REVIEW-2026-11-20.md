@@ -26,7 +26,7 @@
 ### 使用的资料
 
 - 电机气隙功率与损耗、磁滞循环的能量及 PN 结耗尽近似对照 Kirtley 和 MIT 教材章节。铜导线参数使用退火铜标准近似；电池和热模型使用声明过边界的教学数值，未接实物。[气隙功率](https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/10%3A_Analytic_design_evaluation_of_induction_machines/10.02%3A_Operation-_Energy_Balance) · [磁滞与铁耗](https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/08%3A_Electromagnetic_forces_and_loss_mechanisms/8.05%3A_Iron) · [PN 结](https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/resources/mit6_012f09_lec04/) · [电池等效电路](https://www.mathworks.com/help/simscape-battery/ref/batteryequivalentcircuit.html)
-- 高中材料以已登记的海南课程目录作对应。使用原诗、OpenStax、British Council、公开法条、联合国条约集和 USGS 的对应资料，实际应用任务在每科的「实作资源」。例题参数发生在假想情境时在正文明确说明，外部原件由来源站提供。[专题登记与知识关联](courses/highschool/studies/catalog.json) · [外部资料与学习任务](courses/resources/catalog.json)
+- 高中材料以已登记的海南课程目录作对应。使用原诗、OpenStax、British Council、公开法条、联合国条约集和 USGS 的对应资料，实际应用任务在每科的「实作资源」。例题参数发生在假想情境时在正文明确说明，外部原件由来源站提供。[专题登记与知识关联](../../../courses/highschool/studies/catalog.json) · [外部资料与学习任务](../../../courses/resources/catalog.json)
 
 ## 验收与待核
 
@@ -41,11 +41,11 @@
 
 | 课程 | 读者从正文能复算或回查的内容 |
 | --- | --- |
-| 自动控制 | 推出 [PI 平衡、收敛与退出饱和](courses/automatic-control/readings/ac-6-5.html)，并用同一个 RL 绕组区分 [欧拉数值发散和真实采样闭环失稳](courses/automatic-control/readings/ac-8-5-2.html)。 |
-| 电机学 | [异步电机](courses/electrical-machines/readings/ac-induction-slip.html)用两组频率和转速解释为何转差率翻倍、转子铜耗却相同。直流电机与变压器保留既有推导，补指向公式、易错点和综合算例的回查入口。 |
-| 电工材料 | 对照 [并联损耗与等效串联电阻](courses/electrical-materials/readings/em-3-1.html)，将 [热态导线](courses/electrical-materials/readings/em-5-1.html) 与负载一起算电流、压降和线损。日常导航跳过空条目，直达旧地址时指向原主题入口。 |
+| 自动控制 | 推出 [PI 平衡、收敛与退出饱和](../../../courses/automatic-control/readings/ac-6-5.html)，并用同一个 RL 绕组区分 [欧拉数值发散和真实采样闭环失稳](../../../courses/automatic-control/readings/ac-8-5-2.html)。 |
+| 电机学 | [异步电机](../../../courses/electrical-machines/readings/ac-induction-slip.html)用两组频率和转速解释为何转差率翻倍、转子铜耗却相同。直流电机与变压器保留既有推导，补指向公式、易错点和综合算例的回查入口。 |
+| 电工材料 | 对照 [并联损耗与等效串联电阻](../../../courses/electrical-materials/readings/em-3-1.html)，将 [热态导线](../../../courses/electrical-materials/readings/em-5-1.html) 与负载一起算电流、压降和线损。日常导航跳过空条目，直达旧地址时指向原主题入口。 |
 | 电磁兼容 | 用 100 kHz 的两种接收端负载对照电容耦合预测，分别说明共享返回段、电场和磁场路径能够怎样测量和区分。 |
-| 功率半导体器件 | 从上一脉冲余热推周期峰值，解释同为 5 W 平均功率的两组脉冲为何产生 [不同峰值结温](courses/power-semiconductors/technology.html)。 |
+| 功率半导体器件 | 从上一脉冲余热推周期峰值，解释同为 5 W 平均功率的两组脉冲为何产生 [不同峰值结温](../../../courses/power-semiconductors/technology.html)。 |
 | 机器人电驱工程 | 用极对数和坐标投影复算编码器零位误差导致的真实 dq 电流与转矩，交代电流环近似消去和延迟的条件。 |
 | 英语 | 用同一段进度汇报区分已完成、尚待验证、交付条件和澄清问题，回到日课对话复查。 |
 | 海南九科 | 数学反算报警可信度门槛；物理用电源做功与场能核对电场力；化学从反应商继续解出新平衡；生物按漏判可能性估计独立样本量；地理比较同体积的不同洪峰；语文以改写对照拆解感知次序；英语按从句作用检查关系词；历史按材料证据补齐生效环节；政治核对报名信息的保存边界。 |
@@ -60,6 +60,6 @@
 
 复审先看读者能否沿某条知识联系理解与判断。此前的阅读单元清单记录局部增补范围，专题之间的联系仍需逐条检查。以下是已在正文中把相关知识归纳起来的例子。
 
-- [连续频响与采样保持](courses/automatic-control/readings/ac-8-5-2.html#control-delay-vs-hold)用同一绕组和同一个反馈增益比较两种稳定判断。2.30 ms 的连续纯延迟尚未到临界，2.30 ms 的采样保持却会放大偏差。读者可据此把连续相位、保持时序与仿真步长三个问题各自定位。
-- [场能、耗散和温升](courses/electrical-materials/readings/em-3-1.html#materials-energy-to-heat)按能量去向衔接高中电容、电工材料损耗与功率器件热模型。用改变脉冲周期的例子核查，平均损耗相同，峰值温升仍可不同。
-- [条件概率与生物测交](courses/highschool/studies/biology.html#study-testcross-denominator)用同一个分母换法解释报警误判和遗传推断。保持观察规则，改变两类亲本比例，比较后代全紫时的反推结果，说明何时需要基准比例，何时可以按模型直接排除。
+- [连续频响与采样保持](../../../courses/automatic-control/readings/ac-8-5-2.html#control-delay-vs-hold)用同一绕组和同一个反馈增益比较两种稳定判断。2.30 ms 的连续纯延迟尚未到临界，2.30 ms 的采样保持却会放大偏差。读者可据此把连续相位、保持时序与仿真步长三个问题各自定位。
+- [场能、耗散和温升](../../../courses/electrical-materials/readings/em-3-1.html#materials-energy-to-heat)按能量去向衔接高中电容、电工材料损耗与功率器件热模型。用改变脉冲周期的例子核查，平均损耗相同，峰值温升仍可不同。
+- [条件概率与生物测交](../../../courses/highschool/studies/biology.html#study-testcross-denominator)用同一个分母换法解释报警误判和遗传推断。保持观察规则，改变两类亲本比例，比较后代全紫时的反推结果，说明何时需要基准比例，何时可以按模型直接排除。

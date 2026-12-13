@@ -3,7 +3,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(here, '../../..');
+const root = path.resolve(here, '../../../..');
 const pages = await (await fetch('http://127.0.0.1:9226/json')).json();
 const socket = new WebSocket(pages.find(p => p.type === 'page').webSocketDebuggerUrl);
 await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
@@ -25,7 +25,7 @@ const temp = path.join(root, 'tmp/pdfs/power-semiconductors');
 await mkdir(temp, {recursive:true});
 try {
   await send('Page.enable'); await send('Runtime.enable'); await send('Network.enable');
-  await send('Page.navigate',{url:pathToFileURL(path.join(here,'答案.html')).href});
+  await send('Page.navigate',{url:pathToFileURL(path.join(root,'answers/power-semiconductors/chapter-2/答案.html')).href});
   for(let i=0;i<100;i++) {
     if(await ev('document.readyState === "complete" && document.querySelectorAll(".katex").length > 50')) break;
     await new Promise(r=>setTimeout(r,50));

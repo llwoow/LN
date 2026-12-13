@@ -4,10 +4,10 @@ on:
     paths:
       - 'courses/automatic-control/**'
       - 'courses/practice/**'
-      - 'courses.js'
+      - 'src/core/courses.js'
       - 'index.html'
-      - 'app.js'
-      - 'reference-index.js'
+      - 'src/core/app.js'
+      - 'generated/reference-index.js'
       - 'tests/test_automatic_control.py'
       - 'tests/browser_smoke_control.py'
   workflow_dispatch:

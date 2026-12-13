@@ -35,7 +35,7 @@ class IDs(HTMLParser):
 class NewEMCAdditions(unittest.TestCase):
     def test_29_derived_formulas_diagrams_and_examples_are_indexed(self):
         manifest = ASSIGN(ROOT / "courses/electromagnetic-compatibility/manifest.js")
-        index = ASSIGN(ROOT / "reference-index.js")["electromagnetic-compatibility"]
+        index = ASSIGN(ROOT / "generated/reference-index.js")["electromagnetic-compatibility"]
         augmented = [s for s in manifest["sections"] if s.get("textbookSection") and s["id"] not in DEEP_ALREADY]
         self.assertEqual(len(augmented), 29)
         for s in augmented:

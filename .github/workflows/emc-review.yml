@@ -3,11 +3,11 @@ on:
   pull_request:
     paths:
       - 'courses/electromagnetic-compatibility/**'
-      - 'app.js'
-      - 'courses.js'
+      - 'src/core/app.js'
+      - 'src/core/courses.js'
       - 'index.html'
-      - 'reference-index.js'
-      - 'glossary-index.js'
+      - 'generated/reference-index.js'
+      - 'generated/glossary-index.js'
       - 'tests/test_emc_course.py'
       - 'tests/browser_smoke_emc.py'
       - '.github/workflows/emc-review.yml'

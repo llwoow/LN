@@ -24,7 +24,7 @@ class ReviewedPRs(unittest.TestCase):
   self.assertEqual({s['id'] for s in course['sections'] if s['id'].startswith('em-test-')},{'em-test-summary','em-test-fill','em-test-short','em-test-review'})
   for s in book:
    if s['kind']=='outline':self.assertNotIn('src',s)
-  courses=(ROOT/'courses.js').read_text();self.assertEqual(courses.count('...window.LN_ELECTRICAL_MATERIALS,'),1)
+  courses=(ROOT/'src/core/courses.js').read_text();self.assertEqual(courses.count('...window.LN_ELECTRICAL_MATERIALS,'),1)
  def test_new_supplied_and_dc_questions_use_real_source_anchors(self):
   qs=json.loads((ROOT/'courses/practice/bank.json').read_text())['questions']
   supplied=[q for q in qs if q['id'].startswith('materials-photo-')]

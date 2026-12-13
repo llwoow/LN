@@ -75,7 +75,7 @@ class EMCCourseIntegrity(unittest.TestCase):
                 self.assertIn(entry["match"], re.sub(r"<[^>]+>", "", html))
 
     def test_original_figures_are_captioned_and_indexed(self):
-        ref = ASSIGN(ROOT / "reference-index.js")["electromagnetic-compatibility"]
+        ref = ASSIGN(ROOT / "generated/reference-index.js")["electromagnetic-compatibility"]
         for section, anchor, label in (
             ("emc-2-2", "emc-capacitive-figure", "2.2.1"),
             ("emc-2-2", "emc-mutual-figure", "2.2.2"),
@@ -102,7 +102,7 @@ class EMCCourseIntegrity(unittest.TestCase):
 
     def test_deep_lesson_math_and_interactives(self):
         import xml.etree.ElementTree as ET
-        ref = ASSIGN(ROOT / "reference-index.js")["electromagnetic-compatibility"]
+        ref = ASSIGN(ROOT / "generated/reference-index.js")["electromagnetic-compatibility"]
         for section_id in ("emc-2-2", "emc-4-3", "emc-4-4", "emc-5-4", "emc-6-2", "emc-8-1", "emc-8-2", "emc-10-3"):
             section = next(s for s in self.course["sections"] if s["id"] == section_id)
             html = ASSIGN(ROOT / section["src"])["html"]
@@ -126,7 +126,7 @@ class EMCCourseIntegrity(unittest.TestCase):
         self.assertIn('data-equation="D.5.5.4"', html)
         self.assertIn('data-emc-lab', html)
         self.assertIn('id="emc55-cancellation-figure"', html)
-        ref = ASSIGN(ROOT / "reference-index.js")["electromagnetic-compatibility"]
+        ref = ASSIGN(ROOT / "generated/reference-index.js")["electromagnetic-compatibility"]
         self.assertEqual([x["number"] for x in ref["sections"]["emc-5-5"]["equations"]],
                          ["D.5.5.1", "D.5.5.2", "D.5.5.3", "D.5.5.4", "D.5.5.5"])
         self.assertEqual([x["number"] for x in ref["sections"]["emc-5-5"]["figures"]],
