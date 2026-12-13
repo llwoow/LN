@@ -1,6 +1,6 @@
 # 隐私与资料发布规范
 
-适用于公开仓库、所有分支和标签、PR、Actions 日志/产物、GitHub Pages、其他站点和下载附件。公开前执行；规范写入不代表存量材料已经取得授权。历史待处理项见 [隐私审查](../reviews/publication/PUBLICATION-REVIEW-2026-11-13.md)，当前资料发布范围见 [引用发布记录](../reviews/publication/PUBLICATION-REVIEW-2026-11-14.md)。
+适用于公开仓库、所有分支和标签、PR、Actions 日志/产物、GitHub Pages、其他站点和下载附件。公开前执行；规范写入不代表存量材料已经取得授权。待核事项见[历史隐私与授权](../reviews/publication/open.md)。
 
 ## 隐私与凭据
 
