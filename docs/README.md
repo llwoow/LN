@@ -12,4 +12,4 @@
 
 原 MEMORY 的偏好按上表归入对应主题。原项目要求第一、六节归教学，第二至四节及第八节归验收，第五节归发布，第七节保留在项目目标。原界面与习题中的课程细则归课程约定，阶段性数量归历史。
 
-[项目进度](history/PROGRESS.md) · [习题历史](history/practice.md) · [审查存档](reviews/README.md) · [返回仓库](../README.md)
+[项目进度](history/PROGRESS.md) · [习题历史](history/practice.md) · [当前审查与待办](reviews/README.md) · [返回仓库](../README.md)

@@ -1,18 +1,20 @@
-# 历史审查记录
+# 当前审查与待办
 
-结论对应当时版本。未解决的问题需对照当前实现复核。
+这里只保留能对应现有内容的审查证据和仍须处理的问题。复核时标明涉及范围，不把旧测试结果当成当前通过证明。替换内容后移除失效记录，问题解决后删去对应待办。旧版本可在 Git 历史中查询。
 
-- [ENGLISH2027-REVIEW.md](courses/ENGLISH2027-REVIEW.md)
-- [HOMEWORK-REVIEW.md](courses/HOMEWORK-REVIEW.md)
-- [PHYSICS001-REVIEW.md](courses/PHYSICS001-REVIEW.md)
-- [TRANSFORMER-REVIEW.md](courses/TRANSFORMER-REVIEW.md)
-- [CONTENT-REVIEW-2026-11-19.md](project/CONTENT-REVIEW-2026-11-19.md)
-- [CONTENT-REVIEW-2026-11-20.md](project/CONTENT-REVIEW-2026-11-20.md)
-- [INTEGRATION-REVIEW.md](project/INTEGRATION-REVIEW.md)
-- [PR-REVIEW-2026-11-13.md](project/PR-REVIEW-2026-11-13.md)
-- [PRACTICE-REVIEW.md](project/PRACTICE-REVIEW.md)
-- [PRACTICE-UI-REVIEW-2026-11-17.md](project/PRACTICE-UI-REVIEW-2026-11-17.md)
-- [RESOURCE-REVIEW.md](project/RESOURCE-REVIEW.md)
-- [TEACHING-REVIEW.md](project/TEACHING-REVIEW.md)
-- [PUBLICATION-REVIEW-2026-11-13.md](publication/PUBLICATION-REVIEW-2026-11-13.md)
-- [PUBLICATION-REVIEW-2026-11-14.md](publication/PUBLICATION-REVIEW-2026-11-14.md)
+## 当前内容的专项依据
+
+- [电机学第二章作业](courses/HOMEWORK-REVIEW.md)保留 13 题的复算依据和原参考差异。
+- [物理试卷 001](courses/PHYSICS001-REVIEW.md)记录原题辨读、题图和计算核对范围。
+- [英语复习讲义](courses/ENGLISH2027-REVIEW.md)说明讲义适配与考试依据的适用范围。
+- 各学科的章节依据随[课程源码](../../courses/)维护。电磁兼容的[核查入口](../../courses/electromagnetic-compatibility/REVIEW.md)列出当前对应的专项证据。
+
+## 未结事项
+
+| 范围 | 仍需核对 | 关闭依据 |
+|---|---|---|
+| 资料公开 | [历史隐私与授权](publication/open.md) | 逐项确认权利和历史处置结果 |
+| 外部资源 | [数据与软件复现](project/RESOURCE-REVIEW.md)、[外链与设备](../../audit/site-usage-2026-12-02.md) | 按条记录复现或替换结果 |
+| 交互与习题 | [原始交互保真](../../audit/interaction-fidelity-2026-11-30.md)、旧作答恢复及开放题反馈 | 对照原始模块实操，使用旧记录样本回放并核对评分反馈 |
+| 课程内容 | 自动控制建模与频域衔接、电工材料结构与失效、跨课链接两端的假设与推理 | 按[验收台](../../audit/README.md)逐节核对正文和变式题。高中预留教材目录单列，不计作已审正文 |
+| 变压器 | 当前正文与教材、教师解答的逐题比对，器件实测与学习者试用 | 记录可核查的版本、题号和差异，旧版讲义结论不沿用 |

@@ -17,7 +17,6 @@ on:
       - 'src/core/courses.js'
       - 'scripts/**'
       - 'tests/**'
-      - 'docs/reviews/project/PR-REVIEW-2026-11-13.md'
       - '.github/workflows/pr-review-nov13.yml'
   workflow_dispatch:
 permissions:

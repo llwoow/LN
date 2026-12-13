@@ -1,4 +1,4 @@
-"""Regression checks for the interactions in audit/site-usage-2026-12-02.md."""
+"""Regression checks for shared reading, navigation and practice interactions."""
 from functools import partial
 from http.server import ThreadingHTTPServer
 from pathlib import Path
