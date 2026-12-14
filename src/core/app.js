@@ -628,6 +628,24 @@
             window.LN_MOUNT_CONTROL_LABS?.(body);
           }
 
+          if (['ac-5-3-1', 'ac-5-5-1', 'ac-5-5-2', 'ac-5-6-8'].includes(selected.id)) {
+            await Promise.all([
+              loadStyle('courses/automatic-control/frequency-lab.css'),
+              loadScript('courses/automatic-control/frequency-lab.js'),
+              loadScript('assets/katex/katex.runtime.js')
+            ]);
+            if (!body.isConnected || body.dataset.lessonKey !== key) return;
+            body.querySelectorAll('[data-ac-tex]').forEach(element => {
+              try {
+                window.katex?.render(element.dataset.acTex, element, {
+                  displayMode: true, throwOnError: true, strict: 'error',
+                  trust: false, output: 'htmlAndMathml'
+                });
+              } catch (error) { console.error('Frequency analysis formula:', error); }
+            });
+            window.LNGlossary.prepare(body, course, selected);
+            window.LN_MOUNT_AC_FREQUENCY?.(body);
+          }
           if (selected.id === 'ac-4-3-1') {
             await Promise.all([
               loadStyle('courses/automatic-control/root-locus-synthesis.css'),

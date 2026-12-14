@@ -278,6 +278,44 @@ def main():
                         if width == 390 and route in ['#course/electrical-machines/transformer-quickref', '#highschool/resources', '#course/hs-physics/physics-001']:
                             page.screenshot(path=str(evidence / ('references-' + route.split('/')[-1] + '-390.png')), full_page=True)
                 page.set_viewport_size({'width': 1280, 'height': 900})
+                # Frequency-analysis migration: real lesson routes, controls and chart updates.
+                for width in [1280, 390, 320]:
+                    page.set_viewport_size({'width': width, 'height': 900})
+                    for sid, lab_count in [('ac-5-3-1', 3), ('ac-5-5-1', 2), ('ac-5-5-2', 6), ('ac-5-6-8', 2)]:
+                        page.goto(base + '#course/automatic-control/' + sid, wait_until='networkidle')
+                        page.locator('[data-acfreq][data-mounted="true"]').first.wait_for(timeout=20000)
+                        assert page.locator('[data-acfreq][data-mounted="true"]').count() == lab_count
+                        assert page.locator('[data-acfreq] svg').count() >= lab_count
+                        if sid != 'ac-5-5-2' or page.locator('[data-ac-tex]').count():
+                            assert page.locator('[data-ac-tex] .katex').count() == page.locator('[data-ac-tex]').count()
+                        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth'), (width, sid)
+                        if sid == 'ac-5-3-1':
+                            page.locator('[data-acfreq="step"] [data-v="w"]').evaluate('(e)=>{e.value=0;e.dispatchEvent(new Event("input",{bubbles:true}))}')
+                            assert '1 rad/s' in page.locator('[data-acfreq="step"] [data-read="w"]').inner_text()
+                            page.locator('[data-acfreq="error"] [data-set="one"]').click()
+                            assert 'ω=1' in page.locator('[data-acfreq="error"] .acf-values').inner_text()
+                        if sid == 'ac-5-5-1':
+                            page.locator('[data-acfreq="types"] [data-v="n"]').select_option('3')
+                            assert '−' in page.locator('[data-acfreq="types"] .acf-caption').inner_text() or page.locator('[data-acfreq="types"] svg').count() == 5
+                            page.locator('[data-acfreq="fourth"] [data-set="real"]').click()
+                            assert '-13.333' in page.locator('[data-acfreq="fourth"] .acf-values').inner_text()
+                            page.locator('[data-acfreq="fourth"] [data-set="imag"]').click()
+                            assert '5.962' in page.locator('[data-acfreq="fourth"] .acf-values').inner_text()
+                        if sid == 'ac-5-5-2':
+                            slider = page.locator('[data-acfreq="inversec"] [data-v="z"]')
+                            slider.evaluate('(e)=>{e.value=0.5;e.dispatchEvent(new Event("input",{bubbles:true}))}')
+                            assert '0.5' in page.locator('[data-acfreq="inversec"] [data-read="z"]').inner_text()
+                            page.locator('[data-acfreq="inversec"] [data-set="reset"]').click()
+                        if sid == 'ac-5-6-8':
+                            page.locator('[data-acfreq="stability"] [data-set="m"]').click()
+                            assert '临界稳定' in page.locator('[data-acfreq="stability"] .acf-values').inner_text()
+                            page.locator('[data-acfreq="stability"] [data-set="u"]').click()
+                            assert '不稳定' in page.locator('[data-acfreq="stability"] .acf-values').inner_text()
+                            page.locator('[data-acfreq="margin"] [data-set="reset"]').click()
+                            assert '45°' in page.locator('[data-acfreq="margin"] .acf-values').inner_text()
+                        if width == 390:
+                            page.locator('[data-acfreq]').last.screenshot(path=str(evidence / ('frequency-' + sid + '-390.png')))
+                page.set_viewport_size({'width': 1280, 'height': 900})
                 # Authored program downloads work at the /LN/ prefix. Source documents are external citations.
                 for artifact in ['courses/robot-drive-engineering/files/c_foundations.c',
                                  'assets/practice/homework/reproduce.py']:
