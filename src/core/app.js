@@ -712,7 +712,7 @@
             console.error('LN DC homework KaTeX rendering failed', error);
           }
         }
-        if (course.id === 'electrical-materials' && ['em-thermoelectric','em-exam-20261204','em-3-1','em-sem-depth'].includes(selected.id)) {
+        if (course.id === 'electrical-materials' && (['em-thermoelectric','em-exam-20261204','em-3-1','em-sem-depth'].includes(selected.id) || /^em-8-[1-7]$/.test(selected.id))) {
           try {
             await loadScript('courses/electrical-materials/materials-dec04-labs.js');
             if (!body.isConnected || body.dataset.lessonKey !== key) return;
@@ -737,6 +737,13 @@
             if (!body.isConnected || body.dataset.lessonKey !== key) return;
             window.LN_MobilityLab?.mount(body);
           } catch { /* The static diagram and derivation stay available. */ }
+        }
+        if (course.id === 'electrical-materials' && /^em-8-[1-7]$/.test(selected.id)) {
+          try {
+            await loadScript('courses/electrical-materials/chapter8-labs.js');
+            if (!body.isConnected || body.dataset.lessonKey !== key) return;
+            window.LNMaterialsChapter8?.mount(body);
+          } catch (error) { console.error('Chapter 8 labs:', error); }
         }
         bindInlineModels(body);
         // Keep the original winding 3D model intact; the comparison lab is a separate idealized model.
