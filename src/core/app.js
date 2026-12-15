@@ -712,7 +712,7 @@
             console.error('LN DC homework KaTeX rendering failed', error);
           }
         }
-        if (course.id === 'electrical-materials' && ['em-thermoelectric','em-exam-20261204'].includes(selected.id)) {
+        if (course.id === 'electrical-materials' && ['em-thermoelectric','em-exam-20261204','em-3-1','em-sem-depth'].includes(selected.id)) {
           try {
             await loadScript('courses/electrical-materials/materials-dec04-labs.js');
             if (!body.isConnected || body.dataset.lessonKey !== key) return;

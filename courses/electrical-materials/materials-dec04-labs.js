@@ -26,6 +26,18 @@
         render();
       });
     }
+    bind('[data-dec-sem]',node=>{
+      const a=Number(one(node,'[data-sem-angle]').value),m=Number(one(node,'[data-sem-mag]').value);
+      const d=100/m,D=d/Math.tan(a/1000);
+      set(node,'[data-sem-angle-out]',a+' mrad');
+      set(node,'[data-sem-depth-out]',D.toFixed(2)+' μm');
+      set(node,'[data-sem-blur-out]',d.toFixed(3)+' μm');
+      const w=5*a,half=67*D/(D+47);
+      attr(node,'[data-sem-rays]','d','M'+(170-w)+' 12 L170 82 L'+(170+w)+' 152 M'+(170+w)+' 12 L170 82 L'+(170-w)+' 152');
+      attr(node,'[data-sem-band]','y',82-half);
+      attr(node,'[data-sem-band]','height',2*half);
+      attr(node,'[data-sem-bracket]','d','M300 '+(82-half)+'H310V'+(82+half)+'H300');
+    });
     bind('[data-dec-seebeck]',node=>{
       const dt=Number(one(node,'[data-te-dt]').value);
       const type=one(node,'input[name="te-type"]:checked').id==='te-n'?'n':'p';
