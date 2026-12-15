@@ -14,7 +14,11 @@ const bookIds=new Set(course.sections.filter(s=>s.textbookSection).map(s=>s.id))
 assert.equal(bookIds.size,29);
 assert.equal(course.sections.filter(s=>s.kind==='outline').length,16);
 for(const id of ['em-test-summary','em-test-fill','em-test-short','em-test-review','em-thermoelectric','em-exam-20261204'])assert(course.sections.some(s=>s.id===id&&s.kind==='html'));
-assert.equal(course.sections.length,35);
+// The original 36 routes (including SEM depth) must survive; chapter 8 adds seven supplemental readings.
+const originalIds=["em-1-1","em-1-2","em-1-3","em-2-1","em-2-2","em-2-3","em-2-4","em-2-5","em-3-1","em-3-2","em-3-3","em-3-4","em-4-1","em-4-2","em-4-3","em-4-4","em-4-5","em-5-1","em-5-2","em-5-3","em-5-4","em-6-1","em-6-2","em-6-3","em-6-4","em-7-1","em-7-2","em-7-3","em-7-4","em-test-summary","em-test-fill","em-test-short","em-test-review","em-thermoelectric","em-exam-20261204","em-sem-depth"];
+assert.equal(originalIds.length,36);
+assert.deepEqual(new Set(course.sections.map(s=>s.id)), new Set([...originalIds,...Array.from({length:7},(_,i)=>'em-8-'+(i+1))]));
+for(let i=1;i<=7;i++)assert(course.sections.some(s=>s.id==='em-8-'+i&&s.kind==='html'&&!s.textbookSection));
 const found = new Set();
 for(const s of course.sections) {
   if(s.kind==='outline'){assert(!s.src);found.add(s.id);continue;}
