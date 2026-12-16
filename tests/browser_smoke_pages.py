@@ -189,10 +189,14 @@ def main():
                     page.locator('#emc-lc-peaking.reference-target').wait_for()
                     page.goto(base + '#course/automatic-control/ac-5-1')
                     page.locator('#control-bode-reading').wait_for()
-                    next_section = page.locator('#reader-dock').get_by_role('link', name='下一节', exact=False)
-                    assert next_section.get_attribute('href') == '#course/automatic-control/ac-5-6-9'
-                    next_section.click()
-                    page.locator('#control-delay-budget').wait_for()
+                    # Chapter 5 frequency lessons now sit between ac-5-1 and ac-5-6-9; walk the reading order.
+                    for expected, marker in [('ac-5-3-1', '#acf-step'), ('ac-5-5-1', '#acf-types'),
+                                             ('ac-5-5-2', '#acf-bode'), ('ac-5-6-8', '#acf-516'),
+                                             ('ac-5-6-9', '#control-delay-budget')]:
+                        next_section = page.locator('#reader-dock').get_by_role('link', name='下一节', exact=False)
+                        assert next_section.get_attribute('href') == '#course/automatic-control/' + expected, (expected, next_section.get_attribute('href'))
+                        next_section.click()
+                        page.locator(marker).first.wait_for()
                     page.goto(base + '#course/automatic-control/ac-5-2')
                     page.locator('#lesson-body').get_by_role('link', name='从正弦测量到伯德图').wait_for()
                     page.goto(base + '#overview', wait_until='networkidle')
