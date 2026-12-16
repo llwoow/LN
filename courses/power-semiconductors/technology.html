@@ -7,6 +7,23 @@
 <p id="def-epitaxy">外延是在已定向的单晶表面继续生长晶体层。对典型垂直 MOSFET，可在 n⁺ 衬底上生长控制过的 n⁻ 层，用它承载阻断电场。降低外延层掺杂，给定反偏下耗尽层变宽，导通电阻也会增加。只改变衬底厚度，不能等同于改变漂移层厚度。</p>
 <p>以均匀、低场的 n 型外延为例，令 \(N_D=2.0\times10^{15}\,\mathrm{cm^{-3}}\)、\(\mu_n=1000\,\mathrm{cm^2/(V\,s)}\)、厚度 \(20\,\mu\mathrm m\)。用式（1.2）的漂移项得 \(\rho\approx3.12\,\Omega\mathrm{\,cm}\)，层的比电阻约 \(6.24\,\mathrm{m\Omega\,cm^2}\)。这是漂移层的估计，不能当作整个芯片的导通电阻或阻断额定值。</p>
 <details class="reading-references"><summary>参考</summary><p>《半导体制造技术》 · <a href="https://www-pub.iaea.org/MTCD/Publications/PDF/TE_1681_web.pdf" target="_blank" rel="noopener">IAEA-TECDOC-1681 的中子嬗变掺杂</a> · <a href="https://www.csp.fraunhofer.de/en/areas-of-research/crystallization.html" target="_blank" rel="noopener">Fraunhofer CSP 的 SiC 晶体生长</a> · <a href="https://assets.wolfspeed.com/uploads/2020/12/materials_catalog.pdf" target="_blank" rel="noopener">Wolfspeed 衬底与外延目录</a></p></details>
+
+<h3>从石英到晶圆：CZ、FZ 的物理差别</h3>
+<p>教材中的「石头 → SiO₂ → Si」是提纲：先从石英中经还原获得冶金级硅，再经化学提纯得到高纯多晶硅，最后才进入晶体生长。不能把石英直接熔化理解成提拉出单晶硅。籽晶（具有指定晶向的小单晶）提供连续晶格的生长起点；需要区分「单晶棒」「切片后的晶圆」和「制造好电极的芯片」，三者不是同一个成品。</p>
+<div class="semiconductor-figure-scroll" tabindex="0" role="region" aria-label="CZ 直拉法与 FZ 区熔法对照矢量图，可横向阅读或打开原尺寸"><a href="courses/power-semiconductors/assets/cz-fz-growth.svg" target="_blank" rel="noopener"><img class="original-diagram" src="courses/power-semiconductors/assets/cz-fz-growth.svg" style="min-width:780px" width="960" height="380" loading="lazy" alt="左侧 CZ：籽晶上拉，单晶从石英坩埚内整池硅熔体生长；右侧 FZ：高频线圈使竖直硅棒局部熔化，熔区移动，另一侧从籽晶长成单晶"></a></div>
+<p>在 CZ（Czochralski，直拉法）中，硅先在石英坩埚内熔化，籽晶接触熔体后旋转、提拉，经历细颈、放肩、等径和收尾。它适合大直径批量生产，但石英坩埚可向熔体引入氧。FZ（Float Zone，悬浮区熔法）中，高频感应线圈只让硅棒某一小段熔化，熔区靠表面张力维持，不靠石英坩埚盛装；熔区相对移动，一端持续重结晶。FZ 通常适合高电阻率、低氧需求的硅材料，但尺寸、成本和工艺约束与 CZ 不同。这两种方法都是<strong>硅单晶生长</strong>，不能直接当作常见 4H-SiC 单晶的 PVT（物理气相传输）工艺。</p>
+<h3>为什么晶棒从头到尾掺杂浓度可能不同</h3>
+<p>在固液界面定义平衡分凝系数 k₀：令 Cₛ 为界面刚形成的固态硅中的杂质浓度，Cₗ 为其邻近液态硅中的杂质浓度，两者单位都可用 cm⁻³；则 k₀=Cₛ/Cₗ，无量纲。当 k₀＜1 时，每凝固一小部分硅，杂质相对更偏向留在液体。以磷在硅中的近似 k₀≈0.35 为教学例子，若界面液相磷浓度 Cₗ=1.0×10¹⁶ cm⁻³，则刚凝固处的 Cₛ≈3.5×10¹⁵ cm⁻³，并不是把整根晶棒都视为此浓度。</p>
+<div class="math-block">\\[k_0=\\frac{C_s}{C_l},\\qquad C_s(f)=k_0C_0(1-f)^{k_0-1}.\\]</div>
+<p>右式是理想 Scheil 模型：C₀ 为熔体初始杂质浓度（cm⁻³），f 为已凝固的质量分数（0≤f＜1）。它假定液体充分混合、固体无反向扩散、分凝系数恒定，且没有蒸发、添料及复杂流动效应。当 k₀＜1，f 增大时，理想模型预测后期固相杂质浓度上升；真实 CZ/FZ 还需考虑具体生长边界，不能用这条曲线冒充实测轴向电阻率。磷 P 常作 n 型施主，硼 B 常作 p 型受主，n⁻/n⁺/p⁺ 表示相对掺杂浓度而不是电极极性。</p>
+<h3>两种 FZ 掺杂路线为何不同：Gas 与 NTD</h3>
+<p><strong>气相掺杂（Gas doping）</strong>在 FZ 生长时向熔区供给带掺杂元素的气体，例如含磷的 PH₃ 或含硼的 B₂H₆；原子进入液态硅后仍受分凝、熔区对流和气体输送影响。<strong>中子嬗变掺杂（NTD，Neutron Transmutation Doping）</strong>通常对生长后的硅晶体进行受控中子照射：天然存在的 ³⁰Si 俘获热中子形成 ³¹Si，后者经 β⁻ 衰变生成稳定的 ³¹P，形成 n 型施主。该过程是核嬗变，并非「用中子把原来的 P 搅拌均匀」。</p>
+<div class="math-block">\\[{}^{30}_{14}\\mathrm{Si}+{}^{1}_{0}\\mathrm n\\longrightarrow{}^{31}_{14}\\mathrm{Si}+\\gamma,\\qquad {}^{31}_{14}\\mathrm{Si}\\longrightarrow{}^{31}_{15}\\mathrm P+\\beta^-+\\bar\\nu_e.\\]</div>
+<p>上式中的下标是质子数，上标是质量数；γ 是伽马光子，β⁻ 是电子，ν̅ₑ 是反电子中微子。NTD 有利于获得较均匀的体掺杂，但仍须考虑中子通量分布、辐照损伤、后续退火与检测。它主要形成磷施主，不是制造局部 p-base、n⁺ 源区的光刻注入工序。<a href="https://nrl.mit.edu/facilities/ntds/" target="_blank" rel="noopener">MIT 核反应堆实验室的 NTD 简介</a>可作公开来源。</p>
+<h3>从晶棒到晶圆：切片与 CMP 解决什么问题</h3>
+<p>晶棒经过晶向定位、外圆整形，再切片成晶圆。锯切会留下刀痕、微裂纹和厚度变化，所以还需晶圆边缘倒圆（避免崩边）、研磨或磨削、去损伤腐蚀、化学机械抛光 CMP 和清洗。「磨角」通常指晶圆边缘轮廓处理，与用于标示晶向的 notch 缺口不是一回事。CMP 的化学反应与磨粒机械去除协同实现低损伤、平整表面；其目的不只是让晶圆发亮。切片厚度常为数百微米，而后续 1200 V SiC 器件的 n⁻ 外延漂移层可只有约 10 μm，不能混淆。</p>
+<p>生长设备也是杂质源：CZ 石英坩埚可引入氧 O，原料或石墨热场可引入碳 C。与人为加入的 B、P 掺杂不同，氧碳含量和缺陷需按目标材料规格控制。最终需从「材料的纯度、缺陷、晶向和电阻率」过渡到<a href="#course/power-semiconductors/wafer-fabrication">后续芯片图形加工</a>，不是切完片就自然产生 PN 结。</p>
+
 </section>
 <section data-lesson="wafer-fabrication">
 <h2>把元胞截面变成晶圆上的工艺步骤</h2>
@@ -26,11 +43,37 @@
 <p id="def-cvd">化学气相淀积（CVD）通过气态前驱物在表面反应形成膜。热氧化则由氧化剂与硅反应，生长氧化层时消耗一部分硅。笔记的微米级 CVD 氧化物示例可用来理解介质开窗。薄栅氧、厚层间介质和表面钝化负责不同的工作，应分别标注。</p>
 <p>若某一轮光刻错位，最直接的风险随其任务而变。源接触孔偏向栅时先看源栅短路和接触不良；场环掩模偏移时先看终端间距与边缘击穿。同一个测量项目无法同时排除两类问题。表3.1是教学流程，各代器件的掩模数量、薄膜材料和工序顺序会变。</p>
 <details class="reading-references"><summary>参考</summary><p>《半导体制造技术》 · <a href="https://www.asml.com/en/company/stories/2021/semiconductor-manufacturing-process-steps" target="_blank" rel="noopener">ASML 的淀积、曝光、刻蚀与注入流程</a></p></details>
+
+<h3>1200 V SiC MOSFET：把真实尺度放回器件截面</h3>
+<p>前面的光刻与离子注入讲的是<strong>正面工艺</strong>，还需要把晶圆加工的三个层次分清：① n⁺ SiC 单晶衬底与 n⁻ 外延层；② 正面 p-body、n⁺ 源区、栅氧、栅电极、终端及源金属；③ 按需要减薄并在背面形成漏极接触与金属化。它们是教学工序阶段，并非所有厂家都采用完全相同的具体步骤。</p>
+<div class="semiconductor-figure-scroll" tabindex="0" role="region" aria-label="1200 V SiC MOSFET 纵向截面与尺寸分级图，可横向阅读或打开原尺寸"><a href="courses/power-semiconductors/assets/sic-mosfet-scale.svg" target="_blank" rel="noopener"><img class="original-diagram" src="courses/power-semiconductors/assets/sic-mosfet-scale.svg" style="min-width:760px" width="960" height="395" loading="lazy" alt="SiC 平面栅 MOSFET 正面为源极和绝缘栅，p-body 内有 n+ 源区和 p+ 体接触，中间为 n- 外延漂移区，底部为 n+ 衬底及漏极；右侧给出尺寸量级，提示纵向尺寸不成比例"></a></div>
+<table class="compact-table"><caption>1200 V 4H-SiC 平面栅 MOSFET 的参考几何量级（不同器件不能拼成一套规格）</caption><thead><tr><th scope="col">区域</th><th scope="col">示例量级</th><th scope="col">设计目的</th></tr></thead><tbody>
+<tr><td>栅氧化层</td><td>约 40–60 nm，例取 50 nm</td><td>栅场隔离与沟道控制；并非承担 1200 V 的绝缘层</td></tr>
+<tr><td>p-body 结深</td><td>约 0.6–1 μm</td><td>形成体二极管和可反型的表面沟道</td></tr>
+<tr><td>有效沟道长度</td><td>约 0.4–0.6 μm</td><td>影响栅控、电阻与短沟道效应</td></tr>
+<tr><td>n⁻ 外延漂移层</td><td>约 10–13 μm</td><td>关断时通过耗尽区承受大部分漏源电压</td></tr>
+<tr><td>n⁺ SiC 衬底</td><td>通常数百 μm，减薄后可更薄</td><td>机械支撑、低阻电流通路和背面接触</td></tr>
+</tbody></table>
+<p>真实公开的 1.2 kV 4H-SiC MOSFET 研究曾采用 10 μm 漂移层、约 8×10¹⁵ cm⁻³ 掺杂和 50 nm 栅氧。这只是具体实验设计的事实，不代表所有商用 1200 V 器件。参见 <a href="https://www.mdpi.com/2072-666X/14/7/1282" target="_blank" rel="noopener">Micromachines 2023 的 1.2 kV 结构研究</a>。</p>
+<p>导通时，正栅源电压在 p-body 表面产生电子反型沟道，电子从 S 经沟道和漂移层流向背面 D；传统电流方向相反，是 D→S。关断时，没有连续的反型沟道，p-body/n⁻ 主结反偏，耗尽区及漂移层承担高漏源电压。栅氧厚度只有几十纳米，不可把 1200 V 直接除以栅氧厚度；氧化层的实际场由栅极与半导体表面电位等边界共同决定。</p>
+<p>背面漏极金属可以采用包含 Ti/Ni/Ag 的叠层，但具体顺序、接触形成、退火与封装兼容性依厂商路线而定；不能把课堂所写 Ti/Ni/Ag 说成统一标准。硅器件中常用热扩散形成深结，SiC 中掺杂扩散缓慢，p-body 和源区多用离子注入与高温激活退火实现。<a href="#course/power-semiconductors/junction-termination">边缘耐压设计</a>仍需要场限环、场板或 JTE，而不是由增加衬底厚度自动完成。</p>
+
 </section>
 <section data-lesson="junction-termination">
 <h2>从结终端到封装与电热测试</h2>
 <p>器件中心的一维耐压计算在<a href="#course/power-semiconductors/vdmos-blocking/fig-vdmos-blocking">图2.5</a>中很清楚，但芯片边缘的结要转弯并接近表面。若电位在较短距离内变化，局部电场就更大。中心尚未到达临界场，边缘就可能先击穿，因此需要单独设计终端。</p>
 <p>浮置场限环用多个 p 型区域分散边缘的电势变化。场板是跨在绝缘层上的导体延伸，可通过电容耦合调节表面场。结终端扩展（JTE）则利用邻接主结的浅掺杂区重新分布空间电荷。三者都改变二维场，却分别依赖环的位置、介质和场板几何、扩展区的剂量。钝化还影响表面界面电荷和环境稳定性。用中心区的一维式可以核对数量级，具体二维线形需要结构参数和场求解。</p>
+
+<h3>场限环、场板、JTE 如何改变主结边缘电场</h3>
+<p>主结中心近似一维，电势主要沿深度变化；实际边缘有横向曲率，电势梯度集中，因此不能把中心区的一维三角电场直接延伸到边缘。场限环（FLR）在主结外围放置多个常见的浮空 p⁺ 区，靠各环之间的耗尽区及环电位分配高场；场板（FP）利用绝缘层上方的导体延伸改变电势边界；结终端扩展（JTE）用低掺杂 p 型延伸区调整二维空间电荷。三者常可组合使用。</p>
+<div class="semiconductor-figure-scroll" tabindex="0" role="region" aria-label="场限环、场板和 JTE 三种边缘终端的独立截面示意，可横向阅读或打开原尺寸"><a href="courses/power-semiconductors/assets/termination-methods.svg" target="_blank" rel="noopener"><img class="original-diagram" src="courses/power-semiconductors/assets/termination-methods.svg" style="min-width:800px" width="960" height="340" loading="lazy" alt="并排三幅截面：FLR 在主结外设置浮空 p+ 环；场板是在绝缘层上的金属伸出；JTE 为沿主结外延伸的低掺杂 p 区，n- 漂移层在下方"></a></div>
+<table class="compact-table"><caption>三种终端与它们各自的设计风险</caption><thead><tr><th scope="col">方式</th><th scope="col">核心参数</th><th scope="col">需警惕的问题</th></tr></thead><tbody>
+<tr><td>FLR 场限环</td><td>环数、间隔、结深与掺杂</td><td>环间距不当会把峰值场转移到最外环</td></tr>
+<tr><td>FP 场板</td><td>延伸长度、偏置、介质厚度和表面电荷</td><td>半导体峰值场改善的同时可能增加绝缘层电场</td></tr>
+<tr><td>JTE 结终端扩展</td><td>横向长度、注入剂量、深度及表面电荷</td><td>掺杂过低不能有效展开电场；过高可能在外边缘集场</td></tr>
+</tbody></table>
+<p>这里所有结构图都是<strong>定性结构</strong>，没有把示意曲线当作仿真的等势线。要判断哪种设计实际耐压更高，必须给定掺杂分布、几何、界面电荷和电极电位，再做二维电场计算和器件试验。<a href="#course/power-semiconductors/vdmos-blocking">回到阻断电场的推导</a>，即可看清终端为什么要单独设计。</p>
+
 <h3>芯片测到的值为何会在封装后改变</h3>
 <p>晶圆探针阶段可在可接触的焊盘上做规定的漏电、阈值和电阻筛查。切割后，芯片贴装到导热且可提供电连接的基座，用键合线、铜夹等连接正面电极，再用塑封、模块或压接方式形成产品。终测还需验证端子连接与成品规格。键合、基板和外部回路加入电阻、电感、热阻，所以静态芯片合格与系统动态表现是两层证据。</p>
 <p id="def-thermal-impedance">热阻 \(R_{\theta}\) 表示给定稳态热路径上的温升除以耗散功率，单位 \(\mathrm{K/W}\)。瞬态热阻抗 \(Z_{\theta}(t)\) 描述阶跃功率作用到时间 \(t\) 的温升响应。以固定壳温 60 ℃、单次矩形脉冲耗散 80 W 为例，若该脉宽的结到壳 \(Z_{\theta JC}=0.30\,\mathrm{K/W}\)，估计脉冲末结温约 84 ℃。若重复脉冲之间未完全冷却，应考虑累积温升，不能反复从 60 ℃起算。</p>

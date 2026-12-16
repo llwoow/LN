@@ -12,6 +12,14 @@
 <p>如果把 80 ns 的反向电流近似为峰值 4 A 的三角形，式（2.5）给 \(Q_{\mathrm{rr}}\approx160\,\mathrm{nC}\)。硬开通时，对侧开关电流在负载电流上叠加一部分恢复电流。\(V_{\mathrm{bus}}Q_{\mathrm{rr}}\) 可帮助估量额外能量量级。以 400 V 为例为 \(64\,\mu\mathrm J\)，但损耗在两器件间如何分配，要分别对各自端口的 \(vi\) 积分。测得的开通能量若已包含恢复影响，应避免再加一次这笔估计。</p>
 <p>肖特基二极管（SBD）的整流界面是金属与半导体势垒，正向输运以多数载流子为主。硅肖特基常用于较低电压，高压 SiC 肖特基利用材料耐场能力扩展了应用范围。其换流仍要给结电容充电，也有反向漏电。FRD 是快速恢复二极管的统称，FRED 常指快恢复外延二极管。比较器件时直接对照 \(V_{\mathrm F}\)、\(Q_{\mathrm{rr}}\)、漏电和相同的 \(I_{\mathrm F}\)、\(di/dt\)、反压、结温。</p>
 <details class="reading-references"><summary>参考</summary><p>《Fundamentals of Power Semiconductor Devices》 · <a href="https://www.st.com/resource/en/application_note/dm00380483-calculation-of-turnoff-power-losses-generated-by-a-ultrafast-diode-stmicroelectronics.pdf" target="_blank" rel="noopener">ST AN5028</a></p></details>
+
+<h3>FRD 与 FRED：命名不是性能排名</h3>
+<p>FRD（Fast Recovery Diode，快速恢复二极管）是按<strong>反向恢复特性</strong>划分的广义类别。FRED（Fast Recovery Epitaxial Diode，快速恢复外延二极管）通常指采用外延结构的快恢复二极管；在市场上也可能作为厂商产品系列名称，例如 Vishay 的 FRED Pt®。不能从 FRED 四个字母推出其恢复时间一定比所有标为 FRD 的器件更短。外延控制厚度、掺杂和缺陷，但<strong>外延不等于快速恢复</strong>：少数载流子寿命、结构与工作点也决定存储电荷和恢复行为。</p>
+<p>先定义电流方向：正向导通电流取正；换流后流向反方向的电流为负。tᵣᵣ 是按数据手册指定判据测得的反向恢复时间（s），Iᵣᵣₘ 为反向恢复峰值电流绝对值（A），Qᵣᵣ 为整个反向恢复区间的负电流绝对值对时间积分（C）。在<strong>把恢复区间近似为三角形</strong>时，才可用 Qᵣᵣ≈Iᵣᵣₘ·tᵣᵣ/2；例如 10 A 和 100 ns 给出约 0.5 μC。真实波形常非三角形，还必须使用相同的正向电流、di/dt、反压与结温才可比较数值。</p>
+<div class="math-block">\\[Q_{\\mathrm{rr}}=\\int_{t_1}^{t_2}|i_R(t)|\\,dt\\;\\approx\\;\\frac{1}{2}I_{\\mathrm{RRM}}t_{\\mathrm{rr}}\\quad(\\text{三角近似}).\\]</div>
+<p>为什么要控制它？高压硅 PiN 二极管正向导通时，漂移区积累电子与空穴；关断换流时，这些过剩载流子必须被抽取或复合。缩短有效载流子寿命常有利于减少 Qᵣᵣ，却可能增大正向压降 V_F；若恢复电流骤然消失，又可能通过回路寄生电感产生过压与电磁干扰。因此比较 FRD/FRED 时需要一起看 tᵣᵣ、Qᵣᵣ、Iᵣᵣₘ、恢复软度、V_F 和测试条件，而不能用单一时间排序。</p>
+<p>反例：SiC 肖特基二极管以多数载流子输运为主，通常没有与硅 PiN 相同的少数载流子存储恢复机制，但仍有结电容充放电电流，不能说「瞬间换流且没有损耗」。<a href="#course/power-semiconductors/wafer-materials">回到外延材料制造</a>，区分材料工艺和最终动态性能。参见 <a href="https://www.vishay.com/en/diodes/ultrafast-recovery/ultrafast-recovery-fred/" target="_blank" rel="noopener">Vishay FRED Pt 产品系列</a>。</p>
+
 </section>
 <section data-lesson="thyristors">
 <h2>从功率 BJT 到晶闸管的自保持</h2>
