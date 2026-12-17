@@ -70,7 +70,7 @@ function mount(el){
  function paint(){el.querySelector('output').innerHTML=simulate(t,Array.from(el.querySelectorAll('input'),x=>{x.nextElementSibling.textContent=x.value;return +x.value}))}
  el.addEventListener('input',paint);paint()
 }
-function scan(root){if(root.nodeType!==1)return;if(root.matches('[data-dslab]'))mount(root);root.querySelectorAll('[data-dslab]').forEach(mount)}
+function scan(root){if(!(root instanceof Element))return;if(Element.prototype.hasAttribute.call(root,'data-dslab'))mount(root);Element.prototype.querySelectorAll.call(root,'[data-dslab]').forEach(mount)}
 scan(document.body);
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(scan))).observe(document.body,{subtree:true,childList:true});
 
