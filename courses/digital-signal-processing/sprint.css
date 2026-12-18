@@ -24,3 +24,7 @@
 .ds-walk details{margin:.8em 0}.ds-walk summary{font-weight:600}
 @media(prefers-color-scheme:dark){.ds-walk{background:#101922;color:#e4edf3;--paper:#192c38;--ink:#72d6c4}}
 @media print{.ds-walk{background:white;color:black;--paper:white;--ink:#16343c;font-size:10pt}.ds-walk nav,.ds-walk button,.ds-walk textarea,.ds-walk .noprint,.ds-walk .ds-lab{display:none}.ds-walk article{break-before:page;padding:0}.ds-walk main{padding:0}.ds-walk article,.ds-scroll,.ds-walk .katex{overflow:visible}.ds-walk td{min-width:0}.ds-walk article:first-of-type{break-before:auto}.ds-walk h2{break-after:avoid}}
+
+.ds-lab .ds-stems{max-height:none;height:auto}.ds-lab select{font:inherit;color:inherit;background:var(--paper,transparent);max-width:100%;padding:.25em;border:1px solid #73899888;border-radius:6px}.ds-lab output{overflow-wrap:anywhere}
+
+.ds-diagram{max-width:100%;margin:1em 0}.ds-diagram svg{display:block;max-width:100%;width:100%;height:auto}.ds-diagram p{font-size:.9em}.ds-lab fieldset{min-width:0;border:0;padding:0;margin:.2em 0}.ds-lab legend{font-weight:600}.ds-lab input[type=radio]{max-width:none}.ds-lab output{display:block}@media print{.ds-diagram{break-inside:avoid}.ds-diagram svg{max-height:220px}}

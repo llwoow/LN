@@ -62,10 +62,60 @@ function simulate(t,[a,b,c,d]){
  const y=seq(2*a+1).map(i=>{const m=i-a;return (m?sin(PI*m/2)/(PI*m):.5)*(b?.54-.46*cos(PI*i/a):1)});
  return '长度 '+y.length+'，群延迟 '+a+' 拍，直流增益 '+fmt(y.reduce((s,x)=>s+x))+plot([seq(301).map(i=>abs(y.reduce((s,x,k)=>s+x*cos(PI*i*(k-a)/300),0)))],'0 … π　线性幅度，观察过渡带和旁瓣')
 }
+
+const deepSpecs={
+9:['索引反解：翻折与平移',['平移 n','range',-3,7,1,5]],
+10:['无限长左右边序列卷积',['输出 n','range',-5,8,1,3]],
+11:['复共轭与相位差',['y 相角（度）','range',-180,180,5,45]],
+12:['延迟符号与相关峰',['定义','select',['n−m','n+m'],0],['延迟参数 m','range',-6,6,1,0]],
+13:['指数响应的 BIBO 稳定性',['a','range',-1.2,1.2,.05,.7]],
+14:['零输入、零状态与全响应',['初始值 C=y[−1]','range',0,5,.5,2],['阶跃幅值 A','range',0,2,.25,1]],
+15:['卷积与相关：索引和与差',['运算','select',['卷积','互相关'],0],['输出/延迟 n','range',-3,4,1,0]],
+16:['周期分量抵消',['第二项','select',['反相抵消','同相叠加'],0]],
+17:['因果与稳定的四种组合',['响应','select',['0.5ⁿu[n]','u[n]','δ[n+1]','u[−n]'],0]]
+};
+const deepRange=(a,b)=>Array.from({length:b-a+1},(_,i)=>i+a);
+const deepColor=['#149d90','#7287da','#db7939'];
+function stems(rows,lo,hi){
+ const W=520,H=104,xx=k=>35+(k-lo)*450/(hi-lo);
+ return '<svg class="ds-stems" viewBox="0 0 '+W+' '+H*rows.length+'" role="img" aria-label="'+rows.map(r=>r[0]).join('；')+'">'+rows.map(([name,fn,scale,highlight],i)=>{
+ const ks=deepRange(lo,hi),vs=ks.map(fn),mx=scale||Math.max(1,...vs.map(Math.abs)),base=i*H+57,color=deepColor[i%3];
+ return '<text x="12" y="'+(i*H+14)+'" fill="currentColor" font-size="13">'+name+'</text><path d="M24 '+base+' H503'+(lo<=0&&hi>=0?' M'+xx(0)+' '+(base-36)+' V'+(base+34):'')+'" stroke="currentColor" opacity=".4"/>'+ks.map((k,j)=>{const x=xx(k),v=vs[j],y=base-34*v/mx,col=k===highlight?'#db7939':color;return '<line x1="'+x+'" x2="'+x+'" y1="'+base+'" y2="'+y+'" stroke="'+col+'" stroke-width="'+(k===highlight?3:2)+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(k===highlight?4:v===0?1.4:3)+'" fill="'+col+'"/>'+(ks.length<=16||k%2===0?'<text x="'+x+'" y="'+(base+43)+'" fill="currentColor" font-size="10" text-anchor="middle">'+k+'</text>':'')}).join('')+'<text x="510" y="'+(base-15)+'" fill="currentColor" font-size="10" text-anchor="end">±'+fmt(mx)+'</text>'
+ }).join('')+'</svg>';
+}
+const tri=k=>k>=0&&k<=2?k+1:0, echo=k=>[1,3,2][k]||0;
+function deepSim(t,[a,b]){
+ if(t===9)return stems([['原序列 h[k]',tri,3,2],['翻折 h[−k]',k=>tri(-k),3,-2],['平移 h[n−k]',k=>tri(a-k),3,a-2]],-7,7)+'原索引 2 的样值 3：2 → −2 → '+(a-2)+'。';
+ if(t===10){const L=Math.max(0,a-2),x=k=>k>=0?2**(-k):0,h=k=>k>=a-2?1:0,y=n=>2**(1-Math.max(0,n-2));return stems([['固定 x[k]，右边无限延伸',x,1],['原 h[k]，左边无限延伸',k=>k<=2?1:0,1],['h[n−k]，右边无限延伸',h,1],['乘积，k≥'+L,k=>x(k)*h(k),1]],-8,10)+ '图只显示有限窗口，求和继续到 +∞。下限 L='+L+'；y['+a+']='+fmt(y(a))+'。'+stems([['输出 y[n]，左侧恒为2，右侧衰减',y,2,a]],-5,8)}
+ if(t===11){const vec=(deg,r,c)=>'<line x1="80" y1="75" x2="'+(80+r*Math.cos(deg*PI/180))+'" y2="'+(75-r*Math.sin(deg*PI/180))+'" stroke="'+c+'" stroke-width="2.5"/>';return '<svg viewBox="0 0 320 160" role="img" aria-label="相位和与相位差">'+[45+a,45-a].map((p,i)=>'<g transform="translate('+160*i+',0)"><text x="80" y="14" text-anchor="middle" fill="currentColor" font-size="12">'+(i?'共轭相乘':'直接相乘')+'</text><circle cx="80" cy="75" r="50" fill="none" stroke="currentColor" opacity=".2"/><path d="M20 75H140M80 20V130" stroke="currentColor" opacity=".35"/>'+vec(45,45,deepColor[0])+vec(a,45,deepColor[1])+vec(p,50,deepColor[2])+'<text x="80" y="150" text-anchor="middle" fill="currentColor" font-size="12">'+p+'°</text></g>').join('')+'</svg>绿：x=45°；蓝：y='+a+'°；橙：乘积相位。共轭乘积相角 '+(45-a)+'°，直接相乘相角 '+(45+a)+'°（未折回主值）。'}
+ if(t===12){const sh=(k,m)=>echo(k+(a?m:-m)-3),R=m=>[0,1,2].reduce((s,k)=>s+echo(k)*sh(k,m),0);return stems([['固定 x[k]',echo,3],['移动 y，原延迟3拍',k=>sh(k,b),3]],-7,11)+stems([['相关函数 r[m]（横轴 m）',R,14,b]],-6,6)+'当前 r['+b+']='+R(b)+'；峰值14，位于 m='+(a?3:-3)+(R(b)===14?'，已完全对齐。':'。')}
+ if(t===13){const h=k=>k>=0?a**k:0,finite=deepRange(0,20).reduce((s,k)=>s+Math.abs(h(k)),0);return stems([['h[n]=aⁿu[n]（纵轴自动缩放）',h]],-2,12)+'前21项绝对和='+fmt(finite)+'；无限绝对和='+ (Math.abs(a)<1?fmt(1/(1-Math.abs(a)))+'，稳定。':'∞，不稳定。')+stems([['反例：h 与 x 均为 (−1)ⁿu[n]',k=>k>=0?(-1)**k:0],['反例输出 (n+1)(−1)ⁿu[n]',k=>k>=0?(k+1)*(-1)**k:0]],0,10)}
+ if(t===14){const zi=k=>a*.5**(k+1),zs=k=>2*b*(1-.5**(k+1)),sc=Math.max(1,a,2*b);return stems([['零输入响应',zi,sc],['零状态响应',zs,sc],['全响应',k=>zi(k)+zs(k),sc]],0,10)+'y[0]='+fmt(zi(0))+' + '+fmt(zs(0))+' = '+fmt(zi(0)+zs(0))+'。三图共用幅度尺度。'}
+ if(t===15){const h=k=>tri(a?k-b:b-k),p=k=>tri(k)*h(k);return stems([['固定 x[k]',tri,3],[a?'仅平移 h[k−n]':'翻折平移 h[n−k]',h,3],['对应乘积',p,9]],-5,6)+[0,1,2].map(k=>tri(k)+'×'+h(k)).join(' + ')+' = '+[0,1,2].reduce((s,k)=>s+p(k),0)}
+ if(t===16){const f=k=>cos(PI*k/4),g=k=>(a?1:-1)*f(k),q=k=>cos(PI*k/2);return stems([['周期8：第一项',f,1],['周期8：第二项',g,1],['周期4：第三项',q,1],['叠加结果',k=>f(k)+g(k)+q(k),3]],0,16)+'最小正周期 '+(a?'8（保留周期8分量）':'4（周期8分量抵消）')+'。'}
+ if(t===17){const h=k=>a===0?(k>=0?.5**k:0):a===1?(k>=0?1:0):a===2?(k===-1?1:0):(k<=0?1:0);return stems([['输入 δ[n]',k=>k===0?1:0],['单位样值响应 h[n]',h]],-5,7)+ (a<=1?'因果：负索引均为零。':'非因果：存在负索引非零响应。')+(a===0||a===2?' 绝对可和，BIBO稳定。':' 绝对和发散，BIBO不稳定。')}
+}
+function mountDeep(el,t){
+ const [title,...cs]=deepSpecs[t];
+ el.innerHTML='<strong>'+title+'</strong>'+cs.map(([label,type,...args])=>type==='select'?'<label>'+label+' <select>'+args[0].map((s,i)=>'<option value="'+i+'"'+(i===args[1]?' selected':'')+'>'+s+'</option>').join('')+'</select></label>':'<label>'+label+' <input type="range" min="'+args[0]+'" max="'+args[1]+'" step="'+args[2]+'" value="'+args[3]+'"> <span></span></label>').join('')+'<output aria-live="polite"></output>';
+ function paint(){const vs=Array.from(el.querySelectorAll('input,select'),e=>{if(e.tagName==='INPUT')e.nextElementSibling.textContent=e.value;return +e.value});el.querySelector('output').innerHTML=deepSim(t,vs)}
+ el.addEventListener('input',paint);el.addEventListener('change',paint);paint();
+}
+
+
+let deepQuizSerial=0;
+function mountTransformQuiz(el){
+ const name='dsp-transform-quiz-'+(++deepQuizSerial);
+ const options=['先翻折、压缩至一半，再右移6','先翻折、压缩至一半，再右移3','先翻折、展宽为两倍，再右移3','先翻折、压缩至一半，再左移3'];
+ el.innerHTML='<fieldset><legend>即时检验：连续信号 y(t)=x(6−2t) 如何变换？</legend>'+options.map((s,i)=>'<label><input type="radio" name="'+name+'" value="'+i+'"> '+String.fromCharCode(65+i)+'. '+s+'</label>').join('')+'</fieldset><output aria-live="polite">选择后查看推理。</output>';
+ el.addEventListener('change',e=>{if(e.target.type==='radio')el.querySelector('output').textContent=(e.target.value==='1'?'正确。':'需要复核。')+' 先提取 −2：x(−2(t−3))。原特征点 t₀ 映到 −t₀/2+3。'});
+}
+
 function mount(el){
  if(el.dataset.ready)return;
  el.dataset.ready='1';
- const t=+el.dataset.dslab,[title,...controls]=specs[t];
+ const t=+el.dataset.dslab;if(t===18){mountTransformQuiz(el);return}if(deepSpecs[t]){mountDeep(el,t);return}
+ const [title,...controls]=specs[t];
  el.innerHTML='<strong>'+title+'</strong>'+controls.map(([name,min,max,step,v])=>'<label>'+name+' <input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"> <span></span></label>').join('')+'<output></output>';
  function paint(){el.querySelector('output').innerHTML=simulate(t,Array.from(el.querySelectorAll('input'),x=>{x.nextElementSibling.textContent=x.value;return +x.value}))}
  el.addEventListener('input',paint);paint()
