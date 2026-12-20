@@ -56,7 +56,13 @@ function printView(full){
 window.addEventListener('afterprint',()=>restore.forEach(([a,h,o])=>{a.hidden=h;if(o!==undefined)a.open=o}));
 $('printOne').onclick=()=>printView(false);$('printAll').onclick=()=>printView(true);
 const set=window.dspSet,items=[1,8,15,22,29,36,42,47,53,61,69,74,80,87,11,37,76,90].map(i=>set[i]);
-$('paper').innerHTML=items.map((q,i)=>'<section><h2>'+(i+1)+' · '+q.title+'</h2><p>'+q.prompt+'</p>'+(q.options?'<select aria-label="选择题 '+(i+1)+'"><option value="">请选择</option>'+q.options.map(o=>'<option value="'+o.id+'">'+o.text+'</option>').join('')+'</select>':q.type==='numeric'?'<input aria-label="计算题 '+(i+1)+'" type="number" step="any"> '+q.unit:'<textarea aria-label="推导题 '+(i+1)+'"></textarea>')+'<div class="analysis"></div></section>').join('');
+// Spread correct choices across visible positions without changing stable option IDs.
+function examOptions(q,i){
+ const original=q.options, at=original.findIndex(o=>q.answer.includes(o.id));
+ const offset=(at-Math.floor(i/2)%original.length+original.length)%original.length;
+ return [...original.slice(offset),...original.slice(0,offset)];
+}
+$('paper').innerHTML=items.map((q,i)=>'<section><h2>'+(i+1)+' · '+q.title+'</h2><p>'+q.prompt+'</p>'+(q.options?'<select aria-label="选择题 '+(i+1)+'"><option value="">请选择</option>'+examOptions(q,i).map(o=>'<option value="'+o.id+'">'+o.text+'</option>').join('')+'</select>':q.type==='numeric'?'<input aria-label="计算题 '+(i+1)+'" type="number" step="any"> '+q.unit:'<textarea aria-label="推导题 '+(i+1)+'"></textarea>')+'<div class="analysis"></div></section>').join('');
 const fields=all('#paper select,#paper input,#paper textarea');
 [...fields,...all('#u17 textarea')].forEach((el,i)=>{el.value=S['ans'+i]??'';el.oninput=()=>{S['ans'+i]=el.value;save();if(i<18){$('score').textContent='作答有变化，请重新核对';all('.analysis').forEach(a=>a.textContent='')}}});
 $('grade').onclick=()=>{
