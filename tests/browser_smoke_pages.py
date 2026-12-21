@@ -137,6 +137,53 @@ def main():
                 assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
                 page.set_viewport_size({'width': 1280, 'height': 900})
                 page.goto(base + '#overview', wait_until='networkidle')
+                dsp_base = base + '#course/digital-signal-processing/'
+                for width in (1280, 390, 320):
+                    page.set_viewport_size({'width': width, 'height': 850})
+                    page.goto(dsp_base + 'dsp-1-1/dsp-convolution-zero')
+                    conv = page.locator('[data-dslab="19"]')
+                    conv.locator('output svg').first.wait_for()
+                    assert '1×1 + 2×2 + 3×1 = 8' in conv.locator('output').inner_text()
+                    assert 'y[0]=1，是表中第 1 项' in conv.locator('output').inner_text()
+                    conv.locator('#dsp-conv-x').evaluate(
+                        "(el) => { el.value = '-1'; el.dispatchEvent(new Event('input', {bubbles:true})); }")
+                    assert 'y[0]=4，是表中第 2 项' in conv.locator('output').inner_text()
+                    conv.locator('#dsp-conv-n').evaluate(
+                        "(el) => { el.value = '-6'; el.dispatchEvent(new Event('input', {bubbles:true})); }")
+                    assert '无重叠' in conv.locator('output').inner_text()
+                    conv.get_by_role('button', name='重置').click()
+                    assert '2×2' in conv.locator('output').inner_text()
+                    shift = page.locator('[data-dslab="9"]')
+                    shift.locator('input[type=checkbox]').uncheck()
+                    assert '2 → 7' in shift.locator('output').inner_text()
+                    shift.get_by_role('button', name='重置').click()
+                    assert '2 → −2 → 3' in shift.locator('output').inner_text()
+                    assert page.locator('#dsp-convolution-zero + p .katex').count() > 0
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(dsp_base + 'dsp-1-4/dsp-sampling-spectrum')
+                    freq = page.locator('[data-dslab="20"]')
+                    freq.locator('output svg').wait_for()
+                    assert '100 Hz，可理想恢复' in freq.locator('output').inner_text()
+                    for fs, expected in [(200, '恰好接触'), (150, '重叠 50 Hz')]:
+                        freq.locator('#dsp-sampling-fs').evaluate(
+                            "(el, value) => { el.value = value; el.dispatchEvent(new Event('input', {bubbles:true})); }",
+                            str(fs))
+                        assert expected in freq.locator('output').inner_text()
+                    freq.get_by_role('button', name='重置').click()
+                    assert '可理想恢复' in freq.locator('output').inner_text()
+                    check = page.locator('[data-dslab="21"]')
+                    check.locator('input').first.check()
+                    assert '1 / 8' in check.locator('output').inner_text()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.reload(wait_until='domcontentloaded')
+                    assert check.locator('input').first.is_checked(timeout=10000)
+                    check.locator('input').first.uncheck()
+                    assert '0 / 8' in check.locator('output').inner_text()
+                    page.get_by_role('link', name='开始第一章专项复测（已有分节题库）').click()
+                    page.locator('[data-question-id="dsp-180-001"]').wait_for()
+                checked.append('DSP Chapter 1: convolution index, transform, spectrum and checklist')
+                page.set_viewport_size({'width': 1280, 'height': 900})
+                page.goto(base + '#overview', wait_until='networkidle')
                 # New universal search: works from any route without leaving it.
                 # Search has one entry per layout: the sidebar (desktop), the slim rail (collapsed) or the ⋯ menu / topbar (phones).
                 page.locator('#search-shortcut, [data-rail-search], #ln-top-search').locator('visible=true').first.click()

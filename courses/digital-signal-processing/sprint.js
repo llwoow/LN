@@ -111,10 +111,93 @@ function mountTransformQuiz(el){
  el.addEventListener('change',e=>{if(e.target.type==='radio')el.querySelector('output').textContent=(e.target.value==='1'?'正确。':'需要复核。')+' 先提取 −2：x(−2(t−3))。原特征点 t₀ 映到 −t₀/2+3。'});
 }
 
+function labRange(id,label,min,max,step,val){
+ return '<label for="'+id+'">'+label+' <input id="'+id+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+val+'"> <span></span></label>';
+}
+function wireCh1Lab(el, defaults, paint){
+ const inputs=Array.from(el.querySelectorAll('input[type="range"]'));
+ function draw(){
+  const values=inputs.map(i=>{i.nextElementSibling.textContent=i.value;return Number(i.value)});
+  el.querySelector('output').innerHTML=paint(...values);
+ }
+ el.addEventListener('input',draw);
+ el.querySelector('button').addEventListener('click',()=>{inputs.forEach((i,k)=>i.value=defaults[k]);draw()});
+ draw();
+}
+function mountIndexTransform(el){
+ el.innerHTML='<strong>索引反解：移位与翻折</strong>'+labRange('dsp-index-shift','移位量 n',-3,7,1,5)+
+  '<label><input type="checkbox" checked> 先进行时间翻折</label>'+
+  '<button type="button" class="secondary-button">重置</button><output aria-live="polite"></output>';
+ const shift=el.querySelector('input[type="range"]'),flip=el.querySelector('input[type="checkbox"]');
+ function draw(){
+  const n=+shift.value;
+  shift.nextElementSibling.textContent=shift.value;
+  el.querySelector('output').innerHTML=flip.checked?deepSim(9,[n]):
+   stems([['原序列 h[k]',tri,3,2],['只平移 h[k−n]',k=>tri(k-n),3,n+2]],-7,9)+
+   '原索引 2 的样值 3：2 → '+(n+2)+'。没有翻折。';
+ }
+ el.addEventListener('input',draw);
+ el.querySelector('button').addEventListener('click',()=>{shift.value=5;flip.checked=true;draw()});
+ draw();
+}
+function mountCh1Convolution(el){
+ el.innerHTML='<strong>有限长卷积：索引定位和逐项计算</strong>'+
+  labRange('dsp-conv-x','输入 x 首项索引 a',-3,3,1,0)+labRange('dsp-conv-h','响应 h 首项索引 c',-3,3,1,0)+
+  labRange('dsp-conv-n','要计算的输出索引 n',-6,10,1,2)+
+  '<button type="button" class="secondary-button">重置</button><output aria-live="polite"></output>';
+ wireCh1Lab(el,[0,0,2],(a,c,n)=>{
+  const x=k=>[1,2,3][k-a]??0,h=k=>[1,2,1][k-c]??0;
+  const first=a+c,last=first+4;
+  const y=m=>[0,1,2].reduce((s,j)=>s+x(a+j)*h(m-a-j),0);
+  const begin=Math.max(a,n-c-2),end=Math.min(a+2,n-c);
+  const overlap=begin<=end?deepRange(begin,end).map(k=>x(k)+'×'+h(n-k)).join(' + ')+' = '+y(n):'无重叠，结果为 0';
+  return stems([['固定 x[k]',x,3],['翻折平移后 h[n−k]',k=>h(n-k),2]],Math.min(-1,a,n-c-2),Math.max(1,a+2,n-c))+
+   stems([['完整输出 y[m]（高亮所选 n）',y,8,n]],Math.min(-1,first,n),Math.max(1,last,n))+
+   '<span> y['+n+']：'+overlap+'。</span><br><span>输出首项 n='+first+'，末项 n='+last+
+   '；y[0]='+y(0)+(0>=first&&0<=last?'，是表中第 '+(1-first)+' 项':'，零点不在表内')+'。</span>';
+ });
+}
+function mountCh1Sampling(el){
+ el.innerHTML='<strong>低通抽样：观察三个频谱副本</strong>'+labRange('dsp-sampling-fs','抽样频率（Hz）',100,400,10,300)+
+  '<button type="button" class="secondary-button">重置</button><output aria-live="polite"></output>';
+ wireCh1Lab(el,[300],fs=>{
+  const B=100,gap=fs-2*B,X=f=>260+f*.466, axis=112,top=31;
+  const bands=[-fs,0,fs].map(f=>({f,left:f-B,right:f+B}));
+  const overlaps=bands.slice(0,-1).map((b,i)=>[bands[i+1].left,b.right]).filter(([l,r])=>r>l);
+  const marks=overlaps.map(([l,r])=>'<rect x="'+X(l)+'" y="'+top+'" width="'+(X(r)-X(l))+'" height="'+(axis-top)+'" fill="currentColor" opacity=".12"/>').join('');
+  const shapes=bands.map(({f,left,right})=>'<path d="M'+X(left)+' '+axis+' L'+X(f)+' '+top+' L'+X(right)+' '+axis+'" fill="none" stroke="'+(f===0?'currentColor':'var(--accent, #147d82)')+'" stroke-dasharray="'+(f===0?'none':'5 3')+'" stroke-width="2"/><text x="'+X(f)+'" y="145" text-anchor="middle" font-size="16" fill="currentColor">'+f+'</text>').join('');
+  const state=gap>0?'频谱不重叠。基带与相邻副本之间留有 '+gap+' Hz，可理想恢复。':
+   gap===0?'谱的支撑边缘恰好接触。临界等号不能一概保证；若 100 Hz 处有谱线，可能丢失信息。':
+   '发生混叠，每侧相邻谱重叠 '+(-gap)+' Hz；不能靠抽样后的低通把原始基带完整分离。';
+  return '<svg viewBox="0 0 520 169" role="img" aria-label="实线基带与两个虚线副本；横轴为频率 Hz">'+marks+
+   '<path d="M20 112H500" stroke="currentColor" opacity=".55"/>'+shapes+
+   '<text x="500" y="161" text-anchor="end" font-size="15" fill="currentColor">f（Hz）</text></svg><span>'+state+'</span>';
+ });
+}
+function mountCh1Checklist(el){
+ const labels=['约成最简分数，求正弦序列的基本周期','按定义判断系统的四大性质','标出有限卷积的零样点，再算输出','用两条非零条件确定无限卷积的上下限','从边界值和特征根求单位样值响应','区分零输入和零状态响应','画出抽样前后的频谱副本','判断混叠与理想恢复条件'];
+ const key='ln:dsp-ch1:self-check:v1';
+ el.innerHTML='<fieldset><legend>能不看答案做出来，再勾选</legend>'+
+  labels.map(s=>'<label><input type="checkbox"> '+s+'</label>').join('')+'</fieldset><output aria-live="polite"></output>';
+ const fields=Array.from(el.querySelectorAll('input'));
+ let persistent=true;
+ try{
+  const saved=JSON.parse(localStorage.getItem(key)||'null');
+  fields.forEach((f,i)=>{f.checked=saved?.[i]===true});
+ }catch(err){persistent=false}
+ const report=()=>{el.querySelector('output').textContent=fields.filter(f=>f.checked).length+' / '+labels.length+
+  ' 项自检'+(persistent?'（仅保存在此浏览器）':'（存储不可用，离开可能丢失）')+'。勾选不是测验成绩。'};
+ el.addEventListener('change',()=>{
+  try{localStorage.setItem(key,JSON.stringify(fields.map(f=>f.checked)))}catch(err){persistent=false}
+  report();
+ });
+ report();
+}
+
 function mount(el){
  if(el.dataset.ready)return;
  el.dataset.ready='1';
- const t=+el.dataset.dslab;if(t===18){mountTransformQuiz(el);return}if(deepSpecs[t]){mountDeep(el,t);return}
+ const t=+el.dataset.dslab;if(t===9){mountIndexTransform(el);return}if(t===19){mountCh1Convolution(el);return}if(t===20){mountCh1Sampling(el);return}if(t===21){mountCh1Checklist(el);return}if(t===18){mountTransformQuiz(el);return}if(deepSpecs[t]){mountDeep(el,t);return}
  const [title,...controls]=specs[t];
  el.innerHTML='<strong>'+title+'</strong>'+controls.map(([name,min,max,step,v])=>'<label>'+name+' <input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"> <span></span></label>').join('')+'<output></output>';
  function paint(){el.querySelector('output').innerHTML=simulate(t,Array.from(el.querySelectorAll('input'),x=>{x.nextElementSibling.textContent=x.value;return +x.value}))}
