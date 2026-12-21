@@ -553,7 +553,7 @@
       if (selected.id === 'emc-5-5') await loadScript('courses/electromagnetic-compatibility/lessons/emc-5-5-interactions.js');
       if (['emc-7-1','emc-7-4','emc-7-review'].includes(selected.id)) await loadScript('courses/electromagnetic-compatibility/lessons/emc-7-interactions.js');
       if (selected.id === 'nem-2-6') await loadScript('courses/new-energy-materials/lessons/nem-2-6-interactions.js');
-      if (['nem-1-4','nem-3-1','nem-3-7','nem-6-1'].includes(selected.id)) await loadScript('courses/new-energy-materials/lessons/nem-discussion-interactions.js');
+      if (['nem-1-4','nem-3-1','nem-3-7','nem-5-1','nem-6-1'].includes(selected.id)) await loadScript('courses/new-energy-materials/lessons/nem-discussion-interactions.js');
       const body = $('#lesson-body');
       if (!body || body.dataset.lessonKey !== key) return;
       const payload = outline ? {} : window.LN_LESSONS[key];

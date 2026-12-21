@@ -76,6 +76,37 @@ def main():
                 page.evaluate('document.fonts.ready')
                 assert material_math.count() == materials.locator('[data-dec-display=block]').count()
                 assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                # Battery lesson: compare outcomes, not just whether the sliders move.
+                for width in (1280, 390, 320):
+                    page.set_viewport_size({'width': width, 'height': 900})
+                    page.goto(base + '#course/new-energy-materials/nem-5-1/chemical-source-performance')
+                    battery = page.locator('[data-nem-discussion="battery"][data-mounted="1"]')
+                    battery.wait_for()
+                    def values():
+                        return [battery.locator(f'[data-out="{key}"]').text_content()
+                                for key in ('voltage', 'power', 'heat')]
+                    assert values() == ['3.35 V', '16.75 W', '1.75 W']
+                    assert page.locator('#chemical-source-performance').count() == 1
+                    assert page.locator('#nem-5-1 math').count() >= 10
+                    current = battery.locator('#battery-i')
+                    resistance = battery.locator('#battery-r')
+                    current.focus()
+                    current.press('End')
+                    assert values() == ['3.00 V', '30.00 W', '7.00 W']
+                    resistance.focus()
+                    resistance.press('End')
+                    assert values() == ['1.70 V', '17.00 W', '20.00 W']
+                    current.focus()
+                    current.press('Home')
+                    assert values() == ['3.70 V', '0.00 W', '0.00 W']
+                    resistance.focus()
+                    resistance.press('Home')
+                    current.focus()
+                    current.press('End')
+                    assert values() == ['3.70 V', '37.00 W', '0.00 W']
+                    battery.get_by_role('button', name='恢复示例').click()
+                    assert values() == ['3.35 V', '16.75 W', '1.75 W']
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth'), width
                 # Historical EMC chapter 1 tests: no answers in DOM until submission.
                 page.on('dialog', lambda dialog: dialog.accept())
                 page.goto(base + '#course/electromagnetic-compatibility/exam-review/test-a')

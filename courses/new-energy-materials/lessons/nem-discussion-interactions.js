@@ -11,8 +11,15 @@ function mount(root){
   const bar=(k,n,s)=>{const node=$('[data-bar="'+k+'"]');if(node)node.value=n;write(k,s)};
   const curve=(key,fn,maxX,maxY)=>{const n=$('[data-curve="'+key+'"]');if(n)n.setAttribute("d",Array.from({length:101},(_,i)=>(i?"L":"M")+(42+280*i/100)+" "+(170-150*fn(maxX*i/100)/maxY)).join(" "))};
   function update(){
-   $$("[data-param]").forEach(n=>{const o=$('[data-v="'+n.dataset.param+'"]');if(o)o.textContent=n.value+" "+n.dataset.unit});
+   $$("[data-param]").forEach(n=>{const o=$('[data-v="'+n.dataset.param+'"]');if(o)o.textContent=(el.dataset.nemDiscussion==="battery"?Number(n.value).toFixed(n.dataset.param==="r"?2:1):n.value)+" "+n.dataset.unit});
    switch(el.dataset.nemDiscussion){
+    case "battery": {
+     const current=v("i"), resistance=v("r"), voltage=3.7-current*resistance;
+     write("voltage",voltage.toFixed(2)+" V");
+     write("power",(voltage*current).toFixed(2)+" W");
+     write("heat",(current*current*resistance).toFixed(2)+" W");
+     break;
+    }
     case "loss":{const r=v("rs"),s=v("rsh"),p=r*1000,l=360/s;bar("ps",p,p.toFixed(1)+" mW");bar("pl",l,l.toFixed(1)+" mW");write("dv",(1000*r).toFixed(0)+" mV");write("il",(600/s).toFixed(1)+" mA");break}
     case "diff":{const n=Math.sqrt(.02585*1350*v("tn")*1e-6)*1e4,p=Math.sqrt(.02585*480*v("tp")*1e-6)*1e4;bar("ln",n,n.toFixed(1)+" μm");bar("lp",p,p.toFixed(1)+" μm");write("compare",Math.abs(n-p)<.05?"两者扩散长度近似相等。":n>p?"P型中电子扩散长度较大。":"N型中空穴扩散长度较大。");break}
     case "eff":{const p=v("voc")*v("jsc")*v("ff")/100;write("pmax",p.toFixed(2)+" mW/cm²");write("eta",p.toFixed(2)+"%");break}
@@ -22,6 +29,10 @@ function mount(root){
    }
   }
   el.addEventListener("input",update);
+  $('[data-battery-reset]')?.addEventListener("click",()=>{
+   $$("[data-param]").forEach(input=>{input.value=input.defaultValue});
+   update();
+  });
   if(el.dataset.nemDiscussion==="pn"){
    const apply=mode=>{
     const isP=mode==="p",major=isP?"#d97706":"#4385d5",minor=isP?"#4385d5":"#d97706";
