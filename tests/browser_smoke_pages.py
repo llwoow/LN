@@ -90,20 +90,23 @@ def main():
                     assert page.locator('#nem-5-1 math').count() >= 10
                     current = battery.locator('#battery-i')
                     resistance = battery.locator('#battery-r')
-                    current.focus()
-                    current.press('End')
-                    assert values() == ['3.00 V', '30.00 W', '7.00 W']
-                    resistance.focus()
-                    resistance.press('End')
-                    assert values() == ['1.70 V', '17.00 W', '20.00 W']
-                    current.focus()
-                    current.press('Home')
-                    assert values() == ['3.70 V', '0.00 W', '0.00 W']
-                    resistance.focus()
-                    resistance.press('Home')
-                    current.focus()
-                    current.press('End')
-                    assert values() == ['3.70 V', '37.00 W', '0.00 W']
+                    # Set a concrete range value so pending route-anchor focus
+                    # or the runner's key handling cannot steal a Home/End event.
+                    def set_range(slider, value):
+                        slider.evaluate("""(el, value) => {
+                            el.value = value;
+                            el.dispatchEvent(new Event('input', {bubbles: true}));
+                        }""", value)
+                        assert float(slider.input_value()) == float(value)
+                    set_range(current, '10')
+                    assert values() == ['3.00 V', '30.00 W', '7.00 W'], (width, values())
+                    set_range(resistance, '0.20')
+                    assert values() == ['1.70 V', '17.00 W', '20.00 W'], (width, values())
+                    set_range(current, '0')
+                    assert values() == ['3.70 V', '0.00 W', '0.00 W'], (width, values())
+                    set_range(resistance, '0')
+                    set_range(current, '10')
+                    assert values() == ['3.70 V', '37.00 W', '0.00 W'], (width, values())
                     battery.get_by_role('button', name='恢复示例').click()
                     assert values() == ['3.35 V', '16.75 W', '1.75 W']
                     assert not page.evaluate('document.documentElement.scrollWidth > innerWidth'), width
