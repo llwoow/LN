@@ -8,3 +8,14 @@
 <p>工程上“允许”往往低于单次试样测得的击穿场强，并受频率、温度、厚度、缺陷和寿命要求影响。若介质非线性且有显著滞回，应根据实际电位移与电场循环核查可恢复能量及损耗。关于电源连线和能量来源，参见<a href="#course/hs-physics/study-capacitor/study-capacitor-constraint">电容器接电与断开的对照</a>。</p>
 <p><a class="secondary-button" data-open-practice href="#practice/electrical-materials/em-7-1/emat-core-energy-density">练一题：材料参数改变后的储能比较</a></p>
 </section>
+
+<section class="reader-section"><h3 id="emat7-cap-materials">7.1.1–7.1.4 储能电介质的材料选择与回收能量</h3>
+<p>原先已从几何尺寸推导电容器能量密度。线性可逆、均匀的理想电介质，D=εE，E由场强（V/m）表示、D单位C/m²，体积储能密度为u=∫₀ᴰ E dD=1/2 εE²（J/m³）。若只提高ε而击穿场强或允许工作场强降低，实际可用储能可能反而下降。应在实际可用场强、温度和损耗边界比较。</p>
+<p>真实铁电/反铁电等非线性电介质可能有D-E滞回。电场从0升至峰值信号后，充电路径积分为输入能量；放电时使用实际放电支路。令D_max为最高场时位移、D_r为零场的剩余位移，则单位体积可回收储能：</p>
+\[u_{\rm rec}=\int_{D_r}^{D_{\rm max}} E_{\rm discharge}(D)\,dD,\quad \eta=\frac{u_{\rm rec}}{u_{\rm in}}\]
+<p>因此积分必须分别沿充、放电实测支路，回收效率不能只由最大极化强度决定；剩余极化和滞回损耗可能降低可回收能量。</p>
+<div class="table-wrap"><table><thead><tr><th>材料</th><th>优点方向</th><th>限制</th></tr></thead><tbody><tr><td>有机薄膜（如PP）</td><td>高允许场强潜力、低损耗</td><td>εᵣ通常不高、耐温和工艺缺陷</td></tr><tr><td>无机陶瓷</td><td>高介电常数及某些温度稳定性</td><td>烧结、脆性、场强依赖与陶瓷滞回</td></tr><tr><td>有机—无机复合</td><td>可能综合耐击穿、热机械与极化</td><td>填料分散、界面漏电和局部场集中</td></tr></tbody></table></div>
+<p>定量例：两种理想材料A εᵣ=4、E=100MV/m，B εᵣ=20、E=40MV/m。A的u≈0.177J/cm³，B≈0.142J/cm³，虽然B介电常数五倍，低工作场强使实际储能更小。注意1J/cm³=10⁶ J/m³。以上场强仅为公式题设，不对应设备耐压或操作建议。</p><div data-emat7-lab="dielectric"></div>
+</section>
+
+<section class="reader-section"><h4>比能量与比功率：同一质量的储能时间</h4><p>高比能量适合更长供能时间，高比功率适合更快输出。Ragone图用单位质量储能（Wh/kg）和单位质量功率（W/kg）比较储能技术，等时线满足t=E_s/P_s（小时）。如题设电池200Wh/kg、200W/kg，理想供能1h；电容5Wh/kg、5000W/kg，理想供能3.6s。两类数据均为演示假设，不能当作固定技术上限；系统质量含不含包装、冷却、燃料和容器必须写清。</p><p>多层陶瓷电容器利用交错内电极形成多个并联电容层，增大有效电极面积并减小层间介质厚度；单层电压、直流偏压特性和耐压条件仍需核对。</p></section>

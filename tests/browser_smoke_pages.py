@@ -927,6 +927,43 @@ def main():
                     nq.locator('[data-p-submit]').click()
                     nq.locator('[data-p-verdict=correct]').wait_for()
                 checked.append('EMAT Ch6: demagnetization, loops, soft cores, permanent magnets and diagnostic')
+                for width in (1280,390,320):
+                    page.set_viewport_size({'width':width,'height':850})
+                    emat_base=base+'#course/electrical-materials/'
+                    def move_emat7(lab,k,v):
+                        lab.locator('[data-param="'+k+'"]').evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}",str(v))
+                    page.goto(emat_base+'em-7-1/emat7-cap-materials')
+                    cap=page.locator('[data-emat7-lab="dielectric"]')
+                    cap.locator('output').wait_for()
+                    assert '0.1771 J/cm³' in cap.locator('output').inner_text()
+                    move_emat7(cap,'eps',20);move_emat7(cap,'e',40)
+                    assert '0.1417 J/cm³' in cap.locator('output').inner_text()
+                    cap.get_by_role('button',name='重置').click()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-7-2/emat7-edlc-materials')
+                    series=page.locator('[data-emat7-lab="seriescap"]')
+                    series.locator('output').wait_for()
+                    assert '100.00 F' in series.locator('output').inner_text()
+                    move_emat7(series,'b',100)
+                    assert '66.67 F' in series.locator('output').inner_text()
+                    series.get_by_role('button',name='重置').click()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-7-3/emat7-li-material')
+                    page.locator('#emat7-li-material').wait_for()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-7-4/emat7-fc-materials')
+                    page.locator('#emat7-fc-materials').wait_for()
+                    assert page.locator('svg[aria-label="燃料电池膜电极的五层和传输路径"]').count()==1
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.get_by_role('link',name='开始第七章专项诊断').click()
+                    page.locator('[data-p-question]').select_option('emat7-depth-02')
+                    nq=page.locator('[data-question-id="emat7-depth-02"]')
+                    nq.wait_for()
+                    nq.locator('input[name=p-answer][value=b]').check()
+                    nq.locator('[data-p-submit]').click()
+                    nq.locator('[data-p-verdict=correct]').wait_for()
+                checked.append('EMAT Ch7: working field energy, two-electrode capacity, cell materials and fuel cell')
+
 
 
 

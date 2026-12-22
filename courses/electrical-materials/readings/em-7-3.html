@@ -7,3 +7,9 @@
 <p>取合成数据模型 \(U_\mathrm{oc}=3.8\,\mathrm V\)、\(R_0=50\,\mathrm{m\Omega}\)、\(R_p=20\,\mathrm{m\Omega}\)、时间常数 2 s。由静置开路突然换到 10 A 放电，理想近时电压先降 0.5 V，之后又逐步下降，在 2 s 时增加约 \(0.2(1-e^{-1})=0.126\) V 的极化压降。恢复开路后欧姆贡献先消失，极化逐渐衰减。该数据描述等效模型，不是商品电芯的额定能力。</p>
 <p>取样太慢会把一部分极化压降混进 \(R_0\)，引线和接触也会改变表观结果。估计参数时记录温度、工作状态以及信号时间基准，并用另一组数据检查拟合。可用<a href="#course/automatic-control/ac-8-5-2/control-zoh-current">零阶保持的一阶离散更新</a>复算波形。参考 <a href="https://www.mathworks.com/help/simscape-battery/ref/batteryequivalentcircuit.html" target="_blank" rel="noopener">MathWorks · Battery Equivalent Circuit</a>。</p>
 </section>
+
+<section class="reader-section"><h3 id="emat7-li-material">7.3.1–7.3.2 锂离子电池原理、材料及老化分辨</h3>
+<p>保留原阶跃端电压快跳/慢变辨识与交互。放电时石墨负极以简化反应 LiC₆→C₆+Li⁺+e⁻ 表示，FePO₄正极接收Li⁺与电子变为LiFePO₄；充电时反向。电子走外电路、锂离子经电解质隔膜，锂并非在正常工作时作为金属从一侧流到另一侧。典型正极LFP、层状氧化物、尖晶石等，负极石墨或硅基、离子导电介质与隔膜、集流体及界面决定整体性能。</p>
+<p>把原等效模型写回材料过程：短时间明显压降可反映等效串联内阻；缓变常与极化或传质相关，实际辨识受SOC、温度和测量时序影响。容量下降与内阻增长可来自不同机制，例如可循环锂损失、活性物质损失、界面副反应、接触破坏；仅凭一个脉冲快跳值不能识别全部衰减。对照实验要保证相同温度、电流、SOC区间和测试时间。</p>
+<p>交叉入口：<a href="#course/new-energy-materials/nem-5-2/nem5-li-ion-reaction">新能源材料5.2 摇椅式反应和理论容量</a>。该课程着重材料反应与容量；本节扎实区分材料老化证据和端电压等效辨识。</p>
+</section>

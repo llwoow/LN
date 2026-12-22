@@ -12194,6 +12194,352 @@
       ]
     },
     {
+      "id": "emat7-depth-01",
+      "course": "electrical-materials",
+      "sections": [
+        "em-7-1",
+        "em-7-4"
+      ],
+      "readingSection": "em-7-1",
+      "readingAnchor": "emat7-cap-materials",
+      "title": "理想介质能量密度",
+      "prompt": "εᵣ=4、理想工作场强100MV/m，ε₀=8.8541878128×10⁻¹² F/m。求线性介质体积储能J/cm³。",
+      "steps": [
+        "E=10⁸V/m。",
+        "u=½ ε₀εᵣE²=177083.756J/m³。",
+        "除10⁶得.1771J/cm³。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "注意E平方和体积换算。",
+      "transfer": "材料εᵣ升高五倍但工作场强降至40%，储能密度会怎样变化？",
+      "origin": "本站原创储能材料诊断，假想模型参数，非教材或正式考试原题。",
+      "type": "numeric",
+      "answer": 0.17708375625600004,
+      "unit": "J/cm³",
+      "tolerance": 0.001,
+      "rubric": [
+        "确定储能机制和模型边界。",
+        "统一单位并写出计算。",
+        "解释实际应用中还需哪些性能证据。"
+      ]
+    },
+    {
+      "id": "emat7-depth-02",
+      "course": "electrical-materials",
+      "sections": [
+        "em-7-1",
+        "em-7-4"
+      ],
+      "readingSection": "em-7-1",
+      "readingAnchor": "emat7-cap-materials",
+      "title": "非线性可回收储能",
+      "prompt": "有明显D-E滞回的材料，其可回收储能如何得到？",
+      "steps": [
+        "电场对位移作功能量微分E dD。",
+        "输入沿充电支路，回收沿放电支路。",
+        "剩余极化与损耗降低可回收能量。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "回收与损耗是两个量。",
+      "transfer": "若充放电支路重合且线性，回收能量公式退化为何？",
+      "origin": "本站原创储能材料诊断，假想模型参数，非教材或正式考试原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "用最大场强和最大D简单相乘",
+          "feedback": "未按放电路径积分。"
+        },
+        {
+          "id": "b",
+          "text": "沿实际放电支路从剩余位移到最大位移积分E dD",
+          "feedback": "正确。"
+        },
+        {
+          "id": "c",
+          "text": "用整个滞回环面积作为可回收能量",
+          "feedback": "整个回线面积对应周期损耗。"
+        },
+        {
+          "id": "d",
+          "text": "只报最大介电常数即可",
+          "feedback": "非线性和损耗使单一常数不足。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "emat7-depth-03",
+      "course": "electrical-materials",
+      "sections": [
+        "em-7-2",
+        "em-7-4"
+      ],
+      "readingSection": "em-7-2",
+      "readingAnchor": "emat7-edlc",
+      "title": "两电极界面容量",
+      "prompt": "理想对称结构中，两电极的等效界面电容各200F，串联模型的整器件电容多少F？",
+      "steps": [
+        "两界面共享相同电荷。",
+        "电压相加，1/C=1/200+1/200。",
+        "整体C=100F，不是400F。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "相加的是电压而不是容量。",
+      "transfer": "其中一电极容量因衰减只有100F，整体是多少？",
+      "origin": "本站原创储能材料诊断，假想模型参数，非教材或正式考试原题。",
+      "type": "numeric",
+      "answer": 100,
+      "unit": "F",
+      "tolerance": 0.1,
+      "rubric": [
+        "确定储能机制和模型边界。",
+        "统一单位并写出计算。",
+        "解释实际应用中还需哪些性能证据。"
+      ]
+    },
+    {
+      "id": "emat7-depth-04",
+      "course": "electrical-materials",
+      "sections": [
+        "em-7-2",
+        "em-7-4"
+      ],
+      "readingSection": "em-7-2",
+      "readingAnchor": "emat7-edlc-materials",
+      "title": "电极面积与器件容量",
+      "prompt": "多孔碳电极比表面积大，是否可直接判全器件容量必按同一比例增加？",
+      "steps": [
+        "几何表面积不等于有效离子可访问面积。",
+        "两极界面容量和电压窗口共同限制整体。",
+        "实际器件测试才反映可用容量。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "材料级与器件级分别评价。",
+      "transfer": "对于赝电容，为什么还要检查可逆反应和衰减？",
+      "origin": "本站原创储能材料诊断，假想模型参数，非教材或正式考试原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "能，因为所有孔道一定可完全被离子访问",
+          "feedback": "孔道大小、润湿和传质有差异。"
+        },
+        {
+          "id": "b",
+          "text": "能，另一电极容量不影响串联",
+          "feedback": "串联界面整体受两极限制。"
+        },
+        {
+          "id": "c",
+          "text": "不能，要看有效界面、两极、工作电压及实际试验",
+          "feedback": "正确。"
+        },
+        {
+          "id": "d",
+          "text": "不能，因为电化学电容器无需电极界面",
+          "feedback": "界面是双电层的核心。"
+        }
+      ],
+      "answer": [
+        "c"
+      ]
+    },
+    {
+      "id": "emat7-depth-05",
+      "course": "electrical-materials",
+      "sections": [
+        "em-7-3",
+        "em-7-4"
+      ],
+      "readingSection": "em-7-3",
+      "readingAnchor": "emat7-li-material",
+      "title": "锂电池脉冲辨识边界",
+      "prompt": "两块同型号电池在不同SOC和温度下测得瞬时压降不同，可否仅凭一次结果证明其中一块损失了更多活性锂？",
+      "steps": [
+        "瞬时与慢变响应对应不同效应。",
+        "SOC和温度对响应有影响。",
+        "不能单一等效指标断言具体老化机制。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "首先统一测试条件。",
+      "transfer": "若相同条件下容量下降而内阻基本不变，应怎样表述结论？",
+      "origin": "本站原创储能材料诊断，假想模型参数，非教材或正式考试原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "可以，端电压只由活性锂决定",
+          "feedback": "忽略内阻、极化、SOC等。"
+        },
+        {
+          "id": "b",
+          "text": "可以，所有电池在不同SOC温度下内阻不变",
+          "feedback": "工况会改变内阻。"
+        },
+        {
+          "id": "c",
+          "text": "不能，因为脉冲测量没有任何价值",
+          "feedback": "可用于等效阻抗辨识。"
+        },
+        {
+          "id": "d",
+          "text": "不能，须固定SOC温度及协议，结合容量、阻抗与其他证据",
+          "feedback": "正确。"
+        }
+      ],
+      "answer": [
+        "d"
+      ]
+    },
+    {
+      "id": "emat7-depth-06",
+      "course": "electrical-materials",
+      "sections": [
+        "em-7-4"
+      ],
+      "readingSection": "em-7-4",
+      "readingAnchor": "emat7-fc-principle",
+      "title": "燃料电池功率",
+      "prompt": "单槽PEM燃料电池工作电压0.70V、输出电流5A，求输出功率W。",
+      "steps": [
+        "功率P=UI。",
+        "用实际端电压，不用理论开路电压。",
+        "0.70×5=3.5W，不含任何辅助耗电。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "实际电流和负载电压。",
+      "transfer": "为何同样的电流下更小的活化损失可改善输出功率？",
+      "origin": "本站原创储能材料诊断，假想模型参数，非教材或正式考试原题。",
+      "type": "numeric",
+      "answer": 3.5,
+      "unit": "W",
+      "tolerance": 0.01,
+      "rubric": [
+        "确定储能机制和模型边界。",
+        "统一单位并写出计算。",
+        "解释实际应用中还需哪些性能证据。"
+      ]
+    },
+    {
+      "id": "emat7-depth-07",
+      "course": "electrical-materials",
+      "sections": [
+        "em-7-4"
+      ],
+      "readingSection": "em-7-4",
+      "readingAnchor": "emat7-fc-structure",
+      "title": "膜功能辨析",
+      "prompt": "典型PEM燃料电池的质子膜理想主要传导的是？",
+      "steps": [
+        "阳极氢氧化产生质子和电子。",
+        "膜提供质子通路而阻隔电子。",
+        "电子经外负载，在阴极与氧及质子反应。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "区分PEM与SOFC。",
+      "transfer": "膜过干和阴极水淹如何影响不同输运路径？",
+      "origin": "本站原创储能材料诊断，假想模型参数，非教材或正式考试原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "电子",
+          "feedback": "电子经外部负载。"
+        },
+        {
+          "id": "b",
+          "text": "H⁺",
+          "feedback": "正确，膜正常导质子并抑制电子流。"
+        },
+        {
+          "id": "c",
+          "text": "O²⁻",
+          "feedback": "典型氧离子SOFC机制不同。"
+        },
+        {
+          "id": "d",
+          "text": "氢气和氧气的混合物",
+          "feedback": "主反应物应尽可能分隔。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "emat7-depth-08",
+      "course": "electrical-materials",
+      "sections": [
+        "em-7-4"
+      ],
+      "readingSection": "em-7-4",
+      "readingAnchor": "emat7-fc-materials",
+      "title": "催化剂与理论电位",
+      "prompt": "更换高活性的氧还原催化剂后，在相同温压和总反应条件下可逆电动势和实际带载电压如何变化？",
+      "steps": [
+        "可逆电位由自由能决定。",
+        "催化剂改变反应动力学和过电位。",
+        "在同一电流且其他损失不恶化时实际U可改善。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "分清热力学和动力学。",
+      "transfer": "若减少催化剂载量导致传质损失增加，总带载电压一定提高吗？",
+      "origin": "本站原创储能材料诊断，假想模型参数，非教材或正式考试原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "可逆电动势上升，带载电压一定下降",
+          "feedback": "催化剂不改变反应热力学。"
+        },
+        {
+          "id": "b",
+          "text": "两者必然完全不变",
+          "feedback": "实际动力学损失可改变。"
+        },
+        {
+          "id": "c",
+          "text": "可逆电动势不变，若过电位下降且其他不恶化，带载电压可提高",
+          "feedback": "正确。"
+        },
+        {
+          "id": "d",
+          "text": "两者都由催化剂直接规定",
+          "feedback": "理论电动势由反应自由能规定。"
+        }
+      ],
+      "answer": [
+        "c"
+      ]
+    },
+    {
       "id": "hw-2-2",
       "course": "electrical-machines",
       "sections": [
