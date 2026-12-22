@@ -1069,16 +1069,23 @@ def main():
                     page.locator('#emc-lc-peaking.reference-target').wait_for()
                     page.goto(base + '#course/automatic-control/ac-5-1')
                     page.locator('#control-bode-reading').wait_for()
-                    # Chapter 5 frequency lessons now sit between ac-5-1 and ac-5-6-9; walk the reading order.
-                    for expected, marker in [('ac-5-3-1', '#acf-step'), ('ac-5-5-1', '#acf-types'),
-                                             ('ac-5-5-2', '#acf-bode'), ('ac-5-6-8', '#acf-516'),
-                                             ('ac-5-6-9', '#control-delay-budget')]:
+                    # Complete chapter 5 now includes actual readings; verify every next-section destination.
+                    for expected, marker in [('ac-5-2', '#ac-5-2-1'), ('ac-5-3', '#ac-5-3-2'),
+                                             ('ac-5-3-1', '#acf-step'), ('ac-5-4', '#ac-5-4-factor'),
+                                             ('ac-5-5-1', '#acf-types'), ('ac-5-5-2', '#acf-bode'),
+                                             ('ac-5-6', '#ac-5-6-1'), ('ac-5-6-8', '#acf-516'),
+                                             ('ac-5-6-9', '#control-delay-budget'), ('ac-5-7', '#ac-5-7-1'),
+                                             ('ac-5-8', '#ac-5-8-1'), ('ac-5-9', '#ac-5-9-1'),
+                                             ('ac-5-10', '#ac-5-10-1')]:
                         next_section = page.locator('#reader-dock').get_by_role('link', name='下一节', exact=False)
                         assert next_section.get_attribute('href') == '#course/automatic-control/' + expected, (expected, next_section.get_attribute('href'))
                         next_section.click()
                         page.locator(marker).first.wait_for()
-                    page.goto(base + '#course/automatic-control/ac-5-2')
-                    page.locator('#lesson-body').get_by_role('link', name='从正弦测量到伯德图').wait_for()
+                    page.goto(base + '#course/automatic-control/ac-5-2-1')
+                    legacy=page.locator('#lesson-body a[href="#course/automatic-control/ac-5-2/ac-5-2-1"]')
+                    legacy.wait_for()
+                    legacy.click()
+                    page.locator('#ac-5-2-1').wait_for()
                     page.goto(base + '#overview', wait_until='networkidle')
                 page.set_viewport_size({'width': 1280, 'height': 900})
                 page.goto(base + '#practice/automatic-control/ac-3-4')
