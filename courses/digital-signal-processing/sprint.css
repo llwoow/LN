@@ -33,3 +33,6 @@
 .ds-table-wrap table{width:100%;border-collapse:collapse}
 .ds-table-wrap th,.ds-table-wrap td{padding:.45em;border:1px solid #8899aa66;text-align:left;vertical-align:top}
 .ds-table-wrap th{background:#0b98821a}
+
+#lesson-body .dsp-structure-figure{max-width:100%;margin:1.2em 0}
+#lesson-body .dsp-structure-figure svg{display:block;width:100%;height:auto;max-width:500px;margin:auto}
