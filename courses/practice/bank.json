@@ -13416,6 +13416,304 @@
       ]
     },
     {
+      "id": "emc1-depth-01",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-1-1",
+        "emc-1-4"
+      ],
+      "readingSection": "emc-1-1",
+      "readingAnchor": "emc1-controlled-experiment",
+      "title": "EMC故障因果检查",
+      "prompt": "电机开关时某控制器复位，改变接地、布线和固件之后故障消失。哪项判断严谨？",
+      "steps": [
+        "先确定故障函数、时间顺序。",
+        "单项参数对照、保持其他条件。",
+        "重复并记录端口电压/电流等证据。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "多个变量一起改不能隔离原因。",
+      "transfer": "设备工作模式改变时，是否仍能直接复用本次结果？",
+      "origin": "本站原创电磁兼容概述诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "可以确认接地是唯一原因",
+          "feedback": "更改的变量不止接地。"
+        },
+        {
+          "id": "b",
+          "text": "可以确认电机不是干扰源",
+          "feedback": "源依然可能存在。"
+        },
+        {
+          "id": "c",
+          "text": "目前不能独立归因，需要单项控制和重复测量",
+          "feedback": "正确。"
+        },
+        {
+          "id": "d",
+          "text": "可以确认任何工况下都不会复位",
+          "feedback": "有限试验不能证明全部工况。"
+        }
+      ],
+      "answer": [
+        "c"
+      ]
+    },
+    {
+      "id": "emc1-depth-02",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-1-2",
+        "emc-1-4"
+      ],
+      "readingSection": "emc-1-2",
+      "readingAnchor": "emc1-mode-power",
+      "title": "共模转差模电压",
+      "prompt": "同方向每线1mA，两支路对参考电阻2kΩ、1kΩ。求V_D=V1−V2（V）。",
+      "steps": [
+        "两线电流相等。",
+        "两线电压分别2V与1V。",
+        "差模电压1V，差模电流0。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "电压与电流分解是不同物理量。",
+      "transfer": "若两线电阻均2kΩ，差模电压是多少？",
+      "origin": "本站原创电磁兼容概述诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 1,
+      "unit": "V",
+      "tolerance": 0.01,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emc1-depth-03",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-1-2",
+        "emc-1-4"
+      ],
+      "readingSection": "emc-1-2",
+      "readingAnchor": "emc1-mode-power",
+      "title": "模式转换电流口径",
+      "prompt": "沿相同正方向的两线电流均1mA，但对地电压2V、1V。以下正确的是？",
+      "steps": [
+        "明确V_D=V1−V2。",
+        "明确I_D=(I1−I2)/2。",
+        "电压差1V而差模电流0。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "分别检查电压与电流。",
+      "transfer": "当源提供等共模电压，阻抗不等时电流会如何？",
+      "origin": "本站原创电磁兼容概述诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "电压有差模分量，电流没有差模分量",
+          "feedback": "正确。"
+        },
+        {
+          "id": "b",
+          "text": "电压有差模，所以电流也必有差模",
+          "feedback": "不对称模型说明反例。"
+        },
+        {
+          "id": "c",
+          "text": "由于两线电流相等，所以两线电压相等",
+          "feedback": "两线阻抗不同。"
+        },
+        {
+          "id": "d",
+          "text": "整个端口为纯差模",
+          "feedback": "电流仍是纯共模，电压含两种分量。"
+        }
+      ],
+      "answer": [
+        "a"
+      ]
+    },
+    {
+      "id": "emc1-depth-04",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-1-2",
+        "emc-1-4"
+      ],
+      "readingSection": "emc-1-2",
+      "readingAnchor": "emc1-mode-power",
+      "title": "阻抗不同的功率分贝",
+      "prompt": "端口1为1V RMS和50Ω，端口2为2V RMS和200Ω。问P2/P1的分贝值。",
+      "steps": [
+        "计算P1=1²/50=20mW。",
+        "P2=2²/200=20mW。",
+        "功率相等，10log(1)=0dB。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "不能直接用电压比解释功率比。",
+      "transfer": "若两端电阻均50Ω，功率增益是多少？",
+      "origin": "本站原创电磁兼容概述诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 0,
+      "unit": "dB",
+      "tolerance": 0.05,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emc1-depth-05",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-1-3",
+        "emc-1-4"
+      ],
+      "readingSection": "emc-1-3",
+      "readingAnchor": "emc1-noise-bandwidth",
+      "title": "热噪声开路有效值",
+      "prompt": "300K、50Ω、1MHz带宽，经典模型。求开路热噪声电压μV。",
+      "steps": [
+        "使用sqrt(4kTRB)。",
+        "单位采用SI。",
+        "换算微伏约.910。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "电阻与带宽贡献在平方根内。",
+      "transfer": "匹配50Ω负载后的电压会是多少？",
+      "origin": "本站原创电磁兼容概述诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 0.9101589970988586,
+      "unit": "μV",
+      "tolerance": 0.01,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emc1-depth-06",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-1-3",
+        "emc-1-4"
+      ],
+      "readingSection": "emc-1-3",
+      "readingAnchor": "emc1-noise-bandwidth",
+      "title": "带宽影响噪声",
+      "prompt": "白噪声条件下测量带宽从1MHz降到100kHz，其他不变。测量噪声电平的变化？",
+      "steps": [
+        "白噪声均方值与带宽成正比。",
+        "电压有效值比为√0.1。",
+        "20log(√.1)=−10dB。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "谱线和白噪声不同。",
+      "transfer": "若读取的是带宽内单一强离散谱线，是否必降10dB？",
+      "origin": "本站原创电磁兼容概述诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "升10dB",
+          "feedback": "积分带宽减小。"
+        },
+        {
+          "id": "b",
+          "text": "降20dB",
+          "feedback": "电压按平方根变化，不是十倍。"
+        },
+        {
+          "id": "c",
+          "text": "不变",
+          "feedback": "白噪声在带宽内积分。"
+        },
+        {
+          "id": "d",
+          "text": "降10dB",
+          "feedback": "正确，均方噪声减少到1/10。"
+        }
+      ],
+      "answer": [
+        "d"
+      ]
+    },
+    {
+      "id": "emc1-depth-07",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-1-4"
+      ],
+      "readingSection": "emc-1-4",
+      "readingAnchor": "emc1-risk-assessment",
+      "title": "发射与抗扰独立",
+      "prompt": "某控制板辐射发射低于限值，但在规定静电抗扰测试时意外复位。怎样理解？",
+      "steps": [
+        "发射看设备对外的骚扰。",
+        "抗扰看受外界施加时的功能。",
+        "根据该设备适用要求判断。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "一项测试通过不代表另一项通过。",
+      "transfer": "如何记录暂时故障与恢复以便独立复验？",
+      "origin": "本站原创电磁兼容概述诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "辐射发射一定测错",
+          "feedback": "发射与抗扰不是同一性质。"
+        },
+        {
+          "id": "b",
+          "text": "不矛盾，应按抗扰试验的功能准则评价是否合格",
+          "feedback": "正确。"
+        },
+        {
+          "id": "c",
+          "text": "控制板一定安全",
+          "feedback": "还缺其他安全试验及功能判定。"
+        },
+        {
+          "id": "d",
+          "text": "复位一定说明设备自身发射过高",
+          "feedback": "错误关联。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
       "id": "hw-2-2",
       "course": "electrical-machines",
       "sections": [
