@@ -746,6 +746,49 @@ def main():
                     aq.locator('[data-p-submit]').click()
                     aq.locator('[data-p-verdict=correct]').wait_for()
                 checked.append('AC Ch5: Fourier, factors, Nyquist, closed response, second order, margins and legacy route')
+                for width in (1280,390,320):
+                    page.set_viewport_size({'width':width,'height':850})
+                    ac_base=base+'#course/automatic-control/'
+                    def move_ac6(lab,k,v):
+                        lab.locator('[data-param="'+k+'"]').evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}",str(v))
+                    page.goto(ac_base+'ac-6-2/ac-6-2-1')
+                    lead=page.locator('[data-ac6-depth="lead"]')
+                    lead.locator('output').wait_for()
+                    assert '4.67614 rad/s' in lead.locator('output').inner_text()
+                    assert '53.881°' in lead.locator('output').inner_text()
+                    move_ac6(lead,'a',.4)
+                    assert '2.500' in lead.locator('output').inner_text()
+                    lead.get_by_role('button',name='重置').click()
+                    assert page.locator('svg[aria-label="串联超前校正RC电路，R1与C并联后接R2"]').count()==1
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    lag=page.locator('[data-ac6-depth="lag"]')
+                    assert '0.200' in lag.locator('output').inner_text()
+                    assert '45.913°' in lag.locator('output').inner_text()
+                    move_ac6(lag,'beta',1)
+                    assert '1.000' in lag.locator('output').inner_text()
+                    lag.get_by_role('button',name='重置').click()
+                    page.goto(ac_base+'ac-6-3/ac-6-3-2')
+                    fb=page.locator('[data-ac6-depth="feedback"]')
+                    fb.locator('output').wait_for()
+                    assert '0.750' in fb.locator('output').inner_text()
+                    move_ac6(fb,'kv',0)
+                    assert '0.250' in fb.locator('output').inner_text()
+                    fb.get_by_role('button',name='重置').click()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    for n,anchor in [(1,'ac-6-1-1'),(4,'ac-6-4-1'),(5,'ac-6-5-4'),(6,'ac-6-6-3')]:
+                        page.goto(ac_base+f'ac-6-{n}/'+anchor)
+                        page.locator('#'+anchor).wait_for()
+                        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(ac_base+'ac-6-6/ac6-depth-review')
+                    page.get_by_role('link',name='开始10道原创诊断').click()
+                    page.locator('[data-p-question]').select_option('ac6-depth-08')
+                    aq=page.locator('[data-question-id="ac6-depth-08"]')
+                    aq.wait_for()
+                    aq.locator('input[name=p-answer][value=b]').check()
+                    aq.locator('[data-p-submit]').click()
+                    aq.locator('[data-p-verdict=correct]').wait_for()
+                checked.append('AC Ch6: lead, lag, velocity feedback, existing PID manuscript and feedforward diagnostic')
+
 
 
 

@@ -636,6 +636,11 @@
             window.LN_MOUNT_CONTROL_LABS?.(body);
           }
 
+          if (['ac-6-2','ac-6-3'].includes(selected.id)) {
+            await loadScript('courses/automatic-control/ac6-depth-labs.js');
+            if (!body.isConnected || body.dataset.lessonKey !== key) return;
+            window.LN_MOUNT_AC6_DEPTH?.(body);
+          }
           if (['ac-5-2','ac-5-4','ac-5-6','ac-5-8','ac-5-9','ac-5-10'].includes(selected.id)) {
             await loadScript('courses/automatic-control/ac5-depth-labs.js');
             if (!body.isConnected || body.dataset.lessonKey !== key) return;
