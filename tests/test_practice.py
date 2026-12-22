@@ -87,7 +87,11 @@ class PracticeContent(unittest.TestCase):
             'emat7-depth-01':.5*8.8541878128e-12*4*1e16/1e6,
             'emat7-depth-03':200*200/(200+200),
             'emat7-depth-06':.70*5,
-            'emat1-depth-01':(10000/1000)**2*2}
+            'emat1-depth-01':(10000/1000)**2*2,
+            'emat2-depth-03':.3615/2,
+            'emat2-depth-05':4*10,
+            'emat2-depth-06':20*(1-math.exp(-1)),
+            'emat2-depth-07':-100e9*20e-6*50/1e6}
         # Robot-drive keys have an independent calculation registry in test_robot_drive.py.
         numeric={q['id'] for q in self.questions if q['type']=='numeric' and q['course']!='robot-drive-engineering'}
         self.assertEqual(numeric,set(expected))

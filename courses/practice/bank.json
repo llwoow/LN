@@ -12772,6 +12772,336 @@
       ]
     },
     {
+      "id": "emat2-depth-01",
+      "course": "electrical-materials",
+      "sections": [
+        "em-2-1",
+        "em-2-5"
+      ],
+      "readingSection": "em-2-1",
+      "readingAnchor": "emat2-case",
+      "title": "同成分不同性能",
+      "prompt": "同一种铜合金经不同冷加工和退火处理后电阻率不同。最严谨的处理？",
+      "steps": [
+        "材料成分和组织都是影响因素。",
+        "冷加工、退火可能改变位错和析出态。",
+        "控制几何温度，再测电阻率与组织。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "不要用体电阻代替电阻率。",
+      "transfer": "若样品长度不同，如何把测得R归一为材料参数？",
+      "origin": "本站原创结构性能诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "化学成分相同，电阻率必相同",
+          "feedback": "忽略组织和缺陷。"
+        },
+        {
+          "id": "b",
+          "text": "比较组织、缺陷、散射及统一测量温度/几何条件",
+          "feedback": "正确。"
+        },
+        {
+          "id": "c",
+          "text": "冷加工必然同时改善导电性和强度",
+          "feedback": "加工硬化与散射增强可能有取舍。"
+        },
+        {
+          "id": "d",
+          "text": "只比较两根样品电阻，不用考虑尺寸",
+          "feedback": "电阻还受长度和面积影响。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "emat2-depth-02",
+      "course": "electrical-materials",
+      "sections": [
+        "em-2-2",
+        "em-2-5"
+      ],
+      "readingSection": "em-2-2",
+      "readingAnchor": "emat2-cubic",
+      "title": "FCC晶胞原子数",
+      "prompt": "单元素理想面心立方常规晶胞内有效原子数为多少？",
+      "steps": [
+        "顶点原子八个晶胞共享。",
+        "面心原子两晶胞共享。",
+        "1+3=4。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "不是把每个圆都算作完整原子。",
+      "transfer": "BCC晶胞有效原子数应该是多少？",
+      "origin": "本站原创结构性能诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "8",
+          "feedback": "顶点共享，面心也共享。"
+        },
+        {
+          "id": "b",
+          "text": "14",
+          "feedback": "直接数图中圆忽略共享。"
+        },
+        {
+          "id": "c",
+          "text": "4",
+          "feedback": "正确：8×1/8+6×1/2。"
+        },
+        {
+          "id": "d",
+          "text": "1",
+          "feedback": "这是SC常规晶胞有效原子数。"
+        }
+      ],
+      "answer": [
+        "c"
+      ]
+    },
+    {
+      "id": "emat2-depth-03",
+      "course": "electrical-materials",
+      "sections": [
+        "em-2-2",
+        "em-2-5"
+      ],
+      "readingSection": "em-2-2",
+      "readingAnchor": "emat2-cubic",
+      "title": "晶面间距",
+      "prompt": "立方晶体边长0.3615nm，(200)晶面间距nm？",
+      "steps": [
+        "立方晶体d=a/√(h²+k²+l²)。",
+        "(200)的分母为2。",
+        "d=.18075nm；衍射还需核对选择规则。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "这不是直接使用Bragg峰角的题。",
+      "transfer": "若测得允许反射的2θ变化，如何由Bragg判断晶面间距趋势？",
+      "origin": "本站原创结构性能诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 0.18075,
+      "unit": "nm",
+      "tolerance": 0.0005,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emat2-depth-04",
+      "course": "electrical-materials",
+      "sections": [
+        "em-2-3",
+        "em-2-5"
+      ],
+      "readingSection": "em-2-3",
+      "readingAnchor": "emat2-scattering",
+      "title": "浓度与迁移率共同变化",
+      "prompt": "单一载流子模型浓度增加为原来4倍，迁移率变为原来1/2。电导率变成多少倍？",
+      "steps": [
+        "σ=nqμ。",
+        "浓度因子为4，迁移率因子.5。",
+        "乘积2，若几何固定电阻为原来1/2。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "电导率是浓度与迁移率相乘。",
+      "transfer": "若电子空穴均贡献电导，应该如何修改计算？",
+      "origin": "本站原创结构性能诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "2倍",
+          "feedback": "正确，乘积4×.5。"
+        },
+        {
+          "id": "b",
+          "text": "1/2倍",
+          "feedback": "只考虑迁移率。"
+        },
+        {
+          "id": "c",
+          "text": "4倍",
+          "feedback": "只考虑浓度。"
+        },
+        {
+          "id": "d",
+          "text": "8倍",
+          "feedback": "将迁移率变化错误取倒数。"
+        }
+      ],
+      "answer": [
+        "a"
+      ]
+    },
+    {
+      "id": "emat2-depth-05",
+      "course": "electrical-materials",
+      "sections": [
+        "em-2-4",
+        "em-2-5"
+      ],
+      "readingSection": "em-2-4",
+      "readingAnchor": "emat2-thermal-rc",
+      "title": "热时间常数",
+      "prompt": "一节点热模型R_th=4K/W、C_th=10J/K。求热时间常数s。",
+      "steps": [
+        "热平衡C_th dΔT/dt=P−ΔT/R_th。",
+        "时间系数τ=R_th C_th。",
+        "4×10=40s。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "热阻×热容。",
+      "transfer": "只把热容加倍而P、R_th不变，最终温升是否变化？",
+      "origin": "本站原创结构性能诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 40,
+      "unit": "s",
+      "tolerance": 0.1,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emat2-depth-06",
+      "course": "electrical-materials",
+      "sections": [
+        "em-2-4",
+        "em-2-5"
+      ],
+      "readingSection": "em-2-4",
+      "readingAnchor": "emat2-thermal-rc",
+      "title": "时间常数处温升",
+      "prompt": "该模型P=5W、R_th=4K/W、C_th=10J/K，初始温升零。t=40s时温升K。",
+      "steps": [
+        "最终温升P R_th=20K。",
+        "τ=4×10=40s。",
+        "在t=τ时ΔT=20(1−e⁻¹)≈12.64K。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "不是已经达到最终温升。",
+      "transfer": "若要验证实际器件最高温度，为何一个平均温度节点可能不够？",
+      "origin": "本站原创结构性能诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 12.642411176571153,
+      "unit": "K",
+      "tolerance": 0.05,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emat2-depth-07",
+      "course": "electrical-materials",
+      "sections": [
+        "em-2-5"
+      ],
+      "readingSection": "em-2-5",
+      "readingAnchor": "emat2-mechanical",
+      "title": "完全约束的热应力",
+      "prompt": "一维完全约束线弹性材料E=100GPa、α=20×10⁻⁶/K、均匀升温50K，拉为正。热应力MPa是多少？",
+      "steps": [
+        "总应变被完全限制为0。",
+        "ε_mech=−αΔT，σ=Eε_mech。",
+        "换算为−100MPa，即压应力。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "负号有物理意义。",
+      "transfer": "材料完全自由膨胀时结果为何不是同一个值？",
+      "origin": "本站原创结构性能诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": -100,
+      "unit": "MPa",
+      "tolerance": 0.1,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emat2-depth-08",
+      "course": "electrical-materials",
+      "sections": [
+        "em-2-5"
+      ],
+      "readingSection": "em-2-5",
+      "readingAnchor": "emat2-mechanical",
+      "title": "疲劳蠕变与静态强度",
+      "prompt": "焊点经历反复热循环后裂开。仅凭常温单次拉伸强度能否排除疲劳或蠕变失效？",
+      "steps": [
+        "单次拉伸反映特定加载过程。",
+        "重复应力引起疲劳，高温载荷持时可发生蠕变。",
+        "需要考虑实际工况和独立寿命测试。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "不同失效机制要用不同试验。",
+      "transfer": "热膨胀系数差异大的两件材料连接时，如何设计对照验证失效原因？",
+      "origin": "本站原创结构性能诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "能，强度高就没有疲劳",
+          "feedback": "疲劳可能远低于静态强度发生。"
+        },
+        {
+          "id": "b",
+          "text": "不能，热循环、载荷时程和温度会带来疲劳与蠕变",
+          "feedback": "正确。"
+        },
+        {
+          "id": "c",
+          "text": "能，因为蠕变只在瞬间加载时发生",
+          "feedback": "蠕变是随时间演化的变形。"
+        },
+        {
+          "id": "d",
+          "text": "不能，因为拉伸强度没有任何价值",
+          "feedback": "它有意义但不能替代寿命评价。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
       "id": "hw-2-2",
       "course": "electrical-machines",
       "sections": [
