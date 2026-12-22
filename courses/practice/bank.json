@@ -11499,6 +11499,354 @@
       ]
     },
     {
+      "id": "emat5-depth-01",
+      "course": "electrical-materials",
+      "sections": [
+        "em-5-1",
+        "em-5-4"
+      ],
+      "readingSection": "em-5-1",
+      "readingAnchor": "emat5-selection",
+      "title": "不同功能材料的选择",
+      "prompt": "电阻发热材料和低损耗导线是否都应首选最低电阻率材料？",
+      "steps": [
+        "材料功能不同。",
+        "导线需要限制I²R及压降。",
+        "发热材料需给出目标电阻和耐温稳定性。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "先写需求，再确定材料指标。",
+      "transfer": "温度变化较大的电阻测量为什么关注温度系数？",
+      "origin": "本站原创导电材料诊断题，假想参数，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "是，任何导电材料都需要最小电阻",
+          "feedback": "电阻加热目的不同。"
+        },
+        {
+          "id": "b",
+          "text": "否，电阻发热材料可需要适当电阻率及高温稳定性，导线常需低电阻率",
+          "feedback": "正确，功能不同。"
+        },
+        {
+          "id": "c",
+          "text": "否，导线应选择最大电阻率",
+          "feedback": "会增加压降发热。"
+        },
+        {
+          "id": "d",
+          "text": "是，电阻率与所有材料选择无关",
+          "feedback": "电阻率是关键电学指标。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "emat5-depth-02",
+      "course": "electrical-materials",
+      "sections": [
+        "em-5-2",
+        "em-5-4"
+      ],
+      "readingSection": "em-5-2",
+      "readingAnchor": "emat5-cu-al",
+      "title": "相同电阻导体截面积",
+      "prompt": "同长、同温度导体，电阻率题设Cu=1.724×10⁻⁸Ω·m、Al=2.828×10⁻⁸Ω·m。铜截面积10mm²，为同电阻需铝截面积mm²？",
+      "steps": [
+        "R=ρl/A，两者l、R相同。",
+        "A_Al/A_Cu=ρ_Al/ρ_Cu。",
+        "10×2.828/1.724≈16.40mm²。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "同电阻、不是同截面。",
+      "transfer": "将两者分别用于实际接头时还应评估哪些因素？",
+      "origin": "本站原创导电材料诊断题，假想参数，非教材原题。",
+      "type": "numeric",
+      "answer": 16.40371229698376,
+      "unit": "mm²",
+      "tolerance": 0.05,
+      "rubric": [
+        "选择相应模型和条件。",
+        "统一单位并展示中间结果。",
+        "核对实际应用与理想模型边界。"
+      ]
+    },
+    {
+      "id": "emat5-depth-03",
+      "course": "electrical-materials",
+      "sections": [
+        "em-5-2",
+        "em-5-4"
+      ],
+      "readingSection": "em-5-2",
+      "readingAnchor": "emat5-cu-al",
+      "title": "同截面铝导体电阻",
+      "prompt": "单根铝导体20m，截面积10mm²，ρ=2.828×10⁻⁸Ω·m。求电阻Ω。",
+      "steps": [
+        "10mm²=10⁻⁵m²。",
+        "R=ρl/A。",
+        "代得0.05656Ω，此处不含回线或接触电阻。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "必须区分单程和整个回路。",
+      "transfer": "若回路由两根相同导线组成，且串联接头电阻另计，总阻如何求？",
+      "origin": "本站原创导电材料诊断题，假想参数，非教材原题。",
+      "type": "numeric",
+      "answer": 0.056559999999999985,
+      "unit": "Ω",
+      "tolerance": 0.001,
+      "rubric": [
+        "选择相应模型和条件。",
+        "统一单位并展示中间结果。",
+        "核对实际应用与理想模型边界。"
+      ]
+    },
+    {
+      "id": "emat5-depth-04",
+      "course": "electrical-materials",
+      "sections": [
+        "em-5-2",
+        "em-5-4"
+      ],
+      "readingSection": "em-5-2",
+      "readingAnchor": "emat5-iron-contact-carbon",
+      "title": "接头发热",
+      "prompt": "接头电阻由1 mΩ上升到10 mΩ，恒定30A，求变化后的局部I²R损耗W。",
+      "steps": [
+        "10mΩ=.01Ω。",
+        "局部损耗I²R=30²×.01。",
+        "9W，原来0.9W，局部热源增加十倍。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "固定电流条件。",
+      "transfer": "若施加的是恒定端电压且接头为全部电阻，电阻增大会使功率如何变化？",
+      "origin": "本站原创导电材料诊断题，假想参数，非教材原题。",
+      "type": "numeric",
+      "answer": 9,
+      "unit": "W",
+      "tolerance": 0.05,
+      "rubric": [
+        "选择相应模型和条件。",
+        "统一单位并展示中间结果。",
+        "核对实际应用与理想模型边界。"
+      ]
+    },
+    {
+      "id": "emat5-depth-05",
+      "course": "electrical-materials",
+      "sections": [
+        "em-5-2",
+        "em-5-4"
+      ],
+      "readingSection": "em-5-2",
+      "readingAnchor": "emat5-iron-contact-carbon",
+      "title": "电触头不是单纯体电阻",
+      "prompt": "为什么电触头材料不应只选择本征电阻率最低的材料？",
+      "steps": [
+        "真实接触不是整面理想导通。",
+        "收缩和膜电阻随接触条件变化。",
+        "分合电弧与机械磨损也影响选材。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "区分体电阻和接触电阻。",
+      "transfer": "四端测量为什么可区分接头与测量导线的主要误差？",
+      "origin": "本站原创导电材料诊断题，假想参数，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "因为接触斑点、表面膜、机械力和电弧都会影响实际接触与寿命",
+          "feedback": "正确，体电阻率只是其中一项。"
+        },
+        {
+          "id": "b",
+          "text": "因为接触电阻与任何材料属性无关",
+          "feedback": "材料、界面及结构都会影响。"
+        },
+        {
+          "id": "c",
+          "text": "因为电弧只能在绝缘体发生",
+          "feedback": "触头分合时也可产生电弧。"
+        },
+        {
+          "id": "d",
+          "text": "因为提高接触电阻能降低固定电流发热",
+          "feedback": "固定电流下I²R反而增大。"
+        }
+      ],
+      "answer": [
+        "a"
+      ]
+    },
+    {
+      "id": "emat5-depth-06",
+      "course": "electrical-materials",
+      "sections": [
+        "em-5-3",
+        "em-5-4"
+      ],
+      "readingSection": "em-5-3",
+      "readingAnchor": "emat5-sc-basic",
+      "title": "零电阻与迈斯纳效应",
+      "prompt": "仅由理想导体电阻为零，能否证明其具有热平衡迈斯纳效应？",
+      "steps": [
+        "零直流电阻描述电输运。",
+        "完美导体可存在磁通冻结。",
+        "迈斯纳是超导态的热力学磁通响应。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "区分输运与磁学性质。",
+      "transfer": "II型超导在混合态的磁通如何进入？",
+      "origin": "本站原创导电材料诊断题，假想参数，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "能，任何零电阻材料必按热力学排出原有磁通",
+          "feedback": "完美导体可能冻结磁通。"
+        },
+        {
+          "id": "b",
+          "text": "不能，零电阻与特定磁通响应是不同判据",
+          "feedback": "正确，超导还具有特定磁学性质。"
+        },
+        {
+          "id": "c",
+          "text": "能，因为零电阻等价于磁导率无限大",
+          "feedback": "两个性质不能这样等同。"
+        },
+        {
+          "id": "d",
+          "text": "不能，因为超导都没有磁学性质",
+          "feedback": "迈斯纳效应正是重要性质。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "emat5-depth-07",
+      "course": "electrical-materials",
+      "sections": [
+        "em-5-3",
+        "em-5-4"
+      ],
+      "readingSection": "em-5-3",
+      "readingAnchor": "emat5-sc-types",
+      "title": "超导临界面",
+      "prompt": "某材料低于其零场临界温度，是否一定可通过任意大电流且在任意磁场下保持超导？",
+      "steps": [
+        "超导状态有临界温度。",
+        "磁场和电流密度也影响超导稳定性。",
+        "工程必须核实临界面和系统保护。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "只有温度这一条件不足。",
+      "transfer": "为何超导装置即使电阻为零，整机也可能消耗可观电功？",
+      "origin": "本站原创导电材料诊断题，假想参数，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "是，只要低于Tc",
+          "feedback": "忽略临界电流和磁场。"
+        },
+        {
+          "id": "b",
+          "text": "是，因为零电阻代表无限载流能力",
+          "feedback": "实际受临界电流限制。"
+        },
+        {
+          "id": "c",
+          "text": "否，同时受温度、磁场和电流密度约束",
+          "feedback": "正确。"
+        },
+        {
+          "id": "d",
+          "text": "否，因为II型超导不能处于磁场内",
+          "feedback": "混合态可有磁通涡旋。"
+        }
+      ],
+      "answer": [
+        "c"
+      ]
+    },
+    {
+      "id": "emat5-depth-08",
+      "course": "electrical-materials",
+      "sections": [
+        "em-5-4"
+      ],
+      "readingSection": "em-5-4",
+      "readingAnchor": "emat5-semiconductive",
+      "title": "半导电层功能",
+      "prompt": "电缆绝缘中的半导电屏蔽材料，其主要意义是？",
+      "steps": [
+        "导体表面的局部形貌可能使电场集中。",
+        "电阻率受控的半导电层形成连续的电位边界。",
+        "主绝缘仍负责绝缘，屏蔽作用应按结构验证。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "不是所有半导电材料都用于晶体管。",
+      "transfer": "为什么增加填料浓度不一定持续改善绝缘系统可靠性？",
+      "origin": "本站原创导电材料诊断题，假想参数，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "把绝缘层都替换为金属导体",
+          "feedback": "这会破坏绝缘功能。"
+        },
+        {
+          "id": "b",
+          "text": "利用P-N结产生光电转换",
+          "feedback": "不是该类屏蔽层目的。"
+        },
+        {
+          "id": "c",
+          "text": "使主绝缘完全不再承受电场",
+          "feedback": "绝缘层仍需工作电场。"
+        },
+        {
+          "id": "d",
+          "text": "在指定区域形成较平滑的电位边界，改善绝缘电场分布",
+          "feedback": "正确。"
+        }
+      ],
+      "answer": [
+        "d"
+      ]
+    },
+    {
       "id": "hw-2-2",
       "course": "electrical-machines",
       "sections": [

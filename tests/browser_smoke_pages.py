@@ -862,6 +862,36 @@ def main():
                     aq.locator('[data-p-submit]').click()
                     aq.locator('[data-p-verdict=correct]').wait_for()
                 checked.append('EMAT Ch4: energy bands, equilibrium carrier concentration, Hall voltage, contacts and diagnostic')
+                for width in (1280,390,320):
+                    page.set_viewport_size({'width':width,'height':850})
+                    emat_base=base+'#course/electrical-materials/'
+                    page.goto(emat_base+'em-5-1/emat5-selection')
+                    page.locator('#emat5-selection').wait_for()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-5-2/emat5-cu-al')
+                    wire=page.locator('[data-emat5-lab="wire"]')
+                    wire.locator('output').wait_for()
+                    assert '0.03448 Ω' in wire.locator('output').inner_text()
+                    assert '16.40 mm²' in wire.locator('output').inner_text()
+                    wire.locator('[data-param="i"]').evaluate("(el)=>{el.value=15;el.dispatchEvent(new Event('input',{bubbles:true}))}")
+                    assert '7.76 W' in wire.locator('output').inner_text()
+                    wire.get_by_role('button',name='重置').click()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-5-3/emat5-sc-basic')
+                    page.locator('#emat5-sc-basic').wait_for()
+                    assert page.locator('svg[aria-label="超导临界温度与理想电阻转变的定性示意"]').count()==1
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-5-4/emat5-semiconductive')
+                    page.locator('#emat5-semiconductive').wait_for()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.get_by_role('link',name='开始第五章专项诊断').click()
+                    nq=page.locator('[data-question-id="emat5-depth-01"]')
+                    nq.wait_for()
+                    nq.locator('input[name=p-answer][value=b]').check()
+                    nq.locator('[data-p-submit]').click()
+                    nq.locator('[data-p-verdict=correct]').wait_for()
+                checked.append('EMAT Ch5: conductor comparison, contact loss, superconducting state, screens and diagnostic')
+
 
 
 
