@@ -14340,6 +14340,337 @@
       ]
     },
     {
+      "id": "emc4-depth-01",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-4-1",
+        "emc-4-5"
+      ],
+      "readingSection": "emc-4-1",
+      "readingAnchor": "emc4-finite-box",
+      "title": "屏蔽效能与测量底噪",
+      "prompt": "同一测试条件，未屏蔽时80dBμV，屏蔽后信号低于20dBμV的检测能力。应如何报告？",
+      "steps": [
+        "比较条件一致。",
+        "80−20=60dB。",
+        "未分辨的剩余信号给出测量下限，而非精确量。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "测不到不等于严格为零。",
+      "transfer": "若需要验证更大的屏蔽效能，如何提高测量动态范围？",
+      "origin": "本站原创屏蔽技术诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "实测屏蔽效能准确等于180dB",
+          "feedback": "超出仪器分辨能力。"
+        },
+        {
+          "id": "b",
+          "text": "按该检测能力，至少约60dB，不能给出更大精确实测数",
+          "feedback": "正确。"
+        },
+        {
+          "id": "c",
+          "text": "实测准确为0dB",
+          "feedback": "初始和检测下限相差60dB。"
+        },
+        {
+          "id": "d",
+          "text": "一定吸收了全部干扰能量",
+          "feedback": "不能由屏蔽效能推断吸收机制。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "emc4-depth-02",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-4-2",
+        "emc-4-5"
+      ],
+      "readingSection": "emc-4-2",
+      "readingAnchor": "emc4-static-boundary",
+      "title": "闭合静电屏蔽条件",
+      "prompt": "理想闭合导体壳体、空腔内部无自由电荷、外部静电场。正确结论？",
+      "steps": [
+        "在静电平衡时导体等电位。",
+        "闭合空腔无自由电荷。",
+        "边界常电位导致空腔静电场为零。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "被动屏蔽不是所有主动屏蔽的结论。",
+      "transfer": "若壳体内部有带电源且外壳浮地，外部是否仍可能有场？",
+      "origin": "本站原创屏蔽技术诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "只有接地才能令空腔内外场为零",
+          "feedback": "空腔内外不同；空腔内可无需接地。"
+        },
+        {
+          "id": "b",
+          "text": "是否接地均可使空腔中外源所致的静电场为零",
+          "feedback": "正确，限定静电闭合模型。"
+        },
+        {
+          "id": "c",
+          "text": "壳体外的场也一定消失",
+          "feedback": "外部场仍存在。"
+        },
+        {
+          "id": "d",
+          "text": "同样结果自动适用开口金属板",
+          "feedback": "开口破坏边界。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "emc4-depth-03",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-4-3",
+        "emc-4-5"
+      ],
+      "readingSection": "emc-4-3",
+      "readingAnchor": "emc4-low-high",
+      "title": "磁屏蔽频率模型",
+      "prompt": "低频高磁导屏蔽和高频涡流屏蔽的交界能否固定为100kHz？",
+      "steps": [
+        "先判断场与频率。",
+        "看μ(f)、σ及几何。",
+        "选择模型并实际验证。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "工程提示不是通用物理界线。",
+      "transfer": "气隙对高磁导材料的磁路效果为何重要？",
+      "origin": "本站原创屏蔽技术诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "可以，所有材料相同",
+          "feedback": "实际磁导率和电阻随频率变化。"
+        },
+        {
+          "id": "b",
+          "text": "不可以，应结合材料、厚度、磁路及回路频率特性",
+          "feedback": "正确。"
+        },
+        {
+          "id": "c",
+          "text": "低频必须使用纯铜",
+          "feedback": "低频高磁导路径可能更合适。"
+        },
+        {
+          "id": "d",
+          "text": "高频任何铁磁材料都绝对不能用",
+          "feedback": "铁氧体等材料仍有各自适用区间。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "emc4-depth-04",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-4-4",
+        "emc-4-5"
+      ],
+      "readingSection": "emc-4-4",
+      "readingAnchor": "emc4-example-corrected",
+      "title": "吸收损耗重新核算",
+      "prompt": "f=100kHz、t=.6mm、μᵣ=1、σᵣ=.15；工程式A=.131t√(fμᵣσᵣ)，求A(dB)。",
+      "steps": [
+        "系数中的t以毫米、f为Hz。",
+        "根号内15000。",
+        "结果9.6265dB。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "不要沿用不一致的中间值。",
+      "transfer": "若厚度加倍，该模型A是多少？",
+      "origin": "本站原创屏蔽技术诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 9.62649468913789,
+      "unit": "dB",
+      "tolerance": 0.05,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emc4-depth-05",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-4-4",
+        "emc-4-5"
+      ],
+      "readingSection": "emc-4-4",
+      "readingAnchor": "emc4-example-corrected",
+      "title": "近电场反射损耗单位",
+      "prompt": "同题距离1.5cm，按R=321.7+10lg[σᵣ/(f³r²μᵣ)]，r用m。R(dB)？",
+      "steps": [
+        "1.5cm=.015m。",
+        "代入频率10⁵和相对参数。",
+        "R≈199.94dB。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "把1.5当米会差40dB。",
+      "transfer": "为什么这一模型不能直接拿去估算磁近场？",
+      "origin": "本站原创屏蔽技术诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 199.93908740944318,
+      "unit": "dB",
+      "tolerance": 0.05,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emc4-depth-06",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-4-4",
+        "emc-4-5"
+      ],
+      "readingSection": "emc-4-4",
+      "readingAnchor": "emc4-example-corrected",
+      "title": "近电场波阻抗",
+      "prompt": "按|Zw|=1/(2πfε₀r)，f=100kHz，r=.015m，ε₀=8.854×10⁻¹²F/m。求阻抗幅值MΩ。",
+      "steps": [
+        "采用SI距离和介电常数。",
+        "分母约8.345×10⁻⁸。",
+        "幅值约11.98MΩ。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "kΩ与MΩ差三个数量级。",
+      "transfer": "若距离加倍，该近场模型的波阻抗幅值变化如何？",
+      "origin": "本站原创屏蔽技术诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 11.983402389681565,
+      "unit": "MΩ",
+      "tolerance": 0.05,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emc4-depth-07",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-4-4",
+        "emc-4-5"
+      ],
+      "readingSection": "emc-4-4",
+      "readingAnchor": "emc4-example-corrected",
+      "title": "多次反射相干修正",
+      "prompt": "A=9.6265dB、ρ²≈1，B=20lg|1−10^(−0.1A)exp(−j0.23A)|。求B(dB)。",
+      "steps": [
+        "计算往返幅值因子。",
+        "保留相位再求复数差的模值。",
+        "约+0.58dB。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "多次反射不是固定负项。",
+      "transfer": "若A继续增大，B通常趋向什么？",
+      "origin": "本站原创屏蔽技术诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 0.5790124246769356,
+      "unit": "dB",
+      "tolerance": 0.05,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emc4-depth-08",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-4-5"
+      ],
+      "readingSection": "emc-4-5",
+      "readingAnchor": "emc4-guide-boundary",
+      "title": "截止波导边界",
+      "prompt": "理想无耗导体通风波导低于截止时场衰减。它能否说明衰减掉的能量全变热？",
+      "steps": [
+        "低于截止出现倏逝场。",
+        "理想无耗没有持续热耗。",
+        "衰减不能单独推断热量。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "区分场衰减与能量耗散。",
+      "transfer": "超过截止后能否继续用原衰减指数？",
+      "origin": "本站原创屏蔽技术诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "能，只要场变小就全发热",
+          "feedback": "无耗模型没有吸收。"
+        },
+        {
+          "id": "b",
+          "text": "不能，未传输功率可能主要反射",
+          "feedback": "正确。"
+        },
+        {
+          "id": "c",
+          "text": "能，因为波导一定有电阻",
+          "feedback": "题设理想无耗。"
+        },
+        {
+          "id": "d",
+          "text": "不能，因此任何开孔都能屏蔽",
+          "feedback": "传播状态及几何需要分析。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
       "id": "hw-2-2",
       "course": "electrical-machines",
       "sections": [

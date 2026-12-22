@@ -1173,6 +1173,30 @@ def main():
                     aq.locator('[data-p-submit]').click()
                     aq.locator('[data-p-verdict=correct]').wait_for()
                 checked.append('EMC Ch3: ground chain, isolation capacitance, CMRR and diagnostic')
+                for width in (1280,390,320):
+                    page.set_viewport_size({'width':width,'height':850})
+                    ec=base+'#course/electromagnetic-compatibility/'
+                    for section,anchor in [('1','finite-box'),('2','static-boundary'),('3','low-high')]:
+                        page.goto(ec+'emc-4-'+section+'/emc4-'+anchor)
+                        page.locator('#emc4-'+anchor).wait_for()
+                        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(ec+'emc-4-4/emc4-example-corrected')
+                    case=page.locator('[data-emc4-depth="case"]')
+                    case.locator('output').wait_for()
+                    out=case.locator('output').inner_text()
+                    assert '9.63 dB' in out and '199.94 dB' in out and '11.98 MΩ' in out and '0.58 dB' in out and '210.14 dB' in out
+                    case.locator('[data-param="t"]').evaluate("(el)=>{el.value=.3;el.dispatchEvent(new Event('input',{bubbles:true}))}")
+                    assert '4.81 dB' in case.locator('output').inner_text()
+                    case.get_by_role('button',name='重置').click()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(ec+'emc-4-5/emc4-guide-boundary')
+                    page.get_by_role('link',name='开始第四章补充诊断').click()
+                    aq=page.locator('[data-question-id="emc4-depth-01"]')
+                    aq.wait_for()
+                    aq.locator('input[name=p-answer][value=b]').check()
+                    aq.locator('[data-p-submit]').click()
+                    aq.locator('[data-p-verdict=correct]').wait_for()
+                checked.append('EMC Ch4: source textbook numerical discrepancy, model controls and diagnostic')
 
 
 
