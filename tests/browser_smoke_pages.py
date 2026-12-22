@@ -1100,6 +1100,42 @@ def main():
                     aq.locator('[data-p-verdict=correct]').wait_for()
                     assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
                 checked.append('EMC Ch1: mode conversion, power-reference difference, noise bandwidth and diagnostic')
+                for width in (1280,390,320):
+                    page.set_viewport_size({'width':width,'height':850})
+                    ec=base+'#course/electromagnetic-compatibility/'
+                    def move_emc2(lab,k,v):
+                        lab.locator('[data-param="'+k+'"]').evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}",str(v))
+                    page.goto(ec+'emc-2-1/emc2-parallel-paths')
+                    page.locator('#emc2-parallel-paths').wait_for()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(ec+'emc-2-2/emc2-source-crosstalk')
+                    supply=page.locator('[data-emc2-depth="source"]')
+                    supply.locator('output').wait_for()
+                    assert '9.931 V' in supply.locator('output').inner_text()
+                    move_emc2(supply,'r0',0)
+                    assert supply.locator('output').inner_text().count('12.000 V')==2
+                    supply.get_by_role('button',name='重置').click()
+                    phase=page.locator('[data-emc2-depth="phase"]')
+                    assert '1.000 mV' in phase.locator('output').inner_text() and '5.000 mV' in phase.locator('output').inner_text()
+                    move_emc2(phase,'ph',90)
+                    assert phase.locator('output').inner_text().count('3.606 mV')==2
+                    phase.get_by_role('button',name='重置').click()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(ec+'emc-2-3/emc2-transfer-impedance')
+                    transfer=page.locator('[data-emc2-depth="transfer"]')
+                    transfer.locator('output').wait_for()
+                    assert '0.200 mV' in transfer.locator('output').inner_text()
+                    move_emc2(transfer,'l',4)
+                    assert '0.400 mV' in transfer.locator('output').inner_text()
+                    transfer.get_by_role('button',name='重置').click()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.get_by_role('link',name='开始第二章补充诊断').click()
+                    aq=page.locator('[data-question-id="emc2-depth-01"]')
+                    aq.wait_for()
+                    aq.locator('[data-p-value]').fill('4.472')
+                    aq.locator('[data-p-submit]').click()
+                    aq.locator('[data-p-verdict=correct]').wait_for()
+                checked.append('EMC Ch2: common source, near far phase, transfer impedance and diagnostic')
 
 
 

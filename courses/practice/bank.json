@@ -13714,6 +13714,301 @@
       ]
     },
     {
+      "id": "emc2-depth-01",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-2-1",
+        "emc-2-3"
+      ],
+      "readingSection": "emc-2-1",
+      "readingAnchor": "emc2-parallel-paths",
+      "title": "多路径同频相量",
+      "prompt": "三个相量3mV∠0°、4mV∠90°、1mV∠180°，在题设线性模型中叠加后的幅值mV？",
+      "steps": [
+        "写成3、j4和−1。",
+        "相加为2+j4。",
+        "模值sqrt(20)=4.472mV。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "相量不是幅值直接相加。",
+      "transfer": "若全部同相，幅值是多少？",
+      "origin": "本站原创电磁兼容耦合诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 4.47213595499958,
+      "unit": "mV",
+      "tolerance": 0.05,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emc2-depth-02",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-2-1",
+        "emc-2-3"
+      ],
+      "readingSection": "emc-2-1",
+      "readingAnchor": "emc2-parallel-paths",
+      "title": "电磁路径分类",
+      "prompt": "源的辐射场被电源线接收，再从电源口进入设备。哪项描述更严谨？",
+      "steps": [
+        "先看能量到达电缆的路径。",
+        "再看电缆到设备端口。",
+        "两类机制可发生在同一链路。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "不要只看最后一段。",
+      "transfer": "改变电缆布局后发射变小，能否认定源功率下降？",
+      "origin": "本站原创电磁兼容耦合诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "只有传导",
+          "feedback": "前段是空间耦合。"
+        },
+        {
+          "id": "b",
+          "text": "空间场和沿线传导先后参与",
+          "feedback": "正确。"
+        },
+        {
+          "id": "c",
+          "text": "只有天线直接输入",
+          "feedback": "最终从电源端口进。"
+        },
+        {
+          "id": "d",
+          "text": "无耦合，因为两设备没有共用信号线",
+          "feedback": "电场可以产生间接耦合。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "emc2-depth-03",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-2-2",
+        "emc-2-3"
+      ],
+      "readingSection": "emc-2-2",
+      "readingAnchor": "emc2-source-crosstalk",
+      "title": "公共电源负载改变",
+      "prompt": "12V理想源串联0.5Ω；两并联负载3Ω与12Ω。输出电压V是多少？",
+      "steps": [
+        "R_p=3×12/(3+12)=2.4Ω。",
+        "公共内阻与R_p串联。",
+        "分压12×2.4/2.9≈9.931V。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "负载并联不等于源无内阻。",
+      "transfer": "理想源R₀=0时另一支路负载变化有何影响？",
+      "origin": "本站原创电磁兼容耦合诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 9.93103448275862,
+      "unit": "V",
+      "tolerance": 0.01,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emc2-depth-04",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-2-2",
+        "emc-2-3"
+      ],
+      "readingSection": "emc-2-2",
+      "readingAnchor": "emc2-source-crosstalk",
+      "title": "近端串扰相量",
+      "prompt": "短线弱耦合模型，近端为V_C−V_L；两贡献同相分别3mV和2mV，近端幅值mV？",
+      "steps": [
+        "按题设端口极性作差。",
+        "3−2=1。",
+        "幅值1mV。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "参考方向由具体模型确定。",
+      "transfer": "同样条件下远端相加为多少？",
+      "origin": "本站原创电磁兼容耦合诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 1,
+      "unit": "mV",
+      "tolerance": 0.05,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emc2-depth-05",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-2-2",
+        "emc-2-3"
+      ],
+      "readingSection": "emc-2-2",
+      "readingAnchor": "emc2-source-crosstalk",
+      "title": "近远端的90度相位",
+      "prompt": "两贡献幅值3mV和2mV，相位差90°。近端相量差的幅值mV？",
+      "steps": [
+        "近端可写3−j2。",
+        "模值sqrt(3²+2²)。",
+        "约3.606mV；远端同幅值。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "不能把幅值直接作差。",
+      "transfer": "同一模型相位180°时近端和远端怎样变化？",
+      "origin": "本站原创电磁兼容耦合诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 3.605551275463989,
+      "unit": "mV",
+      "tolerance": 0.05,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emc2-depth-06",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-2-3"
+      ],
+      "readingSection": "emc-2-3",
+      "readingAnchor": "emc2-transfer-impedance",
+      "title": "转移阻抗电压",
+      "prompt": "题设短均匀屏蔽层，Z_T=10mΩ/m，l=2m，I_S=10mA。求感应差模电压mV。",
+      "steps": [
+        "Z_T为Ω/m。",
+        "乘长度及电流。",
+        "得2e−4V=0.2mV。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "不要把mΩ和mA的单位忽略。",
+      "transfer": "若沿线电流振幅相位都变，如何改进模型？",
+      "origin": "本站原创电磁兼容耦合诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 0.2,
+      "unit": "mV",
+      "tolerance": 0.01,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emc2-depth-07",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-2-3"
+      ],
+      "readingSection": "emc-2-3",
+      "readingAnchor": "emc2-transfer-impedance",
+      "title": "小回路磁场方向",
+      "prompt": "均匀正弦B幅值10μT、10kHz，A=10cm²，磁场与回路法向夹角60°。感应电势幅值mV？",
+      "steps": [
+        "磁通幅值BAcosθ。",
+        "对正弦磁通求导乘角频率。",
+        "结果约0.314mV。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "角度是磁场与法向夹角。",
+      "transfer": "法向垂直磁场时理想感应值为多少？",
+      "origin": "本站原创电磁兼容耦合诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 0.31415926535897937,
+      "unit": "mV",
+      "tolerance": 0.01,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emc2-depth-08",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-2-3"
+      ],
+      "readingSection": "emc-2-3",
+      "readingAnchor": "emc2-transfer-impedance",
+      "title": "转移阻抗边界",
+      "prompt": "同轴屏蔽层有外侧电流，是否能直接断言内导体差模电压为零？",
+      "steps": [
+        "实际屏蔽体有有限阻抗。",
+        "内部耦合与电流/转移阻抗相关。",
+        "需核对端口与分布条件。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "区别屏蔽体电流和负载上电压。",
+      "transfer": "改变电缆端接后什么量可能改变？",
+      "origin": "本站原创电磁兼容耦合诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "能，任何屏蔽都绝对有效",
+          "feedback": "实际屏蔽有有限转移阻抗。"
+        },
+        {
+          "id": "b",
+          "text": "不能，须结合转移阻抗、端接和沿线分布",
+          "feedback": "正确。"
+        },
+        {
+          "id": "c",
+          "text": "能，只要是低频",
+          "feedback": "低频屏蔽层也有电阻。"
+        },
+        {
+          "id": "d",
+          "text": "不能，因此所有同轴电缆都没用",
+          "feedback": "非零耦合不意味着屏蔽无效。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
       "id": "hw-2-2",
       "course": "electrical-machines",
       "sections": [
