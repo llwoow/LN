@@ -963,6 +963,32 @@ def main():
                     nq.locator('[data-p-submit]').click()
                     nq.locator('[data-p-verdict=correct]').wait_for()
                 checked.append('EMAT Ch7: working field energy, two-electrode capacity, cell materials and fuel cell')
+                for width in (1280,390,320):
+                    page.set_viewport_size({'width':width,'height':850})
+                    emat_base=base+'#course/electrical-materials/'
+                    page.goto(emat_base+'em-1-1/emat1-system')
+                    lab=page.locator('[data-emat1-lab="power"]')
+                    lab.locator('output').wait_for()
+                    assert '200.0 W' in lab.locator('output').inner_text()
+                    assert '10200.0 W' in lab.locator('output').inner_text()
+                    lab.locator('[data-param="u"]').evaluate("(el)=>{el.value=100;el.dispatchEvent(new Event('input',{bubbles:true}))}")
+                    assert '20000.0 W' in lab.locator('output').inner_text()
+                    lab.get_by_role('button',name='重置').click()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-1-2/emat1-materials')
+                    page.locator('#emat1-materials').wait_for()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-1-3/emat1-development')
+                    page.locator('#emat1-development').wait_for()
+                    page.get_by_role('link',name='开始绪论诊断').click()
+                    page.locator('[data-p-question]').select_option('emat1-depth-02')
+                    aq=page.locator('[data-question-id="emat1-depth-02"]')
+                    aq.wait_for()
+                    aq.locator('input[name=p-answer][value=b]').check()
+                    aq.locator('[data-p-submit]').click()
+                    aq.locator('[data-p-verdict=correct]').wait_for()
+                checked.append('EMAT Ch1: equipment-material-function map and load power diagnostic')
+
 
 
 
