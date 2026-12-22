@@ -76,6 +76,45 @@ class ChapterFiveDepth(unittest.TestCase):
         self.assertGreater(mechanical(sm),mechanical(sm*1.01))
         self.assertAlmostEqual(3*8**2*.018,24*120**2*.00001,10)
 
+class ChapterSixDepth(unittest.TestCase):
+    def test_salient_with_resistance_voltage_and_power(self):
+        U,E,Xd,Xq,R,d=1.,1.3,1.2,.6,.05,math.pi/6
+        den=Xd*Xq+R*R
+        Id=(Xq*(E-U*math.cos(d))-R*U*math.sin(d))/den
+        Iq=(Xd*U*math.sin(d)+R*(E-U*math.cos(d)))/den
+        uq=U*cmath.exp(-1j*d)
+        i=Iq-1j*Id
+        rebuilt=uq+R*i+1j*Xd*(-1j*Id)+1j*Xq*Iq
+        self.assertAlmostEqual(rebuilt.real,E,10)
+        self.assertAlmostEqual(rebuilt.imag,0.,10)
+        p=U*(Iq*math.cos(d)+Id*math.sin(d))
+        q=U*(Id*math.cos(d)-Iq*math.sin(d))
+        self.assertAlmostEqual((uq*i.conjugate()).real,p,10)
+        self.assertAlmostEqual((uq*i.conjugate()).imag,q,10)
+
+    def test_potier_triangle_synthetic_intersection(self):
+        A=(3.15,200)
+        B=(A[0]-.90,A[1])
+        C=(2.50,225)
+        self.assertAlmostEqual((C[1]-B[1])/(C[0]-B[0]),100.)
+        self.assertAlmostEqual((C[1]-A[1])/50,.5)
+        self.assertAlmostEqual(A[0]-C[0],.65)
+
+    def test_short_circuit_envelope(self):
+        def env(t):
+            return 1/1.5+(1/.35-1/1.5)*math.exp(-t/.5)+(1/.2-1/.35)*math.exp(-t/.04)
+        self.assertAlmostEqual(env(0),5)
+        self.assertAlmostEqual(env(.1),2.6359733,6)
+        self.assertAlmostEqual(env(20),1/1.5,10)
+        self.assertAlmostEqual(math.sqrt(2)*env(0)-math.sqrt(2)*env(0),0.)
+
+    def test_reluctance_energy_derivative(self):
+        p,Ld,Lq,I,a=2,.1,.04,10,math.pi/4
+        def energy(theta):
+            return .75*I**2*(Ld*math.cos(a-p*theta)**2+Lq*math.sin(a-p*theta)**2)
+        eps=1e-5
+        self.assertAlmostEqual((energy(eps)-energy(-eps))/(2*eps),9.,5)
+        self.assertAlmostEqual(.75*p*(Ld-Lq)*I**2*math.sin(2*a),9.)
 class CourseIntegrity(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -132,7 +171,7 @@ class CourseIntegrity(unittest.TestCase):
     def test_local_links_and_reference_targets(self):
         questions = {q['id']: q for q in json.loads((ROOT / 'courses/practice/bank.json').read_text())['questions']}
         # The chapter-specific bank is loaded after the shared practice bank.
-        for chapter,count in [(4,13),(5,17)]:
+        for chapter,count in [(4,13),(5,17),(6,15)]:
             name=f'ac-ch{chapter}-review.js'
             extra=(COURSE/'assessment'/name).read_text()
             extra=json.loads(extra.split('questions.push(...',1)[1].rsplit(');',1)[0])
