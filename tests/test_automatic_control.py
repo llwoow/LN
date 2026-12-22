@@ -43,7 +43,7 @@ class AutomaticControlTests(unittest.TestCase):
         self.assertEqual([s["id"] for s in sections if s["kind"] != "outline" and "manuscript" not in s],[
             "ac-3-1","ac-3-2","ac-3-3","ac-3-4","ac-3-5","ac-3-6","ac-3-7","ac-homework3",
             "ac-4-1","ac-4-2","ac-4-2-1","ac-4-2-2","ac-4-2-3","ac-4-2-4","ac-4-3","ac-4-3-1","ac-4-4","ac-homework4",
-            "ac-5-3-1","ac-5-5-1","ac-5-5-2","ac-5-6-8"
+            "ac-5-2","ac-5-3","ac-5-3-1","ac-5-4","ac-5-5-1","ac-5-5-2","ac-5-6","ac-5-6-8","ac-5-7","ac-5-8","ac-5-9","ac-5-10"
         ])
         self.assertEqual({s['id'] for s in sections if 'manuscript' in s},
                          {'ac-1-1', 'ac-2-1', 'ac-5-1', 'ac-5-6-9', 'ac-6-5', 'ac-7-1', 'ac-8-5-2'})
@@ -149,7 +149,7 @@ class AutomaticControlTests(unittest.TestCase):
         self.assertIn('ac-delay-from-bode', {q['id'] for q in course_questions})
         self.assertEqual({q["id"] for q in course_questions},{q["id"] for q in self.compiled["questions"] if q["course"]=="automatic-control"})
         self.assertIn("automatic-control",self.index)
-        self.assertEqual(len(self.index["automatic-control"]["sections"]),29)
+        self.assertEqual(len(self.index["automatic-control"]["sections"]),37)
 
     def test_root_locus_lesson_and_bank(self):
         lesson = assignment(ROOT / "courses/automatic-control/lessons/ac-4-2-2.js")["html"]

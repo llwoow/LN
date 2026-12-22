@@ -563,9 +563,11 @@
       if (outline) {
         body.innerHTML = '<h2>' + escapeHTML(selected.title) + '</h2>';
         if (course.hideOutlineEntries) {
-          const first = listedSections(course).find(section => section.group === selected.group);
+          const target = selected.outlineTarget;
+          const first = target ? listedSections(course).find(section => section.id === target.section) : listedSections(course).find(section => section.group === selected.group);
+          const jump = target?.anchor ? '/' + encodeURIComponent(target.anchor) : '';
           body.insertAdjacentHTML('beforeend', '<p>这是旧目录条目。' + (first
-            ? '当前主题从<a href="#course/' + course.id + '/' + first.id + '">' + escapeHTML(first.title) + '</a>开始。'
+            ? '当前主题从<a href="#course/' + course.id + '/' + first.id + jump + '">' + escapeHTML(first.title) + '</a>开始。'
             : '<a href="#course/' + course.id + '/map">查看课程图谱</a>。') + '</p>');
         }
       }
@@ -634,6 +636,11 @@
             window.LN_MOUNT_CONTROL_LABS?.(body);
           }
 
+          if (['ac-5-2','ac-5-4','ac-5-6','ac-5-8','ac-5-9','ac-5-10'].includes(selected.id)) {
+            await loadScript('courses/automatic-control/ac5-depth-labs.js');
+            if (!body.isConnected || body.dataset.lessonKey !== key) return;
+            window.LN_MOUNT_AC5_DEPTH?.(body);
+          }
           if (['ac-5-3-1', 'ac-5-5-1', 'ac-5-5-2', 'ac-5-6-8'].includes(selected.id)) {
             await Promise.all([
               loadStyle('courses/automatic-control/frequency-lab.css'),

@@ -28,7 +28,13 @@ class CourseAuditTests(unittest.TestCase):
         self.assertEqual({row['id'] for row in control}, {section['id'] for section in manifest['sections']})
         self.assertEqual({row['id'] for row in control if row['kind'] == 'outline'},
                          {section['id'] for section in manifest['sections'] if section['kind'] == 'outline'})
-        self.assertTrue(all(row['status'] == '骨架状态' for row in control if row['kind'] == 'outline'))
+        by_id={s['id']:s for s in manifest['sections']}
+        for row in control:
+            if row['kind']=='outline':
+                if by_id[row['id']].get('outlineTarget'):
+                    self.assertEqual(row['status'],'部分接入',row['id'])
+                    self.assertEqual(row['mappedTarget'],by_id[row['id']]['outlineTarget'])
+                else:self.assertEqual(row['status'],'骨架状态')
         self.assertFalse(any(row['status'] == '已验证' for row in self.rows))
 
     def test_grounded_paths_and_anchor_links(self):

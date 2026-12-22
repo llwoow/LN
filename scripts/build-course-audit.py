@@ -70,12 +70,30 @@ def git_revision(root: Path):
         return "未取得"
 
 
-def inspect_section(root: Path, course_id: str, section: dict):
+def inspect_section(root: Path, course_id: str, section: dict, by_id=None):
     kind = section.get("kind", "unknown")
     src = section.get("src") or ""
     path = root / src if src else None
     exists = bool(path and path.is_file())
-    if kind == "outline":
+    mapped = None
+    if kind == "outline" and section.get("outlineTarget") and by_id:
+        link = section["outlineTarget"]
+        target = by_id.get(link.get("section"), {})
+        target_src = target.get("src", "")
+        target_path = root / target_src if target_src else None
+        if target.get("kind") == "html" and target_path and target_path.is_file():
+            try:
+                html = assignment(target_path.read_text(encoding="utf-8")).get("html","")
+                anchor = link.get("anchor")
+                if html and (not anchor or re.search(r'\bid=["\']'+re.escape(anchor)+r'["\']',html)):
+                    mapped = link
+                    src, path, exists = target_src, target_path, True
+            except (ValueError,TypeError,json.JSONDecodeError):
+                pass
+    if mapped:
+        state = "部分接入"
+        reason = "旧教材目录已显式映射到现存正文及其小节锚点；未据此证明教学完整性"
+    elif kind == "outline":
         state = "骨架状态"
         reason = "课程清单明确标记为 outline；未找到该条目登记的独立正文入口"
     elif exists:
@@ -89,7 +107,7 @@ def inspect_section(root: Path, course_id: str, section: dict):
         reason = "未登记可读取的正文脚本；是否存在其他内容需单独定位"
     headings = []
     signals = {"公式标记": 0, "图示标记": 0, "控件标记": 0, "章节链接标记": 0}
-    if exists and path.suffix == ".js":
+    if exists and not mapped and path.suffix == ".js":
         script = path.read_text(encoding="utf-8", errors="replace")
         try:
             item = assignment(script)
@@ -113,6 +131,7 @@ def inspect_section(root: Path, course_id: str, section: dict):
         "courseId": course_id,
         "kind": kind,
         "sourcePath": src,
+        **({"mappedTarget": mapped} if mapped else {}),
         "sourceExists": exists,
         "status": state,
         "statusReason": reason,
@@ -134,7 +153,8 @@ def make_inventory(root: Path = ROOT):
         course_id = manifest['id']
         courses.append({'id': course_id, 'label': manifest['title'],
                         'manifest': path.relative_to(root).as_posix(), 'sections': len(manifest['sections'])})
-        rows.extend(inspect_section(root, course_id, item) for item in manifest['sections'])
+        by_id = {s['id']: s for s in manifest['sections']}
+        rows.extend(inspect_section(root, course_id, item, by_id) for item in manifest['sections'])
     return {
         "schemaVersion": 1,
         "sourceRevision": git_revision(root),
