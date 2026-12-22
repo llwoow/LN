@@ -14009,6 +14009,337 @@
       ]
     },
     {
+      "id": "emc3-depth-01",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-3-1",
+        "emc-3-4"
+      ],
+      "readingSection": "emc-3-1",
+      "readingAnchor": "emc3-reference-functions",
+      "title": "浮地与保护接地",
+      "prompt": "某信号系统与大地直流绝缘。以下说法正确的是？",
+      "steps": [
+        "区分信号参考和保护接地。",
+        "对地绝缘不等于没有电容。",
+        "需评价真实回流和安全边界。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "看直流及交流路径。",
+      "transfer": "升高频率时寄生电容的容抗如何变化？",
+      "origin": "本站原创接地技术诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "不存在任何信号回路",
+          "feedback": "浮地系统内部仍有完整电路。"
+        },
+        {
+          "id": "b",
+          "text": "可自动解除设备所有保护连接",
+          "feedback": "信号参考和保护功能不同。"
+        },
+        {
+          "id": "c",
+          "text": "交流下仍可能经寄生电容耦合，保护连接独立评价",
+          "feedback": "正确。"
+        },
+        {
+          "id": "d",
+          "text": "浮地一定无外界干扰",
+          "feedback": "非理想寄生路径存在。"
+        }
+      ],
+      "answer": [
+        "c"
+      ]
+    },
+    {
+      "id": "emc3-depth-02",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-3-2",
+        "emc-3-4"
+      ],
+      "readingSection": "emc-3-2",
+      "readingAnchor": "emc3-ground-chain",
+      "title": "串联地段第一点电位",
+      "prompt": "G到A到B到C各段10mΩ，三支路向G分别10mA、20mA、100mA。A相对G电位mV？",
+      "steps": [
+        "G-A段承载三支路总电流130mA。",
+        "压降R×I。",
+        "10mΩ×130mA=1.3mV。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "不能只用A支路电流。",
+      "transfer": "C支路电流归零时A电位是多少？",
+      "origin": "本站原创接地技术诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 1.3,
+      "unit": "mV",
+      "tolerance": 0.02,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emc3-depth-03",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-3-2",
+        "emc-3-4"
+      ],
+      "readingSection": "emc-3-2",
+      "readingAnchor": "emc3-ground-chain",
+      "title": "串联地段末端电位",
+      "prompt": "同样三段和三支路，求C相对G电位mV。",
+      "steps": [
+        "G-A压降1.3mV。",
+        "A-B压降1.2mV，B-C压降1mV。",
+        "三个相加为3.5mV。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "按共享路径逐段加。",
+      "transfer": "若三回线各自直接接G，C电位是多少？",
+      "origin": "本站原创接地技术诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 3.5,
+      "unit": "mV",
+      "tolerance": 0.02,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emc3-depth-04",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-3-2",
+        "emc-3-4"
+      ],
+      "readingSection": "emc-3-2",
+      "readingAnchor": "emc3-ground-chain",
+      "title": "接地引线电气长度",
+      "prompt": "无损末端短路传输线的长度接近四分之一波长，能否仍按理想零欧接地？",
+      "steps": [
+        "βl接近π/2。",
+        "Z_in=jZ0 tan(βl)的幅值可变大。",
+        "有损真实模型限制理想极点。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "短路负载不等于短路输入。",
+      "transfer": "引线电气长度很短时近似趋向什么？",
+      "origin": "本站原创接地技术诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "能，短接端就是零阻抗",
+          "feedback": "输入阻抗和末端阻抗不一样。"
+        },
+        {
+          "id": "b",
+          "text": "不能，无损模型的输入阻抗可很高",
+          "feedback": "正确。"
+        },
+        {
+          "id": "c",
+          "text": "只有直流才会出现此现象",
+          "feedback": "这是波传播效应。"
+        },
+        {
+          "id": "d",
+          "text": "电气长度不重要",
+          "feedback": "高频应考虑传播。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "emc3-depth-05",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-3-3",
+        "emc-3-4"
+      ],
+      "readingSection": "emc-3-3",
+      "readingAnchor": "emc3-isolation-cmrr",
+      "title": "隔离电容残余耦合",
+      "prompt": "UG=1V、C=20pF、RL=10kΩ、f=1kHz，求残余扰动mV。",
+      "steps": [
+        "ωCRL约.0012566。",
+        "传递幅值q/sqrt(1+q²)。",
+        "乘以1V后换算约1.257mV。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "这是交流隔离残余，不是直流短路。",
+      "transfer": "高频q≫1时输出趋近什么？",
+      "origin": "本站原创接地技术诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 1.2566360692362384,
+      "unit": "mV",
+      "tolerance": 0.02,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emc3-depth-06",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-3-3",
+        "emc-3-4"
+      ],
+      "readingSection": "emc-3-3",
+      "readingAnchor": "emc3-isolation-cmrr",
+      "title": "CMRR输入等效误差",
+      "prompt": "纯共模100mV，CMRR=80dB。输入等效误差μV？",
+      "steps": [
+        "CMRR线性幅值比=10⁴。",
+        "100mV/10⁴=0.01mV。",
+        "换算10μV。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "输入等效，尚未乘差模增益。",
+      "transfer": "CMRR降为60dB时误差多少？",
+      "origin": "本站原创接地技术诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 10,
+      "unit": "μV",
+      "tolerance": 0.1,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emc3-depth-07",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-3-3",
+        "emc-3-4"
+      ],
+      "readingSection": "emc-3-3",
+      "readingAnchor": "emc3-isolation-cmrr",
+      "title": "真实差模与有限CMRR",
+      "prompt": "高CMRR差分放大器前面的阻抗失配已产生1mV差模。提高CMRR能否自动消掉该差模？",
+      "steps": [
+        "区分实际输入差模和共模。",
+        "CMRR描述共模相对差模增益。",
+        "已经出现的差模依然按差模增益进入输出。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "避免把转换和抑制混为一谈。",
+      "transfer": "提高两输入的阻抗匹配是否可能减少转换？",
+      "origin": "本站原创接地技术诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "能，任何差模都能消除",
+          "feedback": "差模本来就是被放大的量。"
+        },
+        {
+          "id": "b",
+          "text": "不能，应先处理转换及真实差模路径",
+          "feedback": "正确。"
+        },
+        {
+          "id": "c",
+          "text": "能，只要CMRR大于40dB",
+          "feedback": "没有这种保证。"
+        },
+        {
+          "id": "d",
+          "text": "不能，所以差分放大器永远没用",
+          "feedback": "它仍能抑制共模贡献。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "emc3-depth-08",
+      "course": "electromagnetic-compatibility",
+      "sections": [
+        "emc-3-4"
+      ],
+      "readingSection": "emc-3-4",
+      "readingAnchor": "emc3-termination-validation",
+      "title": "屏蔽端接验证",
+      "prompt": "低频信号源浮地、接收器参考接地，按所述理想单端屏蔽模型优先哪种参考？",
+      "steps": [
+        "先识别源和接收端参考。",
+        "考虑低频地电位差的耦合。",
+        "选择参考端并独立保留安全连接。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "结论限定在低频理想模型。",
+      "transfer": "在高频电气尺寸增大时为何需重新评估？",
+      "origin": "本站原创接地技术诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "接收器公共参考点",
+          "feedback": "正确，避免把模型地电位差引入输入。"
+        },
+        {
+          "id": "b",
+          "text": "任意大地位置都必然等效",
+          "feedback": "不同参考点可能有电位差。"
+        },
+        {
+          "id": "c",
+          "text": "无条件解除PE",
+          "feedback": "不允许把信号拓扑选择替代保护功能。"
+        },
+        {
+          "id": "d",
+          "text": "只要电缆短就永远不需要端接",
+          "feedback": "仍需满足实际屏蔽和回流条件。"
+        }
+      ],
+      "answer": [
+        "a"
+      ]
+    },
+    {
       "id": "hw-2-2",
       "course": "electrical-machines",
       "sections": [
