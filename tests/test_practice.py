@@ -50,7 +50,12 @@ class PracticeContent(unittest.TestCase):
             'hs-core-capacitor-boundary':Fraction((3*6)**2,2*9),
             'ac-core-gain-margin':1/abs(2/(1+math.sqrt(3)*1j)**3),
             'emat-core-dielectric-loss':100*(2*math.pi*1e4*1e-6)*.02,
-            'em-core-induction-loss':8000*Fraction(1500-1425,1500)}
+            'em-core-induction-loss':8000*Fraction(1500-1425,1500),
+            'nem4-depth-01':120*0.084,
+            'nem4-depth-05':52*0.40,
+            'nem4-depth-06':2*96485.33*1.9/(.95*.002016*3.6e6),
+            'nem4-depth-09':.75/1.481*100,
+            'nem4-depth-10':6.048/111.69*1000}
         # Robot-drive keys have an independent calculation registry in test_robot_drive.py.
         numeric={q['id'] for q in self.questions if q['type']=='numeric' and q['course']!='robot-drive-engineering'}
         self.assertEqual(numeric,set(expected))

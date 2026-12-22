@@ -8815,6 +8815,421 @@
       "origin": "第八章对话自编随堂测试，非教材或正式考试原题。"
     },
     {
+      "id": "nem4-depth-01",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-4-1",
+        "nem-4-8"
+      ],
+      "readingSection": "nem-4-1",
+      "readingAnchor": "nem4-energy-chain",
+      "title": "体积能量密度",
+      "prompt": "氢气密度0.084 kg/m³、低位热值120 MJ/kg。1 L该状态氢气含多少能量？输入 kJ 数值。",
+      "steps": [
+        "1 L=0.001 m³，质量0.000084 kg。",
+        "质量乘120 MJ/kg=0.01008 MJ=10.08 kJ。",
+        "体积能量密度约10.08 kJ/L；质量和体积能量密度不可混用。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "先统一体积单位。",
+      "transfer": "若加入容器质量，如何定义系统质量比能量？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或教师评分标准。",
+      "type": "numeric",
+      "answer": 10.08,
+      "unit": "kJ",
+      "tolerance": 0.05,
+      "rubric": [
+        "选择正确的物理关系及假设。",
+        "代入单位一致的数值，展示中间步骤。",
+        "解释结果的数量级和适用范围。"
+      ]
+    },
+    {
+      "id": "nem4-depth-02",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-4-1",
+        "nem-4-8"
+      ],
+      "readingSection": "nem-4-1",
+      "readingAnchor": "nem4-thermodynamics",
+      "title": "自由能与电功",
+      "prompt": "恒温恒压可逆状态，H₂+1/2O₂→H₂O(l)，ΔG=−237.18、ΔH=−285.83 kJ/mol。最大非体积电功为？",
+      "steps": [
+        "恒温恒压下可逆最大非体积功由−ΔG决定。",
+        "剩余可逆热效应由焓和自由能差反映。",
+        "本题每摩尔反应产生的电功不是燃料的全部焓变。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "区分ΔG与ΔH。",
+      "transfer": "为何实际电池端电压更低？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或教师评分标准。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "285.83 kJ/mol",
+          "feedback": "把焓变化全当成电功。"
+        },
+        {
+          "id": "b",
+          "text": "237.18 kJ/mol",
+          "feedback": "正确，最大可逆非体积功为−ΔG。"
+        },
+        {
+          "id": "c",
+          "text": "48.65 kJ/mol",
+          "feedback": "这是两者差的绝对值，不是最大非体积功。"
+        },
+        {
+          "id": "d",
+          "text": "无法确定，因为不知催化材料",
+          "feedback": "催化剂不改变热力学平衡。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "nem4-depth-03",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-4-2",
+        "nem-4-8"
+      ],
+      "readingSection": "nem-4-2",
+      "readingAnchor": "nem4-catalysis-principle",
+      "title": "催化与过电位",
+      "prompt": "同温同电解质、同电流密度；Tafel区内更换催化剂导致交换电流密度增加10倍，其余条件不变。预测何者成立？",
+      "steps": [
+        "η=b log₁₀(j/j₀)。",
+        "固定j且j₀×10，η减小b。",
+        "固定j的条件是关键；催化剂不改变平衡电势。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "先找哪个量固定。",
+      "transfer": "若固定过电位而不是固定j，Tafel模型预测j如何变化？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或教师评分标准。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "理论可逆电位提高",
+          "feedback": "热力学可逆电位不由催化剂改变。"
+        },
+        {
+          "id": "b",
+          "text": "法拉第常数下降",
+          "feedback": "F为常数。"
+        },
+        {
+          "id": "c",
+          "text": "过电位下降一个Tafel斜率对应的数值",
+          "feedback": "正确，log₁₀比值减少1。"
+        },
+        {
+          "id": "d",
+          "text": "总电流一定增长10倍",
+          "feedback": "题设固定电流密度。"
+        }
+      ],
+      "answer": [
+        "c"
+      ]
+    },
+    {
+      "id": "nem4-depth-04",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-4-2",
+        "nem-4-8"
+      ],
+      "readingSection": "nem-4-2",
+      "readingAnchor": "nem4-mea-paths",
+      "title": "膜电极迁移路径",
+      "prompt": "典型PEM燃料电池正常工作时，下列迁移路径正确的是？",
+      "steps": [
+        "阳极氧化氢形成H⁺和电子。",
+        "H⁺穿膜，电子走外电路；氧在阴极参与还原。",
+        "质子与电子最终都在阴极反应，但路径不同。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "分清载流子与气体通路。",
+      "transfer": "膜干燥和阴极液水淹没分别影响哪条通路？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或教师评分标准。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "电子和质子都穿透膜",
+          "feedback": "质子膜主要导质子，不应承担电子外部负载路径。"
+        },
+        {
+          "id": "b",
+          "text": "质子外部流动，电子穿膜",
+          "feedback": "两者通路颠倒。"
+        },
+        {
+          "id": "c",
+          "text": "氧气必须流到阳极才能生成水",
+          "feedback": "主要氧还原发生于阴极。"
+        },
+        {
+          "id": "d",
+          "text": "质子由阳极穿膜到阴极，电子经外负载到阴极",
+          "feedback": "正确，两个通路协同闭合。"
+        }
+      ],
+      "answer": [
+        "d"
+      ]
+    },
+    {
+      "id": "nem4-depth-05",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-4-3",
+        "nem-4-8"
+      ],
+      "readingSection": "nem-4-3",
+      "readingAnchor": "nem4-lifecycle",
+      "title": "制氢电力碳排",
+      "prompt": "假设电解耗电52 kWh/kg H₂，电力排放因子0.40 kgCO₂/kWh；只计算用电环节。单位氢对应的排放为多少 kgCO₂/kg H₂？",
+      "steps": [
+        "将能耗与单位电力排放相乘，52×0.4=20.8。",
+        "其他设备和储运排放未计入。",
+        "当排放因子变化时，用电排放按比例变化。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "量纲相乘。",
+      "transfer": "若利用同一电力直接驱动电机，怎样定义公平比较边界？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或教师评分标准。",
+      "type": "numeric",
+      "answer": 20.8,
+      "unit": "kgCO₂/kg H₂",
+      "tolerance": 0.05,
+      "rubric": [
+        "选择正确的物理关系及假设。",
+        "代入单位一致的数值，展示中间步骤。",
+        "解释结果的数量级和适用范围。"
+      ]
+    },
+    {
+      "id": "nem4-depth-06",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-4-4",
+        "nem-4-8"
+      ],
+      "readingSection": "nem-4-4",
+      "readingAnchor": "nem4-electrolysis-energy",
+      "title": "电解耗电",
+      "prompt": "单槽工作1.90 V，法拉第效率95%，F=96485.33 C/mol、M=0.002016 kg/mol。仅计算直流电能，输入 kWh/kg H₂。",
+      "steps": [
+        "生成1 mol H₂需2F/0.95电荷。",
+        "乘1.9 V，再除以摩尔质量和3.6×10⁶。",
+        "约53.18 kWh/kg，不含辅助。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "明确一摩尔氢对应两摩尔电子。",
+      "transfer": "若同样电压但效率提高，产氢量和单位能耗怎样变化？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或教师评分标准。",
+      "type": "numeric",
+      "answer": 53.17754078483246,
+      "unit": "kWh/kg H₂",
+      "tolerance": 0.2,
+      "rubric": [
+        "选择正确的物理关系及假设。",
+        "代入单位一致的数值，展示中间步骤。",
+        "解释结果的数量级和适用范围。"
+      ]
+    },
+    {
+      "id": "nem4-depth-07",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-4-5",
+        "nem-4-8"
+      ],
+      "readingSection": "nem-4-5",
+      "readingAnchor": "nem4-storage-materials",
+      "title": "系统储氢质量分数",
+      "prompt": "某系统完整质量（含可释放氢）30kg，可释放氢质量1kg，系统储氢质量分数是多少？",
+      "steps": [
+        "质量分数=1/30×100%=3.33%。",
+        "不能与材料理论质量分数混用。",
+        "因此即使材料理论容量较高，完整系统容量仍可能很低。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "确定系统边界。",
+      "transfer": "比较两辆车时还应测哪几个储氢指标？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或教师评分标准。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "3.33%",
+          "feedback": "正确，用完整系统的质量作分母。"
+        },
+        {
+          "id": "b",
+          "text": "30%",
+          "feedback": "分子分母错误。"
+        },
+        {
+          "id": "c",
+          "text": "100%",
+          "feedback": "只算氢本身，遗漏系统质量。"
+        },
+        {
+          "id": "d",
+          "text": "无法确定，因为不知储氢合金组成",
+          "feedback": "题目已经给系统质量和可释放氢质量。"
+        }
+      ],
+      "answer": [
+        "a"
+      ]
+    },
+    {
+      "id": "nem4-depth-08",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-4-6",
+        "nem-4-8"
+      ],
+      "readingSection": "nem-4-6",
+      "readingAnchor": "nem4-fuel-cell-types",
+      "title": "SOFC载流子",
+      "prompt": "典型氧离子导体SOFC中，电解质载流子以及主要生成水位置是？",
+      "steps": [
+        "阴极氧气获得电子形成O²⁻。",
+        "氧离子经电解质迁移到阳极，与氢反应产生水。",
+        "这是典型氧离子型SOFC，不是所有固态燃料电池。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "写出两侧配平半反应。",
+      "transfer": "若电解质改为质子导体，水生成位置会怎样变化？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或教师评分标准。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "H⁺，阴极",
+          "feedback": "这是PEMFC的典型机制。"
+        },
+        {
+          "id": "b",
+          "text": "O²⁻，阳极",
+          "feedback": "正确，氧离子从阴极到阳极，与氢反应生成水。"
+        },
+        {
+          "id": "c",
+          "text": "电子，阳极",
+          "feedback": "电解质主要不承担电子导通。"
+        },
+        {
+          "id": "d",
+          "text": "O²⁻，阴极",
+          "feedback": "生成水侧错误。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "nem4-depth-09",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-4-6",
+        "nem-4-8"
+      ],
+      "readingSection": "nem-4-6",
+      "readingAnchor": "nem4-fuel-cell-overview",
+      "title": "实际燃料电池效率",
+      "prompt": "单槽实际工作0.75 V，热中性电压1.481 V，法拉第效率100%，不计辅助功耗，以HHV为分母。电效率百分数是多少？",
+      "steps": [
+        "同一氢反应电荷下，以实际电压与热中性电压之比计算。",
+        "0.75/1.481×100%≈50.64%。",
+        "该效率是电能/HHV化学能的比值，不含辅助负载。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "不要用可逆电压替代HHV电压。",
+      "transfer": "若比较LHV效率，分母与结论怎么调整？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或教师评分标准。",
+      "type": "numeric",
+      "answer": 50.641458474004054,
+      "unit": "%",
+      "tolerance": 0.2,
+      "rubric": [
+        "选择正确的物理关系及假设。",
+        "代入单位一致的数值，展示中间步骤。",
+        "解释结果的数量级和适用范围。"
+      ]
+    },
+    {
+      "id": "nem4-depth-10",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-4-7",
+        "nem-4-8"
+      ],
+      "readingSection": "nem-4-7",
+      "readingAnchor": "nem4-hydrogen-steel",
+      "title": "理论氢还原耗量",
+      "prompt": "Fe₂O₃+3H₂→2Fe+3H₂O。相对原子质量 Fe=55.845、H=1.008；理想完全还原1 kg Fe需要多少克氢？输入 g。",
+      "steps": [
+        "每111.69 g Fe对应6.048 g H₂。",
+        "按质量比放大到1000 g Fe。",
+        "理论化学计量约54.15 g，非系统实际耗氢。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "先比较配平方程两边的质量。",
+      "transfer": "实际工厂为何不能直接按此质量比计算全部能耗？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或教师评分标准。",
+      "type": "numeric",
+      "answer": 54.14987912973409,
+      "unit": "g",
+      "tolerance": 0.1,
+      "rubric": [
+        "选择正确的物理关系及假设。",
+        "代入单位一致的数值，展示中间步骤。",
+        "解释结果的数量级和适用范围。"
+      ]
+    },
+    {
       "id": "hw-2-2",
       "course": "electrical-machines",
       "sections": [

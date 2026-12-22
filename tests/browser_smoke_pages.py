@@ -571,6 +571,60 @@ def main():
                         page.locator('#dsp-ch7-'+anchor).wait_for()
                         assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
                 checked.append('DSP Ch7: parity endpoints, even frequency sampling, verified FIR comparison')
+                for width in (1280,390,320):
+                    page.set_viewport_size({'width':width,'height':850})
+                    nem_base=base+'#course/new-energy-materials/'
+                    def change_nem(lab,name,value):
+                        lab.locator('[data-param="'+name+'"]').evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}",str(value))
+                    page.goto(nem_base+'nem-4-1/nem4-thermodynamics')
+                    en=page.locator('[data-nem4-lab="energy"]')
+                    en.locator('output').wait_for()
+                    assert '11904.8 L' in en.locator('output').inner_text()
+                    change_nem(en,'mass',.5)
+                    assert '5952.4 L' in en.locator('output').inner_text()
+                    en.get_by_role('button',name='重置').click()
+                    assert page.locator('#lesson-body .katex').count()>=3
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(nem_base+'nem-4-2/nem4-catalysis-principle')
+                    catalyst=page.locator('[data-nem4-lab="tafel"]')
+                    catalyst.locator('output').wait_for()
+                    assert '180.0 mV' in catalyst.locator('output').inner_text()
+                    change_nem(catalyst,'dec',3)
+                    assert '120.0 mV' in catalyst.locator('output').inner_text()
+                    catalyst.get_by_role('button',name='重置').click()
+                    assert page.locator('svg[aria-label="膜电极五层质子与电子路径"]').count()==1
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(nem_base+'nem-4-4/nem4-electrolysis-energy')
+                    electro=page.locator('[data-nem4-lab="electrolysis"]')
+                    electro.locator('output').wait_for()
+                    assert '53.18 kWh/kg' in electro.locator('output').inner_text()
+                    change_nem(electro,'eff',100)
+                    assert '50.52 kWh/kg' in electro.locator('output').inner_text()
+                    electro.get_by_role('button',name='重置').click()
+                    assert page.locator('.nem-orr-figure svg').count()==3
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(nem_base+'nem-4-6/nem4-fuel-cell-overview')
+                    fuel=page.locator('[data-nem4-lab="fuelcell"]')
+                    fuel.locator('svg').wait_for()
+                    change_nem(fuel,'j',0)
+                    assert '1.229 V' in fuel.locator('output').inner_text()
+                    assert '0.000 W/cm²' in fuel.locator('output').inner_text()
+                    fuel.get_by_role('button',name='重置').click()
+                    assert page.locator('[data-nem-orr]').count()==1
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    for n,anchor in [(3,'nem4-production-routes'),(5,'nem4-storage-materials'),(7,'nem4-hydrogen-steel'),(8,'nem4-chapter-review')]:
+                        page.goto(nem_base+f'nem-4-{n}/'+anchor)
+                        page.locator('#'+anchor).wait_for()
+                        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.get_by_role('link',name='开始第四章专项诊断（10道原创题）').click()
+                    page.locator('[data-p-question]').select_option('nem4-depth-02')
+                    nq=page.locator('[data-question-id="nem4-depth-02"]')
+                    nq.wait_for()
+                    nq.locator('input[name=p-answer][value=b]').check()
+                    nq.locator('[data-p-submit]').click()
+                    nq.locator('[data-p-verdict=correct]').wait_for()
+                checked.append('NEM Ch4: thermodynamics, catalysts, electrolysis, fuel cell, diagnostic, original ORR preserved')
+
 
 
 
