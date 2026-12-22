@@ -194,10 +194,63 @@ function mountCh1Checklist(el){
  report();
 }
 
+function rocPicture(poles,lo,hi){
+ const X=160,Y=104,S=44,r=v=>v*S;
+ const hole=lo>0?'<circle cx="'+X+'" cy="'+Y+'" r="'+r(lo)+'" fill="black"/>':'';
+ const area=hi===Infinity?'<rect width="320" height="208" fill="white"/>':'<circle cx="'+X+'" cy="'+Y+'" r="'+r(hi)+'" fill="white"/>';
+ const id='roc-mask-'+(++deepQuizSerial);
+ return '<svg viewBox="0 0 320 208" role="img" aria-label="阴影收敛域，虚线单位圆，叉号极点"><defs><mask id="'+id+'" maskUnits="userSpaceOnUse" x="0" y="0" width="320" height="208">'+area+hole+'</mask></defs><rect width="320" height="208" fill="#149d90" opacity=".22" mask="url(#'+id+')"/><path d="M12 104H308M160 10V198" stroke="currentColor" opacity=".4"/><circle cx="160" cy="104" r="44" stroke="currentColor" stroke-dasharray="5 3" fill="none"/>'+poles.map(p=>'<circle cx="160" cy="104" r="'+r(Math.abs(p))+'" stroke="#149d90" stroke-dasharray="3 3" fill="none"/><text x="'+(X+r(p))+'" y="109" text-anchor="middle" fill="#db7939" font-size="17">×</text><text x="'+(X+r(p))+'" y="130" text-anchor="middle" fill="currentColor" font-size="12">'+fmt(p)+'</text>').join('')+'<text x="209" y="92" fill="currentColor" font-size="12">1</text><text x="302" y="95" fill="currentColor" font-size="12">Re</text><text x="165" y="18" fill="currentColor" font-size="12">Im</text></svg>';
+}
+function choiceLab(el,title,options,defaultIndex,paint,slider=''){
+ el.innerHTML='<strong>'+title+'</strong>'+slider+'<fieldset><legend>选择区域</legend>'+options.map((v,i)=>'<label><input type="radio" name="dsp-choice-'+(++deepQuizSerial)+'" value="'+i+'"'+(i===defaultIndex?' checked':'')+'> '+v+'</label>').join('')+'</fieldset><button type="button" class="secondary-button">重置</button><output aria-live="polite"></output>';
+ const fields=[...el.querySelectorAll('input[type=radio]')],range=el.querySelector('input[type=range]');
+ const name='dsp-choice-'+(++deepQuizSerial);fields.forEach(f=>f.name=name);
+ const initial=range?.value;
+ const draw=()=>{if(range)range.nextElementSibling.textContent=range.value;el.querySelector('output').innerHTML=paint(Number(fields.find(f=>f.checked).value),range?Number(range.value):null)};
+ el.addEventListener('input',draw);el.addEventListener('change',draw);el.querySelector('button').addEventListener('click',()=>{fields[defaultIndex].checked=true;if(range)range.value=initial;draw()});draw();
+}
+function mountCh2(el,t){
+ if(t===22){choiceLab(el,'一个极点：左右边的 ROC',['右边序列','左边序列'],1,(side,a)=>{
+ const h=n=>side?(n<0?-(a**n):0):(n>=0?a**n:0);
+ const stable=side?a>1:a<1;
+ return rocPicture([a],side?0:a,side?a:Infinity)+stems([['样值（纵轴自动缩放）',h]],-7,10)+'x[n]='+ (side?'−aⁿu[−n−1]':'aⁿu[n]')+'；ROC：|z| '+(side?'＜':'＞')+' '+fmt(a)+'；'+(side?'非因果，':'因果，')+(stable?'稳定（含单位圆）':'不稳定（不含单位圆）')+'。';
+ },labRange('dsp-roc-a','极点 a',.2,2,.05,.5));return}
+ if(t===23){choiceLab(el,'两个极点：三种逆 Z 变换',['外部','中间','内部'],2,side=>{
+ const a=n=>n>=0?-(.5**n)/3:0,b=n=>n>=0?4*2**n/3:0;
+ const leftA=n=>n<0?.5**n/3:0,leftB=n=>n<0?-4*2**n/3:0;
+ const f=n=>side===0?a(n)+b(n):side===1?a(n)+leftB(n):leftA(n)+leftB(n);
+ return rocPicture([.5,2],[2,.5,0][side],[Infinity,2,.5][side])+stems([['x[n]（纵轴自动缩放）',f]],-7,7)+['|z|＞2；(−0.5ⁿ+4·2ⁿ)u[n]/3；因果，不稳定。','0.5＜|z|＜2；−0.5ⁿu[n]/3−4·2ⁿu[−n−1]/3；非因果，稳定。','|z|＜0.5；(0.5ⁿ−4·2ⁿ)u[−n−1]/3；非因果，不稳定。'][side];
+ });return}
+ if(t===24){
+ el.innerHTML='<strong>指数序列与周期频谱</strong>'+labRange('dsp-dtft-a','指数底数 a',0,.99,.01,.9)+'<button type="button" class="secondary-button">重置</button><output aria-live="polite"></output>';
+ wireCh1Lab(el,[.9],a=>{
+ const X=w=>1/hypot(1-a*cos(w),a*sin(w)),phase=w=>-Math.atan2(a*sin(w),1-a*cos(w));
+ const w=i=>-2*PI+4*PI*i/320,px=i=>36+i*1.4,py=v=>120-88*v/X(0),pp=v=>195-65*v/PI;
+ const line=(fn,y)=>seq(321).map(i=>px(i)+','+y(fn(w(i)))).join(' ');
+ return stems([['x[n]=aⁿu[n]',n=>n>=0?a**n:0,1]],-2,16)+'<svg viewBox="0 0 520 266" role="img" aria-label="两周期幅度谱与相位谱"><rect x="148" y="20" width="224" height="215" fill="#149d90" opacity=".09"/><path d="M36 120H484M36 195H484" stroke="currentColor" opacity=".5"/><polyline points="'+line(X,py)+'" fill="none" stroke="#149d90" stroke-width="2"/><polyline points="'+line(phase,pp)+'" fill="none" stroke="#7287da" stroke-width="2"/><g fill="currentColor" font-size="13"><text x="36" y="16">幅度（峰值 '+fmt(X(0))+'）</text><text x="36" y="155">相位（rad）</text>'+['−2π','−π','0','π','2π'].map((s,i)=>'<text x="'+(36+i*112)+'" y="253" text-anchor="middle">'+s+'</text>').join('')+'</g></svg>直流幅度 '+fmt(X(0))+'；π 处幅度 '+fmt(X(PI))+'。绿色阴影为完整一个周期。a 越接近 1，时域衰减越慢，谱峰越集中。';
+ });return}
+ if(t===25){
+ el.innerHTML='<strong>移动实极点，观察因果响应</strong>'+labRange('dsp-real-pole','实极点 p',-1.5,1.5,.1,.8)+'<button type="button" class="secondary-button">重置</button><output aria-live="polite"></output>';
+ wireCh1Lab(el,[.8],p=>rocPicture(p===0?[]:[p],Math.abs(p),Infinity)+stems([['h[n]=pⁿu[n]（纵轴自动缩放）',n=>n>=0?p**n:0]],-2,12)+'p='+fmt(p)+'；'+(p===0?'单位样值，稳定。':(Math.abs(p)<1?'稳定，': '不稳定，')+(p<0?'正负交替，':'非负样值，')+(Math.abs(p)<1?'幅度衰减。':Math.abs(p)===1?'幅度不衰减。':'幅度增长。')));return}
+ if(t===26){
+ el.innerHTML='<strong>二点平均滤波器</strong>'+labRange('dsp-avg-w','输入数字角频率（π rad/sample）',0,1,.05,.25)+'<button type="button" class="secondary-button">重置</button><output aria-live="polite"></output>';
+ wireCh1Lab(el,[.25],w=>{
+ const a=w*PI,g=w===1?0:Math.cos(a/2),x=n=>cos(a*n),y=n=>(x(n)+x(n-1))/2;
+ return stems([['输入 x[n]',x,1],['输出 y[n]（同一幅度尺度）',y,1]],0,16)+'<strong>幅度增益 '+g.toFixed(3)+'</strong>；相位变化 '+(w===1?'未定义（输出为零）':fmt(-90*w)+'°')+'。横轴为样点 n；输入为全时域单位幅值余弦。';
+ });return}
+ const labels=['独立推导指数序列的DTFT','熟练使用时移、频移和卷积定理','解释DTFT的2π周期性','按序列方向确定ROC','给定不同ROC求逆Z变换','从差分方程求H(z)与h[n]','结合ROC和零极点判断稳定性','计算幅频、相频响应','推导抽样频谱并判断混叠'];
+ const key='ln:dsp-ch2:self-check:v1';
+ el.innerHTML='<fieldset><legend>第二章自检（独立完成再勾选）</legend>'+labels.map(s=>'<label><input type="checkbox"> '+s+'</label>').join('')+'</fieldset><output aria-live="polite"></output>';
+ const fields=[...el.querySelectorAll('input')];let persistent=true;
+ try{const saved=JSON.parse(localStorage.getItem(key)||'null');fields.forEach((f,i)=>f.checked=saved?.[i]===true)}catch(err){persistent=false}
+ const report=()=>el.querySelector('output').textContent=fields.filter(f=>f.checked).length+' / 9 项自检'+(persistent?'（仅此浏览器）':'（存储不可用）')+'，不是正式测验成绩。';
+ el.addEventListener('change',()=>{try{localStorage.setItem(key,JSON.stringify(fields.map(f=>f.checked)))}catch(err){persistent=false}report()});report();
+}
+
 function mount(el){
  if(el.dataset.ready)return;
  el.dataset.ready='1';
- const t=+el.dataset.dslab;if(t===9){mountIndexTransform(el);return}if(t===19){mountCh1Convolution(el);return}if(t===20){mountCh1Sampling(el);return}if(t===21){mountCh1Checklist(el);return}if(t===18){mountTransformQuiz(el);return}if(deepSpecs[t]){mountDeep(el,t);return}
+ const t=+el.dataset.dslab;if(t>=22&&t<=27){mountCh2(el,t);return}if(t===9){mountIndexTransform(el);return}if(t===19){mountCh1Convolution(el);return}if(t===20){mountCh1Sampling(el);return}if(t===21){mountCh1Checklist(el);return}if(t===18){mountTransformQuiz(el);return}if(deepSpecs[t]){mountDeep(el,t);return}
  const [title,...controls]=specs[t];
  el.innerHTML='<strong>'+title+'</strong>'+controls.map(([name,min,max,step,v])=>'<label>'+name+' <input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"> <span></span></label>').join('')+'<output></output>';
  function paint(){el.querySelector('output').innerHTML=simulate(t,Array.from(el.querySelectorAll('input'),x=>{x.nextElementSibling.textContent=x.value;return +x.value}))}

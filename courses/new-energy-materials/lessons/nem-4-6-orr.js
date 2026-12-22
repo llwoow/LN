@@ -1,5 +1,7 @@
 'use strict';
 (() => {
+ function mount(root) {
+ const scope=root.querySelector("[data-nem-orr]");if(!scope||scope.dataset.mounted)return;scope.dataset.mounted="1";
   const states = [
     {name:"氧气吸附前",water:0,desc:"氧分子接近催化剂活性位点。",formula:String.raw`O_2+*`},
     {name:"形成 OOH*",water:0,desc:"接受第一个质子和电子，形成吸附态氢过氧基。",formula:String.raw`O_2+*+H^++e^-\rightarrow OOH^*`},
@@ -7,12 +9,12 @@
     {name:"形成 OH*",water:1,desc:"吸附态氧原子进一步还原为羟基。",formula:String.raw`O^*+H^++e^-\rightarrow OH^*`},
     {name:"生成 H₂O",water:2,desc:"第二个水分子脱附，催化剂活性位点恢复。",formula:String.raw`OH^*+H^++e^-\rightarrow H_2O+*`}
   ];
-  const byId=id=>document.getElementById(id);
+  const byId=id=>scope.querySelector("#nem-orr-"+id);
   const displayMath=el=>{
     if(!window.katex){el.textContent=el.dataset.tex;return;}
     window.katex.render(el.dataset.tex,el,{displayMode:el.classList.contains("math-display"),throwOnError:true,strict:"error",trust:false,output:"htmlAndMathml"});
   };
-  document.querySelectorAll("[data-tex]").forEach(el=>{
+  scope.querySelectorAll("[data-tex]").forEach(el=>{
     if(!el.querySelector(".katex"))displayMath(el);
     if(el.classList.contains("math-display"))el.tabIndex=0;
   });
@@ -57,6 +59,7 @@
   range.addEventListener("input",()=>update(range.value));
   byId("prev").addEventListener("click",()=>update(Number(range.value)-1));
   byId("next").addEventListener("click",()=>update(Number(range.value)+1));
-  byId("theme").addEventListener("click",()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==="dark"?"light":"dark"});
   update(0);
+ }
+ window.LN_MOUNT_NEM_ORR=mount;
 })();

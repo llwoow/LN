@@ -1536,3 +1536,14 @@ dialog[open]::backdrop { animation: ln-fade var(--t-enter) var(--ease-standard);
   .lesson .paper-equation::after, .lesson .paper-equation[data-equation]::after, .reference-target::before { display: none; }
   .is-reading .lesson-column { margin: 0 !important; } /* overrides the inline margin the floating pin column sets */
 }
+
+/* Hydrogen chapter: inline diagrams and original ORR stepper, scoped to lesson. */
+#lesson-body .nem-orr-figure{max-width:100%;margin:1.2em 0}
+#lesson-body .nem-orr-figure svg,#lesson-body .nem-orr-demo svg{display:block;width:100%;height:auto;max-width:520px;margin:auto}
+#lesson-body .nem-orr-table{max-width:100%;overflow-x:auto}
+#lesson-body .nem-orr-demo{padding:1em;border:1px solid currentColor;border-radius:12px;min-width:0;max-width:100%;margin:1em 0}
+#lesson-body .nem-orr-demo .stage-head,#lesson-body .nem-orr-demo .marks,#lesson-body .nem-orr-demo .buttons{display:flex;justify-content:space-between;gap:.5em;flex-wrap:wrap}
+#lesson-body .nem-orr-demo input[type=range]{width:100%;accent-color:#149d90}
+#lesson-body .nem-orr-demo .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em;text-align:center}
+#lesson-body .nem-orr-demo .stats b{display:block;font-variant-numeric:tabular-nums}
+#lesson-body .nem-orr-demo .math-display{max-width:100%;overflow-x:auto}

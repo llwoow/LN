@@ -28,3 +28,8 @@
 .ds-lab .ds-stems{max-height:none;height:auto}.ds-lab select{font:inherit;color:inherit;background:var(--paper,transparent);max-width:100%;padding:.25em;border:1px solid #73899888;border-radius:6px}.ds-lab output{overflow-wrap:anywhere}
 
 .ds-diagram{max-width:100%;margin:1em 0}.ds-diagram svg{display:block;max-width:100%;width:100%;height:auto}.ds-diagram p{font-size:.9em}.ds-lab fieldset{min-width:0;border:0;padding:0;margin:.2em 0}.ds-lab legend{font-weight:600}.ds-lab input[type=radio]{max-width:none}.ds-lab output{display:block}@media print{.ds-diagram{break-inside:avoid}.ds-diagram svg{max-height:220px}}
+
+.ds-table-wrap{max-width:100%;overflow-x:auto;margin:1em 0}
+.ds-table-wrap table{width:100%;border-collapse:collapse}
+.ds-table-wrap th,.ds-table-wrap td{padding:.45em;border:1px solid #8899aa66;text-align:left;vertical-align:top}
+.ds-table-wrap th{background:#0b98821a}

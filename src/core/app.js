@@ -552,6 +552,7 @@
       if (selected.supplement === 'emc-4-review') await loadScript('courses/electromagnetic-compatibility/lessons/emc-4-review-interactions.js');
       if (selected.id === 'emc-5-5') await loadScript('courses/electromagnetic-compatibility/lessons/emc-5-5-interactions.js');
       if (['emc-7-1','emc-7-4','emc-7-review'].includes(selected.id)) await loadScript('courses/electromagnetic-compatibility/lessons/emc-7-interactions.js');
+      if (selected.id === 'nem-4-6') await Promise.all([loadScript('assets/katex/katex.runtime.js'), loadScript('courses/new-energy-materials/lessons/nem-4-6-orr.js')]);
       if (selected.id === 'nem-2-6') await loadScript('courses/new-energy-materials/lessons/nem-2-6-interactions.js');
       if (['nem-1-4','nem-3-1','nem-3-7','nem-5-1','nem-6-1'].includes(selected.id)) await loadScript('courses/new-energy-materials/lessons/nem-discussion-interactions.js');
       const body = $('#lesson-body');
@@ -572,6 +573,7 @@
       } else body.innerHTML = payload.html;
       window.LNCrossKnowledge.mountLesson(body, course, selected);
       if (course.id === 'new-energy-materials') window.LN_MOUNT_NEM_DISCUSSION?.(body);
+      if (selected.id === 'nem-4-6') window.LN_MOUNT_NEM_ORR?.(body);
       if (selected.supplement === 'emc-4-review') window.LN_MOUNT_EMC4_REVIEW?.(body);
       if (selected.id === 'emc-5-5') window.LN_MOUNT_EMC55_LABS?.(body);
       if (['emc-7-1','emc-7-4','emc-7-review'].includes(selected.id)) window.LN_MOUNT_EMC7?.(body);
