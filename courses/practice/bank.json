@@ -11068,6 +11068,437 @@
       ]
     },
     {
+      "id": "emat4-depth-01",
+      "course": "electrical-materials",
+      "sections": [
+        "em-4-1",
+        "em-4-5"
+      ],
+      "readingSection": "em-4-1",
+      "readingAnchor": "emat4-band",
+      "title": "温度与电导",
+      "prompt": "关于半导体的电阻率随温度变化，哪项更严谨？",
+      "steps": [
+        "电导σ=q(nμ_n+pμ_p)。",
+        "升温可能改变载流子浓度和散射。",
+        "组合效应随材料和温区变化。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "先分别看浓度和迁移率。",
+      "transfer": "低温杂质冻结与高温本征激发时浓度趋势有何不同？",
+      "origin": "本站原创半导体诊断，假想条件，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "任何半导体升温电阻必下降",
+          "feedback": "掺杂、迁移率和温区均会影响。"
+        },
+        {
+          "id": "b",
+          "text": "温度既可能改变浓度，也改变迁移率，需要共同判断",
+          "feedback": "正确，σ取决于两类载流子及迁移率。"
+        },
+        {
+          "id": "c",
+          "text": "半导体内只有一种载流子",
+          "feedback": "本征和掺杂半导体都可能有电子空穴。"
+        },
+        {
+          "id": "d",
+          "text": "禁带宽度与导电性完全无关",
+          "feedback": "禁带影响本征热激发。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "emat4-depth-02",
+      "course": "electrical-materials",
+      "sections": [
+        "em-4-2",
+        "em-4-5"
+      ],
+      "readingSection": "em-4-2",
+      "readingAnchor": "emat4-carriers",
+      "title": "少数载流子浓度",
+      "prompt": "题设n_i=10¹⁰cm⁻³，热平衡、非简并、充分电离N型材料，n≈10¹⁶cm⁻³。求空穴浓度cm⁻³。",
+      "steps": [
+        "使用热平衡np=n_i²。",
+        "p=10²⁰/10¹⁶。",
+        "少数空穴约10⁴cm⁻³，不等于零。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "不要认为n型不存在空穴。",
+      "transfer": "若光照注入过剩载流子，是否仍严格满足np=n_i²？",
+      "origin": "本站原创半导体诊断，假想条件，非教材原题。",
+      "type": "numeric",
+      "answer": 10000.0,
+      "unit": "cm⁻³",
+      "tolerance": 0.5,
+      "rubric": [
+        "说明条件与所选公式。",
+        "量纲统一并展示中间结果。",
+        "解释模型边界与数量级。"
+      ]
+    },
+    {
+      "id": "emat4-depth-03",
+      "course": "electrical-materials",
+      "sections": [
+        "em-4-2",
+        "em-4-5"
+      ],
+      "readingSection": "em-4-2",
+      "readingAnchor": "emat4-carriers",
+      "title": "掺杂与电中性",
+      "prompt": "热平衡的N型硅掺施主杂质后，多数载流子为电子。为何宏观近似电中性？",
+      "steps": [
+        "施主释放可迁移电子。",
+        "已电离施主本身为固定正离子。",
+        "净电荷按p+ND⁺=n+NA⁻平衡。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "区分可移动载流子与固定离子。",
+      "transfer": "耗尽区为什么不再局部电中性？",
+      "origin": "本站原创半导体诊断，假想条件，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "施主电离后留下正离子，与电子等电荷补偿",
+          "feedback": "正确，净掺杂与载流子满足电中性。"
+        },
+        {
+          "id": "b",
+          "text": "电子没有电荷",
+          "feedback": "电子带负电。"
+        },
+        {
+          "id": "c",
+          "text": "施主离子和电子均带负电",
+          "feedback": "施主电离留下正电。"
+        },
+        {
+          "id": "d",
+          "text": "P型一定宏观带正电",
+          "feedback": "P型电中性区域同样有受主负离子。"
+        }
+      ],
+      "answer": [
+        "a"
+      ]
+    },
+    {
+      "id": "emat4-depth-04",
+      "course": "electrical-materials",
+      "sections": [
+        "em-4-2",
+        "em-4-5"
+      ],
+      "readingSection": "em-4-2",
+      "readingAnchor": "emat4-fermi",
+      "title": "费米能级变化",
+      "prompt": "给定温度的非简并热平衡半导体，能带边不变，费米能级升高。电子、空穴浓度趋势？",
+      "steps": [
+        "n∝exp(E_F/kT)。",
+        "p∝exp(−E_F/kT)。",
+        "T和带边固定时n增、p减。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "观察E_F在指数里的符号。",
+      "transfer": "若温度同时变化，还能只用这条趋势吗？",
+      "origin": "本站原创半导体诊断，假想条件，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "都增加",
+          "feedback": "质量作用关系固定。"
+        },
+        {
+          "id": "b",
+          "text": "都减少",
+          "feedback": "质量作用关系固定。"
+        },
+        {
+          "id": "c",
+          "text": "电子减少空穴增加",
+          "feedback": "方向反了。"
+        },
+        {
+          "id": "d",
+          "text": "电子增加空穴减少",
+          "feedback": "正确，由玻尔兹曼关系。"
+        }
+      ],
+      "answer": [
+        "d"
+      ]
+    },
+    {
+      "id": "emat4-depth-05",
+      "course": "electrical-materials",
+      "sections": [
+        "em-4-3",
+        "em-4-5"
+      ],
+      "readingSection": "em-4-3",
+      "readingAnchor": "emat4-hall",
+      "title": "霍尔电压幅",
+      "prompt": "理想单载流子浓度1×10²²m⁻³、电流1mA、磁场0.1T、厚度0.1mm、q=1.602176634×10⁻¹⁹C。求霍尔电压幅mV。",
+      "steps": [
+        "I=10⁻³A、t=10⁻⁴m。",
+        "|U_H|=IB/(nqt)。",
+        "换算得约0.6242mV，幅值本身不判载流子正负。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "磁场方向、电极端点符号另需约定。",
+      "transfer": "若厚度加倍且其它参数不变，霍尔电压幅如何变？",
+      "origin": "本站原创半导体诊断，假想条件，非教材原题。",
+      "type": "numeric",
+      "answer": 0.6241509074460764,
+      "unit": "mV",
+      "tolerance": 0.01,
+      "rubric": [
+        "说明条件与所选公式。",
+        "量纲统一并展示中间结果。",
+        "解释模型边界与数量级。"
+      ]
+    },
+    {
+      "id": "emat4-depth-06",
+      "course": "electrical-materials",
+      "sections": [
+        "em-4-3",
+        "em-4-5"
+      ],
+      "readingSection": "em-4-3",
+      "readingAnchor": "emat4-excess",
+      "title": "扩散长度",
+      "prompt": "一维稳态低注入简化模型，D=25cm²/s，寿命τ=1μs。求扩散长度μm。",
+      "steps": [
+        "采用L=√(Dτ)。",
+        "τ=10⁻⁶s，L=.005cm。",
+        "1cm=10⁴μm，结果50μm。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "长度不是D×τ。",
+      "transfer": "寿命提高到4μs而D不变时，长度怎样变化？",
+      "origin": "本站原创半导体诊断，假想条件，非教材原题。",
+      "type": "numeric",
+      "answer": 50.0,
+      "unit": "μm",
+      "tolerance": 0.1,
+      "rubric": [
+        "说明条件与所选公式。",
+        "量纲统一并展示中间结果。",
+        "解释模型边界与数量级。"
+      ]
+    },
+    {
+      "id": "emat4-depth-07",
+      "course": "electrical-materials",
+      "sections": [
+        "em-4-3",
+        "em-4-5"
+      ],
+      "readingSection": "em-4-3",
+      "readingAnchor": "emat4-excess",
+      "title": "非平衡复合",
+      "prompt": "弱注入、均匀关光后的单寿命模型，t=τ时过剩电子浓度约为初始的多少？",
+      "steps": [
+        "dΔn/dt=−Δn/τ。",
+        "积分得Δn(t)=Δn(0)e^(−t/τ)。",
+        "t=τ时比值e⁻¹。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "寿命是指数时间常数。",
+      "transfer": "如何从一条半对数过剩浓度曲线估计寿命？",
+      "origin": "本站原创半导体诊断，假想条件，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "0",
+          "feedback": "寿命不是全部瞬间复合时间。"
+        },
+        {
+          "id": "b",
+          "text": "1/2",
+          "feedback": "半衰时间为τ ln2。"
+        },
+        {
+          "id": "c",
+          "text": "1/e",
+          "feedback": "正确，指数衰减。"
+        },
+        {
+          "id": "d",
+          "text": "1/τ",
+          "feedback": "单位与比例不匹配。"
+        }
+      ],
+      "answer": [
+        "c"
+      ]
+    },
+    {
+      "id": "emat4-depth-08",
+      "course": "electrical-materials",
+      "sections": [
+        "em-4-4",
+        "em-4-5"
+      ],
+      "readingSection": "em-4-4",
+      "readingAnchor": "emat4-metal-contact",
+      "title": "肖特基与欧姆",
+      "prompt": "金属与n型半导体接触后一定形成整流肖特基接触吗？",
+      "steps": [
+        "热平衡下电子重新分布。",
+        "势垒高度、宽度、界面态等影响电流。",
+        "欧姆接触要求所用范围低阻近线性，不由材料名直接决定。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "接触类型由实际I-V特性判别。",
+      "transfer": "为什么理想功函数差公式与实测势垒可能不同？",
+      "origin": "本站原创半导体诊断，假想条件，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "是，只要一边为金属",
+          "feedback": "实际势垒及传输机制决定接触类型。"
+        },
+        {
+          "id": "b",
+          "text": "不是，低接触电阻或薄势垒隧穿也可得到近线性欧姆接触",
+          "feedback": "正确。"
+        },
+        {
+          "id": "c",
+          "text": "是，因为两侧费米能级永远不相等",
+          "feedback": "热平衡下费米能级一致。"
+        },
+        {
+          "id": "d",
+          "text": "不是，因为所有接触都是绝缘体",
+          "feedback": "金属半导体可实现多种电流传输。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "emat4-depth-09",
+      "course": "electrical-materials",
+      "sections": [
+        "em-4-4",
+        "em-4-5"
+      ],
+      "readingSection": "em-4-4",
+      "readingAnchor": "emat4-metal-contact",
+      "title": "理想肖特基势垒",
+      "prompt": "题设理想无钉扎金属/n型半导体接触，金属功函数4.8eV，电子亲和能4.1eV。理想电子势垒能量eV？",
+      "steps": [
+        "使用理想Schottky–Mott关系Φ_Bn=Φ_m−χ。",
+        "均采用eV单位。",
+        "差值0.7eV，不等于实际界面一定如此。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "区分势垒能量与内建电压。",
+      "transfer": "若界面态导致钉扎，还能仅凭金属功函数预测吗？",
+      "origin": "本站原创半导体诊断，假想条件，非教材原题。",
+      "type": "numeric",
+      "answer": 0.7000000000000002,
+      "unit": "eV",
+      "tolerance": 0.01,
+      "rubric": [
+        "说明条件与所选公式。",
+        "量纲统一并展示中间结果。",
+        "解释模型边界与数量级。"
+      ]
+    },
+    {
+      "id": "emat4-depth-10",
+      "course": "electrical-materials",
+      "sections": [
+        "em-4-5"
+      ],
+      "readingSection": "em-4-5",
+      "readingAnchor": "emat4-types",
+      "title": "宽禁带与实际器件",
+      "prompt": "宽禁带半导体用于功率器件时，何者准确？",
+      "steps": [
+        "材料能带与临界场强影响器件设计。",
+        "总损耗还取决于结构、界面、寄生和控制。",
+        "按实际耐压/功率/频率/温升对比。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "材料级优势不等于系统级结果。",
+      "transfer": "为何某低开关频率场景中高频优势不一定决定总成本或效率？",
+      "origin": "本站原创半导体诊断，假想条件，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "只要是SiC/GaN就总比Si器件效率高",
+          "feedback": "实际器件和工况决定总损耗。"
+        },
+        {
+          "id": "b",
+          "text": "宽禁带一定消除所有漏电",
+          "feedback": "真实缺陷和界面仍可能漏电。"
+        },
+        {
+          "id": "c",
+          "text": "较高临界场强和宽禁带有潜在优势，须验证导通、开关、热与驱动",
+          "feedback": "正确。"
+        },
+        {
+          "id": "d",
+          "text": "禁带越宽就等同需要更宽漂移层",
+          "feedback": "对给定耐压较高临界场强通常有利于更薄漂移层。"
+        }
+      ],
+      "answer": [
+        "c"
+      ]
+    },
+    {
       "id": "hw-2-2",
       "course": "electrical-machines",
       "sections": [

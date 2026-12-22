@@ -7,3 +7,10 @@
 <p>后一式是三角形电场分布下的面积。消去峰值场强得到 \(W=\sqrt{2\varepsilon V_\mathrm{dep}/(qN_D)}\)。若保持总势降近似不变，把施主掺杂提高至 4 倍，宽度减为一半，峰值却变为 2 倍。这说明提高掺杂可改善<a href="#course/electrical-materials/em-2-3/conductivity-drift-layer">导通电阻</a>，却可能使关断电场更难分散。真实电场还受结终端、层厚以及材料击穿机制影响。</p>
 <p>金属接触也可能形成整流或近似欧姆行为。判断要看材料配对、势垒、掺杂和输运，而非仅凭存在金属就认定没有结。器件应用见<a href="#course/power-semiconductors/vdmos-blocking">功率 MOSFET 阻断</a>。参考 <a href="https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/resources/mit6_012f09_lec04/" target="_blank" rel="noopener">MIT 6.012 · p-n Junctions</a>。</p>
 </section>
+
+<section class="reader-section"><h3 id="emat4-metal-contact">4.4.2 金属—半导体接触：肖特基与欧姆</h3>
+<p>4.4.1耗尽层原推导和宽度交互保留。金属与半导体接触后，电子重新分布直到热平衡时费米能级一致。若形成对多数载流子的较高势垒，接触具有整流作用；若接触电阻小且在所用电压范围接近双向线性，则用于欧姆接触。欧姆并不是势垒绝对为零：足够薄的势垒也可通过隧穿形成低阻接触。</p>
+<p>在理想未钉扎、无界面态的金属/n型半导体模型，若以电子伏特表示金属功函数Φ_m和材料电子亲和能χ，电子肖特基势垒能量Φ_Bn≈Φ_m−χ（eV）。它不是直接等于内建电压，因为体内费米能级与导带底相隔E_c−E_F。真实界面存在化学反应、缺陷和费米能级钉扎，实际势垒需要测量或合适模型。</p>
+<figure><svg viewBox="0 0 340 170" role="img" aria-label="肖特基与欧姆接触定性I-V比较" style="width:100%;max-width:680px"><g stroke="currentColor" fill="none"><path d="M20 90H160M90 12V145M180 90H320M250 12V145"/><path d="M22 96H90Q125 94 143 22" stroke="#3c88c6" stroke-width="2.8"/><path d="M200 140L300 40" stroke="#c28632" stroke-width="3"/></g><g font-size="11" fill="currentColor" text-anchor="middle"><text x="90" y="164">肖特基整流（示意）</text><text x="250" y="164">欧姆近线性（示意）</text><text x="155" y="84">V</text><text x="315" y="84">V</text><text x="98" y="17">I</text><text x="258" y="17">I</text></g></svg><figcaption>定性正反向I-V，不按比例，不代表具体器件额定值。</figcaption></figure>
+<p>PN结依靠P/N两区的载流子扩散形成空间电荷，肖特基依靠金属—半导体的势垒，欧姆接触用于引出电流。实际选型区分整流、导通压降、反向漏电与温度，不能把金属种类单独当成接触类型。相关功率器件可回查<a href="#course/power-semiconductors/power-diodes">功率半导体课程</a>。</p>
+</section>

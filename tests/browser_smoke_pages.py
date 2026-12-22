@@ -824,6 +824,45 @@ def main():
                     nq.locator('[data-p-submit]').click()
                     nq.locator('[data-p-verdict=correct]').wait_for()
                 checked.append('EMAT Ch3: existing dielectric manuscript, gas/liquid, PCB capacitor, composite and diagnosis')
+                for width in (1280,390,320):
+                    page.set_viewport_size({'width':width,'height':850})
+                    emat_base=base+'#course/electrical-materials/'
+                    def move_emat4(lab,k,v):
+                        lab.locator('[data-param="'+k+'"]').evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}",str(v))
+                    page.goto(emat_base+'em-4-1/emat4-band')
+                    page.locator('#emat4-band').wait_for()
+                    assert page.locator('svg[aria-label="导体半导体绝缘体的理想能带示意"]').count()==1
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-4-2/emat4-carriers')
+                    density=page.locator('[data-emat4-lab="density"]')
+                    density.locator('output').wait_for()
+                    assert '1.0000e+16' in density.locator('output').inner_text()
+                    assert '1.0000e+4' in density.locator('output').inner_text()
+                    move_emat4(density,'net',0)
+                    assert density.locator('output').inner_text().count('1.0000e+10')==2
+                    density.get_by_role('button',name='重置').click()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-4-3/emat4-hall')
+                    hall=page.locator('[data-emat4-lab="hall"]')
+                    hall.locator('output').wait_for()
+                    assert '0.6242 mV' in hall.locator('output').inner_text()
+                    move_emat4(hall,'t',.2)
+                    assert '0.3121 mV' in hall.locator('output').inner_text()
+                    hall.get_by_role('button',name='重置').click()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-4-4/emat4-metal-contact')
+                    page.locator('#emat4-metal-contact').wait_for()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-4-5/emat4-applications')
+                    page.locator('#emat4-applications').wait_for()
+                    page.get_by_role('link',name='开始第四章专项诊断').click()
+                    aq=page.locator('[data-question-id="emat4-depth-01"]')
+                    aq.wait_for()
+                    aq.locator('input[name=p-answer][value=b]').check()
+                    aq.locator('[data-p-submit]').click()
+                    aq.locator('[data-p-verdict=correct]').wait_for()
+                checked.append('EMAT Ch4: energy bands, equilibrium carrier concentration, Hall voltage, contacts and diagnostic')
+
 
 
 
