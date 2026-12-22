@@ -9,6 +9,10 @@
 - [英语复习讲义](courses/ENGLISH2027-REVIEW.md)说明讲义适配与考试依据的适用范围。
 - 各学科的章节依据随[课程源码](../../courses/)维护。电磁兼容的[核查入口](../../courses/electromagnetic-compatibility/REVIEW.md)列出当前对应的专项证据。
 
+## 全站实质验收
+
+- [章节实质验收与整改台账](project/COURSE-COMPLETENESS.md)：基线分章初筛、逐章审查与批次验收。
+
 ## 未结事项
 
 | 范围 | 仍需核对 | 关闭依据 |
