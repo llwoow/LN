@@ -60,6 +60,56 @@
     '<p>δ='+deg+'°；T/Tₘₐₓ='+fmt(abs(norm)<1e-10?0:norm,3)+'（以 sinδ 正号为所选转矩参考方向）。'+(abs(norm)<1e-10?'两轴共线，转矩为零。':norm>0?'正参考方向的转矩。':'逆参考方向的转矩。')+' 固定电流幅值、均匀气隙基波模型；真实转矩还取决于电机结构与参数。</p>';
   });
  }
- function mount(root){root.querySelectorAll('[data-em-ch4]').forEach(el=>{if(el.dataset.emCh4==='winding')winding(el);else if(el.dataset.emCh4==='harmonic')harmonic(el);else if(el.dataset.emCh4==='torque')torque(el);});}
- window.LN_ACCh4={mount};
+ const top36=i=>labels[Math.floor((i-1)/3)%6];
+ const pair36=(i,y)=>wrap(i-1+y,36)+1;
+ const star36Angle=i=>(i-2)*20;
+ function star36(el){
+  setup(el,'36槽四极槽电势星形图（每个方向两槽）',slider('em4-star-i','槽号',1,36,1,1),[1],i=>{
+   let g='<circle cx="180" cy="148" r="92" fill="none" stroke="currentColor" opacity=".3"/>';
+   for(let k=1;k<=18;k++){const a=rad(star36Angle(k)),x=180+92*cos(a),y=148+92*sin(a),lx=180+115*cos(a),ly=148+115*sin(a);const sel=wrap(i-1,18)+1===k,c=phaseColors[top36(k)[0]];
+    g+='<path d="M180 148L'+x+' '+y+'" stroke="'+c+'" stroke-width="'+(sel?3.5:1.4)+'" opacity="'+(sel?1:.75)+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(sel?4:2)+'" fill="'+c+'"/><text x="'+lx+'" y="'+(ly+4)+'" fill="currentColor" font-size="10" text-anchor="middle">'+k+'/'+(k+18)+'</text>';}
+   for(let k=0;k<6;k++){const a=rad(k*60);g+='<text x="'+(180+49*cos(a))+'" y="'+(148+49*sin(a)+4)+'" fill="'+phaseColors[labels[k][0]]+'" font-size="12" text-anchor="middle">'+labels[k]+'</text>';}
+   const peer=i<=18?i+18:i-18;
+   return '<svg viewBox="0 0 360 298" role="img" aria-label="六相带槽星图，选中槽方向加粗">'+g+'</svg><p>槽 '+i+'：电角 '+fmt(star36Angle(i),0)+'°（模360°为 '+fmt(wrap(star36Angle(i),360),0)+'°）；相带 '+top36(i)+'；与槽 '+peer+' 电势同相。每极对18槽，两槽相量重合。图中方向按电角度顺时针增大。</p>';
+  });
+ }
+ function winding36(el){
+  setup(el,'36槽上下层配对（第一节距可变）',slider('em4-w36-y','节距 y₁（槽）',7,9,1,8)+slider('em4-w36-i','上层槽号',1,36,1,1),[8,1],(y,i)=>{
+   const j=pair36(i,y),layer=slot=>invert(top36(wrap(slot-1-y,36)+1));
+   const rows=Array.from({length:6},(_,g)=>{
+    let a='<g transform="translate(0,'+(g*61)+')">';
+    for(let k=0;k<6;k++){const n=g*6+k+1,x=64+48*k,t=top36(n),b=layer(n);
+     a+='<text x="'+(x+21)+'" y="13" fill="currentColor" font-size="12" text-anchor="middle">'+n+'</text>';
+     [[t,18,n===i],[b,40,n===j]].forEach(([v,Y,chosen])=>{a+='<rect x="'+x+'" y="'+Y+'" width="43" height="19" rx="3" fill="'+phaseColors[v[0]]+'" fill-opacity="'+(chosen ? .32 : .10)+'" stroke="'+phaseColors[v[0]]+'" stroke-width="'+(chosen?2.5:1)+'"/><text x="'+(x+21)+'" y="'+(Y+14)+'" text-anchor="middle" font-size="12" fill="currentColor">'+v+'</text>';});
+    }
+    return a+'<text x="42" y="32" fill="currentColor" text-anchor="middle" font-size="12">上</text><text x="42" y="54" fill="currentColor" text-anchor="middle" font-size="12">下</text></g>';
+   }).join('');
+   return '<svg viewBox="0 0 360 368" role="img" aria-label="36槽上下层展开表，已选线圈两边粗框">'+rows+'</svg><p>上层 '+i+'（'+top36(i)+'）→ 下层 '+j+'（'+layer(j)+'）；跨 '+y+' 槽，γ='+20*y+'°，'+(y===9?'整距':'短距')+'。每相12线圈，Nc=10且a=2时每支路60匝。每个下层槽有且仅有一个对应上层。</p>';
+  });
+ }
+ function factorCalc(Q,p,y){
+  const tau=Q/(2*p),q=Q/(6*p),alpha=360*p/Q,gamma=180*y/tau,kp=sin(rad(gamma/2)),kd=sin(rad(q*alpha/2))/(q*sin(rad(alpha/2)));
+  return {tau,q,alpha,gamma,kp,kd,kw:kp*kd};
+ }
+ function factors36(el){
+  setup(el,'绕组因数：实际相量和 / 集中同相叠加',slider('em4-factor-q','总槽数 Q',36,48,12,36)+slider('em4-factor-p','磁极对数 p（1为2极，2为4极）',1,2,1,2)+slider('em4-factor-y','节距 y₁（槽）',1,9,1,7),[36,2,7],(Q,p,y)=>{
+   const tau=Q/(2*p),field=el.querySelector('#em4-factor-y');field.max=tau;if(y>tau){y=tau;field.value=y;field.nextElementSibling.textContent=y;}
+   const c=factorCalc(Q,p,y),X=24,Y=96,k=260/c.q;let g='';
+   for(let idx=0,a=X,b=Y;idx<c.q;idx++){const th=rad((idx-(c.q-1)/2)*c.alpha);const xx=a+k*cos(th),yy=b-k*sin(th);g+='<path d="M'+a+' '+b+'L'+xx+' '+yy+'" stroke="#6579d9" stroke-width="2.5" fill="none"/><circle cx="'+xx+'" cy="'+yy+'" r="2" fill="#6579d9"/>';a=xx;b=yy;}
+   g+='<path d="M24 96H'+(24+260*c.kd)+'" stroke="#149d90" stroke-width="3" fill="none"/><path d="M24 145H284" stroke="#db7939" stroke-width="3"/><g font-size="11" fill="currentColor"><text x="24" y="17">蓝：分布线圈电势首尾相加</text><text x="24" y="116">绿：分布合成</text><text x="24" y="162">橙：集中同相，相同总电势标尺</text></g>';
+   return '<svg viewBox="0 0 320 175" role="img" aria-label="集中与分布绕组电势相量合成">'+g+'</svg><p>τ='+fmt(c.tau,0)+'槽；q='+fmt(c.q,0)+'；α='+fmt(c.alpha,2)+'°；γ='+fmt(c.gamma,2)+'°；kp₁='+fmt(c.kp)+'；kd₁='+fmt(c.kd)+'；kw₁='+fmt(c.kw)+'。</p><p>整数槽三相、均匀分布，图比较分布系数 kd；短距折扣 kp 另乘。整距仅 kp=1，不保证 kd=1。</p>';
+  });
+ }
+ const pulseCalc=deg=>{let a=rad(deg);return {x:Math.cos(a)/2,y:Math.sin(a)/2,total:Math.cos(a)}};
+ function pulsation(el){
+  setup(el,'单相脉振的两个反向旋转分量',slider('em4-pulse-t','电流时间相位 ωt（度）',0,360,5,45),[45],t=>{
+   const v=pulseCalc(t),X=180,Y=105,L=120,x=L*v.x,y=L*v.y;
+   let g='<path d="M20 105H340M180 18V192" stroke="currentColor" opacity=".3" stroke-dasharray="4 4"/><circle cx="180" cy="105" r="60" stroke="currentColor" opacity=".18" fill="none"/>';
+   function vec(dx,dy,c){const mag=Math.hypot(dx,dy);if(mag<1e-9)return '<circle cx="'+X+'" cy="'+Y+'" r="4" fill="'+c+'"/>';const a=Math.atan2(dy,dx),ex=X+dx,ey=Y+dy;return '<path d="M'+X+' '+Y+'L'+ex+' '+ey+'" stroke="'+c+'" stroke-width="3" fill="none"/><path d="M'+(ex-9*Math.cos(a-.45))+' '+(ey-9*Math.sin(a-.45))+'L'+ex+' '+ey+'L'+(ex-9*Math.cos(a+.45))+' '+(ey-9*Math.sin(a+.45))+'" stroke="'+c+'" stroke-width="3" fill="none"/>';}
+   g+=vec(x,-y,'#6579d9')+vec(x,y,'#db7939')+vec(L*v.total,0,'#149d90')+'<text x="24" y="17" font-size="11" fill="currentColor">蓝/橙：正反向分量；绿：沿固定轴的合量</text>';
+   return '<svg viewBox="0 0 360 200" role="img" aria-label="两个反向旋转半幅分量与固定轴合成矢量">'+g+'</svg><p>各分量幅值 0.500；垂直分量 '+fmt(v.y,3)+' 与 '+fmt(-v.y,3)+' 抵消；固定轴合量 '+fmt(Math.abs(v.total)<1e-10?0:v.total,3)+'（以单相磁动势峰值为基准）。</p><p>0°同向相加；90°相消；180°同向反向于正轴；各分量始终恒幅。</p>';
+  });
+ }
+ function mount(root){root.querySelectorAll('[data-em-ch4]').forEach(el=>{if(el.dataset.emCh4==='star36')star36(el);else if(el.dataset.emCh4==='winding36')winding36(el);else if(el.dataset.emCh4==='factors36')factors36(el);else if(el.dataset.emCh4==='pulsation')pulsation(el);else if(el.dataset.emCh4==='winding')winding(el);else if(el.dataset.emCh4==='harmonic')harmonic(el);else if(el.dataset.emCh4==='torque')torque(el);});}
+ window.LN_ACCh4={mount,factorCalc,pair36,star36Angle,pulseCalc};
 })();

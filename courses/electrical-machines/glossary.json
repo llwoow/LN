@@ -3150,6 +3150,125 @@
         "book-5-9",
         "exam-ch5"
       ]
+    },
+    {
+      "id": "ac4-course-slots",
+      "title": "槽数、极距、槽距角",
+      "keys": [
+        "Q",
+        "Z_s",
+        "p",
+        "m",
+        "τ_s",
+        "τ_l",
+        "q",
+        "α_0",
+        "α"
+      ],
+      "section": "book-4-1",
+      "match": "课件用",
+      "description": "Q即定子总槽数Zₛ；p极对数；m相数；τ_s槽数极距，τ_l物理极距(m)；q每极每相槽数；α₀机械槽距、α电槽距。",
+      "unitHtml": "槽或 m；度/弧度",
+      "sections": [
+        "book-4-1",
+        "book-4-2",
+        "book-4-3",
+        "book-4-4",
+        "book-4-5",
+        "exam-ch4"
+      ]
+    },
+    {
+      "id": "ac4-course-turns",
+      "title": "绕组匝数与节距",
+      "keys": [
+        "N",
+        "N_c",
+        "a",
+        "y_1",
+        "γ",
+        "ε"
+      ],
+      "section": "book-4-2",
+      "match": "一根线圈有效边占一个槽层",
+      "description": "N每相每并联支路串联匝数，Nc每线圈匝数，a每相并联支路数，y₁第一节距（槽），γ线圈跨距电角，ε短距角。",
+      "unitHtml": "匝、槽、度",
+      "sections": [
+        "book-4-2",
+        "book-4-3",
+        "book-4-4",
+        "book-4-6",
+        "exam-ch4"
+      ]
+    },
+    {
+      "id": "ac4-course-flux",
+      "title": "每极磁通与相对转速",
+      "keys": [
+        "B_1",
+        "B_av",
+        "Φ_1",
+        "n_rel",
+        "D",
+        "l",
+        "v"
+      ],
+      "section": "book-4-4",
+      "match": "考虑正弦磁密波与轴向有效导体",
+      "description": "B₁基波磁密峰值，B_av一极平均磁密；Φ₁每极基波磁通；n_rel相对机械转速，D气隙直径，l有效导体长度，v切割的线速度。",
+      "unitHtml": "T、Wb、r/min、m、m/s",
+      "sections": [
+        "book-4-4",
+        "book-4-5",
+        "exam-ch4"
+      ]
+    },
+    {
+      "id": "ac4-course-factors",
+      "title": "短距分布及绕组系数",
+      "keys": [
+        "k_p1",
+        "k_d1",
+        "k_w1",
+        "k_{p1}",
+        "k_{d1}",
+        "k_{w1}",
+        "k_pν",
+        "k_dν",
+        "k_wν"
+      ],
+      "section": "book-4-4",
+      "match": "若短距角",
+      "description": "短距系数衡量两边电势相量作差与整距值的比；分布系数为相量合成与同相代数和的比；绕组因数是两者乘积，谐波须用各阶角度。",
+      "unitHtml": "无量纲",
+      "sections": [
+        "book-4-4",
+        "book-4-5",
+        "book-4-6",
+        "exam-ch4"
+      ]
+    },
+    {
+      "id": "ac4-course-pulse",
+      "title": "单相磁动势幅值与谐波",
+      "keys": [
+        "F_φ1",
+        "F_φν",
+        "f_φν",
+        "F_+",
+        "F_-",
+        "i_c",
+        "I_φ",
+        "θ_s"
+      ],
+      "section": "book-4-6",
+      "match": "以一对极下单个整距线圈为例",
+      "description": "i_c为单个线圈瞬时电流，Iφ为相电流有效值；θs为空间电角；Fφ1/Fφν为单相基波/ν次的基波时间激励下空间磁动势峰值，两个反向基波峰值各Fφ1/2。",
+      "unitHtml": "A、安匝、度／弧度",
+      "sections": [
+        "book-4-6",
+        "exam-ch4"
+      ]
     }
   ]
 }
