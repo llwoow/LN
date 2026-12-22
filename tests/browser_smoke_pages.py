@@ -788,6 +788,43 @@ def main():
                     aq.locator('[data-p-submit]').click()
                     aq.locator('[data-p-verdict=correct]').wait_for()
                 checked.append('AC Ch6: lead, lag, velocity feedback, existing PID manuscript and feedforward diagnostic')
+                for width in (1280,390,320):
+                    page.set_viewport_size({'width':width,'height':850})
+                    emat_base=base+'#course/electrical-materials/'
+                    def move_emat(lab,k,v):
+                        lab.locator('[data-param="'+k+'"]').evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}",str(v))
+                    page.goto(emat_base+'em-3-1/emat3-basic-selection')
+                    page.locator('#emat3-basic-selection').wait_for()
+                    assert '0.6283' in page.locator('#lesson-body').inner_text()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-3-2/emat3-gas')
+                    page.locator('#emat3-gas').wait_for()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-3-3/emat3-organic')
+                    pcb=page.locator('[data-emat3-lab="pcb"]')
+                    pcb.locator('output').wait_for()
+                    assert '35.42 pF' in pcb.locator('output').inner_text()
+                    move_emat(pcb,'thick',.2)
+                    assert '17.71 pF' in pcb.locator('output').inner_text()
+                    pcb.get_by_role('button',name='重置').click()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-3-4/emat3-composite')
+                    mix=page.locator('[data-emat3-lab="mix"]')
+                    mix.locator('output').wait_for()
+                    assert '3.333' in mix.locator('output').inner_text()
+                    assert '6.000' in mix.locator('output').inner_text()
+                    move_emat(mix,'e1',10)
+                    assert mix.locator('output').inner_text().count('10.000')==2
+                    mix.get_by_role('button',name='重置').click()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.get_by_role('link',name='开始10道专项诊断').click()
+                    nq=page.locator('[data-question-id="emat3-depth-01"]')
+                    nq.wait_for()
+                    nq.locator('input[name=p-answer][value=b]').check()
+                    nq.locator('[data-p-submit]').click()
+                    nq.locator('[data-p-verdict=correct]').wait_for()
+                checked.append('EMAT Ch3: existing dielectric manuscript, gas/liquid, PCB capacitor, composite and diagnosis')
+
 
 
 

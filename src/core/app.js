@@ -553,6 +553,7 @@
       if (selected.id === 'emc-5-5') await loadScript('courses/electromagnetic-compatibility/lessons/emc-5-5-interactions.js');
       if (['emc-7-1','emc-7-4','emc-7-review'].includes(selected.id)) await loadScript('courses/electromagnetic-compatibility/lessons/emc-7-interactions.js');
       if (['nem-4-1','nem-4-2','nem-4-4','nem-4-6'].includes(selected.id)) await loadScript('courses/new-energy-materials/lessons/nem-4-interactions.js');
+      if (course.id === 'electrical-materials' && ['em-3-3','em-3-4'].includes(selected.id)) await loadScript('courses/electrical-materials/emat3-labs.js');
       if (['nem-5-2','nem-5-3','nem-5-4','nem-5-6'].includes(selected.id)) await loadScript('courses/new-energy-materials/lessons/nem-5-interactions.js');
       if (selected.id === 'nem-4-6') await Promise.all([loadScript('assets/katex/katex.runtime.js'), loadScript('courses/new-energy-materials/lessons/nem-4-6-orr.js')]);
       if (selected.id === 'nem-2-6') await loadScript('courses/new-energy-materials/lessons/nem-2-6-interactions.js');
@@ -580,6 +581,7 @@
       if (selected.id === 'nem-4-6') window.LN_MOUNT_NEM_ORR?.(body);
       if (course.id === 'new-energy-materials') window.LN_MOUNT_NEM4?.(body);
       if (course.id === 'new-energy-materials') window.LN_MOUNT_NEM5?.(body);
+      if (course.id === 'electrical-materials') window.LN_MOUNT_EMAT3?.(body);
       if (selected.supplement === 'emc-4-review') window.LN_MOUNT_EMC4_REVIEW?.(body);
       if (selected.id === 'emc-5-5') window.LN_MOUNT_EMC55_LABS?.(body);
       if (['emc-7-1','emc-7-4','emc-7-review'].includes(selected.id)) window.LN_MOUNT_EMC7?.(body);
