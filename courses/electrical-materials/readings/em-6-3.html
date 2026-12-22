@@ -8,3 +8,9 @@
 <p>设测试条件下给出的回线面积为 80 J/m³，试样有效体积 \(2.5\times10^{-4}\,\mathrm{m^3}\)，频率 50 Hz。每轮损失 0.020 J，平均 1.0 W。若改变频率且回线实测面积仍相同，平均损失随频率成比例；若频率变化导致回线变宽，必须把新面积再乘新频率。</p>
 <p>静态或低频测得的回线主要用于理解磁滞；动态回线可能已含涡流与其他频率相关贡献，不能在同一测量口径下再加一次。选材需检查允许磁感应强度、频率、温度和损耗，软磁“好磁化”也不表示无限远离饱和。与<a href="#course/electrical-machines/magnetic-sec12">电机学磁化曲线</a>、<a href="#course/electrical-machines/transformer-sec25">空载试验的铁耗估计</a>相互核对。参考 <a href="https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Introduction_to_Electric_Power_Systems_%28Kirtley%29/08%3A_Electromagnetic_forces_and_loss_mechanisms/8.05%3A_Iron" target="_blank" rel="noopener">Kirtley · Iron</a>。</p>
 </section>
+<section class="reader-section"><h3 id="emat6-soft-types">6.3.1–6.3.4 软磁材料的结构与选型</h3>
+<p>原有磁滞回线面积推导和交互已保留，进一步对照四类教材材料。软磁强调可反复磁化/退磁、较小矫顽力及指定频率下低损耗；同时需高到足以工作的饱和磁通密度、机械可靠性与加工兼容性。</p>
+<div class="table-wrap"><table><thead><tr><th>材料</th><th>原理/特征</th><th>典型比较</th></tr></thead><tbody><tr><td>晶态软磁（电工钢）</td><td>硅等合金化提升电阻率，轧制/取向影响磁性能</td><td>叠片减少涡流，工频变压器与电机常用；取向/非取向按磁场方向选择</td></tr><tr><td>非晶态软磁合金</td><td>缺少长程晶体有序，部分体系低矫顽力、高电阻率，薄带</td><td>低铁损潜力；饱和磁通、应力和加工约束</td></tr><tr><td>纳米晶软磁</td><td>纳米晶粒及交换耦合使部分合金有效磁各向异性降低</td><td>高磁导、低损耗潜力；频率、温度、形状与成本均需比较</td></tr><tr><td>软磁铁氧体</td><td>氧化物陶瓷，电阻率通常较高</td><td>较高频率涡流较小；饱和磁通、脆性、温度特性受材料等级约束</td></tr></tbody></table></div>
+<p>例：在只考虑经典涡流近似时，片厚从0.35mm减半到0.175mm，其余不变，涡流功耗密度变成1/4；频率再加倍，则f²项加4倍，恰好抵消厚度影响。但这不是总铁损相等的证明，磁滞、附加损耗及波形可能变化。若工作频率大幅提高，必须核对给定B和温度的实际频率损耗曲线。</p><div data-emat6-lab="eddy"></div>
+<p class="muted">参考：<a href="https://www.energy.gov/sites/default/files/2023-07/doe-critical-material-assessment_07312023.pdf#page=180" target="_blank" rel="noopener noreferrer">DOE 软磁材料工程取舍</a>。</p></section>
+<section class="reader-section"><h4>软磁材料的性能取舍与磁热效应</h4><p>优良软磁材料常希望兼具易磁化、易退磁、低磁各向异性、低磁致伸缩与内应力；交变场下还需降低涡流。硅钢、坡莫合金（镍铁）、钴铁、非晶及纳米晶合金和软磁铁氧体各适合不同频率及饱和要求。磁热材料在磁化/去磁过程中可能发生温度变化，磁制冷利用该效应循环换热，实际效率需要比较温区、磁热响应、换热、迟滞及驱动损耗，不等于直接磁化就能无限制冷。</p></section>

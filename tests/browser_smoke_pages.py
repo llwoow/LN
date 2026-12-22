@@ -891,6 +891,43 @@ def main():
                     nq.locator('[data-p-submit]').click()
                     nq.locator('[data-p-verdict=correct]').wait_for()
                 checked.append('EMAT Ch5: conductor comparison, contact loss, superconducting state, screens and diagnostic')
+                for width in (1280,390,320):
+                    page.set_viewport_size({'width':width,'height':850})
+                    emat_base=base+'#course/electrical-materials/'
+                    def move_emat6(lab,k,v):
+                        lab.locator('[data-param="'+k+'"]').evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}",str(v))
+                    page.goto(emat_base+'em-6-1/emat6-loss-demag')
+                    lab=page.locator('[data-emat6-lab="demag"]')
+                    lab.locator('output').wait_for()
+                    assert '90.91' in lab.locator('output').inner_text()
+                    move_emat6(lab,'n',.1)
+                    assert '9.90' in lab.locator('output').inner_text()
+                    lab.get_by_role('button',name='重置').click()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-6-2/emat6-quantities')
+                    page.locator('#emat6-quantities').wait_for()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-6-3/emat6-soft-types')
+                    eddy=page.locator('[data-emat6-lab="eddy"]')
+                    eddy.locator('output').wait_for()
+                    assert '0.250' in eddy.locator('output').inner_text()
+                    move_emat6(eddy,'f',2)
+                    assert eddy.locator('output').inner_text().count('1.000')==2
+                    eddy.get_by_role('button',name='重置').click()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(emat_base+'em-6-4/emat6-hard')
+                    magnet=page.locator('[data-emat6-lab="magnet"]')
+                    magnet.locator('output').wait_for()
+                    assert '272.8 kJ/m³' in magnet.locator('output').inner_text()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.get_by_role('link',name='开始第六章专项诊断').click()
+                    nq=page.locator('[data-question-id="emat6-depth-01"]')
+                    nq.wait_for()
+                    nq.locator('input[name=p-answer][value=b]').check()
+                    nq.locator('[data-p-submit]').click()
+                    nq.locator('[data-p-verdict=correct]').wait_for()
+                checked.append('EMAT Ch6: demagnetization, loops, soft cores, permanent magnets and diagnostic')
+
 
 
 

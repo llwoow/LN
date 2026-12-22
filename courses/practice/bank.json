@@ -11847,6 +11847,353 @@
       ]
     },
     {
+      "id": "emat6-depth-01",
+      "course": "electrical-materials",
+      "sections": [
+        "em-6-1",
+        "em-6-4"
+      ],
+      "readingSection": "em-6-1",
+      "readingAnchor": "emat6-domain",
+      "title": "磁畴与宏观磁化",
+      "prompt": "未磁化铁磁样品的宏观M接近零，是否代表内部每个原子磁矩为零？",
+      "steps": [
+        "铁磁样品可由多个磁畴组成。",
+        "各畴内有自发磁化。",
+        "宏观磁化是矢量和，可接近零。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "区分局部与整体。",
+      "transfer": "外场增加时磁畴壁和磁矩转动怎样改变宏观M？",
+      "origin": "本站原创磁性材料诊断题，假想参数，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "是，磁化以后原子才第一次产生磁矩",
+          "feedback": "忽略磁畴的自发磁化。"
+        },
+        {
+          "id": "b",
+          "text": "否，不同磁畴方向可能互相抵消",
+          "feedback": "正确，宏观是矢量平均。"
+        },
+        {
+          "id": "c",
+          "text": "是，因为未磁化时没有电子自旋",
+          "feedback": "自旋是电子内禀自由度。"
+        },
+        {
+          "id": "d",
+          "text": "否，因为材料宏观M必然很大",
+          "feedback": "未磁化时可以接近零。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "emat6-depth-02",
+      "course": "electrical-materials",
+      "sections": [
+        "em-6-1",
+        "em-6-4"
+      ],
+      "readingSection": "em-6-1",
+      "readingAnchor": "emat6-loss-demag",
+      "title": "表观磁化率",
+      "prompt": "线性均匀椭球模型内禀χ=1000，退磁因子N=0.01，求M/H_applied。",
+      "steps": [
+        "H_int=H_applied−NM。",
+        "M=χH_int，整理得M/H_applied=χ/(1+Nχ)。",
+        "1000/(1+10)≈90.91。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "外加场不是内部场。",
+      "transfer": "改变样品长轴方向使退磁因子变小时，表观值如何变？",
+      "origin": "本站原创磁性材料诊断题，假想参数，非教材原题。",
+      "type": "numeric",
+      "answer": 90.9090909090909,
+      "unit": "无量纲",
+      "tolerance": 0.05,
+      "rubric": [
+        "说明符号、方向与适用模型。",
+        "代入单位一致的数值。",
+        "区分材料本征量、测得量与系统指标。"
+      ]
+    },
+    {
+      "id": "emat6-depth-03",
+      "course": "electrical-materials",
+      "sections": [
+        "em-6-2",
+        "em-6-4"
+      ],
+      "readingSection": "em-6-2",
+      "readingAnchor": "emat6-quantities",
+      "title": "磁饱和的含义",
+      "prompt": "铁磁样品的M接近饱和时，进一步增大内部H，B是否必然完全不变？",
+      "steps": [
+        "M描述单位体积磁矩。",
+        "B=μ₀(H+M)。",
+        "即使M几乎不变，H项仍会增长。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "记清SI下B、H和M的关系。",
+      "transfer": "在饱和附近微分磁导率可能接近什么量级？",
+      "origin": "本站原创磁性材料诊断题，假想参数，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "是，B与M严格相等",
+          "feedback": "物理量和单位不同。"
+        },
+        {
+          "id": "b",
+          "text": "是，因为磁导率为零",
+          "feedback": "B含真空项μ₀H。"
+        },
+        {
+          "id": "c",
+          "text": "否，B=μ₀(H+M)，即使M近饱和B仍可增加",
+          "feedback": "正确。"
+        },
+        {
+          "id": "d",
+          "text": "否，因为M在无限场下无限线性增长",
+          "feedback": "忽略铁磁磁化饱和。"
+        }
+      ],
+      "answer": [
+        "c"
+      ]
+    },
+    {
+      "id": "emat6-depth-04",
+      "course": "electrical-materials",
+      "sections": [
+        "em-6-2",
+        "em-6-4"
+      ],
+      "readingSection": "em-6-2",
+      "readingAnchor": "emat6-types",
+      "title": "铁磁与亚铁磁",
+      "prompt": "亚铁磁和反铁磁的关键差别？",
+      "steps": [
+        "两者具有反平行磁有序的典型结构。",
+        "亚铁磁反平行贡献不等大。",
+        "因此净磁化可非零。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "比较亚晶格矢量和。",
+      "transfer": "为什么铁氧体可具有较高电阻率却仍有净磁化？",
+      "origin": "本站原创磁性材料诊断题，假想参数，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "亚铁磁反平行亚晶格磁矩大小不等，有净磁化；反铁磁通常较补偿",
+          "feedback": "正确。"
+        },
+        {
+          "id": "b",
+          "text": "亚铁磁完全没有磁矩",
+          "feedback": "亚晶格有磁矩。"
+        },
+        {
+          "id": "c",
+          "text": "反铁磁各磁矩全部平行",
+          "feedback": "这与典型反铁磁排列不符。"
+        },
+        {
+          "id": "d",
+          "text": "亚铁磁一定导电率高于金属",
+          "feedback": "磁有序类型与电导率不一一对应。"
+        }
+      ],
+      "answer": [
+        "a"
+      ]
+    },
+    {
+      "id": "emat6-depth-05",
+      "course": "electrical-materials",
+      "sections": [
+        "em-6-3",
+        "em-6-4"
+      ],
+      "readingSection": "em-6-3",
+      "readingAnchor": "emat6-soft-types",
+      "title": "经典涡流损耗比",
+      "prompt": "同一材料、理想薄片正弦弱趋肤近似，频率翻倍、片厚减半、峰值B不变。新涡流损耗密度/旧值？",
+      "steps": [
+        "P_e∝f²d²B_m²/ρ_e。",
+        "f×2带来×4，d×1/2带来×1/4。",
+        "比值1，不代表总铁损不变。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "只算题目定义的经典涡流项。",
+      "transfer": "若磁滞每周期损耗不变，频率翻倍后磁滞功率如何变？",
+      "origin": "本站原创磁性材料诊断题，假想参数，非教材原题。",
+      "type": "numeric",
+      "answer": 1,
+      "unit": "无量纲",
+      "tolerance": 0.01,
+      "rubric": [
+        "说明符号、方向与适用模型。",
+        "代入单位一致的数值。",
+        "区分材料本征量、测得量与系统指标。"
+      ]
+    },
+    {
+      "id": "emat6-depth-06",
+      "course": "electrical-materials",
+      "sections": [
+        "em-6-3",
+        "em-6-4"
+      ],
+      "readingSection": "em-6-3",
+      "readingAnchor": "emat6-soft-types",
+      "title": "软磁选材",
+      "prompt": "提高工作频率后，是否可仅凭某材料矫顽力最低认定它的系统铁损一定最小？",
+      "steps": [
+        "低矫顽力往往有利于反复磁化。",
+        "高频损耗还受导电率、厚度等约束。",
+        "应在相同工作条件比较总损耗。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "避免单指标选型。",
+      "transfer": "为什么软磁铁氧体常适于较高频率，但不一定适于要求很高磁通密度的电机？",
+      "origin": "本站原创磁性材料诊断题，假想参数，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "能，铁损只有磁滞",
+          "feedback": "铁损还含涡流和附加损耗。"
+        },
+        {
+          "id": "b",
+          "text": "能，所有软磁材料的电阻率相同",
+          "feedback": "材料电阻率差异显著。"
+        },
+        {
+          "id": "c",
+          "text": "不能，因为矫顽力完全不重要",
+          "feedback": "矫顽力仍是重要磁滞指标。"
+        },
+        {
+          "id": "d",
+          "text": "不能，需指定B、频率、波形、温度和实际材料损耗数据",
+          "feedback": "正确。"
+        }
+      ],
+      "answer": [
+        "d"
+      ]
+    },
+    {
+      "id": "emat6-depth-07",
+      "course": "electrical-materials",
+      "sections": [
+        "em-6-4"
+      ],
+      "readingSection": "em-6-4",
+      "readingAnchor": "emat6-hard",
+      "title": "线性退磁最大磁能积",
+      "prompt": "理想线性退磁曲线B=Br+μ_rec μ₀H且没有膝点限制。Br=1.2T、μ_rec=1.05、μ₀=4π×10⁻⁷H/m。求理想最大磁能积kJ/m³。",
+      "steps": [
+        "令x=−H，|BH|=x(Br−μ_rec μ₀x)。",
+        "抛物线极值Br²/(4μ_rec μ₀)。",
+        "除以1000换算为kJ/m³，约272.8。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "最大磁能积是矩形极值，不是整个回线面积。",
+      "transfer": "真实曲线膝点出现在理想最佳点之前时，能否仍用此极值？",
+      "origin": "本站原创磁性材料诊断题，假想参数，非教材原题。",
+      "type": "numeric",
+      "answer": 272.837045300392,
+      "unit": "kJ/m³",
+      "tolerance": 0.2,
+      "rubric": [
+        "说明符号、方向与适用模型。",
+        "代入单位一致的数值。",
+        "区分材料本征量、测得量与系统指标。"
+      ]
+    },
+    {
+      "id": "emat6-depth-08",
+      "course": "electrical-materials",
+      "sections": [
+        "em-6-4"
+      ],
+      "readingSection": "em-6-4",
+      "readingAnchor": "emat6-hard-types",
+      "title": "永磁体与软磁轭分工",
+      "prompt": "永磁电机的磁体和轭铁作用如何区分？",
+      "steps": [
+        "永磁体需要抗退磁能力和适当Br。",
+        "软磁轭需要容易磁化、磁通密度合适、损耗低。",
+        "整机还需考虑工作点、温度和磁路。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "区分硬磁与软磁的功能。",
+      "transfer": "同一高温转子环境中，为什么仅比较室温磁能积还不够？",
+      "origin": "本站原创磁性材料诊断题，假想参数，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "永磁体反复完全退磁，轭铁用于恒定磁化",
+          "feedback": "功能描述倒置。"
+        },
+        {
+          "id": "b",
+          "text": "永磁体提供稳定磁化，轭铁引导磁通且需适当低损耗",
+          "feedback": "正确。"
+        },
+        {
+          "id": "c",
+          "text": "两者都只追求最大矫顽力",
+          "feedback": "软磁常要求低矫顽力。"
+        },
+        {
+          "id": "d",
+          "text": "永磁体能不断输出能量不受守恒限制",
+          "feedback": "磁体提供磁场而非无限能源。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
       "id": "hw-2-2",
       "course": "electrical-machines",
       "sections": [
