@@ -13102,6 +13102,320 @@
       ]
     },
     {
+      "id": "emat8-depth-01",
+      "course": "electrical-materials",
+      "sections": [
+        "em-8-1",
+        "em-8-7"
+      ],
+      "readingSection": "em-8-1",
+      "readingAnchor": "emat8-xrd-correction",
+      "title": "高斯展宽修正",
+      "prompt": "题设β_m=.40°、β_i=.20°、2θ=60°，λ=.154nm，K=.9。忽略应变并假设高斯展宽，求晶畴尺寸nm。",
+      "steps": [
+        "峰宽平方差开根号，得到.3464°。",
+        "换成弧度，θ=30°。",
+        "谢乐公式得到约26.5nm。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "先确认峰形模型，再转换角度。",
+      "transfer": "若实测峰宽不大于仪器峰宽，如何表述结果？",
+      "origin": "本站原创材料测试诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 26.47065013504403,
+      "unit": "nm",
+      "tolerance": 0.2,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emat8-depth-02",
+      "course": "electrical-materials",
+      "sections": [
+        "em-8-2",
+        "em-8-7"
+      ],
+      "readingSection": "em-8-2",
+      "readingAnchor": "emat8-microscopy-artifact",
+      "title": "显微图像的因果证据",
+      "prompt": "对一张SEM截面裂纹图，如何更严谨判断裂纹是老化造成而非制样造成？",
+      "steps": [
+        "确认制样与束流影响。",
+        "对照不同老化状态和多区。",
+        "测介电性能并结合独立结构表征。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "图像能显示现象但不能独立确认成因。",
+      "transfer": "若只在抛光方向上看到裂纹，你会先排查什么？",
+      "origin": "本站原创材料测试诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "放大倍数越大，原因越确定",
+          "feedback": "放大不等于排除制样影响。"
+        },
+        {
+          "id": "b",
+          "text": "统一制样条件，比较老化前后多个代表区域，并独立验证",
+          "feedback": "正确。"
+        },
+        {
+          "id": "c",
+          "text": "只有TEM才会有人工缺陷",
+          "feedback": "两类制样均可能引入伪影。"
+        },
+        {
+          "id": "d",
+          "text": "有裂纹就足以断定整个设备介损增大",
+          "feedback": "尚缺性能与对照证据。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "emat8-depth-03",
+      "course": "electrical-materials",
+      "sections": [
+        "em-8-3",
+        "em-8-7"
+      ],
+      "readingSection": "em-8-3",
+      "readingAnchor": "emat8-spectrum-correction",
+      "title": "XPS相对灵敏度校正",
+      "prompt": "两元素校正前峰面积1000、500，灵敏度2、1。该简化模型中A的原子百分比（%）？",
+      "steps": [
+        "分别除以因子。",
+        "A、B都为500。",
+        "归一为50%。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "不要直接归一原始峰面积。",
+      "transfer": "若还有第三种有实质峰面积的元素，如何改变归一化？",
+      "origin": "本站原创材料测试诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 50,
+      "unit": "%",
+      "tolerance": 0.1,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emat8-depth-04",
+      "course": "electrical-materials",
+      "sections": [
+        "em-8-4",
+        "em-8-7"
+      ],
+      "readingSection": "em-8-4",
+      "readingAnchor": "emat8-dsc-time",
+      "title": "DSC时间积分",
+      "prompt": "净热流4 mW，20K范围，固定10 K/min，质量10mg。求比焓J/g。",
+      "steps": [
+        "转换升温速率为K/s。",
+        "120s内净热流积分为.48J。",
+        "除以.01g=48J/g。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "先确认温度轴不是时间轴。",
+      "transfer": "若升温速率不是常数，如何恢复积分？",
+      "origin": "本站原创材料测试诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 48,
+      "unit": "J/g",
+      "tolerance": 0.1,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emat8-depth-05",
+      "course": "electrical-materials",
+      "sections": [
+        "em-8-5",
+        "em-8-7"
+      ],
+      "readingSection": "em-8-5",
+      "readingAnchor": "emat8-loss-case",
+      "title": "介电有功损耗",
+      "prompt": "C=100nF，U有效值1000V，f=50Hz，tanδ=.02。求平均有功损耗W。",
+      "steps": [
+        "I_C=ωCU=31.416mA。",
+        "I_R=I_C tanδ=.6283mA。",
+        "P=U I_R=.6283W。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "有效值不是峰值。",
+      "transfer": "若题目给的是正弦峰值1000V，功率变为多少？",
+      "origin": "本站原创材料测试诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 0.6283185307179585,
+      "unit": "W",
+      "tolerance": 0.01,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emat8-depth-06",
+      "course": "electrical-materials",
+      "sections": [
+        "em-8-5",
+        "em-8-7"
+      ],
+      "readingSection": "em-8-5",
+      "readingAnchor": "emat8-loss-case",
+      "title": "电流相位",
+      "prompt": "总电流超前电压84°，介质损耗角多大？",
+      "steps": [
+        "理想电容电流超前90°。",
+        "有功分量使相角减小。",
+        "δ=90°−84°=6°。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "损耗角从理想相位算。",
+      "transfer": "若损耗角变大，I_R/I_C的趋势是什么？",
+      "origin": "本站原创材料测试诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "84°",
+          "feedback": "是电流电压夹角。"
+        },
+        {
+          "id": "b",
+          "text": "90°",
+          "feedback": "表示理想电容相位。"
+        },
+        {
+          "id": "c",
+          "text": "6°",
+          "feedback": "正确，90−84。"
+        },
+        {
+          "id": "d",
+          "text": "16°",
+          "feedback": "计算不符。"
+        }
+      ],
+      "answer": [
+        "c"
+      ]
+    },
+    {
+      "id": "emat8-depth-07",
+      "course": "electrical-materials",
+      "sections": [
+        "em-8-6",
+        "em-8-7"
+      ],
+      "readingSection": "em-8-6",
+      "readingAnchor": "emat8-magnetic-normalize",
+      "title": "回线能量密度到功率",
+      "prompt": "测得闭合B-H动态回线面积100J/m³、样品体积200cm³、50Hz。总损耗功率W？",
+      "steps": [
+        "面积是单位体积每周期能耗。",
+        "体积200cm³=200×10⁻⁶m³。",
+        "乘以50Hz，得到1W。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "注意体积单位及一周期的意义。",
+      "transfer": "体积不变、回线测得面积增大为两倍，损耗功率怎样变化？",
+      "origin": "本站原创材料测试诊断题，题设数据，非教材原题。",
+      "type": "numeric",
+      "answer": 1,
+      "unit": "W",
+      "tolerance": 0.01,
+      "rubric": [
+        "明确模型、假设与单位。",
+        "展示中间关系和结果。",
+        "说明数量级与适用范围。"
+      ]
+    },
+    {
+      "id": "emat8-depth-08",
+      "course": "electrical-materials",
+      "sections": [
+        "em-8-7"
+      ],
+      "readingSection": "em-8-7",
+      "readingAnchor": "emat8-evidence",
+      "title": "跨技术证据",
+      "prompt": "声称绝缘样品受潮导致介损增大，需要哪种验证最有力？",
+      "steps": [
+        "受潮是待检验的解释。",
+        "同条件改变含水状态并测性能。",
+        "用独立手段确认含水变化。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "控制变量而不是只增添仪器名字。",
+      "transfer": "如何排除温度变化造成介损差异？",
+      "origin": "本站原创材料测试诊断题，题设数据，非教材原题。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "只拍一张SEM照片",
+          "feedback": "不足以确认受潮贡献。"
+        },
+        {
+          "id": "b",
+          "text": "只比较材料名称",
+          "feedback": "不能建立独立证据。"
+        },
+        {
+          "id": "c",
+          "text": "用同条件干湿对照、介损测试及独立水分验证",
+          "feedback": "正确。"
+        },
+        {
+          "id": "d",
+          "text": "只看单个XPS元素峰变高",
+          "feedback": "需校正并排除竞争解释。"
+        }
+      ],
+      "answer": [
+        "c"
+      ]
+    },
+    {
       "id": "hw-2-2",
       "course": "electrical-machines",
       "sections": [

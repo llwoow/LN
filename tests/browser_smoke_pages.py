@@ -1030,6 +1030,38 @@ def main():
                     aq.locator('[data-p-submit]').click()
                     aq.locator('[data-p-verdict=correct]').wait_for()
                 checked.append('EMAT Ch2: crystal plane, thermal transient, mechanical constraint and diagnostic')
+                for width in (1280,390,320):
+                    page.set_viewport_size({'width':width,'height':850})
+                    emat_base=base+'#course/electrical-materials/'
+                    def move_emat8(lab,k,v):
+                        lab.locator('[data-param="'+k+'"]').evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}",str(v))
+                    page.goto(emat_base+'em-8-1/emat8-xrd-correction')
+                    peak=page.locator('[data-emat8-depth="peak"]')
+                    peak.locator('output').wait_for()
+                    assert '26.47 nm' in peak.locator('output').inner_text() or '26.48 nm' in peak.locator('output').inner_text()
+                    move_emat8(peak,'i',.4)
+                    assert '分辨率不足' in peak.locator('output').inner_text()
+                    peak.get_by_role('button',name='重置').click()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    for section,anchor in [('2','microscopy-artifact'),('3','spectrum-correction'),('5','loss-case'),('6','magnetic-normalize'),('7','evidence')]:
+                        page.goto(emat_base+'em-8-'+section+'/emat8-'+anchor)
+                        page.locator('#emat8-'+anchor).wait_for()
+                        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.get_by_role('link',name='开始第八章补充诊断').click()
+                    aq=page.locator('[data-question-id="emat8-depth-01"]')
+                    aq.wait_for()
+                    aq.locator('[data-p-value]').fill('26.47')
+                    aq.locator('[data-p-submit]').click()
+                    aq.locator('[data-p-verdict=correct]').wait_for()
+                    page.goto(emat_base+'em-8-4/emat8-dsc-time')
+                    dsc=page.locator('[data-emat8-depth="dsc"]')
+                    dsc.locator('output').wait_for()
+                    assert '48.00 J/g' in dsc.locator('output').inner_text()
+                    move_emat8(dsc,'b',20)
+                    assert '24.00 J/g' in dsc.locator('output').inner_text()
+                    dsc.get_by_role('button',name='重置').click()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                checked.append('EMAT Ch8: instrument peak broadening, DSC integration, and diagnostic')
 
 
 
