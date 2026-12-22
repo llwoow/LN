@@ -798,6 +798,13 @@
             window.LN_ACCh4?.mount(body);
           } catch { /* Static derivation remains available. */ }
         }
+        if (course.id === 'electrical-machines' && body.querySelector('[data-em-ch5], .em-ch5-figure')) {
+          try {
+            await Promise.all([loadScript('courses/electrical-machines/model/ac-ch5-labs.js'), loadStyle('courses/electrical-machines/model/ac-ch5-labs.css')]);
+            if (!body.isConnected || body.dataset.lessonKey !== key) return;
+            window.LN_ACCh5?.mount(body);
+          } catch { /* Static derivation remains available. */ }
+        }
         if (course.id === 'electrical-machines' && body.querySelector('[data-mmf-lab]')) {
           try {
             await Promise.all([

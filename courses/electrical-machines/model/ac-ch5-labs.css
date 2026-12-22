@@ -1,0 +1,11 @@
+#lesson-body .em-ch5-figure{max-width:100%;margin:1.2em 0}
+#lesson-body .em-ch5-figure svg,#lesson-body .em-ch5-lab svg{display:block;width:100%;height:auto;max-width:540px;margin:auto}
+#lesson-body .em-ch5-lab{border:1px solid #66889866;border-radius:12px;padding:.85em;margin:1.25em 0;min-width:0;background:#00857408}
+#lesson-body .em-ch5-lab label,#lesson-body .em-ch5-lab output{display:block;margin:.5em 0;overflow-wrap:anywhere}
+#lesson-body .em-ch5-lab input[type=range]{max-width:55%;accent-color:#149d90;vertical-align:middle}
+#lesson-body .em-ch5-lab label span{margin-left:.4em;font-variant-numeric:tabular-nums}
+#lesson-body .em-ch5-lab .table-wrap{overflow-x:auto;max-width:100%}
+#lesson-body .em-ch5-lab th,#lesson-body .em-ch5-lab td{text-align:center;padding:.45em .3em;white-space:nowrap}
+#lesson-body .em-ch5-lab .table-wrap table{min-width:0;table-layout:fixed;width:100%}
+#lesson-body .em-ch5-lab .table-wrap table th:first-child{width:15%}
+@media(max-width:480px){#lesson-body .em-ch5-lab .table-wrap table td,#lesson-body .em-ch5-lab .table-wrap table th{font-size:12px;padding:.45em .15em}}

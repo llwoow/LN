@@ -34,6 +34,48 @@ class Elements(HTMLParser):
                 self.handlers.append(name)
 
 
+class ChapterFiveDepth(unittest.TestCase):
+    def test_exact_t_power_conservation(self):
+        # Independent complex nodal calculation, not a replay of display values.
+        U,R1,X1,R2,X2,Rc,Xm,s=220,.4,1.1,.35,1.,200.,25.,.04
+        Zm=1/(1/Rc+1/(1j*Xm))
+        Zr=R2/s+1j*X2
+        E=U/(1+(R1+1j*X1)*(1/Zm+1/Zr))
+        I1=E/Zr+E/Zm
+        I2=E/Zr
+        pin=3*(U*I1.conjugate()).real
+        pg=3*abs(I2)**2*R2/s
+        self.assertAlmostEqual(abs(I1),25.58136,4)
+        self.assertAlmostEqual(abs(I2),22.49230,4)
+        self.assertAlmostEqual(pin,3*abs(I1)**2*R1+3*abs(E)**2/Rc+pg,8)
+        self.assertAlmostEqual(pg*(1-s)-200,12548.77,2)
+
+    def test_double_rotating_field_balance(self):
+        U,R1,X1,R2,X2,Xm=120,2,2,2,2,40
+        def z(s):
+            return (1/(1j*Xm)+1/(R2/s+1j*X2))**-1/2
+        def solve(s):
+            zf,zb=z(s),z(2-s)
+            i=U/(R1+1j*X1+zf+zb)
+            return i,abs(i)**2*zf.real,abs(i)**2*zb.real
+        i,pf,pb=solve(1/15)
+        self.assertAlmostEqual(U*i.real,abs(i)**2*R1+pf+pb,8)
+        self.assertAlmostEqual((pf-pb)/(2*math.pi*1800/60),2.73103,4)
+        self.assertAlmostEqual(solve(1)[1],solve(1)[2],10)
+
+    def test_maximum_mechanical_power_not_torque(self):
+        A,B,R=.3,2,.25
+        st=R/math.hypot(A,B)
+        sm=R/(R+math.hypot(A+R,B))
+        def mechanical(s):
+            x=R/s
+            return (1-s)*x/((A+x)**2+B**2)
+        self.assertLess(sm,st)
+        self.assertGreater(mechanical(sm),mechanical(st))
+        self.assertGreater(mechanical(sm),mechanical(sm*.99))
+        self.assertGreater(mechanical(sm),mechanical(sm*1.01))
+        self.assertAlmostEqual(3*8**2*.018,24*120**2*.00001,10)
+
 class CourseIntegrity(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -90,17 +132,20 @@ class CourseIntegrity(unittest.TestCase):
     def test_local_links_and_reference_targets(self):
         questions = {q['id']: q for q in json.loads((ROOT / 'courses/practice/bank.json').read_text())['questions']}
         # The chapter-specific bank is loaded after the shared practice bank.
-        extra=(COURSE/'assessment/ac-ch4-review.js').read_text()
-        extra=json.loads(extra.split('questions.push(...',1)[1].rsplit(');',1)[0])
-        self.assertEqual(len(extra),13)
-        for q in extra:
-            self.assertNotIn(q['id'],questions)
-            self.assertEqual(q['course'],'electrical-machines')
-            self.assertIn('exam-ch4',q['sections'])
-            if q['type']=='single':
-                self.assertEqual(len(q['answer']),1); self.assertIn(q['answer'][0],[o['id'] for o in q['options']])
-            questions[q['id']]=q
-        self.assertIn('assessment/ac-ch4-review.js',(ROOT/'index.html').read_text())
+        for chapter,count in [(4,13),(5,17)]:
+            name=f'ac-ch{chapter}-review.js'
+            extra=(COURSE/'assessment'/name).read_text()
+            extra=json.loads(extra.split('questions.push(...',1)[1].rsplit(');',1)[0])
+            self.assertEqual(len(extra),count)
+            for q in extra:
+                self.assertNotIn(q['id'],questions)
+                self.assertEqual(q['course'],'electrical-machines')
+                self.assertIn(f'exam-ch{chapter}',q['sections'])
+                if q['type']=='single':
+                    self.assertEqual(len(q['answer']),1)
+                    self.assertIn(q['answer'][0],[o['id'] for o in q['options']])
+                questions[q['id']]=q
+            self.assertIn('assessment/'+name,(ROOT/'index.html').read_text())
         for key, document in self.markup.items():
             for url in document.urls:
                 if url.startswith('https://'):
