@@ -9230,6 +9230,488 @@
       ]
     },
     {
+      "id": "nem5-depth-01",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-5-1",
+        "nem-5-7"
+      ],
+      "readingSection": "nem-5-1",
+      "readingAnchor": "nem5-compare-boundary",
+      "title": "SOC与SOH",
+      "prompt": "新电池额定5Ah，当前同条件容量4Ah，当前SOC=50%且按当前可用容量定义。可估算剩余多少电荷？",
+      "steps": [
+        "SOH容量口径=4/5=80%。",
+        "当前SOC按4Ah作分母。",
+        "估算剩余4×0.5=2Ah。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "SOC分母是哪种容量？",
+      "transfer": "若两块电池容量型SOH相同，峰值功率是否必然一样？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或正式教师评分标准。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "2.5 Ah",
+          "feedback": "错误地以初始5Ah为SOC分母。"
+        },
+        {
+          "id": "b",
+          "text": "2.0 Ah",
+          "feedback": "正确，当前4Ah的一半。"
+        },
+        {
+          "id": "c",
+          "text": "4.0 Ah",
+          "feedback": "这是当前满电容量。"
+        },
+        {
+          "id": "d",
+          "text": "0.8 Ah",
+          "feedback": "混淆SOH与剩余电量。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "nem5-depth-02",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-5-2",
+        "nem-5-7"
+      ],
+      "readingSection": "nem-5-2",
+      "readingAnchor": "nem5-li-ion-reaction",
+      "title": "理论比容量",
+      "prompt": "正极活性材料LiFePO₄，假定每个化学式单位转移1电子，F=96485.33 C/mol，M=157.76g/mol。求理论质量比容量，单位mAh/g。",
+      "steps": [
+        "1 mol材料转移1 mol电子。",
+        "每1mAh为3.6C，故96485.33/3.6 mAh/mol。",
+        "除以157.76g/mol，约169.9mAh/g。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "将C换算成mAh。",
+      "transfer": "若整包还有相当质量的集流体，理论材料比容量可否直接当整包值？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或正式教师评分标准。",
+      "type": "numeric",
+      "answer": 169.88768100631057,
+      "unit": "mAh/g",
+      "tolerance": 0.15,
+      "rubric": [
+        "选择正确模型及适用条件。",
+        "代入单位一致的数值，展示中间步骤。",
+        "解释结果的数量级和适用范围。"
+      ]
+    },
+    {
+      "id": "nem5-depth-03",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-5-2",
+        "nem-5-7"
+      ],
+      "readingSection": "nem-5-2",
+      "readingAnchor": "nem5-lithium-materials",
+      "title": "锂电材料和容量配平",
+      "prompt": "某正极1g、实际比容量160mAh/g；负极0.5g、330mAh/g。简单容量上限和N/P约是多少？",
+      "steps": [
+        "正极160mAh，负极165mAh。",
+        "N/P=165/160。",
+        "理想上限为较小可用容量160mAh；实际还受其他条件限制。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "两极的可用电荷需互相匹配。",
+      "transfer": "界面副反应消耗可循环锂时，全电池可用电荷如何变化？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或正式教师评分标准。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "165 mAh、1.03",
+          "feedback": "容量不能超过较小的一极。"
+        },
+        {
+          "id": "b",
+          "text": "325 mAh、1.03",
+          "feedback": "两极容量不相加。"
+        },
+        {
+          "id": "c",
+          "text": "160 mAh、1.03",
+          "feedback": "正确，正极限制，165/160≈1.03。"
+        },
+        {
+          "id": "d",
+          "text": "160 mAh、0.5",
+          "feedback": "质量比不是容量比。"
+        }
+      ],
+      "answer": [
+        "c"
+      ]
+    },
+    {
+      "id": "nem5-depth-04",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-5-2",
+        "nem-5-7"
+      ],
+      "readingSection": "nem-5-2",
+      "readingAnchor": "nem5-li-ion-reaction",
+      "title": "放电通路",
+      "prompt": "典型石墨/LFP电池放电时，哪个描述正确？",
+      "steps": [
+        "负极LiC₆氧化产Li⁺和电子。",
+        "Li⁺穿过电解质/隔膜，电子绕外电路。",
+        "其在正极还原反应中重新结合。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "以放电为参考方向。",
+      "transfer": "充电时反应、Li⁺和电子方向怎样变化？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或正式教师评分标准。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Li⁺从正极到负极，电子穿隔膜",
+          "feedback": "这是错误的放电离子方向。"
+        },
+        {
+          "id": "b",
+          "text": "两种载流子都经外电路",
+          "feedback": "电解质提供离子通路。"
+        },
+        {
+          "id": "c",
+          "text": "Li⁺穿膜从负极到正极，电子经外负载到正极",
+          "feedback": "正确，两个通路闭合。"
+        },
+        {
+          "id": "d",
+          "text": "负极发生还原",
+          "feedback": "放电的负极发生氧化。"
+        }
+      ],
+      "answer": [
+        "c"
+      ]
+    },
+    {
+      "id": "nem5-depth-05",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-5-3",
+        "nem-5-7"
+      ],
+      "readingSection": "nem-5-3",
+      "readingAnchor": "nem5-solid-electrolytes",
+      "title": "固态体相阻抗",
+      "prompt": "均匀电解质厚度50μm，面积1cm²，离子电导率0.001S/cm；两侧各有5Ω界面阻抗。简单串联总电阻是多少Ω？",
+      "steps": [
+        "50μm=0.005cm。",
+        "体相R=l/(σA)=5Ω。",
+        "两界面合计10Ω，总15Ω。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "先换算长度单位。",
+      "transfer": "如果电解质厚度减为零，为什么仍有有限等效电阻？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或正式教师评分标准。",
+      "type": "numeric",
+      "answer": 15,
+      "unit": "Ω",
+      "tolerance": 0.05,
+      "rubric": [
+        "选择正确模型及适用条件。",
+        "代入单位一致的数值，展示中间步骤。",
+        "解释结果的数量级和适用范围。"
+      ]
+    },
+    {
+      "id": "nem5-depth-06",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-5-3",
+        "nem-5-7"
+      ],
+      "readingSection": "nem-5-3",
+      "readingAnchor": "nem5-solid-electrodes",
+      "title": "固态电池安全边界",
+      "prompt": "下列对固态电池的判断哪项最准确？",
+      "steps": [
+        "固态描述电解质形态。",
+        "离子需要导通，电子漏导需抑制。",
+        "安全与性能还取决于材料、界面和结构。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "区别材料名与系统验证。",
+      "transfer": "同体相电导的两种固态电解质，何时实际阻抗不同？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或正式教师评分标准。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "固态电解质确保永不发生短路",
+          "feedback": "忽略界面缺陷、裂纹和其他副反应。"
+        },
+        {
+          "id": "b",
+          "text": "固态电池必须使用金属锂负极",
+          "feedback": "负极可以是石墨等。"
+        },
+        {
+          "id": "c",
+          "text": "固态电解质电子电导越高越好",
+          "feedback": "正常情况下需要电子阻隔。"
+        },
+        {
+          "id": "d",
+          "text": "固态电解质形态改变仍需验证界面、导电和安全",
+          "feedback": "正确，应分别验收材料与器件性能。"
+        }
+      ],
+      "answer": [
+        "d"
+      ]
+    },
+    {
+      "id": "nem5-depth-07",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-5-4",
+        "nem-5-7"
+      ],
+      "readingSection": "nem-5-4",
+      "readingAnchor": "nem5-supercap-principle",
+      "title": "超级电容可用能量",
+      "prompt": "100F理想电容从2.7V放电到1.35V，C不变，不计ESR。能释放多少焦耳？",
+      "steps": [
+        "初始能量0.5×100×2.7²=364.5J。",
+        "终态能量0.5×100×1.35²=91.125J。",
+        "两者相减273.375J。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "能量与电压平方成正比。",
+      "transfer": "若相同电压比但电容值翻倍，能量比例和绝对值怎样变化？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或正式教师评分标准。",
+      "type": "numeric",
+      "answer": 273.37500000000006,
+      "unit": "J",
+      "tolerance": 0.1,
+      "rubric": [
+        "选择正确模型及适用条件。",
+        "代入单位一致的数值，展示中间步骤。",
+        "解释结果的数量级和适用范围。"
+      ]
+    },
+    {
+      "id": "nem5-depth-08",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-5-4",
+        "nem-5-7"
+      ],
+      "readingSection": "nem-5-4",
+      "readingAnchor": "nem5-supercap-materials",
+      "title": "超级电容应用",
+      "prompt": "短时重复制动能量回收与长时间供能的需求不同，哪项判断合理？",
+      "steps": [
+        "比功率描述释放能量的速率。",
+        "比能量描述可存储的量。",
+        "按脉冲功率和持续时间联合选择并检查系统效率。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "先定义需求中的功率和持续时间。",
+      "transfer": "若允许短时电压下降，怎样估算超级电容的可用储能？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或正式教师评分标准。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "高比功率超级电容必然能供电更久",
+          "feedback": "把功率与能量混为一谈。"
+        },
+        {
+          "id": "b",
+          "text": "电池与超级电容可以分别承担长时供能和瞬态功率，仍需按工况验收",
+          "feedback": "正确，功率和能量是不同指标。"
+        },
+        {
+          "id": "c",
+          "text": "超级电容没有自放电",
+          "feedback": "实际存在泄漏和自放电。"
+        },
+        {
+          "id": "d",
+          "text": "两者都只通过平板介质极化储能",
+          "feedback": "电池是电化学反应，EDLC是电极/电解质界面。"
+        }
+      ],
+      "answer": [
+        "b"
+      ]
+    },
+    {
+      "id": "nem5-depth-09",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-5-5",
+        "nem-5-7"
+      ],
+      "readingSection": "nem-5-5",
+      "readingAnchor": "nem5-metal-air",
+      "title": "金属空气的质量基准",
+      "prompt": "某金属空气电池以金属质量计算理论比能量，能否直接与锂离子整包质量比能量比较？",
+      "steps": [
+        "金属质量只是负极反应物质量。",
+        "空气极、电解质、结构与实际氧气使用是完整边界的一部分。",
+        "统一基准才有公平比较。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "单位相同但分母含义是否相同？",
+      "transfer": "金属空气体系的高理论值为何不等于高循环寿命？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或正式教师评分标准。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "能，两者单位相同",
+          "feedback": "同单位不代表同一质量边界。"
+        },
+        {
+          "id": "b",
+          "text": "能，因为空气无质量",
+          "feedback": "氧气是实际反应物，有质量。"
+        },
+        {
+          "id": "c",
+          "text": "不能，必须统一反应物与器件系统质量、实际工况",
+          "feedback": "正确，金属级指标不等于整包。"
+        },
+        {
+          "id": "d",
+          "text": "不能，因为金属空气无法发电",
+          "feedback": "金属空气电池实际可以电化学发电。"
+        }
+      ],
+      "answer": [
+        "c"
+      ]
+    },
+    {
+      "id": "nem5-depth-10",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-5-6",
+        "nem-5-7"
+      ],
+      "readingSection": "nem-5-6",
+      "readingAnchor": "nem5-flow-sodium",
+      "title": "液流储能持续时间",
+      "prompt": "给定净可用能量200kWh、电堆净输出25kW，假定恒功率且忽略剩余限制，理想持续时间是多少h？",
+      "steps": [
+        "能量=功率×时间。",
+        "200 kWh除25kW得8h。",
+        "实际持续时间还受工况和系统边界影响。"
+      ],
+      "skills": [
+        "推导计算",
+        "建模"
+      ],
+      "hint": "kWh / kW 的单位为h。",
+      "transfer": "若只扩大电堆功率而不增加能量，持续时间怎样变化？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或正式教师评分标准。",
+      "type": "numeric",
+      "answer": 8,
+      "unit": "h",
+      "tolerance": 0.05,
+      "rubric": [
+        "选择正确模型及适用条件。",
+        "代入单位一致的数值，展示中间步骤。",
+        "解释结果的数量级和适用范围。"
+      ]
+    },
+    {
+      "id": "nem5-depth-11",
+      "course": "new-energy-materials",
+      "sections": [
+        "nem-5-6",
+        "nem-5-7"
+      ],
+      "readingSection": "nem-5-6",
+      "readingAnchor": "nem5-sodium-sulfur",
+      "title": "钠硫电池",
+      "prompt": "典型高温钠硫电池使用β″氧化铝固态电解质，放电主要通过它迁移的是？",
+      "steps": [
+        "金属钠放电氧化产生Na⁺和e⁻。",
+        "钠离子经固态电解质、电子经外部电路。",
+        "正极参与多硫化物形成并完成电荷平衡。"
+      ],
+      "skills": [
+        "因果与证据",
+        "边界与反例"
+      ],
+      "hint": "负极氧化产生的离子是什么？",
+      "transfer": "高温热管理为何使实际系统效率不同于单体效率？",
+      "origin": "本站原创诊断题；假设数值，不是教材原题或正式教师评分标准。",
+      "type": "single",
+      "options": [
+        {
+          "id": "a",
+          "text": "Na⁺",
+          "feedback": "正确，离子在电解质中迁移。"
+        },
+        {
+          "id": "b",
+          "text": "电子",
+          "feedback": "电子应经外电路。"
+        },
+        {
+          "id": "c",
+          "text": "SO₄²⁻",
+          "feedback": "不是典型钠硫电池固态电解质载流子。"
+        },
+        {
+          "id": "d",
+          "text": "H⁺",
+          "feedback": "混淆质子交换膜燃料电池。"
+        }
+      ],
+      "answer": [
+        "a"
+      ]
+    },
+    {
       "id": "hw-2-2",
       "course": "electrical-machines",
       "sections": [
