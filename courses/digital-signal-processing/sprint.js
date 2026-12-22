@@ -538,10 +538,59 @@ function mountCh7(el,t){
  }
 }
 
+function mountCh3Summary(el,t){
+ const reset='<button type="button" class="secondary-button">重置</button><output aria-live="polite"></output>',R=labRange,mod=(n,N)=>(n%N+N)%N,G='#149d90',P='#8469d9',O='#db7939';
+ const dft=(x,k,N)=>x.reduce(([a,b],v,n)=>[a+v*cos(2*PI*k*n/N),b-v*sin(2*PI*k*n/N)],[0,0]);
+ const stem=(groups,caption)=>{
+  const n=Math.max(...groups.map(g=>g[1].length)),m=Math.max(1,...groups.flatMap(g=>g[1].map(abs))),w=330/Math.max(n-1,1);
+  let out='<path d="M25 100H356M25 20V180" stroke="currentColor" opacity=".6"/>';
+  groups.forEach(([name,values,col],j)=>{out+='<text x="'+(28+j*108)+'" y="13" fill="'+col+'" font-size="11">'+name+'</text>';values.forEach((v,k)=>{let x=26+k*w+(j-(groups.length-1)/2)*4,y=100-v*75/m;out+='<path d="M'+x+' 100V'+y+'" stroke="'+col+'" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="'+col+'"/>';});});
+  for(let k=0;k<n;k++)out+='<text x="'+(26+k*w)+'" y="194" font-size="10" fill="currentColor" text-anchor="middle">'+k+'</text>';
+  return '<svg viewBox="0 0 380 204" role="img" aria-label="'+caption+'">'+out+'</svg>';
+ };
+ const choices=(id,label,opts,defaultValue)=>'<label for="'+id+'">'+label+' <select id="'+id+'">'+opts.map(([v,s])=>'<option value="'+v+'"'+(v===defaultValue?' selected':'')+'>'+s+'</option>').join('')+'</select></label>';
+ const controls=(defaults,draw)=>{const inputs=[...el.querySelectorAll('input,select')];const paint=()=>{inputs.forEach(x=>{if(x.type==='range')x.nextElementSibling.textContent=x.value;});el.querySelector('output').innerHTML=draw(...inputs.map(x=>Number(x.value)));};el.addEventListener('input',paint);el.addEventListener('change',paint);el.querySelector('button').addEventListener('click',()=>{inputs.forEach((i,k)=>i.value=defaults[k]);paint();});paint();};
+ if(t===48){
+  el.innerHTML='<strong>DTFT、DFS和DFT的频谱形态</strong>'+choices('dsp-summary-transform','观察表示',[[0,'DTFT：有限序列'],[1,'DFS：周期延拓'],[2,'DFT：有限频点']],0)+reset;
+  controls([0],mode=>{
+   const x=[1,2,3,4],spec=seq(4).map(k=>hypot(...dft(x,k,4))),dt=seq(241).map(j=>hypot(...dft(x,j/30,4)));
+   const sig=mode===1?[...x,...x,...x]:[...x,0,0,0,0],m=mode===1?2.5:10;
+   let g='<path d="M25 140H350M25 18V140" stroke="currentColor" fill="none"/><text x="25" y="12" font-size="10" fill="currentColor">幅度</text>';
+   if(mode===0||mode===2){g+='<polyline fill="none" stroke="'+G+'" stroke-width="2" points="'+dt.slice(0,241).map((v,j)=>(25+325*j/240)+','+(140-118*v/m)).join(' ')+'"'+(mode===2?' opacity=".35"':'')+'/>';}
+   if(mode!==0){for(let k=0;k<(mode===1?9:4);k++){let v=spec[k%4]/(mode===1?4:1),xx=25+325*k/8,y=140-118*v/m;g+='<path d="M'+xx+' 140V'+y+'" stroke="'+P+'" stroke-width="2"/><circle cx="'+xx+'" cy="'+y+'" r="3" fill="'+P+'"/>';}}
+   g+='<g font-size="11" fill="currentColor"><text x="25" y="158">0</text><text x="184" y="158">2π</text><text x="338" y="158">4π</text></g>';
+   return stem([['时间样值',sig,G]],'时间样值示意')+'<svg viewBox="0 0 370 168" role="img" aria-label="频谱幅值与频率抽样">'+g+'</svg><p>'+['有限记录的DTFT连续且2π周期，图示两个周期。','周期延拓的DFS系数为X[k]/4，系数按4格周期重复。','四点DFT仅显示一个周期的4个频点；淡绿线为同一记录的DTFT。'][mode]+'</p><p>四点DFT幅度 ['+spec.map(fmt).join(', ')+']。</p>';
+  });return;
+ }
+ if(t===49){
+  el.innerHTML='<strong>DFT频率坐标交互</strong>'+R('dsp-summary-fs','采样频率（Hz）',200,2000,100,1000)+choices('dsp-summary-N','DFT点数',[[4,'4点'],[8,'8点'],[16,'16点']],8)+reset;
+  controls([1000,8],(fs,N)=>{const kf=seq(N).map(k=>(k<N/2?k:k-N)*fs/N),X=f=>190+f/fs*326;let g='<path d="M25 65H355" stroke="currentColor"/><g fill="currentColor" font-size="11"><text x="25" y="98">−f_s/2</text><text x="186" y="98">0</text><text x="315" y="98">f_s/2</text></g>';kf.forEach((f,k)=>{let x=X(f),c=f<0?P:G;g+='<path d="M'+x+' 65V42" stroke="'+c+'" stroke-width="2"/><circle cx="'+x+'" cy="42" r="3" fill="'+c+'"/><text x="'+x+'" y="'+(k%2?32:18)+'" text-anchor="middle" font-size="10" fill="currentColor">'+k+'</text>';});return '<svg viewBox="0 0 380 112" role="img" aria-label="DFT格点k在有符号频率轴上的位置">'+g+'</svg><p>频率间隔 '+fmt(fs/N)+' Hz；奈奎斯特频率 '+fmt(fs/2)+' Hz（±同一格）。</p><p>按k顺序的有符号频率：['+kf.map(fmt).join(', ')+'] Hz。绿：非负；紫：负。</p>';});return;
+ }
+ if(t===50){
+  el.innerHTML='<strong>线性右移与圆周右移对照</strong>'+R('dsp-summary-shift','右移样点数 m',0,4,1,1)+reset;
+  controls([1],m=>{const x=[1,2,3,4],linear=seq(8).map(k=>x[k-m]||0),circular=seq(4).map(n=>x[mod(n-m,4)]);return stem([['线性右移',linear,G],['圆周右移',circular,P]],'两个移位序列在同一索引轴')+'<p>线性（n=0…7）：['+linear.join(', ')+']；圆周（n=0…3）：['+circular.join(', ')+']。</p><p>圆周移位4位回到原序列；线性移位只移动支撑区间。</p>';});return;
+ }
+ if(t===51){
+  el.innerHTML='<strong>8点实序列的共轭对称</strong>'+R('dsp-summary-conj','选中频点 k',0,7,1,1)+reset;
+  controls([1],k=>{const x=[1,2,3,4,0,0,0,0],X=seq(8).map(i=>dft(x,i,8)),mate=mod(-k,8),c=([r,i])=>fmt(r)+(i<0?' − j':' + j')+fmt(abs(i));return stem([['实部 Re X',X.map(v=>v[0]),G],['虚部 Im X',X.map(v=>v[1]),P]],'实偶、虚奇的8点频谱')+'<p>k='+k+' 与 '+mate+'：X[k]='+c(X[k])+'；X[配对]='+c(X[mate])+'。</p><p>'+(k===mate?'自共轭格，虚部为零。':'实部相同、虚部互为相反数。')+'</p>';});return;
+ }
+ if(t===52){
+  el.innerHTML='<strong>圆周卷积混叠实验：[1,2,3] 与 [1,2]</strong>'+choices('dsp-summary-fold','圆周卷积点数 N',[[3,'3点'],[4,'4点'],[5,'5点'],[6,'6点']],6)+reset;
+  controls([6],N=>{const x=[1,2,3],h=[1,2],L=[1,4,7,6],y=seq(N).map(n=>seq(N).reduce((s,m)=>s+(x[m]||0)*(h[mod(n-m,N)]||0),0)),fold=seq(N).map(n=>L.reduce((s,v,i)=>s+(i%N===n?v:0),0));return stem([['线性',L,G],['圆周',y,P]],'线性与圆周卷积同一幅度尺度')+'<p>线性卷积 ['+L.join(', ')+']；'+N+'点圆周卷积 ['+y.join(', ')+']。</p><p>折回算法 ['+fold.join(', ')+'] 与直接算法'+(y.every((v,i)=>v===fold[i])?'一致':'不一致')+'。'+(N<4?'存在混叠，尾项6折回0格。':'无混叠：完整恢复线性卷积（其余补零）。')+'</p>';});return;
+ }
+ if(t===53){
+  el.innerHTML='<strong>单频复指数的频谱分析实验台</strong>'+R('dsp-summary-frequency','归一化频率 × 1/16（f₀/f_s）',1,6,.1,2.8)+choices('dsp-summary-M','实际记录M',[[16,'16点'],[32,'32点'],[64,'64点']],16)+choices('dsp-summary-pad','DFT点数N',[[1,'M'],[2,'2M'],[4,'4M']],1)+choices('dsp-summary-window','窗函数',[[0,'矩形窗'],[1,'周期Hann窗']],0)+reset;
+  controls([2.8,16,1,0],(q,M,pad,win)=>{const f0=q/16,N=M*pad,weights=seq(M).map(n=>win?.5-.5*cos(2*PI*n/M):1),s=weights.reduce((a,b)=>a+b,0),amp=f=>{let [r,i]=weights.reduce(([r,i],v,n)=>[r+v*cos(2*PI*(f0-f)*n),i+v*sin(2*PI*(f0-f)*n)],[0,0]);return hypot(r,i)/s;},X=f=>27+325*f,Y=a=>151-130*a;
+   const pts=seq(501).map(i=>[i/500,amp(i/500)]),dots=seq(N).map(k=>[k/N,amp(k/N)]);
+   let g='<path d="M27 18V151H352" stroke="currentColor" fill="none"/><polyline points="'+pts.map(([f,a])=>X(f)+','+Y(a)).join(' ')+'" stroke="'+G+'" stroke-width="2" fill="none"/>'+dots.map(([f,a])=>'<circle cx="'+X(f)+'" cy="'+Y(a)+'" r="2" fill="'+P+'"/>').join('')+'<path d="M'+X(f0)+' 18V151" stroke="'+O+'" stroke-dasharray="4 3"/><g font-size="11" fill="currentColor"><text x="27" y="170">0</text><text x="178" y="170">0.5</text><text x="321" y="170">f/f_s</text><text x="17" y="25">1</text></g>';
+   return '<svg viewBox="0 0 370 180" role="img" aria-label="连续DTFT幅度、DFT采样点及真实频率">'+g+'</svg><p>绿线DTFT、紫点DFT、橙虚线真实频率。f₀/f_s='+fmt(f0)+'；M='+M+'，N='+N+'，频谱抽样间隔 Δf/f_s='+fmt(1/N)+'；观测主瓣理论宽度 '+fmt((win?4:2)/M)+'（以f_s归一化）。</p><p>归一化分母Σw='+fmt(s)+'。单独改变N不改变连续曲线；改变M或窗才改变其宽度与旁瓣。</p>';});return;
+ }
+}
+
 function mount(el){
  if(el.dataset.ready)return;
  el.dataset.ready='1';
- const t=+el.dataset.dslab;if(t>=45&&t<=47){mountCh7(el,t);return}if(t>=42&&t<=44){mountCh6(el,t);return}if(t>=39&&t<=41){mountCh5(el,t);return}if(t>=34&&t<=38){mountCh4(el,t);return}if(t>=29&&t<=33){mountCh3(el,t);return}if(t===28){mountSZMap(el);return}if(t>=22&&t<=27){mountCh2(el,t);return}if(t===9){mountIndexTransform(el);return}if(t===19){mountCh1Convolution(el);return}if(t===20){mountCh1Sampling(el);return}if(t===21){mountCh1Checklist(el);return}if(t===18){mountTransformQuiz(el);return}if(deepSpecs[t]){mountDeep(el,t);return}
+ const t=+el.dataset.dslab;if(t>=48&&t<=53){mountCh3Summary(el,t);return}if(t>=45&&t<=47){mountCh7(el,t);return}if(t>=42&&t<=44){mountCh6(el,t);return}if(t>=39&&t<=41){mountCh5(el,t);return}if(t>=34&&t<=38){mountCh4(el,t);return}if(t>=29&&t<=33){mountCh3(el,t);return}if(t===28){mountSZMap(el);return}if(t>=22&&t<=27){mountCh2(el,t);return}if(t===9){mountIndexTransform(el);return}if(t===19){mountCh1Convolution(el);return}if(t===20){mountCh1Sampling(el);return}if(t===21){mountCh1Checklist(el);return}if(t===18){mountTransformQuiz(el);return}if(deepSpecs[t]){mountDeep(el,t);return}
  const [title,...controls]=specs[t];
  el.innerHTML='<strong>'+title+'</strong>'+controls.map(([name,min,max,step,v])=>'<label>'+name+' <input type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+v+'"> <span></span></label>').join('')+'<output></output>';
  function paint(){el.querySelector('output').innerHTML=simulate(t,Array.from(el.querySelectorAll('input'),x=>{x.nextElementSibling.textContent=x.value;return +x.value}))}

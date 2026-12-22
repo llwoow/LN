@@ -54,3 +54,20 @@ class ChapterThreeNumerics(unittest.TestCase):
    self.assertNotIn(q['id'],ids);self.assertIn('dsp-3-1',q['sections'])
    if q['type']=='single':self.assertIn(q['answer'][0],[o['id'] for o in q['options']])
   self.assertIn('dsp-180-037',ids)
+
+ def test_integrated_summary_examples(self):
+  x=[2,1,3,4]
+  self.assertAlmostEqual(abs(dft(x,4)[1]-(-1+3j)),0,10)
+  self.assertEqual([round(v.real) for v in idft([4,0,4,0])],[2,0,2,0])
+  self.assertAlmostEqual(abs(cmath.exp(-2j*math.pi*(-9)/12)+1j),0,10)
+  x,h=[1,2,3],[1,2]
+  for N,expected in ((3,[7,4,7]),(4,[1,4,7,6]),(6,[1,4,7,6,0,0])):
+   self.assertEqual([round(v.real) for v in idft([a*b for a,b in zip(dft(x,N),dft(h,N))])],expected)
+  self.assertEqual([round(v.real) for v in idft(dft([1,2,3,4,5,6],4))],[6,8,3,4])
+  for M in (16,32,64):
+   f0=2.8/16
+   for win in (False,True):
+    w=[.5-.5*math.cos(2*math.pi*n/M) if win else 1 for n in range(M)]
+    x=[v*cmath.exp(2j*math.pi*f0*n) for n,v in enumerate(w)]
+    self.assertAlmostEqual(abs(dtft(x,2*math.pi*f0))/sum(w),1,10)
+    self.assertAlmostEqual(abs(dtft(x,2*math.pi*(f0+(2 if win else 1)/M)))/sum(w),0,10)
