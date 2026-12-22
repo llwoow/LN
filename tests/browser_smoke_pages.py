@@ -272,6 +272,60 @@ def main():
                     assert orr.get_by_role('button',name='上一步').is_disabled()
                     assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
                 checked.append('DSP chapter 2 and hydrogen homework: interactive models and native routes')
+                em_base = base+'#course/electrical-machines/'
+                for width in (1280,390,320):
+                    page.set_viewport_size({'width':width,'height':850})
+                    page.goto(em_base+'book-4-2/em-ch4-double-layer')
+                    winding=page.locator('[data-em-ch4="winding"]')
+                    winding.locator('output svg').wait_for()
+                    assert '上层槽 1（A+）→ 下层槽 6（A−）' in winding.locator('output').inner_text()
+                    def move_ch4(lab, selector, value):
+                        lab.locator(selector).evaluate("(el,v)=>{el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}",str(value))
+                    move_ch4(winding,'#em-coil-i',24)
+                    assert '上层槽 24（B−）→ 下层槽 5（B+）' in winding.locator('output').inner_text()
+                    move_ch4(winding,'#em-coil-y',6)
+                    assert '下层槽 6（B+）' in winding.locator('output').inner_text()
+                    winding.get_by_role('button',name='重置').click()
+                    assert '上层槽 1（A+）→ 下层槽 6（A−）' in winding.locator('output').inner_text()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(em_base+'book-4-5/em-ch4-slot-harmonics')
+                    harmonic=page.locator('[data-em-ch4="harmonic"]')
+                    harmonic.locator('output svg').wait_for()
+                    rows=harmonic.locator('tbody tr')
+                    assert harmonic.locator('.table-wrap').evaluate('(el)=>el.scrollWidth <= el.clientWidth+1')
+                    assert rows.nth(0).locator('td').all_inner_texts()==['0.9659','0.9577','0.9250']
+                    assert rows.nth(3).locator('td').last.inner_text()==rows.nth(0).locator('td').last.inner_text()
+                    assert rows.nth(4).locator('td').last.inner_text()==rows.nth(0).locator('td').last.inner_text()
+                    move_ch4(harmonic,'#em-harm-y',12)
+                    assert rows.nth(0).locator('td').first.inner_text()=='1.0000'
+                    harmonic.get_by_role('button',name='重置').click()
+                    assert rows.nth(0).locator('td').last.inner_text()=='0.9250'
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(em_base+'book-4-9/em-ch4-average-torque')
+                    torque=page.locator('[data-em-ch4="torque"]')
+                    torque.locator('output svg').wait_for()
+                    assert 'T/Tₘₐₓ=0.500' in torque.locator('output').inner_text()
+                    for angle,expected in [(0,'0.000'),(-90,'-1.000'),(90,'1.000'),(180,'0.000')]:
+                        move_ch4(torque,'#em-torque-angle',angle)
+                        assert 'T/Tₘₐₓ='+expected in torque.locator('output').inner_text()
+                    torque.get_by_role('button',name='重置').click()
+                    assert 'T/Tₘₐₓ=0.500' in torque.locator('output').inner_text()
+                    assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    for route,anchor in [('book-4-1','em-ch4-slot-star'),('book-4-3','em-ch4-single-layer'),('book-4-4','em-ch4-emf-derivation'),('book-4-6','em-ch4-single-mmf'),('mmf-sec47','em-ch4-sequence-mmf'),('book-4-8','em-ch4-main-leakage')]:
+                        page.goto(em_base+route+'/'+anchor)
+                        page.locator('#'+anchor).wait_for()
+                        if route!='mmf-sec47': assert page.locator('.em-ch4-figure svg').count()>0
+                        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth')
+                    page.goto(em_base+'exam-ch4/em-ch4-diagnostic')
+                    page.locator('#em-ch4-diagnostic').wait_for()
+                    page.locator('#em-ch4-diagnostic ~ p a[href="#practice/electrical-machines/exam-ch4/em-ch4-depth-01"]').first.click()
+                    quiz=page.locator('[data-question-id="em-ch4-depth-01"]')
+                    quiz.wait_for()
+                    quiz.locator('input[name=p-answer][value=c]').check()
+                    quiz.locator('[data-p-submit]').click()
+                    quiz.locator('[data-p-verdict=correct]').wait_for()
+                checked.append('Electrical machines Ch4: winding pair, harmonic factors, torque reversal, native diagrams and question bank')
+
                 page.set_viewport_size({'width': 1280, 'height': 900})
                 page.goto(base + '#overview', wait_until='networkidle')
                 # New universal search: works from any route without leaving it.

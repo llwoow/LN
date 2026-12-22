@@ -89,6 +89,18 @@ class CourseIntegrity(unittest.TestCase):
 
     def test_local_links_and_reference_targets(self):
         questions = {q['id']: q for q in json.loads((ROOT / 'courses/practice/bank.json').read_text())['questions']}
+        # The chapter-specific bank is loaded after the shared practice bank.
+        extra=(COURSE/'assessment/ac-ch4-review.js').read_text()
+        extra=json.loads(extra.split('questions.push(...',1)[1].rsplit(');',1)[0])
+        self.assertEqual(len(extra),13)
+        for q in extra:
+            self.assertNotIn(q['id'],questions)
+            self.assertEqual(q['course'],'electrical-machines')
+            self.assertIn('exam-ch4',q['sections'])
+            if q['type']=='single':
+                self.assertEqual(len(q['answer']),1); self.assertIn(q['answer'][0],[o['id'] for o in q['options']])
+            questions[q['id']]=q
+        self.assertIn('assessment/ac-ch4-review.js',(ROOT/'index.html').read_text())
         for key, document in self.markup.items():
             for url in document.urls:
                 if url.startswith('https://'):
