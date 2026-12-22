@@ -11,7 +11,7 @@
  const label=(x,y,t,col='currentColor',size=12,anchor='start')=>'<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" text-anchor="'+anchor+'">'+t+'</text>';
  const line=(x1,y1,x2,y2,c='currentColor',w=1)=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" stroke="'+c+'" stroke-width="'+w+'" fill="none"/>';
  function slip(el){
-  setup(el,'滑差、相对速度与运行状态',control('em5-f','频率 f₁（Hz）',25,60,5,50)+control('em5-n','转子转速 n（r/min）',-600,2100,30,1440),[50,1440],(fr,n)=>{
+  setup(el,'滑差、相对速度与运行状态',control('em5-f','频率 f₁（Hz）',25,60,5,50)+control('em5-n','转子转速 n（r/min）',-600,2100,5,1440),[50,1440],(fr,n)=>{
    const ns=60*fr/2,s=(ns-n)/ns,rel=ns-n;const status=s<0?'发电区':s===0?'同步点（转子电流趋零）':s===1?'静止（起动）':s>1?'反接制动区':'电动区';
    let g=''; const map=x=>180+130*x/2400;
    [[ns,'定子场',' #149d90'],[n,'转子机械','#6579d9'],[rel,'转子场相对转子','#db7939']].forEach(([v,t,c],i)=>{const y=38+i*38,x=map(v);g+=label(10,y-10,t)+line(180,y,x,y,c.trim(),4)+'<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+c.trim()+'"/>'+label(x,y+15,f(v,0), 'currentColor',11,'middle');});g+=line(180,8,180,148);
@@ -59,6 +59,28 @@
    return fmtSVG('简化效率与输出功率关系',g,194)+'<p>输出 '+f(p,2)+' kW；固定损耗 0.400 kW；变化损耗 '+f(loss(p)-.4,3)+' kW；效率 '+f(eta(p),2)+'%。模型最优点5kW：固定损耗与变化损耗相同。</p><p>只演示假定的损耗模型。没有具体电机试验数据，不能将此图视为铭牌效率或实际工作曲线。</p>';
   });
  }
- function mount(root){root.querySelectorAll('[data-em-ch5]').forEach(el=>({slip,power,torque,vf,efficiency}[el.dataset.emCh5]||(()=>{}))(el));}
- window.LN_ACCh5={mount,torqueCalc};
+ const klossCalc=(s,sm,u)=>2*sm*s*u*u/(s*s+sm*sm);
+ function kloss(el){
+  setup(el,'简化克洛斯曲线：电阻移动峰值，电压改变高度',control('em5-kloss-sm','临界转差率 sₘ',.05,1.2,.05,.2)+control('em5-kloss-u','电压标幺 U/Uₙ',.5,1,.05,1),[.2,1],(sm,u)=>{
+   const xp=s=>42+s/1.2*300,yp=t=>154-128*t;
+   let g='<rect x="'+xp(0)+'" y="20" width="'+(xp(min(sm,1))-xp(0))+'" height="134" fill="#149d90" opacity=".12"/>'+line(42,20,42,154)+line(42,154,342,154);
+   for(const v of [0,.5,1])g+=line(38,yp(v),42,yp(v))+label(35,yp(v)+3,v,'currentColor',10,'end');
+   for(const q of [0,.2,.4,.6,.8,1,1.2])g+=line(xp(q),154,xp(q),158)+label(xp(q),170,q,'currentColor',10,'middle');
+   g+='<polyline points="'+Array.from({length:241},(_,i)=>{let q=i/200;return xp(q)+','+yp(klossCalc(q,sm,u));}).join(' ')+'" stroke="#149d90" stroke-width="2.5" fill="none"/><circle cx="'+xp(sm)+'" cy="'+yp(u*u)+'" r="4" fill="#6579d9"/><circle cx="'+xp(1)+'" cy="'+yp(klossCalc(1,sm,u))+'" r="4" fill="#db7939"/>'+label(49,14,'T / Tₘₐₓ,ₙ')+label(325,184,'s');
+   return fmtSVG('简化转矩曲线：阴影为恒转矩负载下的正常稳定电动区',g,190)+'<p>最大转矩标幺 '+f(u*u,3)+'；起动转矩标幺 '+f(klossCalc(1,sm,u),3)+'；'+(sm>1?'数学峰值在反接制动区，实际电动区达不到该峰值。':'峰值 sₘ='+f(sm,2)+'。')+' 阴影为 0&lt;s&lt;min(sₘ,1)（不含端点）。</p><p>忽略定子电阻、固定漏抗及频率。标幺基准为额定电压下的最大转矩，不是额定轴转矩。</p>';
+  });
+ }
+ const weakfieldCalc=fr=>{const q=fr/50;return {allowed:min(1,1/q),power:min(q,1),maximum:min(1,1/(q*q))}};
+ function weakfield(el){
+  setup(el,'弱磁区：允许工作转矩与失稳最大转矩',control('em5-weak-f','频率（Hz）',10,100,5,75),[75],fr=>{
+   const xp=x=>40+x*3,yp=y=>144-y*120;let g=line(40,144,340,144)+line(40,14,40,144)+line(xp(50),14,xp(50),144,'#8797aa');
+   for(const [key,color] of [['allowed','#6579d9'],['power','#149d90'],['maximum','#db7939']]){
+    g+='<polyline points="'+Array.from({length:91},(_,i)=>{const x=10+i;return xp(x)+','+yp(weakfieldCalc(x)[key]);}).join(' ')+'" stroke="'+color+'" stroke-width="2.5" fill="none"/><circle cx="'+xp(fr)+'" cy="'+yp(weakfieldCalc(fr)[key])+'" r="4" fill="'+color+'"/>';
+   }
+   g+=label(45,15,'各自基频值 = 1')+label(70,160,'10')+label(190,160,'50 Hz','currentColor',12,'middle')+label(340,160,'100','currentColor',12,'end');
+   const v=weakfieldCalc(fr);return fmtSVG('弱磁趋势曲线，蓝线允许转矩、绿线允许功率、橙线最大转矩',g,175)+'<p>蓝 · 电流约束允许转矩 '+f(v.allowed,3)+'；绿 · 允许功率 '+f(v.power,3)+'；橙 · 最大电磁转矩 '+f(v.maximum,3)+'。</p><p>各自除以基频值；三条曲线不是同一转矩基准。真实允许转矩还不能超过失稳转矩并需安全裕量，低频压降与热限制未建模。</p>';
+  });
+ }
+ function mount(root){root.querySelectorAll('[data-em-ch5]').forEach(el=>({slip,power,torque,vf,efficiency,kloss,weakfield}[el.dataset.emCh5]||(()=>{}))(el));}
+ window.LN_ACCh5={mount,torqueCalc,klossCalc,weakfieldCalc};
 })();

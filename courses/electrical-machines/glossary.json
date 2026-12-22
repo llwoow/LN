@@ -2933,6 +2933,223 @@
       ],
       "sourceAnchor": "im-symbol-power",
       "match": "m₂ 是转子等效相数；Pₑₘ 是气隙电磁功率"
+    },
+    {
+      "id": "induction-course-slip",
+      "title": "转速、转差率与频率",
+      "keys": [
+        "n_s",
+        "n_1",
+        "n",
+        "s",
+        "f_1",
+        "f_2",
+        "p"
+      ],
+      "section": "book-5-1",
+      "match": "同步转速符号在本课件记为",
+      "description": "n_s=n_1 同步机械转速；n 转子机械转速，均 r/min；s=(n_s−n)/n_s 为有符号转差率；f₁ 定子频率、f₂ 实际转子频率为 |s|f₁（Hz）；p 极对数，P 在极数语境为总极数。",
+      "unitHtml": "r/min 或 Hz；计数与 s 无量纲",
+      "sections": [
+        "book-5-1",
+        "book-5-2",
+        "book-5-3",
+        "book-5-4",
+        "book-5-5",
+        "book-5-6",
+        "book-5-7",
+        "book-5-8",
+        "book-5-9",
+        "book-5-10",
+        "exam-ch5"
+      ]
+    },
+    {
+      "id": "induction-course-mmf",
+      "title": "基波磁动势与绕组",
+      "keys": [
+        "F_1",
+        "F_2",
+        "m_1",
+        "m_2",
+        "N_1",
+        "N_2",
+        "k_{w1}",
+        "k_{w2}",
+        "k_w1",
+        "k_w2",
+        "I_1",
+        "I_2"
+      ],
+      "section": "book-5-2",
+      "match": "基波峰值磁动势",
+      "description": "F₁、F₂ 为基波磁动势峰值（安匝）；m 为相数、N 为每相串联匝数、k_w 为绕组系数，I 为相电流有效值（A）；1 定子，2 转子。",
+      "unitHtml": "安匝、A 或无量纲",
+      "sections": [
+        "book-5-2",
+        "book-5-3",
+        "book-5-4",
+        "book-5-5",
+        "exam-ch5"
+      ]
+    },
+    {
+      "id": "induction-course-excitation",
+      "title": "串联励磁参数与电流方向",
+      "keys": [
+        "Z_m",
+        "R_m",
+        "X_m",
+        "R_c",
+        "X_{m,p}",
+        "X_m,p",
+        "dot:I_m",
+        "I_m"
+      ],
+      "section": "book-5-3",
+      "match": "课件将励磁支路写成",
+      "description": "课件 Zₘ=Rₘ+jXₘ，Rₘ 是串联铁耗等效电阻；原并联模型 R_c 与 X_{m,p} 需做阻抗等效变换。Iₘ 为励磁支路电流。",
+      "unitHtml": "Ω；A",
+      "sections": [
+        "book-5-3",
+        "book-5-6",
+        "book-5-7",
+        "exam-ch5"
+      ]
+    },
+    {
+      "id": "induction-course-ratio",
+      "title": "绕组归算系数",
+      "keys": [
+        "k_e",
+        "k_i",
+        "Z_r",
+        "Z_1",
+        "c"
+      ],
+      "section": "book-5-3",
+      "match": "绕组归算若相数不一样",
+      "description": "kₑ 电势比，kᵢ 实际与归算转子电流之比，阻抗倍率 kₑkᵢ；Z_r=R′₂/s+jX′₂σ；Z₁ 定子漏阻抗；c=1+Z₁/Zₘ。",
+      "unitHtml": "无量纲或 Ω",
+      "sections": [
+        "book-5-3",
+        "book-5-5",
+        "book-5-7",
+        "book-5-9",
+        "exam-ch5"
+      ]
+    },
+    {
+      "id": "induction-course-power",
+      "title": "功率链、转矩和机械角速度",
+      "keys": [
+        "P_e",
+        "P_δ",
+        "P_Ω",
+        "P_m",
+        "P_2",
+        "P_out",
+        "T_e",
+        "T_2",
+        "Ω_s",
+        "Ω",
+        "p_Cu2",
+        "p_Fe"
+      ],
+      "section": "book-5-4",
+      "match": "课件符号对应",
+      "description": "P_e=Pδ 气隙功率，PΩ 总机械转换功率，P₂ 轴输出；p_Cu2 转子铜耗，p_Fe 铁耗；Tₑ 电磁与 T₂ 轴转矩；Ωs 同步、Ω 实际机械角速度。",
+      "unitHtml": "W、N·m、rad/s",
+      "sections": [
+        "book-5-4",
+        "book-5-7",
+        "book-5-8",
+        "exam-ch5"
+      ]
+    },
+    {
+      "id": "induction-course-cage",
+      "title": "笼型导条与端环参数",
+      "keys": [
+        "Q_2",
+        "α_2",
+        "R_B",
+        "R_R",
+        "X_B",
+        "X_R",
+        "R_R'",
+        "X_R'"
+      ],
+      "section": "book-5-5",
+      "match": "设单条电阻/漏抗",
+      "description": "Q₂ 导条总数；α₂ 相邻导条电角差；R_B、X_B 单导条参数；R_R、X_R 单段端环参数，带撇为归到单条的端环参数。",
+      "unitHtml": "Ω、rad 或计数",
+      "sections": [
+        "book-5-5",
+        "exam-ch5"
+      ]
+    },
+    {
+      "id": "induction-course-blocked",
+      "title": "空载、堵转等效参数",
+      "keys": [
+        "Z_0",
+        "R_0",
+        "X_0",
+        "Z_k",
+        "R_k",
+        "X_k",
+        "I_10",
+        "P_10"
+      ],
+      "section": "book-5-6",
+      "match": "课件以定子每相电压",
+      "description": "下标0为近同步空载，k为堵转；Z为阻抗模，R/X为电阻/电抗；I₁₀ 空载相电流，P₁₀ 三相输入有功。",
+      "unitHtml": "Ω、A、W",
+      "sections": [
+        "book-5-6",
+        "exam-ch5"
+      ]
+    },
+    {
+      "id": "induction-course-torque",
+      "title": "峰值与起动转矩",
+      "keys": [
+        "s_m",
+        "T_max",
+        "T_st",
+        "T_N",
+        "k_T",
+        "k_st",
+        "X_c"
+      ],
+      "section": "book-5-7",
+      "match": "起动转矩 ",
+      "description": "sₘ 为最大电磁转矩对应转差率；Tmax、Tst、TN 为最大、起动、额定基准转矩；kT、kst 是对应倍数。Xc 为修正漏抗 X₁σ+cX′₂σ。",
+      "unitHtml": "N·m、Ω 或无量纲",
+      "sections": [
+        "book-5-7",
+        "book-5-9",
+        "book-5-10",
+        "exam-ch5"
+      ]
+    },
+    {
+      "id": "induction-course-starter",
+      "title": "自耦变比与附加转子电阻",
+      "keys": [
+        "k_a",
+        "R_st'",
+        "R_st"
+      ],
+      "section": "book-5-9",
+      "match": "设理想自耦变压器变比",
+      "description": "kₐ 为输入与输出电压比（>1）；R′st 定子侧归算的起动外电阻，Rst 实际外电阻。",
+      "unitHtml": "无量纲、Ω",
+      "sections": [
+        "book-5-9",
+        "exam-ch5"
+      ]
     }
   ]
 }
