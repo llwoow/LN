@@ -423,10 +423,10 @@ def main():
                     bfly=page.locator('[data-dslab="55"]')
                     bfly.locator('output svg').wait_for()
                     assert '上支 A+WB = 5；下支 A−WB = 1' in bfly.locator('output').inner_text()
-                    bfly.locator('select').select_option('1')
+                    bfly.locator('select').select_option(value='1')
                     assert '上支 A+WB = 3 − j2；下支 A−WB = 3 + j2' in bfly.locator('output').inner_text()
                     for factor,expected in [('2','上支 A+WB = 1；下支 A−WB = 5'),('3','上支 A+WB = 3 + j2；下支 A−WB = 3 − j2')]:
-                        bfly.locator('select').select_option(factor)
+                        bfly.locator('select').select_option(value=factor)
                         assert expected in bfly.locator('output').inner_text()
                     move_dsp4(bfly,'#dsp-bfly-b',0)
                     assert '上支 A+WB = 3；下支 A−WB = 3' in bfly.locator('output').inner_text()
