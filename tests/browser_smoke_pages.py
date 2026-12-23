@@ -7,7 +7,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import json, os, runpy, shutil, tempfile, threading
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
 assignment = runpy.run_path(str(ROOT / 'scripts/build-reference-index.py'))['assignment']
@@ -423,11 +423,11 @@ def main():
                     bfly=page.locator('[data-dslab="55"]')
                     bfly.locator('output svg').wait_for()
                     assert '上支 A+WB = 5；下支 A−WB = 1' in bfly.locator('output').inner_text()
-                    bfly.locator('select').select_option(value='1')
-                    assert '上支 A+WB = 3 − j2；下支 A−WB = 3 + j2' in bfly.locator('output').inner_text()
-                    for factor,expected in [('2','上支 A+WB = 1；下支 A−WB = 5'),('3','上支 A+WB = 3 + j2；下支 A−WB = 3 − j2')]:
+                    bfly.locator('select').select_option(value='negative-j')
+                    expect(bfly.locator('output')).to_contain_text('上支 A+WB = 3 − j2；下支 A−WB = 3 + j2')
+                    for factor,expected in [('negative-one','上支 A+WB = 1；下支 A−WB = 5'),('positive-j','上支 A+WB = 3 + j2；下支 A−WB = 3 − j2')]:
                         bfly.locator('select').select_option(value=factor)
-                        assert expected in bfly.locator('output').inner_text()
+                        expect(bfly.locator('output')).to_contain_text(expected)
                     move_dsp4(bfly,'#dsp-bfly-b',0)
                     assert '上支 A+WB = 3；下支 A−WB = 3' in bfly.locator('output').inner_text()
                     bfly.get_by_role('button',name='重置').click()

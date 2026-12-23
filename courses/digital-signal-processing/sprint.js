@@ -362,13 +362,13 @@ function mountCh4(el,t){
   });return;
  }
  if(t===55){
-  el.innerHTML='<strong>DIT 单蝶形计算器</strong>'+range('dsp-bfly-a','实输入 A',-10,10,1,3)+range('dsp-bfly-b','实输入 B',-10,10,1,2)+'<label for="dsp-bfly-w">旋转因子 W <select id="dsp-bfly-w"><option value="0">1</option><option value="2">−1</option><option value="3">j</option><option value="1">−j</option></select></label>'+reset;
+  el.innerHTML='<strong>DIT 单蝶形计算器</strong>'+range('dsp-bfly-a','实输入 A',-10,10,1,3)+range('dsp-bfly-b','实输入 B',-10,10,1,2)+'<label for="dsp-bfly-w">旋转因子 W <select id="dsp-bfly-w"><option value="one">1</option><option value="negative-one">−1</option><option value="positive-j">j</option><option value="negative-j">−j</option></select></label>'+reset;
   const w=el.querySelector('select'),inputs=Array.from(el.querySelectorAll('input'));
   function draw(){
-   const [a,b]=inputs.map(i=>{i.nextElementSibling.textContent=i.value;return +i.value}),W=[[1,0],[0,-1],[-1,0],[0,1]][+w.value],t=mul(W,[b,0]),u=add([a,0],t),v=sub([a,0],t);
+   const [a,b]=inputs.map(i=>{i.nextElementSibling.textContent=i.value;return +i.value}),W={"one":[1,0],"negative-j":[0,-1],"negative-one":[-1,0],"positive-j":[0,1]}[w.value],t=mul(W,[b,0]),u=add([a,0],t),v=sub([a,0],t);
    el.querySelector('output').innerHTML='<svg viewBox="0 0 360 130" role="img" aria-label="两条输出共享旋转乘积的DIT蝶形"><g stroke="currentColor" fill="none"><path d="M38 35H310 M38 35L310 95 M38 95H125 M125 95L310 35 M125 95H310"/></g><rect x="95" y="85" width="30" height="20" fill="#149d90"/><g fill="currentColor" font-size="12"><text x="10" y="31">A</text><text x="10" y="91">B</text><text x="106" y="80">W</text><text x="135" y="110">WB</text><text x="315" y="31">+</text><text x="315" y="91">−</text></g></svg><p>共享 WB = '+cmpl(t)+'；上支 A+WB = '+cmpl(u)+'；下支 A−WB = '+cmpl(v)+'。</p><p>验证：两路之和 = '+cmpl(add(u,v))+' = 2A；两路之差 = '+cmpl(sub(u,v))+' = 2WB。</p>';
   }
-  el.addEventListener('input',draw);el.addEventListener('change',draw);el.querySelector('button').addEventListener('click',()=>{inputs[0].value=3;inputs[1].value=2;w.value=0;draw()});draw();return;
+  el.addEventListener('input',draw);el.addEventListener('change',draw);el.querySelector('button').addEventListener('click',()=>{inputs[0].value=3;inputs[1].value=2;w.value="one";draw()});draw();return;
  }
  if(t===34){
   el.innerHTML='<strong>直接DFT与基2 FFT：标准复乘复加计数</strong>'+range('dsp-fft-m','级数 m（N=2^m）',2,20,1,10)+reset;
