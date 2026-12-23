@@ -48,6 +48,30 @@
       "section": "dsp-7-3-special",
       "match": "理想希尔伯特变换器在",
       "description": "正负频率分别施加−90°和+90°相移的变换。"
+    },
+    {
+      "id": "dsp-fft",
+      "title": "FFT",
+      "english": "Fast Fourier Transform",
+      "aliases": [
+        "FFT",
+        "快速傅里叶变换"
+      ],
+      "section": "dsp-4-1",
+      "match": "FFT（Fast Fourier Transform，快速傅里叶变换）",
+      "description": "计算同一个DFT的高效算法族；基2分治复用小DFT及旋转因子。"
+    },
+    {
+      "id": "dsp-fft-dit",
+      "title": "DIT",
+      "english": "Decimation in Time",
+      "aliases": [
+        "DIT",
+        "按时间抽选"
+      ],
+      "section": "dsp-4-2",
+      "match": "把原 DFT 的求和索引",
+      "description": "先对时域索引进行奇偶抽选，再合并半长DFT。"
     }
   ],
   "symbolDefinitions": [
@@ -94,6 +118,22 @@
       "match": "ω 为数字角频率",
       "sourceAnchor": "fir-definition",
       "description": "数字角频率，rad/采样。"
+    },
+    {
+      "id": "dsp-fft-N",
+      "title": "N",
+      "keys": [
+        "N"
+      ],
+      "section": "dsp-4-1",
+      "sections": [
+        "dsp-4-1",
+        "dsp-4-2",
+        "dsp-4-6"
+      ],
+      "match": "令 N 为变换点数",
+      "sourceAnchor": "fft-N-definition",
+      "description": "变换点数；基2 FFT 要求 N=2^m。"
     }
   ]
 }

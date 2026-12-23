@@ -54,3 +54,17 @@ class ChapterFourNumerics(unittest.TestCase):
   for v in q:
    self.assertIn('dsp-4-1',v['sections'])
    if v['type']=='single':self.assertIn(v['answer'][0],[o['id'] for o in v['options']])
+
+ def test_foundation_examples(self):
+  self.assertEqual(64//2*6,192)
+  self.assertAlmostEqual(100*(1-5120/1048576),99.51171875)
+  for k in range(8):
+   self.assertAlmostEqual(abs(cmath.exp(-2j*math.pi*(k+4)/8)+cmath.exp(-2j*math.pi*k/8)),0,12)
+  for a,b in [(3,2),(-10,10),(0,0)]:
+   for w in (1,-1,1j,-1j):
+    u,v=a+w*b,a-w*b
+    self.assertEqual(u+v,2*a);self.assertEqual(u-v,2*w*b)
+  self.assertEqual(fft([1]+[0]*7),[1]*8)
+  self.assertEqual([int(f'{n:03b}'[::-1],2) for n in range(8)],[0,4,2,6,1,5,3,7])
+  questions=json.JSONDecoder().raw_decode((ROOT/'courses/digital-signal-processing/sprint.js').read_text().split('const dspFFTFoundation=',1)[1])[0]
+  self.assertEqual([q['answer'][0] for q in questions],['b','c','b','c','d'])
