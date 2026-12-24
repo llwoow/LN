@@ -267,6 +267,14 @@ h1 { font-size: var(--fs-4xl); line-height: 1.4; font-weight: 750; letter-spacin
 .lesson blockquote > p:first-child { margin-top: 0; }
 .lesson blockquote > p:last-child { margin-bottom: 0; }
 .lesson .eyebrow { color: var(--muted); font-size: var(--fs-2xs); }
+/* Original manuscript media can be pasted directly inside a paragraph instead of a figure.
+   Constrain intrinsic image/alt-text width and make large content scroll locally on mobile. */
+.lesson .ln-source-reading { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.lesson .ln-source-reading img { display: block; max-width: 100%; min-width: 0; height: auto; }
+.lesson .ln-source-reading :where(figure, fieldset, pre, .emc4-source-lab) { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.lesson .ln-source-reading :where(pre, .math.display) { overflow-x: auto; }
+.lesson .ln-source-reading svg { max-width: 100%; }
+.lesson .ln-source-reading :where(p, li, figcaption, td, th) { overflow-wrap: anywhere; }
 .lesson .katex { font-size: 1.04em; }
 .lesson .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: .5em 2px .7em; }
 .lesson .math-inline, .lesson .math.inline { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-right: 2px; vertical-align: middle; scrollbar-width: none; }
