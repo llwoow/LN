@@ -110,6 +110,15 @@
    return '<svg viewBox="0 0 360 200" role="img" aria-label="两个反向旋转半幅分量与固定轴合成矢量">'+g+'</svg><p>各分量幅值 0.500；垂直分量 '+fmt(v.y,3)+' 与 '+fmt(-v.y,3)+' 抵消；固定轴合量 '+fmt(Math.abs(v.total)<1e-10?0:v.total,3)+'（以单相磁动势峰值为基准）。</p><p>0°同向相加；90°相消；180°同向反向于正轴；各分量始终恒幅。</p>';
   });
  }
- function mount(root){root.querySelectorAll('[data-em-ch4]').forEach(el=>{if(el.dataset.emCh4==='star36')star36(el);else if(el.dataset.emCh4==='winding36')winding36(el);else if(el.dataset.emCh4==='factors36')factors36(el);else if(el.dataset.emCh4==='pulsation')pulsation(el);else if(el.dataset.emCh4==='winding')winding(el);else if(el.dataset.emCh4==='harmonic')harmonic(el);else if(el.dataset.emCh4==='torque')torque(el);});}
+ function sourceChecklist(el){
+  if(el.dataset.mounted)return;el.dataset.mounted='1';
+  const items=["计算极距、每极每相槽数和槽距电角", "划分60°相带，绘制双层绕组展开图", "计算每相串联匝数", "计算节距、分布及绕组因数", "计算相电动势、线电动势和每极磁通", "解释单相脉振磁动势及其分解", "计算单相与三相基波磁动势", "判断旋转磁动势的转速、方向和位置", "判断高次谐波磁动势的转向"], key='ln:em-ch4:source-checklist:v1';
+  el.innerHTML='<fieldset><legend>已自查知识点</legend>'+items.map(t=>'<label><input type="checkbox"> '+t+'</label>').join('')+'</fieldset><output aria-live="polite"></output>';
+  const boxes=[...el.querySelectorAll('input')];
+  try{const saved=JSON.parse(localStorage.getItem(key)||'[]');boxes.forEach((b,i)=>b.checked=!!saved[i]);}catch{}
+  function paint(){el.querySelector('output').textContent=boxes.filter(b=>b.checked).length+'/'+items.length+'（仅自查，不等同于正式掌握度）';try{localStorage.setItem(key,JSON.stringify(boxes.map(b=>b.checked)));}catch{}}
+  el.addEventListener('change',paint);paint();
+ }
+ function mount(root){root.querySelectorAll('[data-em-ch4]').forEach(el=>{if(el.dataset.emCh4==='sourceChecklist')sourceChecklist(el);else if(el.dataset.emCh4==='star36')star36(el);else if(el.dataset.emCh4==='winding36')winding36(el);else if(el.dataset.emCh4==='factors36')factors36(el);else if(el.dataset.emCh4==='pulsation')pulsation(el);else if(el.dataset.emCh4==='winding')winding(el);else if(el.dataset.emCh4==='harmonic')harmonic(el);else if(el.dataset.emCh4==='torque')torque(el);});}
  window.LN_ACCh4={mount,factorCalc,pair36,star36Angle,pulseCalc};
 })();

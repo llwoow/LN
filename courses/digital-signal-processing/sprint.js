@@ -175,7 +175,7 @@ function mountCh1Sampling(el){
  });
 }
 function mountCh1Checklist(el){
- const labels=['约成最简分数，求正弦序列的基本周期','按定义判断系统的四大性质','标出有限卷积的零样点，再算输出','用两条非零条件确定无限卷积的上下限','从边界值和特征根求单位样值响应','区分零输入和零状态响应','画出抽样前后的频谱副本','判断混叠与理想恢复条件'];
+ const labels=['独立计算正弦序列的基本周期','判断系统的四大性质','计算有限长序列卷积','计算无限长序列卷积','用经典法求单位样值响应','区分零输入与零状态响应','绘制抽样前后的频谱','判断混叠并确定恢复条件'];
  const key='ln:dsp-ch1:self-check:v1';
  el.innerHTML='<fieldset><legend>能不看答案做出来，再勾选</legend>'+
   labels.map(s=>'<label><input type="checkbox"> '+s+'</label>').join('')+'</fieldset><output aria-live="polite"></output>';
@@ -238,7 +238,7 @@ function mountCh2(el,t){
  const a=w*PI,g=w===1?0:Math.cos(a/2),x=n=>cos(a*n),y=n=>(x(n)+x(n-1))/2;
  return stems([['输入 x[n]',x,1],['输出 y[n]（同一幅度尺度）',y,1]],0,16)+'<strong>幅度增益 '+g.toFixed(3)+'</strong>；相位变化 '+(w===1?'未定义（输出为零）':fmt(-90*w)+'°')+'。横轴为样点 n；输入为全时域单位幅值余弦。';
  });return}
- const labels=['独立推导指数序列的DTFT','熟练使用时移、频移和卷积定理','解释DTFT的2π周期性','按序列方向确定ROC','给定不同ROC求逆Z变换','从差分方程求H(z)与h[n]','结合ROC和零极点判断稳定性','计算幅频、相频响应','推导抽样频谱并判断混叠'];
+ const labels=['能够独立推导指数序列的DTFT','熟练使用时移、频移和卷积定理','理解DTFT为什么具有2π周期性','能够根据序列方向确定ROC','能够根据不同ROC求逆Z变换','能够从差分方程求H(z)及h(n)','能够结合ROC和零极点判断稳定性','能够计算幅频响应与相频响应','能够推导抽样频谱及判断混叠'];
  const key='ln:dsp-ch2:self-check:v1';
  el.innerHTML='<fieldset><legend>第二章自检（独立完成再勾选）</legend>'+labels.map(s=>'<label><input type="checkbox"> '+s+'</label>').join('')+'</fieldset><output aria-live="polite"></output>';
  const fields=[...el.querySelectorAll('input')];let persistent=true;
