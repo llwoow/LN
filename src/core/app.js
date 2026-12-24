@@ -550,6 +550,7 @@
       if (selected.supplement === 'physics-001') await Promise.all([loadScript('courses/hs-physics/physics-001/models.js'), loadScript('courses/hs-physics/physics-001/reader.js'), loadStyle('courses/hs-physics/physics-001/reader.css')]);
       if (selected.supplement === 'english-2027') await Promise.all([loadScript('courses/hs-english/review-2027/reader.js'), loadStyle('courses/hs-english/review-2027/reader.css')]);
       if (selected.supplement === 'emc-4-review') await loadScript('courses/electromagnetic-compatibility/lessons/emc-4-review-interactions.js');
+      if (course.id === 'electromagnetic-compatibility' && selected.id.startsWith('emc-4-')) await loadScript('courses/electromagnetic-compatibility/lessons/emc-4-source-interactions.js');
       if (course.id === 'electromagnetic-compatibility' && selected.id === 'emc-4-4') await loadScript('courses/electromagnetic-compatibility/model/emc4-depth.js');
       if (course.id === 'electromagnetic-compatibility' && ['emc-3-2','emc-3-3'].includes(selected.id)) await loadScript('courses/electromagnetic-compatibility/model/emc3-depth.js');
       if (course.id === 'electromagnetic-compatibility' && ['emc-2-2','emc-2-3'].includes(selected.id)) await loadScript('courses/electromagnetic-compatibility/model/emc2-depth.js');
@@ -601,6 +602,7 @@
       if (course.id === 'electrical-materials') window.LN_MOUNT_EMAT2?.(body);
       if (course.id === 'electrical-materials') window.LN_MOUNT_EMAT8_DEPTH?.(body);
       if (selected.supplement === 'emc-4-review') window.LN_MOUNT_EMC4_REVIEW?.(body);
+      if (course.id === 'electromagnetic-compatibility' && selected.id.startsWith('emc-4-')) window.LN_MOUNT_EMC4_SOURCE?.(body);
       if (course.id === 'electromagnetic-compatibility') window.LN_MOUNT_EMC1_DEPTH?.(body);
       if (course.id === 'electromagnetic-compatibility') window.LN_MOUNT_EMC2_DEPTH?.(body);
       if (course.id === 'electromagnetic-compatibility') window.LN_MOUNT_EMC3_DEPTH?.(body);

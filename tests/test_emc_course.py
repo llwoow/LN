@@ -109,7 +109,11 @@ class EMCCourseIntegrity(unittest.TestCase):
             self.assertIn('data-emc-lab=', html)
             self.assertGreaterEqual(html.count('class="math display"'), 3)
             displays = list(re.finditer(r'<math\b[^>]*>.*?</math>', html, re.S))
-            self.assertEqual(len(displays), len(ref["sections"][section_id]["equations"]))
+            # Recovered original manuscripts also contain inline semantic MathML.
+            # Only numbered display equations belong in the reference index.
+            numbered = re.findall(r'\bdata-equation="([^"]+)"', html)
+            self.assertEqual(len(numbered), len(ref["sections"][section_id]["equations"]))
+            self.assertEqual({n for n in numbered if n.startswith("U.")}, {eq["number"] for eq in ref["sections"][section_id]["equations"] if str(eq["number"]).startswith("U.")})
             for display in displays:
                 ET.fromstring(display.group(0))
             self.assertIn("<figure ", html)

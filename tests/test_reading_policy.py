@@ -25,7 +25,11 @@ class ReadingPolicy(unittest.TestCase):
     source=B['assignment'](ROOT/s['src']).get('html','')
     self.assertNotIn('class="reading-reference"',source,s['id'])
     if course['id']=='electromagnetic-compatibility':
-     self.assertNotIn('课件',source,s['id']+' must explain the mechanism without external handout pointers')
+     # The owner requires already-finalized submitted source to retain its
+     # original textbook/PPT references. The standalone old LN lesson remains
+     # subject to the previous restriction on handout-dependent exposition.
+     regular = source.split('<h3>原有 LN 补充讲解与拓展</h3>', 1)[-1] if 'ln-source-reading' in source else source
+     self.assertNotIn('课件',regular,s['id']+' must explain the mechanism without external handout pointers')
   emc=B['assignment'](ROOT/'courses/electromagnetic-compatibility/lessons/emc-9-1.js')['html']
   for marker in ['id="emc-lightning-pulse"','id="emc-transformer-capacitive-coupling"','C<sub>12</sub>','C<sub>20</sub>']:
    self.assertIn(marker,emc)

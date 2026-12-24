@@ -1,0 +1,65 @@
+/* Recovered original EMC chapter 4 source interactions; all models are educational approximations. */
+(function () {
+  const n=(v,d=2)=>Number(v).toFixed(d),pow=x=>10**x;
+  const range=(key,label,min,max,step,value)=>'<label style="display:block;margin:12px 0">'+label+' <output data-value="'+key+'"></output><input style="display:block;width:100%" type="range" data-param="'+key+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'"></label>';
+  const modes=(key,labels)=>'<label style="display:block">'+labels.map((x,i)=>'<label style="display:inline-block;margin:5px 12px 5px 0"><input type="radio" data-mode="'+key+'" name="emc-source-'+key+'" value="'+i+'" '+(i===0?'checked':'')+'> '+x+'</label>').join('')+'</label>';
+  const items=pairs=>'<dl style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px">'+pairs.map(([key,label])=>'<div style="padding:8px;border:1px solid var(--line,#9aa5ae);border-radius:7px"><dt>'+label+'</dt><dd style="font-size:1.2rem;margin:4px 0" data-result="'+key+'"></dd></div>').join('')+'</dl>';
+  const svg=(body,desc)=>'<svg role="img" aria-label="'+desc+'" viewBox="0 0 360 180" width="100%" style="max-height:230px">'+body+'</svg>';
+  const bars=(vals,labels)=>{const max=Math.max(...vals,1e-12);return svg(vals.map((v,i)=>{const y=20+i*43,w=200*v/max;return '<text x="5" y="'+(y+13)+'" font-size="12" fill="currentColor">'+labels[i]+'</text><rect x="93" y="'+y+'" width="'+w+'" height="18" rx="3" fill="'+['#498fc1','#dd9141','#24a18c'][i]+'"/><text x="300" y="'+(y+13)+'" font-size="11" fill="currentColor">'+n(v,3)+'</text>'}).join(''),'数值对比图')};
+  const lineplot=(func,xval,lim=1)=>{const pts=Array.from({length:141},(_,i)=>{const f=pow(i/20);return (22+i*2.28)+','+(150-125*func(f)/lim)}).join(' ');let x=22+Math.log10(xval)*45.6;return svg('<path d="M22 15V150H347" fill="none" stroke="currentColor"/><polyline points="'+pts+'" fill="none" stroke="#24a18c" stroke-width="2"/><path d="M'+x+' 15V150" stroke="#df9240" stroke-dasharray="4 3"/><circle cx="'+x+'" cy="'+(150-125*func(xval)/lim)+'" r="4" fill="#df9240"/><text x="18" y="166" font-size="11" fill="currentColor">1 Hz</text><text x="145" y="166" font-size="11" fill="currentColor">1 kHz</text><text x="276" y="166" font-size="11" fill="currentColor">1 MHz</text>','频率响应')};
+  const electro=(m,passive=false)=>{
+    let s='<defs><marker id="emc-source-arrow-'+(passive?'p':'a')+'" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#428ac2"/></marker></defs>';
+    const arrow='emc-source-arrow-'+(passive?'p':'a');
+    if(passive){s+='<circle cx="180" cy="90" r="53" fill="#b1bcc6" stroke="currentColor" stroke-width="2"/><circle cx="180" cy="90" r="36" fill="var(--paper,#fff)" stroke="currentColor"/><text x="180" y="94" text-anchor="middle" fill="#247a6a" font-size="13">E = 0</text>';for(let y of [32,59,90,120,148])s+='<path d="M5 '+y+'Q100 '+(y<90?12:168)+' 124 '+y+'" fill="none" stroke="#428ac2" marker-end="url(#'+arrow+')"/><path d="M236 '+y+'Q270 '+(y<90?12:168)+' 355 '+y+'" fill="none" stroke="#428ac2" marker-end="url(#'+arrow+')"/>';s+='<text x="119" y="96" fill="#d96e40">−</text><text x="237" y="96" fill="#d96e40">+</text>'}
+    else {if(m>0)s+='<circle cx="180" cy="90" r="54" fill="#a3afba" stroke="currentColor"/><circle cx="180" cy="90" r="40" fill="var(--paper,#fff)" stroke="currentColor"/>';s+='<circle cx="180" cy="90" r="9" fill="#d96e40"/><text x="180" y="94" font-size="14" text-anchor="middle" fill="white">+</text>';for(let a=0;a<360;a+=45){let r=a*Math.PI/180,cos=Math.cos(r),sin=Math.sin(r);const pt=t=>(180+t*cos)+','+(90+t*sin);s+='<path d="M'+pt(11)+'L'+pt(m===0?78:37)+'" fill="none" stroke="#428ac2" marker-end="url(#'+arrow+')"/>';if(m>0)s+='<text x="'+(180+38*cos)+'" y="'+(94+38*sin)+'" fill="#d96e40" text-anchor="middle" font-size="12">−</text>';if(m===1)s+='<path d="M'+pt(57)+'L'+pt(78)+'" stroke="#428ac2" marker-end="url(#'+arrow+')"/><text x="'+(180+55*cos)+'" y="'+(94+55*sin)+'" fill="#d96e40" text-anchor="middle" font-size="12">+</text>'}if(m===2)s+='<path d="M234 90H265V141M250 141H280M255 147H275M261 153H269" stroke="currentColor" fill="none"/>'}
+    return svg(s,passive?'外场下被动静电屏蔽':'主动静电屏蔽及内外电荷');
+  };
+  const params=(host)=>Object.fromEntries([...host.querySelectorAll('[data-param]')].map(e=>[e.dataset.param,Number(e.value)]));
+  const value=(host,key)=>Number(host.querySelector('[data-mode="'+key+'"]:checked')?.value||0);
+  function mount(host) {
+    if(host.dataset.emcSourceMounted)return;host.dataset.emcSourceMounted='1';
+    const type=host.dataset.emc4Source;
+    if(type==='quiz'){
+      const fields=[...host.querySelectorAll('fieldset')],result=host.querySelector('[data-quiz-result]');
+      host.querySelector('[data-quiz-submit]').addEventListener('click',()=>{let score=0,answered=0;for(const f of fields){const x=f.querySelector('input:checked'),c=f.querySelector('[data-correction]');if(x){answered++;const ok=Number(x.value)===Number(f.dataset.answer);score+=ok;c.hidden=false;c.style.color=ok?'#16836b':'#b85b40';c.textContent=c.textContent.replace(/^(正确|错误)：/,'');c.textContent=(ok?'正确：':'错误：')+c.textContent;}else c.hidden=true;}result.textContent='已作答 '+answered+'/'+fields.length+'；正确 '+score+'/'+fields.length+'；得分 '+Math.round(100*score/fields.length)+'/100';});
+      host.querySelector('[data-quiz-reset]').addEventListener('click',()=>{host.querySelectorAll('input').forEach(e=>e.checked=false);host.querySelectorAll('[data-correction]').forEach(e=>e.hidden=true);result.textContent='0/'+fields.length;});return;
+    }
+    if(type==='easy'){host.querySelector('[data-open-all]').addEventListener('click',()=>{const ds=[...host.querySelectorAll('details')],all=ds.every(e=>e.open);ds.forEach(e=>e.open=!all);host.querySelector('[data-open-all]').textContent=all?'展开全部解析':'收起全部解析';});return;}
+    if(type==='training'){
+      host.innerHTML='<label>作答（仅本机保存）<textarea rows="10" style="width:100%" data-training placeholder="第1题：…\n第2题：…\n第3题：…\n第4题：…\n第5题：…"></textarea></label><button type="button" data-copy>复制答卷，提交给 AI 批改</button><p data-msg aria-live="polite">本站不冒充 AI 自动批改；可复制完整计算过程到原学习对话。</p>';
+      const t=host.querySelector('textarea');try{t.value=localStorage.getItem('ln-emc4-source-training')||'';}catch(e){}t.addEventListener('input',()=>{try{localStorage.setItem('ln-emc4-source-training',t.value);}catch(e){}});host.querySelector('[data-copy]').addEventListener('click',async()=>{if(!t.value.trim()){host.querySelector('[data-msg]').textContent='请先写下作答。';return;}try{await navigator.clipboard.writeText('请严格批改电磁兼容第四章100分综合训练，逐项核算并更新掌握度。\n'+t.value);host.querySelector('[data-msg]').textContent='答卷已复制，请粘贴到学习对话。';}catch(e){t.select();host.querySelector('[data-msg]').textContent='请手动复制选中的答卷。';}});return;
+    }
+    const panel=(control,results,chart=true)=>{host.innerHTML=control+items(results)+(chart?'<div data-chart></div>':'')};
+    if(type==='charge'){host.innerHTML=electro(1,true)+'<p>静电平衡：导体材料内 E=0；两侧表面感应电荷重新分布（示意图）。</p>';return;}
+    if(type==='passive'){host.innerHTML=electro(1,true)+'<p>理想封闭、浮地、空腔内无电荷：空腔边界等电位，内部 E=0。</p>';return;}
+    if(type==='se')panel(range('se','屏蔽效能（dB）',0,120,10,80),[['e','剩余电场强度'],['ratio','场强衰减倍数'],['a','剩余场强百分比'],['p','同波阻抗下剩余功率比例']],false);
+    if(type==='static')panel(modes('static',['无屏蔽','浮地屏蔽','接地屏蔽']),[['inner','内表面总电荷'],['outer','外表面总电荷'],['outerfield','外部电场']]);
+    if(type==='float')panel(modes('float',['无屏蔽','浮地','理想接地'])+range('sj','源与屏蔽板之间 C_SJ（pF）',1,200,1,78)+range('cj','屏蔽板与接收器之间 C_CJ（pF）',1,100,1,23),[['u','当前接收器干扰'],['db','相对无屏蔽的改善量']]);
+    if(type==='ground')panel(range('f','干扰频率',3,8,.1,7.1)+range('L','接地寄生电感（nH）',1,500,1,305),[['x','寄生感抗'],['z','实际接地阻抗模值'],['r','直流接地电阻']]);
+    if(type==='cyl')panel(range('mu','相对磁导率 μᵣ',0,5,.1,2.8)+range('t','屏蔽层厚度（mm）',.1,20,.1,20),[['r','磁场衰减倍数'],['db','屏蔽效能'],['hs','空腔磁场']]);
+    if(type==='gap')panel(range('g','空气隙长度（mm）',0,1,.01,.86)+range('mu','相对磁导率',100,10000,100,9800),[['ratio','空气隙与铁芯磁阻之比'],['share','总磁阻中空气隙占比']]);
+    if(type==='lenz')panel(range('phase','外部磁场相位（°）',0,360,5,0),[['flux','外部磁通（归一化）'],['emf','感应电动势（归一化）']]);
+    if(type==='eddy')panel(range('f','干扰频率',0,7,.05,5.65)+range('r','屏蔽壳电阻（mΩ）',-4,0,.1,-2.6)+range('l','屏蔽壳自感（μH）',.1,10,.1,7.7),[['i','涡流幅值'],['max','高频极限值'],['fc','特征过渡频率'],['ph','相对于参考源电流的相位']]);
+    if(type==='abs')panel(range('n','金属厚度（δ）',0,8,.1,.9),[['a','吸收损耗'],['e','剩余场强'],['p','剩余正向波功率比例'],['r','场强衰减倍数']]);
+    if(type==='combi')panel(modes('field',['远区平面波','近区电场','近区磁场'])+range('f','干扰频率',3,9,.05,5.3)+range('t','屏蔽层厚度（mm）',.01,2,.01,.49)+range('mu','相对磁导率',0,3,.05,.6)+range('s','相对于铜的电导率',-2,0,.05,-.45)+'<p>快速设置示例材料 <button data-preset="cu">铜</button> <button data-preset="al">铝</button> <button data-preset="steel">软磁钢示例</button></p>',[['delta','集肤深度'],['a','吸收损耗 A'],['r','反射损耗 R'],['b','多次反射修正 B'],['se','总屏蔽效能 SE']]);
+    const p=(k,v)=>{const o=host.querySelector('[data-result="'+k+'"]');if(o)o.textContent=v;};
+    const label=(k,v)=>{const o=host.querySelector('[data-value="'+k+'"]');if(o)o.textContent=v};
+    const chart=v=>{const el=host.querySelector('[data-chart]');if(el)el.innerHTML=v};
+    function update(){
+      const x=params(host);Object.entries(x).forEach(([k,v])=>label(k,v));
+      if(type==='se'){const ratio=pow(x.se/20);p('e',n(100/ratio,5)+' V/m');p('ratio',n(ratio,2)+' 倍');p('a',n(100/ratio,6)+' %');p('p',(100/(ratio*ratio)).toExponential(4)+' %');}
+      if(type==='static'){const m=value(host,'static');p('inner',m?'−Q':'无');p('outer',m===1?'+Q':m===2?'0':'无');p('outerfield',m===2?'理想模型为零':'存在');chart(electro(m));}
+      if(type==='float'){const m=value(host,'float'),u0=100/21,uj=100*x.sj/(x.sj+2+x.cj*20/(x.cj+20)),u=uj*x.cj/(x.cj+20),ug=10/(20+x.cj+.1),vals=[u0,u,ug];p('u',n(vals[m],3)+' V');p('db',n(20*Math.log10(u0/vals[m]),2)+' dB');chart(bars(vals,['无屏蔽','浮地','理想接地']));}
+      if(type==='ground'){const f=pow(x.f),v=2*Math.PI*f*x.L*1e-9,z=Math.hypot(.001,v);label('f',n(f,0)+' Hz');p('x',n(v,4)+' Ω');p('z',n(z,4)+' Ω');p('r','0.001 Ω');chart(bars([z,.001],['实际阻抗','直流电阻']));}
+      if(type==='cyl'){const mu=pow(x.mu),ratio=1+(mu-1)*(1-(50/(50+x.t))**2);label('mu',n(mu,0));p('r',n(ratio,2)+' 倍');p('db',n(20*Math.log10(ratio))+' dB');p('hs',n(100/ratio,3)+' A/m');chart(bars([100,100/ratio],['外部场强','空腔场强']));}
+      if(type==='gap'){const ratio=x.mu*x.g/100; p('ratio',n(ratio));p('share',n(100*ratio/(1+ratio),1)+' %');chart(bars([1,ratio],['铁磁材料','空气隙']));}
+      if(type==='lenz'){const theta=x.phase*Math.PI/180,flux=Math.cos(theta),emf=Math.sin(theta);p('flux',n(flux,3));p('emf',n(emf,3));let cur='';for(let j=0;j<2;j++){const a=Array.from({length:73},(_,i)=>(20+i*4.5)+','+(87-60*(j?Math.sin(i*Math.PI/36):Math.cos(i*Math.PI/36)))).join(' ');cur+='<polyline points="'+a+'" stroke="'+(j?'#df9240':'#428ac2')+'" stroke-width="2" fill="none"/>'}chart(svg(cur+'<path d="M'+(20+x.phase*.9)+' 15V160" stroke="currentColor" stroke-dasharray="4 3"/><text x="20" y="15" fill="#428ac2">Φ</text><text x="54" y="15" fill="#df9240">e</text>','磁通和感应电动势相位'));}
+      if(type==='eddy'){const f=pow(x.f),r=pow(x.r),l=x.l*1e-6,fc=r/(2*Math.PI*l),i=g=>.8*g/Math.hypot(fc,g);label('f',n(f,0)+' Hz');label('r',n(r*1000,2)+' mΩ');p('i',n(i(f),4)+' A');p('max','0.8 A');p('fc',n(fc,2)+' Hz');p('ph',n(Math.atan2(fc,f)*180/Math.PI,3)+'°（反向参考）');chart(lineplot(i,f,.8));}
+      if(type==='abs'){const e=Math.exp(-x.n);p('a',n(8.686*x.n,2)+' dB');p('e',n(e*100,3)+' %');p('p',n(e*e*100,6)+' %');p('r',n(1/e,3)+' 倍');chart(svg('<path d="M20 15V150H350" fill="none" stroke="currentColor"/><polyline points="'+Array.from({length:81},(_,i)=>(20+i*4.1)+','+(150-125*Math.exp(-i/10))).join(' ')+'" stroke="#428ac2" stroke-width="2" fill="none"/><path d="M'+(20+x.n*41)+' 15V150" stroke="#df9240" stroke-dasharray="4 3"/><text x="23" y="167" fill="currentColor">0</text><text x="316" y="167" fill="currentColor">8δ</text>','金属中场强指数衰减'));}
+      if(type==='combi'){const f=pow(x.f),mu=pow(x.mu),sig=pow(x.s),t=x.t,delta=1/Math.sqrt(Math.PI*f*4*Math.PI*1e-7*mu*5.8e7*sig),d=t*.001/delta,A=.131*t*Math.sqrt(f*mu*sig),r=.1,m=value(host,'field'),R=m===0?168+10*Math.log10(sig/(f*mu)):m===1?321.7+10*Math.log10(sig/(f**3*r*r*mu)):14.6+10*Math.log10(f*r*r*sig/mu),q=Math.exp(-2*d),B=20*Math.log10(Math.hypot(1-q*Math.cos(2*d),q*Math.sin(2*d)));label('f',n(f,0)+' Hz');label('mu',n(mu,2));label('s',n(sig,3));p('delta',n(delta*1000,4)+' mm');p('a',n(A)+' dB');p('r',n(R)+' dB');p('b',n(B,3)+' dB');p('se',n(A+R+B)+' dB');chart('<p>SE = '+n(A)+' + '+n(R)+' + '+n(B,3)+' = '+n(A+R+B)+' dB；近场示例 r=0.1 m。</p>');}
+    }
+    host.addEventListener('input',update);host.addEventListener('change',update);
+    host.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click',()=>{const a={cu:[0,0],al:[0,Math.log10(.61)],steel:[2,-1]}[b.dataset.preset];host.querySelector('[data-param=mu]').value=a[0];host.querySelector('[data-param=s]').value=a[1];update();}));update();
+  }
+  window.LN_MOUNT_EMC4_SOURCE=root=>root.querySelectorAll('[data-emc4-source]').forEach(mount);
+})();
