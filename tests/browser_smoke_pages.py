@@ -1846,8 +1846,8 @@ def main():
                 history_ids=['dsp-1-1','dsp-1-2','dsp-1-3','dsp-1-4','dsp-1-review','dsp-2-1','dsp-2-4','dsp-2-review','dsp-3-1','dsp-3-3','dsp-3-review']
                 for lesson_id in history_ids:
                     page.goto(base+'#course/digital-signal-processing/'+lesson_id)
-                    body=page.locator('#lesson-body')
-                    body.locator('h2#'+lesson_id).wait_for(timeout=20000)
+                    body=page.locator(f'#lesson-body[data-lesson-key="digital-signal-processing/{lesson_id}"][aria-busy=false]')
+                    body.wait_for(timeout=20000)
                     body.locator('.dsp-history-original').first.wait_for(timeout=20000)
                     page.wait_for_function("""() => [...document.querySelectorAll('#lesson-body [data-dsp-history-lab], #lesson-body [data-dsp-history-quiz]')].every(x=>x.dataset.ready==='1')""",timeout=20000)
                     assert not body.locator('.katex-error').count(), lesson_id

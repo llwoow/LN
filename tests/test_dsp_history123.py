@@ -15,12 +15,12 @@ class History123(unittest.TestCase):
   for id in ['dsp-1-1','dsp-1-2','dsp-1-3','dsp-1-4','dsp-2-1','dsp-2-4','dsp-3-1','dsp-3-3']:
    self.assertIn('此前 LN 正文及补充讲解（保留）',lesson(id))
  def test_original_quiz_questions_and_keys(self):
-  expected={'112efd8c':(10,100),'c7972bdf':(6,60),'82d092fa':(3,30),'c149ae43':(10,100)};seen={}
+  expected={'112efd8c':(10,100),'c7972bdf':(6,60),'82d092fa':(3,30),'c149ae43':(10,100),'f6e3e2da':(10,20)};seen={}
   for id in ['dsp-1-review','dsp-3-review']:
    for data,key in re.findall(r'data-dsp-history-quiz="([^"]+)" data-dsp-quiz-id="([^"]+)"',lesson(id)):
     qs=json.loads(html.unescape(data));seen[key]=(len(qs),sum(x['points'] for x in qs));self.assertTrue(all(q['answers'] and q['hint'] and all(o['feedback'] for o in q['opts']) for q in qs));self.assertTrue(all(set(q['answers'])<={x['label'] for x in q['opts']} for q in qs))
     if key=='c7972bdf':self.assertEqual(qs[4]['answers'],['A','B']);self.assertTrue(qs[4]['acceptAny'])
   self.assertEqual(seen,expected)
- def test_exam_partial_is_explicit(self):
-  body=lesson('dsp-1-review');self.assertIn('第11题暂不可独立作答',body);self.assertIn('原考试部分选择题',body);self.assertNotIn('已答 /10',body)
+ def test_exam_restored_and_manual_scoring_explicit(self):
+  body=lesson('dsp-1-review');self.assertIn('原100分结章试卷（19题）',body);self.assertIn('x(−2)=1，x(−1)=3，x(0)=−1，x(1)=2',body);self.assertEqual(len(re.findall(r'第(?:1[1-9])题作答区<textarea',body)),9);self.assertIn('80分主观题记录完整推导过程后人工评阅',body);self.assertNotIn('第11题暂不可独立作答',body)
 if __name__=='__main__':unittest.main()
