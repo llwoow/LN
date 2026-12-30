@@ -36,3 +36,28 @@
 
 #lesson-body .dsp-structure-figure{max-width:100%;margin:1.2em 0}
 #lesson-body .dsp-structure-figure svg{display:block;width:100%;height:auto;max-width:500px;margin:auto}
+
+/* Original FFT teaching sequence and localized, self-contained interactive experiments. */
+.fft-lecture-nav{border:1px solid var(--line,#999);padding:.7rem 1rem;border-radius:.45rem;margin:1rem 0;line-height:1.7}
+.fft-lecture-nav a{display:inline-block;margin:.1rem .12rem}
+.fft-source-body{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.fft-source-body pre{max-width:100%;overflow:auto}
+.fft-source-body table{max-width:100%}
+.fft-source-body .math.display{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.fft-source-figure svg,.fft-history-output svg{display:block;width:100%;height:auto;max-height:320px}
+.fft-history-lab,.fft-history-quiz{border:1px solid var(--line,#999);border-radius:.4rem;padding:1rem;margin:1rem 0;min-width:0;max-width:100%;overflow:hidden}
+.fft-history-controls{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+.fft-history-controls label{display:inline-flex;gap:.35rem;align-items:center;flex-wrap:wrap}
+.fft-history-controls input[type=number]{width:5rem;max-width:100%}
+.fft-history-controls input[type=range]{max-width:145px}
+.fft-history-controls select{max-width:100%}
+.fft-history-output{margin-top:.7rem;min-width:0}
+.fft-source-body .table-wrap,.fft-history-output .table-wrap{overflow-x:auto;max-width:100%}
+.fft-history-quiz fieldset{border:0;border-top:1px solid var(--line,#aaa);margin:0;padding:.8rem 0;min-width:0}
+.fft-history-quiz legend{font-weight:600;max-width:100%;overflow-wrap:anywhere}
+.fft-history-quiz label{display:flex;align-items:flex-start;gap:.5rem;margin:.5rem 0;cursor:pointer}
+.fft-history-quiz label input{flex:0 0 auto;margin-top:.25rem}
+.fft-history-quiz [data-feedback]{margin:.4rem 0;font-weight:500}
+.fft-source-note{border-left:3px solid #b07833;padding:.35rem .7rem}
+@media(max-width:600px){.fft-history-lab,.fft-history-quiz{padding:.65rem}.fft-history-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}.fft-history-controls label{max-width:100%}.fft-history-controls input[type=range]{width:100%}.fft-history-quiz fieldset{padding:.6rem 0}}
+@media print{.fft-history-controls,.fft-history-quiz button{display:none!important}.fft-lecture-nav{display:none}}
