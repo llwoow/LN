@@ -1842,6 +1842,39 @@ def main():
                 assert not page.evaluate('document.documentElement.scrollWidth > innerWidth'), 'audit viewport overflow'
                 page.screenshot(path=str(evidence / 'audit-390.png'), full_page=True)
                 page.set_viewport_size({'width': 1280, 'height': 900})
+                # Recovered original DSP lectures, source navigation, real quiz submission and responsive layout.
+                history_ids=['dsp-1-1','dsp-1-2','dsp-1-3','dsp-1-4','dsp-1-review','dsp-2-1','dsp-2-4','dsp-2-review','dsp-3-1','dsp-3-3','dsp-3-review']
+                for lesson_id in history_ids:
+                    page.goto(base+'#course/digital-signal-processing/'+lesson_id)
+                    body=page.locator('#lesson-body')
+                    body.locator('h2#'+lesson_id).wait_for(timeout=20000)
+                    body.locator('.dsp-history-original').first.wait_for(timeout=20000)
+                    page.wait_for_function("""() => [...document.querySelectorAll('#lesson-body [data-dsp-history-lab], #lesson-body [data-dsp-history-quiz]')].every(x=>x.dataset.ready==='1')""",timeout=20000)
+                    assert not body.locator('.katex-error').count(), lesson_id
+                    for experiment in body.locator('[data-dsp-history-lab]').all():
+                        assert experiment.locator('output').inner_text().strip(), lesson_id
+                        assert 'NaN' not in experiment.locator('output').inner_text(), lesson_id
+                        sliders=experiment.locator('input[type=range]')
+                        if sliders.count():
+                            sliders.first.evaluate("e=>{e.value=e.max;e.dispatchEvent(new Event('input',{bubbles:true}))}")
+                            assert experiment.locator('output').inner_text().strip(), lesson_id
+                        experiment.locator('button[data-reset]').click()
+                    for width in (390,320,1280):
+                        page.set_viewport_size({'width':width,'height':900})
+                        assert not page.evaluate('document.documentElement.scrollWidth > innerWidth'), (lesson_id,width)
+                    for card in body.locator('[data-dsp-history-quiz]').all():
+                        data=json.loads(card.get_attribute('data-dsp-history-quiz'))
+                        for i,q in enumerate(data):
+                            expected=q['answers'][-1:] if q.get('acceptAny') else q['answers']
+                            for val in expected:
+                                card.locator('fieldset').nth(i).locator('input[value="'+val+'"]').check()
+                        assert card.locator('button[type=submit]').is_enabled()
+                        card.locator('button[type=submit]').click()
+                        total=sum(q['points'] for q in data)
+                        assert f'得分 {total} / {total}' in card.locator('[role=status]').inner_text(), lesson_id
+                        card.locator('button[type=reset]').click()
+                        assert not card.locator('button[type=submit]').is_enabled(), lesson_id
+                    checked.append(lesson_id)
                 assert not errors, errors
                 assert not failures, failures
                 assert not outside_prefix, outside_prefix

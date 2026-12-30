@@ -61,3 +61,9 @@
 .fft-source-note{border-left:3px solid #b07833;padding:.35rem .7rem}
 @media(max-width:600px){.fft-history-lab,.fft-history-quiz{padding:.65rem}.fft-history-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}.fft-history-controls label{max-width:100%}.fft-history-controls input[type=range]{width:100%}.fft-history-quiz fieldset{padding:.6rem 0}}
 @media print{.fft-history-controls,.fft-history-quiz button{display:none!important}.fft-lecture-nav{display:none}}
+/* Recovered DSP teaching sequence; local alignment, no changes to existing lesson selectors. */
+.dsp-history-nav{border:1px solid var(--line,#888);border-radius:.4rem;padding:.65rem .85rem;margin:1rem 0;line-height:1.65}
+.dsp-history-nav summary{cursor:pointer}.dsp-history-nav ol{padding-inline-start:1.4em;margin:.4rem 0}.dsp-history-nav button{font:inherit;text-align:left;color:inherit;background:transparent;border:0;text-decoration:underline;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+.dsp-history-original{scroll-margin-top:88px;padding:.8rem 0;border-bottom:1px solid var(--line,#888);min-width:0;overflow-wrap:anywhere}.dsp-history-source-label{font-size:.82em;font-weight:600;opacity:.85}
+.dsp-source-note{border-inline-start:3px solid #b07833;padding:.35em .7em;font-size:.92em}.dsp-history-figure svg,.dsp-history-lab svg{display:block;width:100%;height:auto;max-height:none}.dsp-open-answer{display:block;margin:1rem 0;min-width:0}.dsp-open-answer textarea{display:block;width:100%;max-width:100%;box-sizing:border-box;font:inherit;color:inherit;background:transparent;border:1px solid var(--line,#888);border-radius:.3rem;padding:.5rem}.dsp-history-quiz [data-fb]{overflow-wrap:anywhere}.dsp-history-reading .math.display{max-width:100%;overflow-x:auto}
+@media print{.dsp-history-nav,.dsp-open-answer textarea{display:none}}
