@@ -83,6 +83,16 @@
    return graph({x0:-90,x1:90,y0:-10,y1:10,curves:[[calc,'#149d90']],points:[[a,calc(a),'#db7939']],xticks:[-90,-45,0,45,90],yticks:[-15,-7.5,0,7.5,15],caption:'理想磁阻转矩(N·m)'})+'<p>α='+a+'°；i_d='+fmt(10*cos(rd(a)),2)+' A，i_q='+fmt(10*sin(rd(a)),2)+' A，T_e='+fmt(calc(a),2)+' N·m。'+(Lq===.1?'两轴电感相等，磁阻转矩消失。':'固定电感和电流幅值，|α|=45°达到最大幅值。')+'</p><p>p=2、L_d=.10H、电流空间矢量峰值10A。</p>';
   });
  }
- function mount(root){root.querySelectorAll('[data-em-ch6]').forEach(el=>({phasor,pq,occ,regulation,vcurve,short,reluctance}[el.dataset.emCh6]||(()=>{}))(el));}
+ function hVector(x,y,c,ox=175,oy=105,k=75){
+  const dx=k*x,dy=-k*y,ex=ox+dx,ey=oy+dy,a=Math.atan2(dy,dx);if(Math.hypot(dx,dy)<1e-8)return '';
+  return line(ox,oy,ex,ey,c,3)+'<path d="M'+(ex-9*cos(a-.42))+' '+(ey-9*sin(a-.42))+'L'+ex+' '+ey+'L'+(ex-9*cos(a+.42))+' '+(ey-9*sin(a+.42))+'" stroke="'+c+'" fill="none" stroke-width="2"/>';
+ }
+ function ccwRing(){return '<path d="M258 105 A83 83 0 0 0 142 29" fill="none" stroke="currentColor" opacity=".4" stroke-width="1.7"/><path d="M151 22L142 29L153 33" stroke="currentColor" fill="none" stroke-width="2"/>'+label(12,18,'共同旋转方向：逆时针','currentColor',12);}
+ function historyDelta(el){setup(el,'同步电机的功角（外圈箭头已纠正）',control('em6-hd','当前功角（°）',-80,80,5,30),[30],a=>{
+  const x=cos(rd(a)),y=sin(rd(a));return svg('F₀超前或滞后合成磁动势F，外圈共同逆时针',ccwRing()+hVector(1,0,'#149d90')+hVector(x,y,'#db7939')+label(253,119,'F','#149d90')+label(175+75*x,100-75*y,'F₀','#db7939'))+'<p>δ='+a+'°；'+(a>0?'发电机（F₀沿共同转向超前F）':a<0?'电动机（F₀沿共同转向滞后F）':'零功角（理想无有功转换）')+'；采用同步旋转坐标系。忽略电枢电阻等因素。</p>';});}
+ function historyOCC(el){setup(el,'同步发电机空载特性（归一化重建示意）',control('em6-ho','相对励磁电流',0,3,.05,1.5),[1.5],i=>{const e=x=>1.5*Math.tanh(x/1.5);return graph({x0:0,x1:3,y0:0,y1:3,curves:[[x=>x,'#6579d9'],[e,'#149d90']],points:[[i,i,'#6579d9'],[i,e(i),'#149d90']],xticks:[0,1,2,3],yticks:[0,1,2,3],caption:'气隙线与考虑磁饱和的示意值'})+'<p>未饱和理论值 '+fmt(i)+'；考虑饱和的示意值 '+fmt(e(i))+'。示意函数，不是实测参数。</p>';});}
+ function historyArmature(el){setup(el,'电枢反应：内功率因数角 ψ₀（发电机）',control('em6-har','内功率因数角（°）',-90,90,5,0),[0],a=>{const x=-sin(rd(a)),y=-cos(rd(a)),mag=.65;return svg('正直轴水平向右，逆时针为正，励磁与电枢磁动势矢量',ccwRing()+hVector(1,0,'#db7939')+hVector(mag*x,mag*y,'#6579d9')+hVector(1+mag*x,mag*y,'#149d90')+label(253,99,'F₀','#db7939')+label(175+75*mag*x,120-75*mag*y,'Fₐ','#6579d9')+label(175+75*(1+mag*x),119-75*mag*y,'F','#149d90'))+'<p>直轴（沿+d）='+fmt(x,3)+' Fₐ；交轴（沿−q）='+fmt(-y,3)+' Fₐ。'+(a<0?'增磁分量':a>0?'去磁分量':'纯交磁')+'；'+(abs(a)===90?'纯直轴反应。':'交轴作用与直轴分量叠加。')+'</p>';});}
+ function historyAirgap(el){setup(el,'气隙长度与磁阻、电感及感抗',control('em6-hg','相对气隙长度（倍）',.5,4,.5,1),[1],g=>'<p>Rₘ/Rₘ₀='+fmt(g,2)+'；L/L₀=X/X₀='+fmt(1/g,3)+'。忽略铁芯磁阻与边缘效应，固定频率、面积、匝数。</p>');}
+ function mount(root){root.querySelectorAll('[data-em-ch6]').forEach(el=>({phasor,pq,occ,regulation,vcurve,short,reluctance,historyDelta,historyOCC,historyArmature,historyAirgap}[el.dataset.emCh6]||(()=>{}))(el));}
  window.LN_ACCh6={mount,pqcalc};
 })();

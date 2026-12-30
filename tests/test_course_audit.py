@@ -51,7 +51,7 @@ class CourseAuditTests(unittest.TestCase):
         curriculum = json.loads((ROOT / 'courses/electromagnetic-compatibility/curriculum.json').read_text())
         self.assertEqual({row['id'] for row in emc},
                          {section['id'] for section in curriculum['sections']} | {'emc-4-training', 'emc-4-review', 'emc-6-review', 'emc-7-review',
-                          'emc-7-training', 'emc-9-review', 'emc-10-review'})
+                          'emc-7-training', 'emc-9-review', 'emc-10-review', 'emc-1-history-review', 'emc-2-history-review', 'emc-3-history-review', 'emc-5-history-review', 'emc-8-history-review'})
         self.assertTrue(any(row['signals']['图示标记'] for row in emc))
         self.assertTrue(all(row['status'] != '已验证' for row in emc))
 

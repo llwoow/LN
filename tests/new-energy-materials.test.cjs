@@ -22,7 +22,11 @@ const q=context.window.LN_LESSONS['new-energy-materials/nem-homework'].html;
 assert.ok(q.includes('第1题')&&q.includes('第2题')&&q.includes('机械能')&&q.includes('化学能'));
 console.log('new-energy-materials: catalog, lesson loading, graph and 2 exercises PASS');
 
-const pv=context.window.LN_LESSONS['new-energy-materials/nem-3-1'].html;
+const pvFull=context.window.LN_LESSONS['new-energy-materials/nem-3-1'].html;
+const priorMarker='<h3 class="nem-prior-ln-marker">此前 LN 正文及补充讲解（保留）</h3>';
+const pv=pvFull.includes(priorMarker)?pvFull.split(priorMarker)[1]:pvFull;
+assert.ok(pvFull.includes('nem-history-reading')&&pvFull.includes('光生电场')&&pvFull.includes('P型与N型吸收层对比'));
+assert.ok((pvFull.split(priorMarker)[0].match(/application\/x-tex/g)||[]).length>20);
 for(const id of ['pv-mode-0','pv-mode-1','pv-mode-2','pv-formation-figure','pv-circuit-figure','pv-field-table','pv-eq-gauss'])assert.ok(pv.includes('id="'+id+'"'),id);
 assert.equal((pv.match(/type="radio" name="pv-stage"/g)||[]).length,3);
 assert.ok(pv.includes('value="2" checked')&&pv.includes('#pv-mode-1:checked')&&pv.includes('#pv-mode-2:checked'));

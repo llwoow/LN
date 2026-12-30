@@ -1555,3 +1555,10 @@ dialog[open]::backdrop { animation: ln-fade var(--t-enter) var(--ease-standard);
 #lesson-body .nem-orr-demo .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em;text-align:center}
 #lesson-body .nem-orr-demo .stats b{display:block;font-variant-numeric:tabular-nums}
 #lesson-body .nem-orr-demo .math-display{max-width:100%;overflow-x:auto}
+
+/* Historical course migrations: annotations distinguish unavailable source UI from the lecture. */
+.lesson .ln-source-reading .history-source-note { font-size: .86em; color: var(--muted); border-inline-start: 2px solid currentColor; padding-inline-start: .75rem; opacity: .85; }
+.lesson .ln-source-reading .history-source-figure { display: block; max-width: 100%; }
+.lesson .ln-source-reading .emc-lab { margin-block: 1rem; }
+.lesson .ln-source-reading svg { min-width: 0 !important; max-width: 100% !important; }
+.lesson .ln-source-reading :where(fieldset, .history-source-lab, .emc-lab, .emc-lab-ui, .emc-lab-inputs) { min-width: 0; max-width: 100%; box-sizing: border-box; }

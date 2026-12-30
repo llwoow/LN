@@ -28,7 +28,10 @@ class ReadingPolicy(unittest.TestCase):
      # The owner requires already-finalized submitted source to retain its
      # original textbook/PPT references. The standalone old LN lesson remains
      # subject to the previous restriction on handout-dependent exposition.
-     regular = source.split('<h3>原有 LN 补充讲解与拓展</h3>', 1)[-1] if 'ln-source-reading' in source else source
+     root=B['Document'](source).root
+     for node in reversed(list(root.walk())):
+      if 'ln-source-reading' in node.attrs.get('class','').split() and node.parent is not None: node.parent.children.remove(node)
+     regular=root.text()
      self.assertNotIn('课件',regular,s['id']+' must explain the mechanism without external handout pointers')
   emc=B['assignment'](ROOT/'courses/electromagnetic-compatibility/lessons/emc-9-1.js')['html']
   for marker in ['id="emc-lightning-pulse"','id="emc-transformer-capacitive-coupling"','C<sub>12</sub>','C<sub>20</sub>']:
@@ -44,7 +47,11 @@ class ReadingPolicy(unittest.TestCase):
   for manifest in (ROOT/'courses').glob('*/manifest.js'):
    for s in B['assignment'](manifest)['sections']:
     if s.get('kind')!='html':continue
-    text=B['Document'](B['assignment'](ROOT/s['src'])['html']).root.text()
+    source=B['assignment'](ROOT/s['src'])['html']
+    root=B['Document'](source).root
+    for node in reversed(list(root.walk())):
+     if 'ln-source-reading' in node.attrs.get('class','').split() and node.parent is not None: node.parent.children.remove(node)
+    text=root.text()
     for forbidden in ['教材依据：','课件对应：','印刷第','核读资料与适用范围','原创教学讲解','不把本材料称为教材逐页转录']:
      self.assertNotIn(forbidden,text,s['id'])
 if __name__=='__main__':unittest.main()

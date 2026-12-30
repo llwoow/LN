@@ -409,6 +409,21 @@
   };
 
 
+  // Historical lesson 5.2: compare equally terminated series-L and shunt-C filters.
+  specs['ch5-termination']={inputs:[{key:'r',title:'源电阻＝负载电阻',min:-1,max:3,step:.05,value:0,format:v=>fmt(10**v)+' Ω'}],run:p=>{
+    const R=10**p.r, X=10, series=2*R/Math.hypot(2*R,X), shunt=2/Math.hypot(2,R/X);
+    const a=-20*Math.log10(series),b=-20*Math.log10(shunt);
+    const logs=Array.from({length:81},(_,i)=>10**(-1+i/20));
+    return {text:'串联电感插入损耗 '+fmt(a)+' dB；并联电容插入损耗 '+fmt(b)+' dB。',plot:ch10plot('相同源、负载阻抗下的插入损耗',[['串联电感',logs.map(r=>-20*Math.log10(2*r/Math.hypot(2*r,X)))],['并联电容',logs.map(r=>-20*Math.log10(2/Math.hypot(2,r/X)))]],'0.1 Ω → 1 kΩ（对数轴）','插入损耗 dB')};
+  }};
+  Object.assign(specs,{
+    'ch5-rc':{inputs:[ch10range('r','串联电阻',100,5000,100,1000,'Ω'),ch10range('c','并联电容',10,1000,10,100,'nF'),{key:'f',title:'观察频率',min:2,max:7,step:.05,value:4,format:v=>fmt(10**v/1000)+' kHz'}],run:p=>{const c=p.c*1e-9,fc=1/(2*Math.PI*p.r*c),gain=f=>1/Math.hypot(1,f/fc),g=gain(10**p.f),db=20*Math.log10(g);return {text:'截止频率 '+fmt(fc/1000)+' kHz；剩余幅值 '+fmt(g*100)+'%；电压增益 '+fmt(db)+' dB；插入损耗 '+fmt(-db)+' dB。',plot:makePlot('幅频响应',Array.from({length:101},(_,i)=>20*Math.log10(gain(10**(2+i*.05)))),'dB','100 Hz → 10 MHz（对数轴）')}}},
+    'ch5-choke':{inputs:[ch10mode('mode','干扰模式',['共模干扰','差模干扰或正常供电']),ch10range('k','耦合系数 k',0,1,.01,.95,'')],run:p=>({text:'每绕组共模电感 '+fmt(1+p.k)+' mH；每绕组差模电感 '+fmt(1-p.k)+' mH；当前模式 '+(p.mode?'差模':'共模'),plot:ch10plot('每绕组等效电感',[['共模',Array.from({length:101},(_,i)=>1+i/100)],['差模',Array.from({length:101},(_,i)=>1-i/100)]],'k=0 → 1','mH')})},
+    'ch5-cmdm':{inputs:[ch10range('a','线路A串联电阻',0,100,1,10,'Ω'),ch10range('b','线路B串联电阻',0,100,1,30,'Ω')],run:p=>{const a=100/(100+p.a),b=100/(100+p.b);return {text:'输出共模电压 '+fmt((a+b)*500)+' mV；输出差模电压 A−B '+fmt((a-b)*1000)+' mV。',plot:ch10plot('两路径对地电压',[['A',[a,a]],['B',[b,b]]],'输入干扰 1 V','V')}}},
+    'ch5-ycap':{inputs:[ch10range('c','电容量',.1,10,.1,2.2,'nF')],run:p=>{const c=p.c*1e-9;return {text:'50 Hz 电容电流 '+fmt(2*Math.PI*50*c*220*1e3)+' mA；1 MHz 理想容抗 '+fmt(1/(2*Math.PI*1e6*c))+' Ω。仅为单个电容理论计算。',plot:makePlot('理想容抗随频率变化',Array.from({length:101},(_,i)=>1/(2*Math.PI*10**(3+i*.05)*c)),'Ω','1 kHz → 100 MHz（对数轴）')}}},
+    'ch5-cancel':{inputs:[ch10range('a','补偿幅值与原干扰幅值之比',0,1.5,.01,1,''),ch10range('phase','偏离理想反相的角度',-180,180,1,0,'°')],run:p=>{const phase=p.phase*Math.PI/180,r=Math.hypot(1-p.a*Math.cos(phase),p.a*Math.sin(phase));const f=t=>Math.sin(2*Math.PI*t),g=t=>-p.a*Math.sin(2*Math.PI*t+phase);return {text:'剩余干扰幅值比例 '+fmt(100*r)+'%；理想对消衰减 '+(r===0?'完全抵消（理论无穷大）':fmt(-20*Math.log10(r))+' dB')+'。',plot:ch10plot('单频补偿',[['干扰',ch10wave(f)],['补偿',ch10wave(g)],['剩余',ch10wave(t=>f(t)+g(t))]],'一个周期','幅值')}}}
+  });
+  specs['ch5-cancel-lesson']={...specs['ch5-cancel'],inputs:[ch10range('a','补偿电流振幅比',.5,1.5,.01,1,''),ch10range('phase','相位误差',0,60,1,0,'°')]};
   const mount = (body) => {
     mountCh6Quiz(body);
     mountCh9Exam(body);
@@ -432,7 +447,7 @@
         plotSlot.replaceChildren(state.plot);
       };
       fields.forEach(f=>f.bind(update));
-      if(/^ch(?:8|9|10)-/.test(host.dataset.emcLab)){const reset=document.createElement('button');reset.type='button';reset.textContent='恢复初始参数';reset.addEventListener('click',()=>{fields.forEach(f=>f.reset());update();});ui.append(reset);}
+      if(/^ch(?:5|8|9|10)-/.test(host.dataset.emcLab)){const reset=document.createElement('button');reset.type='button';reset.textContent='恢复初始参数';reset.addEventListener('click',()=>{fields.forEach(f=>f.reset());update();});ui.append(reset);}
       update();
     });
   };

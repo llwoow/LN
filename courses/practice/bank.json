@@ -14671,6 +14671,3721 @@
       ]
     },
     {
+      "id": "english-day-8-q1",
+      "course": "english",
+      "sections": [
+        "day-8"
+      ],
+      "readingSection": "day-8",
+      "readingAnchor": "eng-day-8-q1",
+      "type": "single",
+      "title": "Day 8 · 第 1 题 · 情境选择",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "朋友邀请你今晚去看电影，但你有作业。哪句话最自然？",
+      "promptHtml": "<p>朋友邀请你今晚去看电影，但你有作业。哪句话最自然？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "I refuse your invitation.",
+          "feedback": "此项不符合题目要求。I'd love to, but… 先表示接受邀请的意愿，再说明不便；A、C 生硬，D 的搭配不自然。"
+        },
+        {
+          "id": "B",
+          "text": "I’d love to, but I have an assignment to finish.",
+          "feedback": "正确：I'd love to, but… 先表示接受邀请的意愿，再说明不便；A、C 生硬，D 的搭配不自然。"
+        },
+        {
+          "id": "C",
+          "text": "I can’t. Don’t ask me again.",
+          "feedback": "此项不符合题目要求。I'd love to, but… 先表示接受邀请的意愿，再说明不便；A、C 生硬，D 的搭配不自然。"
+        },
+        {
+          "id": "D",
+          "text": "I am tied by homework.",
+          "feedback": "此项不符合题目要求。I'd love to, but… 先表示接受邀请的意愿，再说明不便；A、C 生硬，D 的搭配不自然。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。I'd love to, but… 先表示接受邀请的意愿，再说明不便；A、C 生硬，D 的搭配不自然。"
+      ]
+    },
+    {
+      "id": "english-day-8-q2",
+      "course": "english",
+      "sections": [
+        "day-8"
+      ],
+      "readingSection": "day-8",
+      "readingAnchor": "eng-day-8-q2",
+      "type": "open",
+      "title": "Day 8 · 第 2 题 · 语法纠错",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "找出并改正下面句子的错误：\nI’d love going, but I’m tied up with a project.",
+      "promptHtml": "<p>找出并改正下面句子的错误：</p>\n<p><em>I’d love going, but I’m tied up with a project.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：I'd love to go, but I'm tied up with a project.",
+        "would love to do 表示针对具体邀请的意愿；be tied up with 表示忙于。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-8-q3",
+      "course": "english",
+      "sections": [
+        "day-8"
+      ],
+      "readingSection": "day-8",
+      "readingAnchor": "eng-day-8-q3",
+      "type": "open",
+      "title": "Day 8 · 第 3 题 · 自然表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用 2–3 句英语表达：\n“谢谢邀请！我很想去，但这周末得准备考试。我们能不能改到下周？”",
+      "promptHtml": "<p>用 2–3 句英语表达：</p>\n<p>“谢谢邀请！我很想去，但这周末得准备考试。我们能不能改到下周？”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：Thanks for inviting me! I'd love to, but I have to study for an exam this weekend. Could we do it sometime next week instead?",
+        "表达感谢、原因与明确的替代时间；不要求逐字一致。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-9-q1",
+      "course": "english",
+      "sections": [
+        "day-9"
+      ],
+      "readingSection": "day-9",
+      "readingAnchor": "eng-day-9-q1",
+      "type": "single",
+      "title": "Day 9 · 第1题 · 情境理解",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "同学说：“Could you send me the draft by Thursday?” 哪个理解正确？",
+      "promptHtml": "<p>同学说：“Could you send me the draft by Thursday?” 哪个理解正确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "只能在周四发送",
+          "feedback": "此项不符合题目要求。by Thursday 表示最迟周四，通常包括周四；on Thursday 才专指周四。"
+        },
+        {
+          "id": "B",
+          "text": "最迟周四发送",
+          "feedback": "正确：by Thursday 表示最迟周四，通常包括周四；on Thursday 才专指周四。"
+        },
+        {
+          "id": "C",
+          "text": "周四之后发送",
+          "feedback": "此项不符合题目要求。by Thursday 表示最迟周四，通常包括周四；on Thursday 才专指周四。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。by Thursday 表示最迟周四，通常包括周四；on Thursday 才专指周四。"
+      ]
+    },
+    {
+      "id": "english-day-9-q2",
+      "course": "english",
+      "sections": [
+        "day-9"
+      ],
+      "readingSection": "day-9",
+      "readingAnchor": "eng-day-9-q2",
+      "type": "open",
+      "title": "Day 9 · 第2题 · 纠错",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "修改下面句子，使其语法正确、表达自然：\nCould you explain me what you mean?",
+      "promptHtml": "<p>修改下面句子，使其语法正确、表达自然：</p>\n<p><em>Could you explain me what you mean?</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：Could you explain to me what you mean?",
+        "explain + 内容 + to + 人；也可说 Could you clarify what you mean?。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-9-q3",
+      "course": "english",
+      "sections": [
+        "day-9"
+      ],
+      "readingSection": "day-9",
+      "readingAnchor": "eng-day-9-q3",
+      "type": "open",
+      "title": "Day 9 · 第3题 · 独立表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用2–3句英文表达：\n“我可以帮你检查报告，但想先确认一下：你希望我检查计算结果，还是只检查格式？我周四之前可以完成。”",
+      "promptHtml": "<p>用2–3句英文表达：</p>\n<p>“我可以帮你检查报告，但想先确认一下：你希望我检查计算结果，还是只检查格式？我周四之前可以完成。”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：I can help you check the report, but I'd like to clarify something first. Do you want me to check the calculations or just the formatting? I can get it done by Thursday.",
+        "保留愿意帮忙、确认工作范围、明确截止时间三个信息。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-10-q1",
+      "course": "english",
+      "sections": [
+        "day-10"
+      ],
+      "readingSection": "day-10",
+      "readingAnchor": "eng-day-10-q1",
+      "type": "single",
+      "title": "Day 10 · 第1题 · 阅读理解",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "I’ll get back to you by seven.\n这句话最准确的含义是什么？",
+      "promptHtml": "<p><em>I’ll get back to you by seven.</em></p>\n<p>这句话最准确的含义是什么？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "我七点一定完成任务。",
+          "feedback": "此项不符合题目要求。get back to you 是回复你，by seven 表示最迟七点。"
+        },
+        {
+          "id": "B",
+          "text": "我最迟七点回复你。",
+          "feedback": "正确：get back to you 是回复你，by seven 表示最迟七点。"
+        },
+        {
+          "id": "C",
+          "text": "我七点之后再联系你。",
+          "feedback": "此项不符合题目要求。get back to you 是回复你，by seven 表示最迟七点。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。get back to you 是回复你，by seven 表示最迟七点。"
+      ]
+    },
+    {
+      "id": "english-day-10-q2",
+      "course": "english",
+      "sections": [
+        "day-10"
+      ],
+      "readingSection": "day-10",
+      "readingAnchor": "eng-day-10-q2",
+      "type": "open",
+      "title": "Day 10 · 第2题 · 语法纠错",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "找出并改正下面句子中的错误：\nI’ll get back to you until Friday.",
+      "promptHtml": "<p>找出并改正下面句子中的错误：</p>\n<p><em>I’ll get back to you until Friday.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：I'll get back to you by Friday.",
+        "by 表示截止；until 一般用于延续，也可用于否定句 I won't get back to you until Friday。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-10-q3",
+      "course": "english",
+      "sections": [
+        "day-10"
+      ],
+      "readingSection": "day-10",
+      "readingAnchor": "eng-day-10-q3",
+      "type": "open",
+      "title": "Day 10 · 第3题 · 独立表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "同学希望你今晚帮忙检查代码。请用2–3句英文表达：\n“我今天手头事情很多。你觉得大概要花多久？如果只需要半小时，我应该能在晚饭后抽出时间。”",
+      "promptHtml": "<p>同学希望你今晚帮忙检查代码。请用2–3句英文表达：</p>\n<p>“我今天手头事情很多。你觉得大概要花多久？如果只需要半小时，我应该能在晚饭后抽出时间。”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：I've got a lot on my plate today. How long do you think it'll take? If it only takes half an hour, I should be able to fit it in after dinner.",
+        "说明目前任务、预计耗时和条件性安排；if 从句用一般现在时。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-11-q1",
+      "course": "english",
+      "sections": [
+        "day-11"
+      ],
+      "readingSection": "day-11",
+      "readingAnchor": "eng-day-11-q1",
+      "type": "single",
+      "title": "Day 11 · 第1题 · 情境选择",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "你想把有问题的耳机换成新的一副，哪句最合适？",
+      "promptHtml": "<p>你想把有问题的耳机换成新的一副，哪句最合适？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "Could I exchange these for a new pair?",
+          "feedback": "正确：exchange A for B 表示把 A 换成 B；refund 指退款。"
+        },
+        {
+          "id": "B",
+          "text": "Could I refund these into a new pair?",
+          "feedback": "此项不符合题目要求。exchange A for B 表示把 A 换成 B；refund 指退款。"
+        },
+        {
+          "id": "C",
+          "text": "Could I change these to money?",
+          "feedback": "此项不符合题目要求。exchange A for B 表示把 A 换成 B；refund 指退款。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "steps": [
+        "正确选项：A。exchange A for B 表示把 A 换成 B；refund 指退款。"
+      ]
+    },
+    {
+      "id": "english-day-11-q2",
+      "course": "english",
+      "sections": [
+        "day-11"
+      ],
+      "readingSection": "day-11",
+      "readingAnchor": "eng-day-11-q2",
+      "type": "open",
+      "title": "Day 11 · 第2题 · 纠错",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "修改句子中的错误：\nSomething seems wrong with this headphones.",
+      "promptHtml": "<p>修改句子中的错误：</p>\n<p><em>Something seems wrong with this headphones.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：Something seems wrong with these headphones.",
+        "headphones 是复数；指一副耳机仍可用 these；也可说 this pair of headphones。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-11-q3",
+      "course": "english",
+      "sections": [
+        "day-11"
+      ],
+      "readingSection": "day-11",
+      "readingAnchor": "eng-day-11-q3",
+      "type": "open",
+      "title": "Day 11 · 第3题 · 独立表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用2–3句英语向店员说明：\n“我昨天买了这个充电器，但它不能正常工作。我有收据。请问可以退款吗？”",
+      "promptHtml": "<p>用2–3句英语向店员说明：</p>\n<p>“我昨天买了这个充电器，但它不能正常工作。我有收据。请问可以退款吗？”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：I bought this charger yesterday, but it isn't working properly. I have the receipt. Could I get a refund?",
+        "明确购买时间、问题、收据、退款请求。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-12-q1",
+      "course": "english",
+      "sections": [
+        "day-12"
+      ],
+      "readingSection": "day-12",
+      "readingAnchor": "eng-day-12-q1",
+      "type": "single",
+      "title": "Day 12 · 第1题 · 情境理解",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "Could we push the meeting back to three?\n这句话最准确的含义是什么？",
+      "promptHtml": "<p><em>Could we push the meeting back to three?</em></p>\n<p>这句话最准确的含义是什么？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "能把会议提前到三点吗？",
+          "feedback": "此项不符合题目要求。push back 表示推迟，move up 表示提前。"
+        },
+        {
+          "id": "B",
+          "text": "能把会议推迟到三点吗？",
+          "feedback": "正确：push back 表示推迟，move up 表示提前。"
+        },
+        {
+          "id": "C",
+          "text": "能把会议取消三次吗？",
+          "feedback": "此项不符合题目要求。push back 表示推迟，move up 表示提前。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。push back 表示推迟，move up 表示提前。"
+      ]
+    },
+    {
+      "id": "english-day-12-q2",
+      "course": "english",
+      "sections": [
+        "day-12"
+      ],
+      "readingSection": "day-12",
+      "readingAnchor": "eng-day-12-q2",
+      "type": "open",
+      "title": "Day 12 · 第2题 · 语法纠错",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "将下面这句不自然的英语改成地道表达：\nDoes seven thirty convenient for you?",
+      "promptHtml": "<p>将下面这句不自然的英语改成地道表达：</p>\n<p><em>Does seven thirty convenient for you?</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：Does seven thirty work for you?",
+        "work for 表示对某人方便；也可说 Is seven thirty convenient for you?，convenient 是形容词。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-12-q3",
+      "course": "english",
+      "sections": [
+        "day-12"
+      ],
+      "readingSection": "day-12",
+      "readingAnchor": "eng-day-12-q3",
+      "type": "open",
+      "title": "Day 12 · 第3题 · 独立表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "请用2–3句英语告诉朋友：\n“抱歉，我临时有点事，可能会迟到。我们能把见面时间推迟到下午四点吗？如果不方便，我们可以改天。”",
+      "promptHtml": "<p>请用2–3句英语告诉朋友：</p>\n<p>“抱歉，我临时有点事，可能会迟到。我们能把见面时间推迟到下午四点吗？如果不方便，我们可以改天。”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：Sorry, something came up, and I might be late. Could we push our meeting back to four? If that doesn't work for you, can we take a rain check?",
+        "说明临时有事、可能迟到、推迟至四点和另择日期。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-13-q1",
+      "course": "english",
+      "sections": [
+        "day-13"
+      ],
+      "readingSection": "day-13",
+      "readingAnchor": "eng-day-13-q1",
+      "type": "single",
+      "title": "Day 13 · 第1题 · 语义理解",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "The restaurant is a bit pricey, but the portions are generous.\n这句话的准确含义是？",
+      "promptHtml": "<p><em>The restaurant is a bit pricey, but the portions are generous.</em></p>\n<p>这句话的准确含义是？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "餐厅有点贵，但分量很足。",
+          "feedback": "正确：pricey 表示价格较高，generous portions 表示分量充足。"
+        },
+        {
+          "id": "B",
+          "text": "餐厅很便宜，而且服务很热情。",
+          "feedback": "此项不符合题目要求。pricey 表示价格较高，generous portions 表示分量充足。"
+        },
+        {
+          "id": "C",
+          "text": "餐厅价格合理，但分量很少。",
+          "feedback": "此项不符合题目要求。pricey 表示价格较高，generous portions 表示分量充足。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "steps": [
+        "正确选项：A。pricey 表示价格较高，generous portions 表示分量充足。"
+      ]
+    },
+    {
+      "id": "english-day-13-q2",
+      "course": "english",
+      "sections": [
+        "day-13"
+      ],
+      "readingSection": "day-13",
+      "readingAnchor": "eng-day-13-q2",
+      "type": "open",
+      "title": "Day 13 · 第2题 · 纠错",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "改正句子中的语法错误：\nThis restaurant is worth to try.",
+      "promptHtml": "<p>改正句子中的语法错误：</p>\n<p><em>This restaurant is worth to try.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：This restaurant is worth trying.",
+        "worth + doing，不是 worth + to do。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-13-q3",
+      "course": "english",
+      "sections": [
+        "day-13"
+      ],
+      "readingSection": "day-13",
+      "readingAnchor": "eng-day-13-q3",
+      "type": "open",
+      "title": "Day 13 · 第3题 · 独立表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用2–3句英文表达：\n“我听说那家餐厅评价不错，但看起来有点贵。如果分量很足，我愿意试试。”",
+      "promptHtml": "<p>用2–3句英文表达：</p>\n<p>“我听说那家餐厅评价不错，但看起来有点贵。如果分量很足，我愿意试试。”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：I've heard good things about that restaurant, but it looks a bit pricey. If the portions are generous, I'd be willing to give it a try.",
+        "交代评价、顾虑和愿意尝试的条件。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-14-q1",
+      "course": "english",
+      "sections": [
+        "day-14"
+      ],
+      "readingSection": "day-14",
+      "readingAnchor": "eng-day-14-q1",
+      "type": "single",
+      "title": "Day 14 · 第1题 · 语义理解",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "I’m more of a sci-fi person, but I’m in the mood for a comedy tonight.\n这句话说明什么？",
+      "promptHtml": "<p><em>I’m more of a sci-fi person, but I’m in the mood for a comedy tonight.</em></p>\n<p>这句话说明什么？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "平时更喜欢科幻片，但今晚想看喜剧。",
+          "feedback": "正确：be more of a sci-fi person 表示通常偏爱科幻片；be in the mood for 表示当下想要。"
+        },
+        {
+          "id": "B",
+          "text": "平时只看喜剧，今晚想看科幻片。",
+          "feedback": "此项不符合题目要求。be more of a sci-fi person 表示通常偏爱科幻片；be in the mood for 表示当下想要。"
+        },
+        {
+          "id": "C",
+          "text": "既不喜欢科幻片，也不喜欢喜剧。",
+          "feedback": "此项不符合题目要求。be more of a sci-fi person 表示通常偏爱科幻片；be in the mood for 表示当下想要。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "steps": [
+        "正确选项：A。be more of a sci-fi person 表示通常偏爱科幻片；be in the mood for 表示当下想要。"
+      ]
+    },
+    {
+      "id": "english-day-14-q2",
+      "course": "english",
+      "sections": [
+        "day-14"
+      ],
+      "readingSection": "day-14",
+      "readingAnchor": "eng-day-14-q2",
+      "type": "open",
+      "title": "Day 14 · 第2题 · 语法纠错",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "修改下面的句子，使其正确、自然：\nI’d rather to watch a comedy tonight.",
+      "promptHtml": "<p>修改下面的句子，使其正确、自然：</p>\n<p><em>I’d rather to watch a comedy tonight.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：I'd rather watch a comedy tonight.",
+        "would rather 后接动词原形。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-14-q3",
+      "course": "english",
+      "sections": [
+        "day-14"
+      ],
+      "readingSection": "day-14",
+      "readingAnchor": "eng-day-14-q3",
+      "type": "open",
+      "title": "Day 14 · 第3题 · 独立表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "请用2–3句英文告诉朋友：\n“我平时更喜欢科幻电影，但今晚没心情看太严肃的东西。我更想看一部轻松的喜剧，你觉得怎么样？”",
+      "promptHtml": "<p>请用2–3句英文告诉朋友：</p>\n<p>“我平时更喜欢科幻电影，但今晚没心情看太严肃的东西。我更想看一部轻松的喜剧，你觉得怎么样？”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：I'm more of a sci-fi person, but I'm not in the mood for anything too serious tonight. I'd rather watch a light comedy. What do you think?",
+        "对比一般偏好与当晚意愿，并询问对方想法。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-15-q1",
+      "course": "english",
+      "sections": [
+        "day-15"
+      ],
+      "readingSection": "day-15",
+      "readingAnchor": "eng-day-15-q1",
+      "type": "single",
+      "title": "Day 15 · 第1题 · 情境理解",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "I see your point, but I’m not sure we have enough time.\n说话者主要想表达什么？",
+      "promptHtml": "<p><em>I see your point, but I’m not sure we have enough time.</em></p>\n<p>说话者主要想表达什么？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "完全赞同，没有任何顾虑。",
+          "feedback": "此项不符合题目要求。I see your point 表示理解，but 引出时间不足的顾虑。"
+        },
+        {
+          "id": "B",
+          "text": "理解对方观点，但担心时间不足。",
+          "feedback": "正确：I see your point 表示理解，but 引出时间不足的顾虑。"
+        },
+        {
+          "id": "C",
+          "text": "认为对方的观点完全错误。",
+          "feedback": "此项不符合题目要求。I see your point 表示理解，but 引出时间不足的顾虑。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。I see your point 表示理解，but 引出时间不足的顾虑。"
+      ]
+    },
+    {
+      "id": "english-day-15-q2",
+      "course": "english",
+      "sections": [
+        "day-15"
+      ],
+      "readingSection": "day-15",
+      "readingAnchor": "eng-day-15-q2",
+      "type": "open",
+      "title": "Day 15 · 第2题 · 语法纠错",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "修改下面的句子：\nMy concern is we don’t have enough time for prepare.",
+      "promptHtml": "<p>修改下面的句子：</p>\n<p><em>My concern is we don’t have enough time for prepare.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：My concern is that we don't have enough time to prepare.",
+        "enough time to do；that 引导表语从句，此处可省略。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-15-q3",
+      "course": "english",
+      "sections": [
+        "day-15"
+      ],
+      "readingSection": "day-15",
+      "readingAnchor": "eng-day-15-q3",
+      "type": "open",
+      "title": "Day 15 · 第3题 · 独立表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "同学建议在项目展示中加入复杂的现场演示。请用2–3句英语表达：\n“我理解你的想法，这确实能让展示更有吸引力。但我担心我们准备时间不够。要不我们提前录制一段演示？”",
+      "promptHtml": "<p>同学建议在项目展示中加入复杂的现场演示。请用2–3句英语表达：</p>\n<p>“我理解你的想法，这确实能让展示更有吸引力。但我担心我们准备时间不够。要不我们提前录制一段演示？”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：I see your point; it would make the presentation more engaging. My concern is that we don't have enough time to prepare. What if we recorded a demo in advance?",
+        "认可好处、提出准备时间顾虑并给出替代方案。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-16-q1",
+      "course": "english",
+      "sections": [
+        "day-16"
+      ],
+      "readingSection": "day-16",
+      "readingAnchor": "eng-day-16-q1",
+      "type": "single",
+      "title": "Day 16 · 第1题 · 语义辨析",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "I thought the exam would be difficult, but it turned out to be quite easy.",
+      "promptHtml": "<p><em>I thought the exam would be difficult, but it turned out to be quite easy.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "我觉得考试很难，所以最终放弃了。",
+          "feedback": "此项不符合题目要求。thought 是原先的想法，turned out to be 表示最终揭示的实际情况。"
+        },
+        {
+          "id": "B",
+          "text": "我原以为考试很难，结果却相当简单。",
+          "feedback": "正确：thought 是原先的想法，turned out to be 表示最终揭示的实际情况。"
+        },
+        {
+          "id": "C",
+          "text": "我原以为考试很简单，结果却很难。",
+          "feedback": "此项不符合题目要求。thought 是原先的想法，turned out to be 表示最终揭示的实际情况。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。thought 是原先的想法，turned out to be 表示最终揭示的实际情况。"
+      ]
+    },
+    {
+      "id": "english-day-16-q2",
+      "course": "english",
+      "sections": [
+        "day-16"
+      ],
+      "readingSection": "day-16",
+      "readingAnchor": "eng-day-16-q2",
+      "type": "open",
+      "title": "Day 16 · 第2题 · 语法纠错",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "I ended up to spend two hours fixing the problem.",
+      "promptHtml": "<p><em>I ended up to spend two hours fixing the problem.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：I ended up spending two hours fixing the problem.",
+        "end up doing 表示最终做了某事。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-16-q3",
+      "course": "english",
+      "sections": [
+        "day-16"
+      ],
+      "readingSection": "day-16",
+      "readingAnchor": "eng-day-16-q3",
+      "type": "open",
+      "title": "Day 16 · 第3题 · 主动表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用英语表达下面两句话：\n“我原以为是软件的问题。后来发现，我只是忽略了一个重要细节。”",
+      "promptHtml": "<p>用英语表达下面两句话：</p>\n<p>“我原以为是软件的问题。后来发现，我只是忽略了一个重要细节。”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：I thought it was a software problem. It turned out that I'd just overlooked an important detail.",
+        "区分原先推测与后来发现；过去完成时用于早于发现的忽略。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-17-q1",
+      "course": "english",
+      "sections": [
+        "day-17"
+      ],
+      "readingSection": "day-17",
+      "readingAnchor": "eng-day-17-q1",
+      "type": "single",
+      "title": "Day 17 · 第1题 · 言外之意",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "A: Do you think he’ll finish the project tonight?\nB: I wouldn’t count on it.\nB 真正想表达什么？",
+      "promptHtml": "<p>A: Do you think he’ll finish the project tonight?</p>\n<p>B: I wouldn’t count on it.</p>\n<p>B 真正想表达什么？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "他肯定无法完成项目。",
+          "feedback": "此项不符合题目要求。I wouldn't count on it 表示不要过度指望，不等于绝对不可能。"
+        },
+        {
+          "id": "B",
+          "text": "我认为他会按时完成项目。",
+          "feedback": "此项不符合题目要求。I wouldn't count on it 表示不要过度指望，不等于绝对不可能。"
+        },
+        {
+          "id": "C",
+          "text": "他可能完成，但最好不要指望这一点。",
+          "feedback": "正确：I wouldn't count on it 表示不要过度指望，不等于绝对不可能。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "steps": [
+        "正确选项：C。I wouldn't count on it 表示不要过度指望，不等于绝对不可能。"
+      ]
+    },
+    {
+      "id": "english-day-17-q2",
+      "course": "english",
+      "sections": [
+        "day-17"
+      ],
+      "readingSection": "day-17",
+      "readingAnchor": "eng-day-17-q2",
+      "type": "open",
+      "title": "Day 17 · 第2题 · 语法纠错",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "找出并修改下面句子中的错误：\nAs far as I know, nothing has confirmed yet.",
+      "promptHtml": "<p>找出并修改下面句子中的错误：</p>\n<p><em>As far as I know, nothing has confirmed yet.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：As far as I know, nothing has been confirmed yet.",
+        "nothing 为 confirm 的承受者，用现在完成时被动结构 has been confirmed。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-17-q3",
+      "course": "english",
+      "sections": [
+        "day-17"
+      ],
+      "readingSection": "day-17",
+      "readingAnchor": "eng-day-17-q3",
+      "type": "open",
+      "title": "Day 17 · 第3题 · 主动表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用两句英文表达：\n“据说考试可能会延期，但据我所知，还没有任何消息得到确认。”",
+      "promptHtml": "<p>用两句英文表达：</p>\n<p>“据说考试可能会延期，但据我所知，还没有任何消息得到确认。”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：Apparently, the exam may be postponed. As far as I know, nothing has been confirmed yet.",
+        "区分听闻/推测与尚未确认的事实状态。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-18-q1",
+      "course": "english",
+      "sections": [
+        "day-18"
+      ],
+      "readingSection": "day-18",
+      "readingAnchor": "eng-day-18-q1",
+      "type": "single",
+      "title": "Day 18 · 第1题 · 语境理解",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "朋友对你说：\nSorry about yesterday. I’ll make it up to you.\n他想表达什么？",
+      "promptHtml": "<p>朋友对你说：</p>\n<p><em>Sorry about yesterday. I’ll make it up to you.</em></p>\n<p>他想表达什么？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "他想编造一个理由解释昨天的事情。",
+          "feedback": "此项不符合题目要求。make it up to someone 是弥补对某人造成的不便，并非编造理由。"
+        },
+        {
+          "id": "B",
+          "text": "他想让你忘记昨天发生的事情。",
+          "feedback": "此项不符合题目要求。make it up to someone 是弥补对某人造成的不便，并非编造理由。"
+        },
+        {
+          "id": "C",
+          "text": "他为昨天的事情道歉，并打算弥补你。",
+          "feedback": "正确：make it up to someone 是弥补对某人造成的不便，并非编造理由。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "steps": [
+        "正确选项：C。make it up to someone 是弥补对某人造成的不便，并非编造理由。"
+      ]
+    },
+    {
+      "id": "english-day-18-q2",
+      "course": "english",
+      "sections": [
+        "day-18"
+      ],
+      "readingSection": "day-18",
+      "readingAnchor": "eng-day-18-q2",
+      "type": "open",
+      "title": "Day 18 · 第2题 · 语法纠错",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "修改下面的句子：\nWe were supposed meeting at six.",
+      "promptHtml": "<p>修改下面的句子：</p>\n<p><em>We were supposed meeting at six.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：We were supposed to meet at six.",
+        "be supposed to do 表示预定或应该做某事。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-18-q3",
+      "course": "english",
+      "sections": [
+        "day-18"
+      ],
+      "readingSection": "day-18",
+      "readingAnchor": "eng-day-18-q3",
+      "type": "open",
+      "title": "Day 18 · 第3题 · 主动表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "朋友临时取消约定，请用英文回应：\n“我理解你最近事情很多，但下次请提前告诉我一声。”",
+      "promptHtml": "<p>朋友临时取消约定，请用英文回应：</p>\n<p>“我理解你最近事情很多，但下次请提前告诉我一声。”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：I understand you've had a lot on your plate lately, but please give me a heads-up next time.",
+        "先表示理解，再明确希望提前通知。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-19-q1",
+      "course": "english",
+      "sections": [
+        "day-19"
+      ],
+      "readingSection": "day-19",
+      "readingAnchor": "eng-day-19-q1",
+      "type": "single",
+      "title": "Day 19 · 第1题 · 阅读推断",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "The new design is more accurate, but it requires twice as much computing power. Whether it’s worth adopting comes down to the application’s requirements.\n作者的核心观点是什么？",
+      "promptHtml": "<p><em>The new design is more accurate, but it requires twice as much computing power. Whether it’s worth adopting comes down to the application’s requirements.</em></p>\n<p>作者的核心观点是什么？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "新设计精度更高，因此一定更好。",
+          "feedback": "此项不符合题目要求。精度换取更高算力成本；是否采用取决于具体应用要求。"
+        },
+        {
+          "id": "B",
+          "text": "新设计消耗更多算力，因此不值得采用。",
+          "feedback": "此项不符合题目要求。精度换取更高算力成本；是否采用取决于具体应用要求。"
+        },
+        {
+          "id": "C",
+          "text": "新设计存在精度与算力的取舍，是否采用取决于应用需求。",
+          "feedback": "正确：精度换取更高算力成本；是否采用取决于具体应用要求。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "steps": [
+        "正确选项：C。精度换取更高算力成本；是否采用取决于具体应用要求。"
+      ]
+    },
+    {
+      "id": "english-day-19-q2",
+      "course": "english",
+      "sections": [
+        "day-19"
+      ],
+      "readingSection": "day-19",
+      "readingAnchor": "eng-day-19-q2",
+      "type": "open",
+      "title": "Day 19 · 第2题 · 语法纠错",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "修改下面的句子：\nI’m still on the fence about buy a new laptop.",
+      "promptHtml": "<p>修改下面的句子：</p>\n<p><em>I’m still on the fence about buy a new laptop.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：I'm still on the fence about buying a new laptop.",
+        "about 为介词，后接动名词 buying。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-19-q3",
+      "course": "english",
+      "sections": [
+        "day-19"
+      ],
+      "readingSection": "day-19",
+      "readingAnchor": "eng-day-19-q3",
+      "type": "open",
+      "title": "Day 19 · 第3题 · 主动表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用英语表达：\n“这台电脑性能更好，但我不确定多花这笔钱是否值得。归根结底还是取决于我的需求。”",
+      "promptHtml": "<p>用英语表达：</p>\n<p>“这台电脑性能更好，但我不确定多花这笔钱是否值得。归根结底还是取决于我的需求。”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：This laptop performs better, but I'm not sure the extra cost is justified. Ultimately, it comes down to what I need.",
+        "比较性能与价格，说明取决于实际需求。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-20-q1",
+      "course": "english",
+      "sections": [
+        "day-20"
+      ],
+      "readingSection": "day-20",
+      "readingAnchor": "eng-day-20-q1",
+      "type": "single",
+      "title": "Day 20 · 第1题 · 阅读推断",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "The experimental results were inaccurate. Although electrical noise may account for some of the errors, other possible causes cannot be ruled out.\n作者认为：",
+      "promptHtml": "<p><em>The experimental results were inaccurate. Although electrical noise may account for some of the errors, other possible causes cannot be ruled out.</em></p>\n<p>作者认为：</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "电气噪声是唯一的误差来源。",
+          "feedback": "此项不符合题目要求。may、some、cannot be ruled out 限制因果结论的确定程度。"
+        },
+        {
+          "id": "B",
+          "text": "电气噪声可能解释部分误差，但仍存在其他可能原因。",
+          "feedback": "正确：may、some、cannot be ruled out 限制因果结论的确定程度。"
+        },
+        {
+          "id": "C",
+          "text": "已经排除了电气噪声造成误差的可能性。",
+          "feedback": "此项不符合题目要求。may、some、cannot be ruled out 限制因果结论的确定程度。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。may、some、cannot be ruled out 限制因果结论的确定程度。"
+      ]
+    },
+    {
+      "id": "english-day-20-q2",
+      "course": "english",
+      "sections": [
+        "day-20"
+      ],
+      "readingSection": "day-20",
+      "readingAnchor": "eng-day-20-q2",
+      "type": "open",
+      "title": "Day 20 · 第2题 · 词性辨析",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "从 accurate、accuracy、accurately 中选择合适的词，依次填空。\n(1) The results are highly _____.\n(2) This method improves measurement _____.\n(3) The sensor measures voltage _____.",
+      "promptHtml": "<p>从 accurate、accuracy、accurately 中选择合适的词，依次填空。</p>\n<p>(1) The results are highly _____.</p>\n<p>(2) This method improves measurement _____.</p>\n<p>(3) The sensor measures voltage _____.</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：accurate, accuracy, accurately",
+        "highly 修饰形容词 accurate；measurement accuracy 是名词短语；准确地测量使用副词 accurately。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-20-q3",
+      "course": "english",
+      "sections": [
+        "day-20"
+      ],
+      "readingSection": "day-20",
+      "readingAnchor": "eng-day-20-q3",
+      "type": "open",
+      "title": "Day 20 · 第3题 · 独立表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用两句英文表达：\n“温度可能影响测量准确度，但我们还不能排除其他原因。”",
+      "promptHtml": "<p>用两句英文表达：</p>\n<p>“温度可能影响测量准确度，但我们还不能排除其他原因。”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：Temperature may affect measurement accuracy, but we can't rule out other possible causes.",
+        "也可说 Temperature may have an impact on measurement accuracy, but we can't rule out other factors.",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-21-q1",
+      "course": "english",
+      "sections": [
+        "day-21"
+      ],
+      "readingSection": "day-21",
+      "readingAnchor": "eng-day-21-q1",
+      "type": "single",
+      "title": "Day 21 · 第1题 · 阅读推断",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "Although the salary is attractive, you should also take the workload and long-term career prospects into account.\n说话者的主要建议是什么？",
+      "promptHtml": "<p><em>Although the salary is attractive, you should also take the workload and long-term career prospects into account.</em></p>\n<p>说话者的主要建议是什么？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "薪资高就值得接受这份工作。",
+          "feedback": "此项不符合题目要求。although 引入让步，高薪不是唯一需要考虑的因素。"
+        },
+        {
+          "id": "B",
+          "text": "除了薪资，还需要综合考虑工作负担和长期发展。",
+          "feedback": "正确：although 引入让步，高薪不是唯一需要考虑的因素。"
+        },
+        {
+          "id": "C",
+          "text": "长期职业发展比任何因素都重要。",
+          "feedback": "此项不符合题目要求。although 引入让步，高薪不是唯一需要考虑的因素。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。although 引入让步，高薪不是唯一需要考虑的因素。"
+      ]
+    },
+    {
+      "id": "english-day-21-q2",
+      "course": "english",
+      "sections": [
+        "day-21"
+      ],
+      "readingSection": "day-21",
+      "readingAnchor": "eng-day-21-q2",
+      "type": "open",
+      "title": "Day 21 · 第2题 · 综合纠错",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "下面的句子有两处语法错误，请修改：\nI was wondering if you could gave me some advices.",
+      "promptHtml": "<p>下面的句子有两处语法错误，请修改：</p>\n<p><em>I was wondering if you could gave me some advices.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：I was wondering if you could give me some advice.",
+        "情态动词 could 后动词原形；advice 为不可数名词。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-21-q3",
+      "course": "english",
+      "sections": [
+        "day-21"
+      ],
+      "readingSection": "day-21",
+      "readingAnchor": "eng-day-21-q3",
+      "type": "open",
+      "title": "Day 21 · 第3题 · 实际交流",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "假设一位已经工作的学长问你有什么事，请用两句英文回复：\n“我最近在了解硬件工程师的就业情况，想请教一下你的工作经验，尤其是工作量和职业发展方面。”",
+      "promptHtml": "<p>假设一位已经工作的学长问你有什么事，请用两句英文回复：</p>\n<p>“我最近在了解硬件工程师的就业情况，想请教一下你的工作经验，尤其是工作量和职业发展方面。”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：I've been looking into hardware engineering jobs lately. I was wondering if you could share your experience, especially when it comes to the workload and career prospects.",
+        "说明了解岗位、请教经历、特别关注工作量和职业发展。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-22-q1",
+      "course": "english",
+      "sections": [
+        "day-22"
+      ],
+      "readingSection": "day-22",
+      "readingAnchor": "eng-day-22-q1",
+      "type": "single",
+      "title": "Day 22 · 第1题 · 语境推断",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "You don’t have to make a decision until Monday, but I’d like to hear your thoughts by Friday.\n对方的要求是什么？",
+      "promptHtml": "<p><em>You don’t have to make a decision until Monday, but I’d like to hear your thoughts by Friday.</em></p>\n<p>对方的要求是什么？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "周五之前必须作出最终决定。",
+          "feedback": "此项不符合题目要求。by Friday 表示提供意见的截止期限，don't have to decide until Monday 表示周一前无需作最终决定。"
+        },
+        {
+          "id": "B",
+          "text": "周一之前不需要提供任何意见。",
+          "feedback": "此项不符合题目要求。by Friday 表示提供意见的截止期限，don't have to decide until Monday 表示周一前无需作最终决定。"
+        },
+        {
+          "id": "C",
+          "text": "最迟周五提供想法，但可以等到周一再作决定。",
+          "feedback": "正确：by Friday 表示提供意见的截止期限，don't have to decide until Monday 表示周一前无需作最终决定。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "steps": [
+        "正确选项：C。by Friday 表示提供意见的截止期限，don't have to decide until Monday 表示周一前无需作最终决定。"
+      ]
+    },
+    {
+      "id": "english-day-22-q2",
+      "course": "english",
+      "sections": [
+        "day-22"
+      ],
+      "readingSection": "day-22",
+      "readingAnchor": "eng-day-22-q2",
+      "type": "open",
+      "title": "Day 22 · 第2题 · 介词辨析",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用 by 或 until 填空。\n(1) I’ll stay here _____ you come back.\n(2) Please finish the assignment _____ Friday.\n(3) I didn’t realize my mistake _____ yesterday.",
+      "promptHtml": "<p>用 by 或 until 填空。</p>\n<p>(1) I’ll stay here _____ you come back.</p>\n<p>(2) Please finish the assignment _____ Friday.</p>\n<p>(3) I didn’t realize my mistake _____ yesterday.</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：until, by, until",
+        "stay until 持续到；finish by 截止；not … until 表示直到……才。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-22-q3",
+      "course": "english",
+      "sections": [
+        "day-22"
+      ],
+      "readingSection": "day-22",
+      "readingAnchor": "eng-day-22-q3",
+      "type": "open",
+      "title": "Day 22 · 第3题 · 主动表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用英文表达：\n“不好意思，我没太听清。你的意思是我们需要在周五之前完成这个项目吗？”",
+      "promptHtml": "<p>用英文表达：</p>\n<p>“不好意思，我没太听清。你的意思是我们需要在周五之前完成这个项目吗？”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：Sorry, I didn't quite catch that. Do you mean we need to finish the project by Friday?",
+        "表达没听清、确认要求以及截止期限。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-23-q1",
+      "course": "english",
+      "sections": [
+        "day-23"
+      ],
+      "readingSection": "day-23",
+      "readingAnchor": "eng-day-23-q1",
+      "type": "single",
+      "title": "Day 23 · 第1题 · 针对性复测",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "We don’t have to make a final decision until Sunday, but please send me your suggestions by Thursday.\n哪个理解正确？",
+      "promptHtml": "<p><em>We don’t have to make a final decision until Sunday, but please send me your suggestions by Thursday.</em></p>\n<p>哪个理解正确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "最迟周四提供建议，最终决定可以等到周日再作出。",
+          "feedback": "正确：by Thursday 表示建议的截止日；until Sunday 表示可以等到周日才决定。"
+        },
+        {
+          "id": "B",
+          "text": "周日之前不需要提供建议。",
+          "feedback": "此项不符合题目要求。by Thursday 表示建议的截止日；until Sunday 表示可以等到周日才决定。"
+        },
+        {
+          "id": "C",
+          "text": "周四必须作出最终决定。",
+          "feedback": "此项不符合题目要求。by Thursday 表示建议的截止日；until Sunday 表示可以等到周日才决定。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "steps": [
+        "正确选项：A。by Thursday 表示建议的截止日；until Sunday 表示可以等到周日才决定。"
+      ]
+    },
+    {
+      "id": "english-day-23-q2",
+      "course": "english",
+      "sections": [
+        "day-23"
+      ],
+      "readingSection": "day-23",
+      "readingAnchor": "eng-day-23-q2",
+      "type": "single",
+      "title": "Day 23 · 第2题 · 短语辨析",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "原定周五开会，现在改为周三。哪句话正确？",
+      "promptHtml": "<p>原定周五开会，现在改为周三。哪句话正确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "We pushed the meeting back to Wednesday.",
+          "feedback": "此项不符合题目要求。move up 表示提前，从周五改到周三；push back 表示推迟。"
+        },
+        {
+          "id": "B",
+          "text": "We kept the meeting on Friday.",
+          "feedback": "此项不符合题目要求。move up 表示提前，从周五改到周三；push back 表示推迟。"
+        },
+        {
+          "id": "C",
+          "text": "We moved the meeting up to Wednesday.",
+          "feedback": "正确：move up 表示提前，从周五改到周三；push back 表示推迟。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "steps": [
+        "正确选项：C。move up 表示提前，从周五改到周三；push back 表示推迟。"
+      ]
+    },
+    {
+      "id": "english-day-23-q3",
+      "course": "english",
+      "sections": [
+        "day-23"
+      ],
+      "readingSection": "day-23",
+      "readingAnchor": "eng-day-23-q3",
+      "type": "open",
+      "title": "Day 23 · 第3题 · 日常口语",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用英文表达：\n“我们能把会议推迟一个小时吗？”",
+      "promptHtml": "<p>用英文表达：</p>\n<p>“我们能把会议推迟一个小时吗？”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：Could we push the meeting back by an hour?",
+        "push back by + 时间长度表示推迟多久；to 引出新的时间点。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-24-q1",
+      "course": "english",
+      "sections": [
+        "day-24"
+      ],
+      "readingSection": "day-24",
+      "readingAnchor": "eng-day-24-q1",
+      "type": "single",
+      "title": "Day 24 · 第1题 · 语义推断",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "Apparently, the new method is more accurate, but we haven’t verified the results yet.\n哪个理解最准确？",
+      "promptHtml": "<p><em>Apparently, the new method is more accurate, but we haven’t verified the results yet.</em></p>\n<p>哪个理解最准确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "已经证实新方法更加准确。",
+          "feedback": "此项不符合题目要求。Apparently 表示目前看来，haven't verified 表示仍未验证。"
+        },
+        {
+          "id": "B",
+          "text": "已经证实新方法不够准确。",
+          "feedback": "此项不符合题目要求。Apparently 表示目前看来，haven't verified 表示仍未验证。"
+        },
+        {
+          "id": "C",
+          "text": "目前看来新方法更加准确，但结果尚未得到验证。",
+          "feedback": "正确：Apparently 表示目前看来，haven't verified 表示仍未验证。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "steps": [
+        "正确选项：C。Apparently 表示目前看来，haven't verified 表示仍未验证。"
+      ]
+    },
+    {
+      "id": "english-day-24-q2",
+      "course": "english",
+      "sections": [
+        "day-24"
+      ],
+      "readingSection": "day-24",
+      "readingAnchor": "eng-day-24-q2",
+      "type": "single",
+      "title": "Day 24 · 第2题 · 旧知识复测",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "You don’t have to confirm your decision until Friday, but please verify the information by Wednesday.\n对方希望你什么时候完成信息核实？",
+      "promptHtml": "<p><em>You don’t have to confirm your decision until Friday, but please verify the information by Wednesday.</em></p>\n<p>对方希望你什么时候完成信息核实？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "最迟周三。",
+          "feedback": "正确：by Wednesday 是核实信息的截止时间，until Friday 是确认决定的时间条件。"
+        },
+        {
+          "id": "B",
+          "text": "最迟周五。",
+          "feedback": "此项不符合题目要求。by Wednesday 是核实信息的截止时间，until Friday 是确认决定的时间条件。"
+        },
+        {
+          "id": "C",
+          "text": "周三之后、周五之前。",
+          "feedback": "此项不符合题目要求。by Wednesday 是核实信息的截止时间，until Friday 是确认决定的时间条件。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "steps": [
+        "正确选项：A。by Wednesday 是核实信息的截止时间，until Friday 是确认决定的时间条件。"
+      ]
+    },
+    {
+      "id": "english-day-24-q3",
+      "course": "english",
+      "sections": [
+        "day-24"
+      ],
+      "readingSection": "day-24",
+      "readingAnchor": "eng-day-24-q3",
+      "type": "open",
+      "title": "Day 24 · 第3题 · 主动表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用英文表达：\n“我觉得他今天不太可能完成这个项目。”",
+      "promptHtml": "<p>用英文表达：</p>\n<p>“我觉得他今天不太可能完成这个项目。”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：I doubt that he'll finish the project today.",
+        "I doubt that 表达怀疑，亦可说 He's unlikely to finish the project today.",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-25-q1",
+      "course": "english",
+      "sections": [
+        "day-25"
+      ],
+      "readingSection": "day-25",
+      "readingAnchor": "eng-day-25-q1",
+      "type": "single",
+      "title": "Day 25 · 第1题 · 阅读推断",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "I see your point, but I’m having second thoughts about the plan. We might have overlooked some potential risks.\n说话者表达了什么态度？",
+      "promptHtml": "<p><em>I see your point, but I’m having second thoughts about the plan. We might have overlooked some potential risks.</em></p>\n<p>说话者表达了什么态度？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "完全认同原计划，不需要修改。",
+          "feedback": "此项不符合题目要求。have second thoughts 表示重新考虑，might have overlooked 表示过去可能忽略。"
+        },
+        {
+          "id": "B",
+          "text": "已经证实原计划存在严重风险。",
+          "feedback": "此项不符合题目要求。have second thoughts 表示重新考虑，might have overlooked 表示过去可能忽略。"
+        },
+        {
+          "id": "C",
+          "text": "开始重新考虑原计划，认为可能忽略了一些风险。",
+          "feedback": "正确：have second thoughts 表示重新考虑，might have overlooked 表示过去可能忽略。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "steps": [
+        "正确选项：C。have second thoughts 表示重新考虑，might have overlooked 表示过去可能忽略。"
+      ]
+    },
+    {
+      "id": "english-day-25-q2",
+      "course": "english",
+      "sections": [
+        "day-25"
+      ],
+      "readingSection": "day-25",
+      "readingAnchor": "eng-day-25-q2",
+      "type": "single",
+      "title": "Day 25 · 第2题 · 语法辨析",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "“我们昨天可能忽略了一个重要细节。”\n选择最准确的英文表达。",
+      "promptHtml": "<p>“我们昨天可能忽略了一个重要细节。”</p>\n<p>选择最准确的英文表达。</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "We might have overlooked an important detail yesterday.",
+          "feedback": "正确：might have + 过去分词 overlook → overlooked。"
+        },
+        {
+          "id": "B",
+          "text": "We might have overlook an important detail yesterday.",
+          "feedback": "此项不符合题目要求。might have + 过去分词 overlook → overlooked。"
+        },
+        {
+          "id": "C",
+          "text": "We might overlooking an important detail yesterday.",
+          "feedback": "此项不符合题目要求。might have + 过去分词 overlook → overlooked。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "steps": [
+        "正确选项：A。might have + 过去分词 overlook → overlooked。"
+      ]
+    },
+    {
+      "id": "english-day-25-q3",
+      "course": "english",
+      "sections": [
+        "day-25"
+      ],
+      "readingSection": "day-25",
+      "readingAnchor": "eng-day-25-q3",
+      "type": "open",
+      "title": "Day 25 · 第3题 · 主动表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "补全句子，表达：\n“我理解你的观点，但我认为我们应该换一种方法。”\nI see your point, but I think we should _____.",
+      "promptHtml": "<p>补全句子，表达：</p>\n<p>“我理解你的观点，但我认为我们应该换一种方法。”</p>\n<p><em>I see your point, but I think we should _____.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：take a different approach",
+        "采用不同的方法；其他符合句法和原意的表达也可。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-26-q1",
+      "course": "english",
+      "sections": [
+        "day-26"
+      ],
+      "readingSection": "day-26",
+      "readingAnchor": "eng-day-26-q1",
+      "type": "single",
+      "title": "Day 26 · 第1题 · 阅读推断",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "Disabling the extension seems to fix the problem, but we haven’t verified whether it’s the actual cause.\n哪个理解最准确？",
+      "promptHtml": "<p><em>Disabling the extension seems to fix the problem, but we haven’t verified whether it’s the actual cause.</em></p>\n<p>哪个理解最准确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "已经证实扩展程序是故障的根本原因。",
+          "feedback": "此项不符合题目要求。seems to fix 不等于已经证明故障原因。"
+        },
+        {
+          "id": "B",
+          "text": "禁用扩展程序似乎有效，但真正的故障原因尚未证实。",
+          "feedback": "正确：seems to fix 不等于已经证明故障原因。"
+        },
+        {
+          "id": "C",
+          "text": "禁用扩展程序没有任何效果。",
+          "feedback": "此项不符合题目要求。seems to fix 不等于已经证明故障原因。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。seems to fix 不等于已经证明故障原因。"
+      ]
+    },
+    {
+      "id": "english-day-26-q2",
+      "course": "english",
+      "sections": [
+        "day-26"
+      ],
+      "readingSection": "day-26",
+      "readingAnchor": "eng-day-26-q2",
+      "type": "single",
+      "title": "Day 26 · 第2题 · 语法辨析",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "“我试过重新安装软件这个方法，但没有效果。”\n选择最贴切的表达。",
+      "promptHtml": "<p>“我试过重新安装软件这个方法，但没有效果。”</p>\n<p>选择最贴切的表达。</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "I tried reinstalling the software, but it didn’t help.",
+          "feedback": "正确：try doing 表示试用某种方法并观察效果；try to do 强调努力尝试行动。"
+        },
+        {
+          "id": "B",
+          "text": "I tried reinstall the software, but it didn’t help.",
+          "feedback": "此项不符合题目要求。try doing 表示试用某种方法并观察效果；try to do 强调努力尝试行动。"
+        },
+        {
+          "id": "C",
+          "text": "I tried to reinstall the software, but I couldn’t.",
+          "feedback": "此项不符合题目要求。try doing 表示试用某种方法并观察效果；try to do 强调努力尝试行动。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "steps": [
+        "正确选项：A。try doing 表示试用某种方法并观察效果；try to do 强调努力尝试行动。"
+      ]
+    },
+    {
+      "id": "english-day-26-q3",
+      "course": "english",
+      "sections": [
+        "day-26"
+      ],
+      "readingSection": "day-26",
+      "readingAnchor": "eng-day-26-q3",
+      "type": "open",
+      "title": "Day 26 · 第3题 · 主动表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "补全句子，表达：\n“我们需要缩小可能原因的范围。”\nWe need to _____ the possible causes.",
+      "promptHtml": "<p>补全句子，表达：</p>\n<p>“我们需要缩小可能原因的范围。”</p>\n<p><em>We need to _____ the possible causes.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：narrow down",
+        "narrow down the possible causes 表示缩小可能原因的范围。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-27-q1",
+      "course": "english",
+      "sections": [
+        "day-27"
+      ],
+      "readingSection": "day-27",
+      "readingAnchor": "eng-day-27-q1",
+      "type": "single",
+      "title": "Day 27 · 第1题 · 阅读推断",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "Although I’m leaning toward the cheaper option, I’m not entirely convinced that its benefits outweigh the potential risks.\n说话者的态度是什么？",
+      "promptHtml": "<p><em>Although I’m leaning toward the cheaper option, I’m not entirely convinced that its benefits outweigh the potential risks.</em></p>\n<p>说话者的态度是什么？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "已经决定选择更便宜的方案。",
+          "feedback": "此项不符合题目要求。lean toward 表示倾向，而不是最终决定；not entirely convinced 仍保留怀疑。"
+        },
+        {
+          "id": "B",
+          "text": "已经确认便宜的方案风险更大。",
+          "feedback": "此项不符合题目要求。lean toward 表示倾向，而不是最终决定；not entirely convinced 仍保留怀疑。"
+        },
+        {
+          "id": "C",
+          "text": "倾向于便宜的方案，但仍不确定其收益是否大于风险。",
+          "feedback": "正确：lean toward 表示倾向，而不是最终决定；not entirely convinced 仍保留怀疑。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "steps": [
+        "正确选项：C。lean toward 表示倾向，而不是最终决定；not entirely convinced 仍保留怀疑。"
+      ]
+    },
+    {
+      "id": "english-day-27-q2",
+      "course": "english",
+      "sections": [
+        "day-27"
+      ],
+      "readingSection": "day-27",
+      "readingAnchor": "eng-day-27-q2",
+      "type": "single",
+      "title": "Day 27 · 第2题 · 语法辨析",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "“这个方法值得进一步研究。”\n选择语法正确且符合原意的句子。",
+      "promptHtml": "<p>“这个方法值得进一步研究。”</p>\n<p>选择语法正确且符合原意的句子。</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "This method is worth studying further.",
+          "feedback": "正确：worth + 动名词；也可另写 It is worthwhile to study this method further.。"
+        },
+        {
+          "id": "B",
+          "text": "This method is worth to study further.",
+          "feedback": "此项不符合题目要求。worth + 动名词；也可另写 It is worthwhile to study this method further.。"
+        },
+        {
+          "id": "C",
+          "text": "This method is worthwhile of studying further.",
+          "feedback": "此项不符合题目要求。worth + 动名词；也可另写 It is worthwhile to study this method further.。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "steps": [
+        "正确选项：A。worth + 动名词；也可另写 It is worthwhile to study this method further.。"
+      ]
+    },
+    {
+      "id": "english-day-27-q3",
+      "course": "english",
+      "sections": [
+        "day-27"
+      ],
+      "readingSection": "day-27",
+      "readingAnchor": "eng-day-27-q3",
+      "type": "open",
+      "title": "Day 27 · 第3题 · 主动表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "补全句子：\n“我们应该在作决定之前权衡利弊。”\nWe should _____ before making a decision.",
+      "promptHtml": "<p>补全句子：</p>\n<p>“我们应该在作决定之前权衡利弊。”</p>\n<p><em>We should _____ before making a decision.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：weigh the pros and cons",
+        "权衡利弊；后面 before making a decision 保持原句结构。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-28-q1",
+      "course": "english",
+      "sections": [
+        "day-28"
+      ],
+      "readingSection": "day-28",
+      "readingAnchor": "eng-day-28-q1",
+      "type": "single",
+      "title": "Day 28 · 第1题 · 阅读推断",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "Although I’m getting the hang of the calculations, I’m still struggling to understand the underlying principles.\n哪个理解最准确？",
+      "promptHtml": "<p><em>Although I’m getting the hang of the calculations, I’m still struggling to understand the underlying principles.</em></p>\n<p>哪个理解最准确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "计算能力正在提高，但对基本原理的理解仍存在困难。",
+          "feedback": "正确：get the hang of 表示逐渐找到诀窍；struggling 仍在费力理解。"
+        },
+        {
+          "id": "B",
+          "text": "已经完全掌握基本原理，但不会计算。",
+          "feedback": "此项不符合题目要求。get the hang of 表示逐渐找到诀窍；struggling 仍在费力理解。"
+        },
+        {
+          "id": "C",
+          "text": "已经熟练掌握计算和基本原理。",
+          "feedback": "此项不符合题目要求。get the hang of 表示逐渐找到诀窍；struggling 仍在费力理解。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "steps": [
+        "正确选项：A。get the hang of 表示逐渐找到诀窍；struggling 仍在费力理解。"
+      ]
+    },
+    {
+      "id": "english-day-28-q2",
+      "course": "english",
+      "sections": [
+        "day-28"
+      ],
+      "readingSection": "day-28",
+      "readingAnchor": "eng-day-28-q2",
+      "type": "single",
+      "title": "Day 28 · 第2题 · 新旧知识综合",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "“这篇论文值得阅读，但我需要最迟周五补完落下的课程任务。”\n选择语法和语义均正确的句子。",
+      "promptHtml": "<p>“这篇论文值得阅读，但我需要最迟周五补完落下的课程任务。”</p>\n<p>选择语法和语义均正确的句子。</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "This paper is worth to read, but I need to catch up on my coursework by Friday.",
+          "feedback": "此项不符合题目要求。worth reading；by Friday 表示完成的截止期限。"
+        },
+        {
+          "id": "B",
+          "text": "This paper is worth reading, but I need to catch up on my coursework by Friday.",
+          "feedback": "正确：worth reading；by Friday 表示完成的截止期限。"
+        },
+        {
+          "id": "C",
+          "text": "This paper is worth reading, but I need to catch up on my coursework until Friday.",
+          "feedback": "此项不符合题目要求。worth reading；by Friday 表示完成的截止期限。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。worth reading；by Friday 表示完成的截止期限。"
+      ]
+    },
+    {
+      "id": "english-day-28-q3",
+      "course": "english",
+      "sections": [
+        "day-28"
+      ],
+      "readingSection": "day-28",
+      "readingAnchor": "eng-day-28-q3",
+      "type": "open",
+      "title": "Day 28 · 第3题 · 主动表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "补全句子：\n“我仍然觉得理解这个概念比较吃力。”\nI’m still _____ this concept.",
+      "promptHtml": "<p>补全句子：</p>\n<p>“我仍然觉得理解这个概念比较吃力。”</p>\n<p><em>I’m still _____ this concept.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：struggling to understand",
+        "struggle to do 对具体行动感到吃力，struggle with this concept 也符合语义。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-29-q1",
+      "course": "english",
+      "sections": [
+        "day-29"
+      ],
+      "readingSection": "day-29",
+      "readingAnchor": "eng-day-29-q1",
+      "type": "single",
+      "title": "Day 29 · 第1题 · 阅读推断",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "Although we’ve fallen behind schedule, we’re still likely to meet the deadline if we prioritize the remaining tasks.\n哪个理解最准确？",
+      "promptHtml": "<p><em>Although we’ve fallen behind schedule, we’re still likely to meet the deadline if we prioritize the remaining tasks.</em></p>\n<p>哪个理解最准确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "已经确定无法按时完成任务。",
+          "feedback": "此项不符合题目要求。fallen behind 已落后；if 表示依赖条件，仍有望按时完成。"
+        },
+        {
+          "id": "B",
+          "text": "目前进度落后，但合理安排剩余任务的优先级后，仍有较大可能按时完成。",
+          "feedback": "正确：fallen behind 已落后；if 表示依赖条件，仍有望按时完成。"
+        },
+        {
+          "id": "C",
+          "text": "当前进度正常，不需要调整计划。",
+          "feedback": "此项不符合题目要求。fallen behind 已落后；if 表示依赖条件，仍有望按时完成。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。fallen behind 已落后；if 表示依赖条件，仍有望按时完成。"
+      ]
+    },
+    {
+      "id": "english-day-29-q2",
+      "course": "english",
+      "sections": [
+        "day-29"
+      ],
+      "readingSection": "day-29",
+      "readingAnchor": "eng-day-29-q2",
+      "type": "single",
+      "title": "Day 29 · 第2题 · 语法辨析",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "“我当时以为这项任务只需要两个小时。”\n选择最自然、准确的表达。",
+      "promptHtml": "<p>“我当时以为这项任务只需要两个小时。”</p>\n<p>选择最自然、准确的表达。</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "I thought it would only take two hours.",
+          "feedback": "正确：thought 过去的想法，would take 为过去参照点下的将来，would 后接原形。"
+        },
+        {
+          "id": "B",
+          "text": "I thought it would only took two hours.",
+          "feedback": "此项不符合题目要求。thought 过去的想法，would take 为过去参照点下的将来，would 后接原形。"
+        },
+        {
+          "id": "C",
+          "text": "I thought it will only takes two hours.",
+          "feedback": "此项不符合题目要求。thought 过去的想法，would take 为过去参照点下的将来，would 后接原形。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "steps": [
+        "正确选项：A。thought 过去的想法，would take 为过去参照点下的将来，would 后接原形。"
+      ]
+    },
+    {
+      "id": "english-day-29-q3",
+      "course": "english",
+      "sections": [
+        "day-29"
+      ],
+      "readingSection": "day-29",
+      "readingAnchor": "eng-day-29-q3",
+      "type": "open",
+      "title": "Day 29 · 第3题 · 主动表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "补全句子：\n“我低估了这项任务需要花费的时间。”\nI _____ how long the task would take.",
+      "promptHtml": "<p>补全句子：</p>\n<p>“我低估了这项任务需要花费的时间。”</p>\n<p><em>I _____ how long the task would take.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：underestimated",
+        "I underestimated how long ... would take. 过去对耗时估计不足。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-30-q1",
+      "course": "english",
+      "sections": [
+        "day-30"
+      ],
+      "readingSection": "day-30",
+      "readingAnchor": "eng-day-30-q1",
+      "type": "single",
+      "title": "Day 30 · 第1题 · 综合阅读",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "Just to clarify, we need to verify the results by Thursday, but we don’t have to submit the report until Monday.\n哪个理解正确？",
+      "promptHtml": "<p><em>Just to clarify, we need to verify the results by Thursday, but we don’t have to submit the report until Monday.</em></p>\n<p>哪个理解正确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "周四必须提交最终报告。",
+          "feedback": "此项不符合题目要求。核实结果的截止期与报告提交是两件事，by Thursday 与 not … until Monday 分开理解。"
+        },
+        {
+          "id": "B",
+          "text": "周一之前不需要验证结果。",
+          "feedback": "此项不符合题目要求。核实结果的截止期与报告提交是两件事，by Thursday 与 not … until Monday 分开理解。"
+        },
+        {
+          "id": "C",
+          "text": "最迟周四验证结果，报告可以等到周一再提交。",
+          "feedback": "正确：核实结果的截止期与报告提交是两件事，by Thursday 与 not … until Monday 分开理解。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "steps": [
+        "正确选项：C。核实结果的截止期与报告提交是两件事，by Thursday 与 not … until Monday 分开理解。"
+      ]
+    },
+    {
+      "id": "english-day-30-q2",
+      "course": "english",
+      "sections": [
+        "day-30"
+      ],
+      "readingSection": "day-30",
+      "readingAnchor": "eng-day-30-q2",
+      "type": "single",
+      "title": "Day 30 · 第2题 · 语法纠错",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "哪个句子语法正确？",
+      "promptHtml": "<p>哪个句子语法正确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "Could you explain why this method works?",
+          "feedback": "正确：间接疑问句使用陈述语序，why this method works。"
+        },
+        {
+          "id": "B",
+          "text": "Could you explain why does this method work?",
+          "feedback": "此项不符合题目要求。间接疑问句使用陈述语序，why this method works。"
+        },
+        {
+          "id": "C",
+          "text": "Could you explain why this method work?",
+          "feedback": "此项不符合题目要求。间接疑问句使用陈述语序，why this method works。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "steps": [
+        "正确选项：A。间接疑问句使用陈述语序，why this method works。"
+      ]
+    },
+    {
+      "id": "english-day-30-q3",
+      "course": "english",
+      "sections": [
+        "day-30"
+      ],
+      "readingSection": "day-30",
+      "readingAnchor": "eng-day-30-q3",
+      "type": "open",
+      "title": "Day 30 · 第3题 · 主动表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用英语表达：\n“你能解释一下为什么这个方法更准确吗？”",
+      "promptHtml": "<p>用英语表达：</p>\n<p>“你能解释一下为什么这个方法更准确吗？”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：Could you explain why this method is more accurate?",
+        "间接疑问句陈述语序，why + 主语 + 谓语。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-31-q1",
+      "course": "english",
+      "sections": [
+        "day-31"
+      ],
+      "readingSection": "day-31",
+      "readingAnchor": "eng-day-31-q1",
+      "type": "single",
+      "title": "Day 31 · 第1题 · 阅读推断",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "Your case has been escalated, but we cannot confirm whether you are entitled to a refund until the review is complete.\n哪个理解最准确？",
+      "promptHtml": "<p><em>Your case has been escalated, but we cannot confirm whether you are entitled to a refund until the review is complete.</em></p>\n<p>哪个理解最准确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "工单已经升级，退款也已经获批。",
+          "feedback": "此项不符合题目要求。case has been escalated 是已经升级；cannot confirm until 表示仍不能确认资格。"
+        },
+        {
+          "id": "B",
+          "text": "工单已经升级，但需要等待审核完成才能确认退款资格。",
+          "feedback": "正确：case has been escalated 是已经升级；cannot confirm until 表示仍不能确认资格。"
+        },
+        {
+          "id": "C",
+          "text": "客服已经拒绝退款申请。",
+          "feedback": "此项不符合题目要求。case has been escalated 是已经升级；cannot confirm until 表示仍不能确认资格。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。case has been escalated 是已经升级；cannot confirm until 表示仍不能确认资格。"
+      ]
+    },
+    {
+      "id": "english-day-31-q2",
+      "course": "english",
+      "sections": [
+        "day-31"
+      ],
+      "readingSection": "day-31",
+      "readingAnchor": "eng-day-31-q2",
+      "type": "single",
+      "title": "Day 31 · 第2题 · 新旧语法综合",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "“您能解释一下为什么我被重复收费了吗？”\n选择语法与语义均正确的表达。",
+      "promptHtml": "<p>“您能解释一下为什么我被重复收费了吗？”</p>\n<p>选择语法与语义均正确的表达。</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "Could you explain why was I charged twice?",
+          "feedback": "此项不符合题目要求。间接疑问句 why I was charged；was charged 为一般过去时被动。"
+        },
+        {
+          "id": "B",
+          "text": "Could you explain why I charged twice?",
+          "feedback": "此项不符合题目要求。间接疑问句 why I was charged；was charged 为一般过去时被动。"
+        },
+        {
+          "id": "C",
+          "text": "Could you explain why I was charged twice?",
+          "feedback": "正确：间接疑问句 why I was charged；was charged 为一般过去时被动。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "steps": [
+        "正确选项：C。间接疑问句 why I was charged；was charged 为一般过去时被动。"
+      ]
+    },
+    {
+      "id": "english-day-31-q3",
+      "course": "english",
+      "sections": [
+        "day-31"
+      ],
+      "readingSection": "day-31",
+      "readingAnchor": "eng-day-31-q3",
+      "type": "open",
+      "title": "Day 31 · 第3题 · 主动表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "“我写信是为了跟进此前提出的请求。”\nI’m writing to _____ my previous request.",
+      "promptHtml": "<p>“我写信是为了跟进此前提出的请求。”</p>\n<p><em>I’m writing to _____ my previous request.</em></p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：follow up on",
+        "follow up on my previous request 表示跟进此前的请求。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-32-q1",
+      "course": "english",
+      "sections": [
+        "day-32"
+      ],
+      "readingSection": "day-32",
+      "readingAnchor": "eng-day-32-q1",
+      "type": "single",
+      "title": "Day 32 · 第1题 · 阅读与逻辑推断",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "Temperature changes may have contributed to the discrepancy, but we cannot rule out other possible causes.\n哪个理解最准确？",
+      "promptHtml": "<p><em>Temperature changes may have contributed to the discrepancy, but we cannot rule out other possible causes.</em></p>\n<p>哪个理解最准确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "温度变化已经被证实是唯一原因。",
+          "feedback": "此项不符合题目要求。may have contributed 表示过去可能有所贡献，不能排除其他原因。"
+        },
+        {
+          "id": "B",
+          "text": "温度变化与实验差异无关。",
+          "feedback": "此项不符合题目要求。may have contributed 表示过去可能有所贡献，不能排除其他原因。"
+        },
+        {
+          "id": "C",
+          "text": "温度变化可能是原因之一，但其他原因尚未排除。",
+          "feedback": "正确：may have contributed 表示过去可能有所贡献，不能排除其他原因。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "steps": [
+        "正确选项：C。may have contributed 表示过去可能有所贡献，不能排除其他原因。"
+      ]
+    },
+    {
+      "id": "english-day-32-q2",
+      "course": "english",
+      "sections": [
+        "day-32"
+      ],
+      "readingSection": "day-32",
+      "readingAnchor": "eng-day-32-q2",
+      "type": "single",
+      "title": "Day 32 · 第2题 · 综合语法",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "“你能解释一下为什么设备会因为通风不良而过热吗？”\n选择正确的英文表达。",
+      "promptHtml": "<p>“你能解释一下为什么设备会因为通风不良而过热吗？”</p>\n<p>选择正确的英文表达。</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "Could you explain why the device overheats because of poor ventilation?",
+          "feedback": "正确：间接疑问句陈述语序；because of + 名词短语 poor ventilation。"
+        },
+        {
+          "id": "B",
+          "text": "Could you explain why does the device overheat because of poor ventilation?",
+          "feedback": "此项不符合题目要求。间接疑问句陈述语序；because of + 名词短语 poor ventilation。"
+        },
+        {
+          "id": "C",
+          "text": "Could you explain why the device overheats because of the ventilation is poor?",
+          "feedback": "此项不符合题目要求。间接疑问句陈述语序；because of + 名词短语 poor ventilation。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "steps": [
+        "正确选项：A。间接疑问句陈述语序；because of + 名词短语 poor ventilation。"
+      ]
+    },
+    {
+      "id": "english-day-32-q3",
+      "course": "english",
+      "sections": [
+        "day-32"
+      ],
+      "readingSection": "day-32",
+      "readingAnchor": "eng-day-32-q3",
+      "type": "open",
+      "title": "Day 32 · 第3题 · 主动表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用英语表达：\n“我们还不能排除测量误差的可能性。”",
+      "promptHtml": "<p>用英语表达：</p>\n<p>“我们还不能排除测量误差的可能性。”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：We can't rule out the possibility of measurement error yet.",
+        "不能排除的对象是名词短语；也可说 We can't rule out measurement error yet.",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-33-q1",
+      "course": "english",
+      "sections": [
+        "day-33"
+      ],
+      "readingSection": "day-33",
+      "readingAnchor": "eng-day-33-q1",
+      "type": "single",
+      "title": "Day 33 · 第1题 · 真实口语理解",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "A: Would you mind if I sat here?\nB: Not at all. Go ahead.\nB 表达了什么意思？",
+      "promptHtml": "<p>A: Would you mind if I sat here?</p>\n<p>B: Not at all. Go ahead.</p>\n<p>B 表达了什么意思？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "不同意对方坐在这里。",
+          "feedback": "此项不符合题目要求。Not at all 回应 mind，表示不介意；Go ahead 是同意。"
+        },
+        {
+          "id": "B",
+          "text": "不介意，对方可以坐下。",
+          "feedback": "正确：Not at all 回应 mind，表示不介意；Go ahead 是同意。"
+        },
+        {
+          "id": "C",
+          "text": "希望对方再等一会儿。",
+          "feedback": "此项不符合题目要求。Not at all 回应 mind，表示不介意；Go ahead 是同意。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。Not at all 回应 mind，表示不介意；Go ahead 是同意。"
+      ]
+    },
+    {
+      "id": "english-day-33-q2",
+      "course": "english",
+      "sections": [
+        "day-33"
+      ],
+      "readingSection": "day-33",
+      "readingAnchor": "eng-day-33-q2",
+      "type": "single",
+      "title": "Day 33 · 第2题 · 新旧语法综合",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "“你介意解释一下为什么这个方法不起作用吗？”",
+      "promptHtml": "<p>“你介意解释一下为什么这个方法不起作用吗？”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "Would you mind explaining why this method doesn’t work?",
+          "feedback": "正确：mind + doing，why 从句使用陈述语序。"
+        },
+        {
+          "id": "B",
+          "text": "Would you mind to explain why this method doesn’t work?",
+          "feedback": "此项不符合题目要求。mind + doing，why 从句使用陈述语序。"
+        },
+        {
+          "id": "C",
+          "text": "Would you mind explaining why doesn’t this method work?",
+          "feedback": "此项不符合题目要求。mind + doing，why 从句使用陈述语序。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "steps": [
+        "正确选项：A。mind + doing，why 从句使用陈述语序。"
+      ]
+    },
+    {
+      "id": "english-day-33-q3",
+      "course": "english",
+      "sections": [
+        "day-33"
+      ],
+      "readingSection": "day-33",
+      "readingAnchor": "eng-day-33-q3",
+      "type": "open",
+      "title": "Day 33 · 第3题 · 独立表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "朋友邀请你今晚出去吃饭。请用英语回复：\n“我很想去，但我今晚正忙着写报告。明天怎么样？”",
+      "promptHtml": "<p>朋友邀请你今晚出去吃饭。请用英语回复：</p>\n<p>“我很想去，但我今晚正忙着写报告。明天怎么样？”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：I'd love to, but I'm tied up with a report tonight. How about tomorrow?",
+        "先表达意愿，再说明原因并提出替代安排。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-34-q1",
+      "course": "english",
+      "sections": [
+        "day-34"
+      ],
+      "readingSection": "day-34",
+      "readingAnchor": "eng-day-34-q1",
+      "type": "single",
+      "title": "Day 34 · 第1题 · 阅读与语义推断",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "In hindsight, we should have verified the data before drawing any conclusions.\n哪个理解最准确？",
+      "promptHtml": "<p><em>In hindsight, we should have verified the data before drawing any conclusions.</em></p>\n<p>哪个理解最准确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "我们已经在得出结论之前验证了数据。",
+          "feedback": "此项不符合题目要求。in hindsight 表示事后看来；should have done 表示过去本该做的事情。"
+        },
+        {
+          "id": "B",
+          "text": "事后看来，我们当时本应该先验证数据，再得出结论。",
+          "feedback": "正确：in hindsight 表示事后看来；should have done 表示过去本该做的事情。"
+        },
+        {
+          "id": "C",
+          "text": "我们推测自己当时可能验证过数据。",
+          "feedback": "此项不符合题目要求。in hindsight 表示事后看来；should have done 表示过去本该做的事情。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。in hindsight 表示事后看来；should have done 表示过去本该做的事情。"
+      ]
+    },
+    {
+      "id": "english-day-34-q2",
+      "course": "english",
+      "sections": [
+        "day-34"
+      ],
+      "readingSection": "day-34",
+      "readingAnchor": "eng-day-34-q2",
+      "type": "single",
+      "title": "Day 34 · 第2题 · 语法纠错",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "“我最终花了三个小时解决这个问题。”\n选择正确且自然的表达。",
+      "promptHtml": "<p>“我最终花了三个小时解决这个问题。”</p>\n<p>选择正确且自然的表达。</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "I ended up to spend three hours solving the problem.",
+          "feedback": "此项不符合题目要求。end up doing，不是 end up to do 或 end up + 原形。"
+        },
+        {
+          "id": "B",
+          "text": "I ended up spend three hours solving the problem.",
+          "feedback": "此项不符合题目要求。end up doing，不是 end up to do 或 end up + 原形。"
+        },
+        {
+          "id": "C",
+          "text": "I ended up spending three hours solving the problem.",
+          "feedback": "正确：end up doing，不是 end up to do 或 end up + 原形。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "steps": [
+        "正确选项：C。end up doing，不是 end up to do 或 end up + 原形。"
+      ]
+    },
+    {
+      "id": "english-day-34-q3",
+      "course": "english",
+      "sections": [
+        "day-34"
+      ],
+      "readingSection": "day-34",
+      "readingAnchor": "eng-day-34-q3",
+      "type": "open",
+      "title": "Day 34 · 第3题 · 独立表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用英语表达：\n“事后看来，我当时应该早点开始复习。”",
+      "promptHtml": "<p>用英语表达：</p>\n<p>“事后看来，我当时应该早点开始复习。”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：In hindsight, I should have started reviewing earlier.",
+        "should have + 过去分词；started 为 start 的过去分词。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-35-q1",
+      "course": "english",
+      "sections": [
+        "day-35"
+      ],
+      "readingSection": "day-35",
+      "readingAnchor": "eng-day-35-q1",
+      "type": "single",
+      "title": "Day 35 · 第1题 · 阅读与语义推断",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "Although the device didn’t live up to my expectations, I was relieved to find that the problem could be fixed.\n哪个理解最准确？",
+      "promptHtml": "<p><em>Although the device didn’t live up to my expectations, I was relieved to find that the problem could be fixed.</em></p>\n<p>哪个理解最准确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "设备完全符合预期，而且没有任何问题。",
+          "feedback": "此项不符合题目要求。didn't live up to expectations 是未达预期，relieved 是得知可修复后的如释重负。"
+        },
+        {
+          "id": "B",
+          "text": "设备没有达到预期，但发现问题可以解决后，感到如释重负。",
+          "feedback": "正确：didn't live up to expectations 是未达预期，relieved 是得知可修复后的如释重负。"
+        },
+        {
+          "id": "C",
+          "text": "设备的问题无法解决，因此非常失望。",
+          "feedback": "此项不符合题目要求。didn't live up to expectations 是未达预期，relieved 是得知可修复后的如释重负。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。didn't live up to expectations 是未达预期，relieved 是得知可修复后的如释重负。"
+      ]
+    },
+    {
+      "id": "english-day-35-q2",
+      "course": "english",
+      "sections": [
+        "day-35"
+      ],
+      "readingSection": "day-35",
+      "readingAnchor": "eng-day-35-q2",
+      "type": "single",
+      "title": "Day 35 · 第2题 · 词形与语法",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "填入正确的单词：\nThe instructions were so _____ that I felt completely _____.\n说明太令人困惑了，以至于我完全摸不着头脑。",
+      "promptHtml": "<p>填入正确的单词：</p>\n<p><em>The instructions were so _____ that I felt completely _____.</em></p>\n<p>说明太令人困惑了，以至于我完全摸不着头脑。</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "confused; confusing",
+          "feedback": "此项不符合题目要求。confusing 描述说明令人困惑；confused 描述感受到困惑的人。"
+        },
+        {
+          "id": "B",
+          "text": "confused; confused",
+          "feedback": "此项不符合题目要求。confusing 描述说明令人困惑；confused 描述感受到困惑的人。"
+        },
+        {
+          "id": "C",
+          "text": "confusing; confused",
+          "feedback": "正确：confusing 描述说明令人困惑；confused 描述感受到困惑的人。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "steps": [
+        "正确选项：C。confusing 描述说明令人困惑；confused 描述感受到困惑的人。"
+      ]
+    },
+    {
+      "id": "english-day-35-q3",
+      "course": "english",
+      "sections": [
+        "day-35"
+      ],
+      "readingSection": "day-35",
+      "readingAnchor": "eng-day-35-q3",
+      "type": "open",
+      "title": "Day 35 · 第3题 · 独立表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用英语表达：\n“虽然结果没有达到我的预期，但我仍然学到了很多。”",
+      "promptHtml": "<p>用英语表达：</p>\n<p>“虽然结果没有达到我的预期，但我仍然学到了很多。”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：Although the result didn't live up to my expectations, I still learned a lot.",
+        "although + 从句，主句不再加 but。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-36-q1",
+      "course": "english",
+      "sections": [
+        "day-36"
+      ],
+      "readingSection": "day-36",
+      "readingAnchor": "eng-day-36-q1",
+      "type": "single",
+      "title": "Day 36 · 第1题 · 口语理解",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "I wasn’t particularly interested in cooking at first, but I came across a few videos online and ended up really enjoying it.\n哪个理解最准确？",
+      "promptHtml": "<p><em>I wasn’t particularly interested in cooking at first, but I came across a few videos online and ended up really enjoying it.</em></p>\n<p>哪个理解最准确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "一开始对烹饪兴趣不大，但偶然看到一些视频后，最终喜欢上了烹饪。",
+          "feedback": "正确：at first 表示最初，come across 表示偶然发现，end up enjoying 表示最终喜欢。"
+        },
+        {
+          "id": "B",
+          "text": "一直很喜欢烹饪，但看完视频后失去了兴趣。",
+          "feedback": "此项不符合题目要求。at first 表示最初，come across 表示偶然发现，end up enjoying 表示最终喜欢。"
+        },
+        {
+          "id": "C",
+          "text": "为了学习烹饪，专门搜索了视频，但最终放弃了。",
+          "feedback": "此项不符合题目要求。at first 表示最初，come across 表示偶然发现，end up enjoying 表示最终喜欢。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "steps": [
+        "正确选项：A。at first 表示最初，come across 表示偶然发现，end up enjoying 表示最终喜欢。"
+      ]
+    },
+    {
+      "id": "english-day-36-q2",
+      "course": "english",
+      "sections": [
+        "day-36"
+      ],
+      "readingSection": "day-36",
+      "readingAnchor": "eng-day-36-q2",
+      "type": "single",
+      "title": "Day 36 · 第2题 · 语法辨析",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "“你怎么改变主意了？”",
+      "promptHtml": "<p>“你怎么改变主意了？”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "How come did you change your mind?",
+          "feedback": "此项不符合题目要求。How come 后接陈述语序；这里用过去时 changed。"
+        },
+        {
+          "id": "B",
+          "text": "How come you change your mind yesterday?",
+          "feedback": "此项不符合题目要求。How come 后接陈述语序；这里用过去时 changed。"
+        },
+        {
+          "id": "C",
+          "text": "How come you changed your mind?",
+          "feedback": "正确：How come 后接陈述语序；这里用过去时 changed。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "steps": [
+        "正确选项：C。How come 后接陈述语序；这里用过去时 changed。"
+      ]
+    },
+    {
+      "id": "english-day-36-q3",
+      "course": "english",
+      "sections": [
+        "day-36"
+      ],
+      "readingSection": "day-36",
+      "readingAnchor": "eng-day-36-q3",
+      "type": "open",
+      "title": "Day 36 · 第3题 · 情境表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "朋友问你：\nWhat have you been up to lately?\n请用一至两句英文回复，介绍自己最近在忙什么，并尝试反问对方。",
+      "promptHtml": "<p>朋友问你：</p>\n<p><em>What have you been up to lately?</em></p>\n<p>请用一至两句英文回复，介绍自己最近在忙什么，并尝试反问对方。</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：I've been working on a project lately. What have you been up to?",
+        "结合真实情境作答；示例包含近况和反问，不要求内容与示例一致。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-37-q1",
+      "course": "english",
+      "sections": [
+        "day-37"
+      ],
+      "readingSection": "day-37",
+      "readingAnchor": "eng-day-37-q1",
+      "type": "single",
+      "title": "Day 37 · 第1题 · 阅读与语义推断",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "Although we’ve found a workaround, we haven’t identified the root cause yet, and the issue may occur again.\n哪个理解最准确？",
+      "promptHtml": "<p><em>Although we’ve found a workaround, we haven’t identified the root cause yet, and the issue may occur again.</em></p>\n<p>哪个理解最准确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "已经找到根本原因并彻底修复故障。",
+          "feedback": "此项不符合题目要求。workaround 是临时绕过方法，不等于修复根本原因。"
+        },
+        {
+          "id": "B",
+          "text": "尚未找到任何解决办法。",
+          "feedback": "此项不符合题目要求。workaround 是临时绕过方法，不等于修复根本原因。"
+        },
+        {
+          "id": "C",
+          "text": "已找到临时解决办法，但根本原因尚未确定，问题可能再次发生。",
+          "feedback": "正确：workaround 是临时绕过方法，不等于修复根本原因。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "steps": [
+        "正确选项：C。workaround 是临时绕过方法，不等于修复根本原因。"
+      ]
+    },
+    {
+      "id": "english-day-37-q2",
+      "course": "english",
+      "sections": [
+        "day-37"
+      ],
+      "readingSection": "day-37",
+      "readingAnchor": "eng-day-37-q2",
+      "type": "single",
+      "title": "Day 37 · 第2题 · 语法与实际应用",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "朋友的电脑无法连接网络，你建议他试试重启路由器，看看是否有效。\n哪个表达最符合这一意图？",
+      "promptHtml": "<p>朋友的电脑无法连接网络，你建议他试试重启路由器，看看是否有效。</p>\n<p>哪个表达最符合这一意图？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "Try restarting the router.",
+          "feedback": "正确：try restarting 强调试试某个方法的效果；try to restart 强调努力尝试重启。"
+        },
+        {
+          "id": "B",
+          "text": "Try to restart the router.",
+          "feedback": "此项不符合题目要求。try restarting 强调试试某个方法的效果；try to restart 强调努力尝试重启。"
+        },
+        {
+          "id": "C",
+          "text": "Try restart the router.",
+          "feedback": "此项不符合题目要求。try restarting 强调试试某个方法的效果；try to restart 强调努力尝试重启。"
+        }
+      ],
+      "answer": [
+        "A"
+      ],
+      "steps": [
+        "正确选项：A。try restarting 强调试试某个方法的效果；try to restart 强调努力尝试重启。"
+      ]
+    },
+    {
+      "id": "english-day-37-q3",
+      "course": "english",
+      "sections": [
+        "day-37"
+      ],
+      "readingSection": "day-37",
+      "readingAnchor": "eng-day-37-q3",
+      "type": "open",
+      "title": "Day 37 · 第3题 · 独立表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用英语表达：\n“我已经尝试重启电脑，但仍然弄不清楚是什么导致了这个问题。”",
+      "promptHtml": "<p>用英语表达：</p>\n<p>“我已经尝试重启电脑，但仍然弄不清楚是什么导致了这个问题。”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：I've tried restarting the computer, but I still can't figure out what's causing the problem.",
+        "已尝试用现在完成时；figure out what is causing ... 间接疑问句。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-38-q1",
+      "course": "english",
+      "sections": [
+        "day-38"
+      ],
+      "readingSection": "day-38",
+      "readingAnchor": "eng-day-38-q1",
+      "type": "single",
+      "title": "Day 38 · 第1题 · 语义推断",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "I agree with your conclusion to some extent, but I’m not convinced that there’s enough evidence to back it up.\n哪个理解最准确？",
+      "promptHtml": "<p><em>I agree with your conclusion to some extent, but I’m not convinced that there’s enough evidence to back it up.</em></p>\n<p>哪个理解最准确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "完全反对结论，认为所有证据都是错误的。",
+          "feedback": "此项不符合题目要求。to some extent 表示部分认同；not convinced 表示仍怀疑证据是否充分。"
+        },
+        {
+          "id": "B",
+          "text": "部分认同结论，但对证据是否充分持怀疑态度。",
+          "feedback": "正确：to some extent 表示部分认同；not convinced 表示仍怀疑证据是否充分。"
+        },
+        {
+          "id": "C",
+          "text": "完全认同结论，并认为证据十分充分。",
+          "feedback": "此项不符合题目要求。to some extent 表示部分认同；not convinced 表示仍怀疑证据是否充分。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。to some extent 表示部分认同；not convinced 表示仍怀疑证据是否充分。"
+      ]
+    },
+    {
+      "id": "english-day-38-q2",
+      "course": "english",
+      "sections": [
+        "day-38"
+      ],
+      "readingSection": "day-38",
+      "readingAnchor": "eng-day-38-q2",
+      "type": "single",
+      "title": "Day 38 · 第2题 · 语法综合",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "“尽管这个模型很简单，但它的表现比我们预期的更好。”\n选择正确的表达。",
+      "promptHtml": "<p>“尽管这个模型很简单，但它的表现比我们预期的更好。”</p>\n<p>选择正确的表达。</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "Despite the model is simple, it performs better than we expected.",
+          "feedback": "此项不符合题目要求。despite + 名词短语；although + 从句不与 but 连用。"
+        },
+        {
+          "id": "B",
+          "text": "Although the model is simple, but it performs better than we expected.",
+          "feedback": "此项不符合题目要求。despite + 名词短语；although + 从句不与 but 连用。"
+        },
+        {
+          "id": "C",
+          "text": "Despite its simplicity, the model performs better than we expected.",
+          "feedback": "正确：despite + 名词短语；although + 从句不与 but 连用。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "steps": [
+        "正确选项：C。despite + 名词短语；although + 从句不与 but 连用。"
+      ]
+    },
+    {
+      "id": "english-day-38-q3",
+      "course": "english",
+      "sections": [
+        "day-38"
+      ],
+      "readingSection": "day-38",
+      "readingAnchor": "eng-day-38-q3",
+      "type": "open",
+      "title": "Day 38 · 第3题 · 独立表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用英语表达：\n“我理解你的观点，但我们可能忽略了一个重要因素。”",
+      "promptHtml": "<p>用英语表达：</p>\n<p>“我理解你的观点，但我们可能忽略了一个重要因素。”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：I see your point, but we might have overlooked an important factor.",
+        "先认可对方论点，再用 might have + 过去分词表示可能已经忽略。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-39-q1",
+      "course": "english",
+      "sections": [
+        "day-39"
+      ],
+      "readingSection": "day-39",
+      "readingAnchor": "eng-day-39-q1",
+      "type": "single",
+      "title": "Day 39 · 第1题 · 阅读与语义推断",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "Your request is still pending, but we’ve escalated the issue and will keep you posted.\n哪个理解最准确？",
+      "promptHtml": "<p><em>Your request is still pending, but we’ve escalated the issue and will keep you posted.</em></p>\n<p>哪个理解最准确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "请求已经获批，问题已经解决。",
+          "feedback": "此项不符合题目要求。pending 表示待处理，escalated 表示升级，keep posted 表示持续告知。"
+        },
+        {
+          "id": "B",
+          "text": "请求仍待处理，但问题已升级处理，后续会告知进展。",
+          "feedback": "正确：pending 表示待处理，escalated 表示升级，keep posted 表示持续告知。"
+        },
+        {
+          "id": "C",
+          "text": "请求已被拒绝，不会再有回复。",
+          "feedback": "此项不符合题目要求。pending 表示待处理，escalated 表示升级，keep posted 表示持续告知。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。pending 表示待处理，escalated 表示升级，keep posted 表示持续告知。"
+      ]
+    },
+    {
+      "id": "english-day-39-q2",
+      "course": "english",
+      "sections": [
+        "day-39"
+      ],
+      "readingSection": "day-39",
+      "readingAnchor": "eng-day-39-q2",
+      "type": "open",
+      "title": "Day 39 · 第2题 · 介词辨析",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "分别使用 by、within、until 填空，每个词使用一次。\n① Please submit the report _____ Friday.\n② You should receive a response _____ 48 hours.\n③ I’ll be working on this project _____ next Monday.",
+      "promptHtml": "<p>分别使用 by、within、until 填空，每个词使用一次。</p>\n<p>① Please submit the report _____ Friday.</p>\n<p>② You should receive a response _____ 48 hours.</p>\n<p>③ I’ll be working on this project _____ next Monday.</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：by, within, until",
+        "by + 截止时间；within + 时间间隔；until + 持续到的时间点。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-39-q3",
+      "course": "english",
+      "sections": [
+        "day-39"
+      ],
+      "readingSection": "day-39",
+      "readingAnchor": "eng-day-39-q3",
+      "type": "open",
+      "title": "Day 39 · 第3题 · 独立写作",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "假设你已经等待客服回复三天，请用两至三句英文询问最新进展、预计回复时间，并礼貌说明事情比较紧急。",
+      "promptHtml": "<p>假设你已经等待客服回复三天，请用两至三句英文询问最新进展、预计回复时间，并礼貌说明事情比较紧急。</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：I'm following up on my request, as I've been waiting for a response for three days. Could you let me know the current status and when I can expect a response? This is becoming time-sensitive.",
+        "礼貌地说明等待时间、询问进展和预计回复、说明紧迫性。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-40-q1",
+      "course": "english",
+      "sections": [
+        "day-40"
+      ],
+      "readingSection": "day-40",
+      "readingAnchor": "eng-day-40-q1",
+      "type": "single",
+      "title": "Day 40 · 第1题 · 语义理解",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "The new method appears promising, but it remains to be seen whether it will work in practice.\n哪个理解最准确？",
+      "promptHtml": "<p><em>The new method appears promising, but it remains to be seen whether it will work in practice.</em></p>\n<p>哪个理解最准确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "新方法已经被证实有效。",
+          "feedback": "此项不符合题目要求。appears promising 是看起来有前景；remains to be seen 表示仍有待观察。"
+        },
+        {
+          "id": "B",
+          "text": "新方法看起来很有前景，但实际效果仍有待观察。",
+          "feedback": "正确：appears promising 是看起来有前景；remains to be seen 表示仍有待观察。"
+        },
+        {
+          "id": "C",
+          "text": "新方法已经被证实不可行。",
+          "feedback": "此项不符合题目要求。appears promising 是看起来有前景；remains to be seen 表示仍有待观察。"
+        }
+      ],
+      "answer": [
+        "B"
+      ],
+      "steps": [
+        "正确选项：B。appears promising 是看起来有前景；remains to be seen 表示仍有待观察。"
+      ]
+    },
+    {
+      "id": "english-day-40-q2",
+      "course": "english",
+      "sections": [
+        "day-40"
+      ],
+      "readingSection": "day-40",
+      "readingAnchor": "eng-day-40-q2",
+      "type": "open",
+      "title": "Day 40 · 第2题 · 语法纠错",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "下面的句子存在语法错误，请改正。\nHe might have forgot to reply to my email.\n原意：他可能忘记回复我的邮件了。",
+      "promptHtml": "<p>下面的句子存在语法错误，请改正。</p>\n<p><em>He might have forgot to reply to my email.</em></p>\n<p>原意：他可能忘记回复我的邮件了。</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：He might have forgotten to reply to my email.",
+        "might have + 过去分词，forget 的过去分词是 forgotten。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-40-q3",
+      "course": "english",
+      "sections": [
+        "day-40"
+      ],
+      "readingSection": "day-40",
+      "readingAnchor": "eng-day-40-q3",
+      "type": "open",
+      "title": "Day 40 · 第3题 · 综合表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用英语表达：\n“据我所知，我们还没有找到根本原因，但不能排除硬件问题的可能性。”\n本题综合复习 Day 37 的故障排查表达与今天的推测表达。",
+      "promptHtml": "<p>用英语表达：</p>\n<p>“据我所知，我们还没有找到根本原因，但不能排除硬件问题的可能性。”</p>\n<p>本题综合复习 Day 37 的故障排查表达与今天的推测表达。</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：As far as I know, we haven't identified the root cause yet, but we can't rule out a hardware issue.",
+        "限定信息范围，区分尚未找到根因和不能排除硬件问题。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-41-q1",
+      "course": "english",
+      "sections": [
+        "day-41"
+      ],
+      "readingSection": "day-41",
+      "readingAnchor": "eng-day-41-q1",
+      "type": "single",
+      "title": "Day 41 · 第1题 · 语义理解",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "Although the initial cost is higher, the long-term benefits outweigh the drawbacks.\n哪个理解最准确？",
+      "promptHtml": "<p><em>Although the initial cost is higher, the long-term benefits outweigh the drawbacks.</em></p>\n<p>哪个理解最准确？</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "options": [
+        {
+          "id": "A",
+          "text": "初始成本较高，因此长期来看不值得。",
+          "feedback": "此项不符合题目要求。although 引出较高初始成本，outweigh 表示长期收益超过缺点。"
+        },
+        {
+          "id": "B",
+          "text": "初始成本较低，但长期缺点更多。",
+          "feedback": "此项不符合题目要求。although 引出较高初始成本，outweigh 表示长期收益超过缺点。"
+        },
+        {
+          "id": "C",
+          "text": "虽然初始成本较高，但长期好处大于缺点。",
+          "feedback": "正确：although 引出较高初始成本，outweigh 表示长期收益超过缺点。"
+        }
+      ],
+      "answer": [
+        "C"
+      ],
+      "steps": [
+        "正确选项：C。although 引出较高初始成本，outweigh 表示长期收益超过缺点。"
+      ]
+    },
+    {
+      "id": "english-day-41-q2",
+      "course": "english",
+      "sections": [
+        "day-41"
+      ],
+      "readingSection": "day-41",
+      "readingAnchor": "eng-day-41-q2",
+      "type": "open",
+      "title": "Day 41 · 第2题 · 语法纠错",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "请改正下面的句子：\nI’d rather to spend more money than buying a low-quality product.\n原意：我宁愿多花一些钱，也不愿购买质量差的产品。",
+      "promptHtml": "<p>请改正下面的句子：</p>\n<p><em>I’d rather to spend more money than buying a low-quality product.</em></p>\n<p>原意：我宁愿多花一些钱，也不愿购买质量差的产品。</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 3,
+      "steps": [
+        "参考答案：I'd rather spend more money than buy a low-quality product.",
+        "would rather do than do；两侧动词均用原形。",
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
+      "id": "english-day-41-q3",
+      "course": "english",
+      "sections": [
+        "day-41"
+      ],
+      "readingSection": "day-41",
+      "readingAnchor": "eng-day-41-q3",
+      "type": "open",
+      "title": "Day 41 · 第3题 · 独立表达",
+      "skills": [
+        "解释表达"
+      ],
+      "prompt": "用英语表达：\n“我更倾向于第二个方案。虽然它更贵，但从长远来看，它可能更值得选择。”",
+      "promptHtml": "<p>用英语表达：</p>\n<p>“我更倾向于第二个方案。虽然它更贵，但从长远来看，它可能更值得选择。”</p>\n",
+      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
+      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "scoreStructure": 4,
+      "steps": [
+        "参考答案：I'm leaning towards the second option. Although it's more expensive, it might be more worthwhile in the long run.",
+        "保留倾向、成本、长期价值判断和不确定性。",
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+      ],
+      "rubric": [
+        "完整保留题干要求与语义。",
+        "语法、词形、搭配符合语境。",
+        "表达准确、自然；接受意思等效的其他正确答案。"
+      ]
+    },
+    {
       "id": "hw-2-2",
       "course": "electrical-machines",
       "sections": [

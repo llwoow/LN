@@ -1,5 +1,903 @@
 <section data-lesson="wafer-materials">
 <h2>衬底、晶圆和外延层</h2>
+<div class="ln-source-reading"><p>历史课堂讲解原文。原对话中可获取的原始图表与公式保留；缺原图或私有引用组件处注明限制。下方原有 LN 内容和交互仍可使用。</p><nav aria-label="历史原文目录"><ul><li><a href="#course/power-semiconductors/wafer-materials/history-36f66ce2">功率半导体器件制造的三个层次</a></li><li><a href="#course/power-semiconductors/wafer-materials/history-468fb073">半导体材料制造：硅单晶生长、掺杂与晶圆加工</a></li><li><a href="#course/power-semiconductors/wafer-materials/history-bd4da02b">硅单晶制造：区熔法（FZ）与掺杂技术</a></li><li><a href="#course/power-semiconductors/wafer-materials/history-0c3d04e8">Si、SiC 与 C 的化学键及 PVT</a></li><li><a href="#course/power-semiconductors/wafer-materials/history-5afb1270">碳化硅单晶的不同制备工艺</a></li></ul></nav><div class="history-source-original" id="history-36f66ce2" data-history-block="36f66ce2"><h3>功率半导体器件制造的三个层次</h3><p>这张手写笔记是在整理<strong>第三章：功率半导体器件的制造</strong>。它把整个制造过程分成三个层次：</p>
+<p><strong>① 材料制造</strong></p>
+<p>单晶生长 → 晶圆加工 → 外延生长</p>
+<p><strong>② 芯片制造</strong></p>
+<p>在整片晶圆上形成器件结构，再切割成芯片</p>
+<p><strong>③ 封装与测试</strong></p>
+<p>电气连接、散热、保护与性能验证</p>
+<p>其中第二部分旁边写着“主流、传统 SCR”，应该是课堂后续准备讨论的器件或制造工艺实例，不能直接理解为现在所有功率芯片都以 SCR 为主流。</p>
+<p>你画的三个图也有对应含义：第一个圆是未划分芯片的晶圆，第二个网格圆是制造了大量芯片单元的晶圆，第三个是封装后带外部引脚的器件。</p>
+<hr />
+<h4 id="hist-36f66ce2-二这三个阶段实际做什么">二、这三个阶段实际做什么？</h4>
+<table>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>关键工艺</th>
+<th>产物</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>材料</td>
+<td>单晶生长、切片、研磨抛光、外延生长</td>
+<td>衬底晶圆或外延晶圆</td>
+</tr>
+<tr class="even">
+<td>芯片</td>
+<td>光刻、掺杂、氧化、刻蚀、金属化、钝化</td>
+<td>具有 PN 结和电极结构的芯片</td>
+</tr>
+<tr class="odd">
+<td>封装</td>
+<td>晶圆测试、划片、固晶、引线连接、封装、成品测试</td>
+<td>可直接安装使用的功率器件</td>
+</tr>
+</tbody>
+</table>
+<p>这是实际半导体产业中的基本制造流程。晶圆测试通常发生在封装之前，封装之后还会进行最终电气测试。</p>
+<h5 id="hist-36f66ce2-①-材料为什么要分单晶和外延">① 材料：为什么要分单晶和外延？</h5>
+<p><strong>单晶</strong>是先制备具有连续、规则晶格的材料，再加工成晶圆。</p>
+<p><strong>外延</strong>是在已有晶体表面继续生长具有特定掺杂和厚度的晶体层。</p>
+<p>以之前的 1200 V SiC MOSFET 为例：</p>
+<div class="math-block">\[\underbrace{\mathrm{N^+\ SiC}}_{\text{单晶衬底}}
+\quad+\quad
+\underbrace{\mathrm{N^-\ SiC}}_{\text{外延漂移层}}\]</div>
+<p>高掺杂 N⁺ 衬底主要提供机械支撑和低电阻导电路径；低掺杂 N⁻ 外延层主要承担高反向电压。</p>
+<p class="history-source-note">下文产业进展为历史讲解的原述，本轮未重新核验相关企业发布信息。</p>
+<p>当前 SiC 功率器件制造中，150 mm 和 200 mm 晶圆都具有实际产业意义；Wolfspeed 于 2025 年商业推出 200 mm SiC 材料，并于 2026 年宣布实现 300 mm 单晶 SiC 晶圆技术突破。</p>
+<h5 id="hist-36f66ce2-②-芯片传统-scr-和-sic-mosfet-的工艺差别">② 芯片：传统 SCR 和 SiC MOSFET 的工艺差别</h5>
+<p>传统高压硅 SCR 的基本结构是：</p>
+<div class="math-block">\[\boxed{\mathrm{P^+-N^--P-N^+}}\]</div>
+<p>这种结构形成三个 PN 结。典型传统高功率 SCR 制造可从高电阻率硅片出发，通过高温、长时间的杂质扩散形成深 PN 结，随后制作电极及边缘保护结构。</p>
+<p>但 SiC MOSFET 由于材料扩散特性不同，通常依赖外延、离子注入、激活退火及栅氧化层工艺形成器件。两者不能简单套用同一套制造步骤。</p>
+<p>此外，你画的第二个圆形网格只是芯片阵列的俯视示意。<strong>每个网格代表一个芯片区域，而每颗 MOSFET 芯片内部还可能包含大量微米级重复单元。</strong></p>
+<h5 id="hist-36f66ce2-③-封装为什么不能直接使用裸芯片">③ 封装：为什么不能直接使用裸芯片？</h5>
+<p>裸芯片上的电极面积很小，也缺少足够的机械保护和对外连接能力。</p>
+<p>封装要完成电气连接、绝缘、散热、机械保护等任务。功率器件还特别关注寄生电感、热阻和电流承载能力。</p>
+<p>右边的三引脚图可以表示某种三端功率器件的封装外形，但具体引脚定义取决于器件型号。SCR 是阳极、阴极和门极；MOSFET 则是漏极、源极和栅极。</p>
+<h4 id="hist-36f66ce2-三建议你在笔记中补充的知识联系">三、建议你在笔记中补充的知识联系</h4>
+<p><strong>材料决定物理极限</strong></p>
+<p>禁带宽度、临界击穿电场、迁移率、热导率。</p>
+<hr />
+<p><strong>工艺决定器件结构</strong></p>
+<p>掺杂浓度、结深、氧化层厚度、缺陷密度、表面终端。</p>
+<hr />
+<p><strong>器件结构决定电气特性</strong></p>
+<p>耐压、导通电阻、开关损耗、漏电流。</p>
+<hr />
+<p><strong>封装影响最终使用性能</strong></p>
+<p>散热、电感、电气绝缘、可靠性。</p>
+<p>这就是这一章最重要的学习线索：</p>
+<div class="math-block">\[\boxed{\text{材料}\rightarrow\text{工艺}\rightarrow\text{结构}\rightarrow\text{性能}\rightarrow\text{应用}}\]</div>
+<p>下一步建议按这条线索学习 <strong>单晶生长方法（CZ、FZ、PVT）、外延生长、扩散与离子注入、光刻刻蚀、金属化及封装</strong>，并对照传统 SCR 与 SiC MOSFET 的真实截面。这样能把制造技术与前面学过的器件物理直接联系起来。</p>
+</div>
+<div class="history-source-original" id="history-468fb073" data-history-block="468fb073"><h3 id="hist-468fb073-第三章半导体材料制造硅单晶生长掺杂与晶圆加工">第三章：半导体材料制造——硅单晶生长、掺杂与晶圆加工</h3>
+<p>这张笔记讲的是<strong>如何从石英原料制造出具有指定导电类型、掺杂浓度和表面质量的单晶硅晶圆</strong>。</p>
+<p>其中有两个特别重要、容易忽略的知识点：</p>
+<ul>
+<li>上方的 \(C_s/C_l\) 是<strong>分凝系数</strong>，用于解释为什么晶体生长过程中杂质浓度会发生变化。</li>
+<li>左上角的 C、O 是碳、氧杂质，与人为加入的磷（P）、硼（B）掺杂剂不同。</li>
+</ul>
+<h4 id="hist-468fb073-一按原图还原知识结构">一、按原图还原知识结构</h4>
+<table>
+<thead>
+<tr class="header">
+<th>笔记标注</th>
+<th>对应知识</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>石头 → SiO₂ → Si</td>
+<td>硅原料的提取与提纯</td>
+</tr>
+<tr class="even">
+<td>Si，P or B</td>
+<td>在硅熔体中加入磷或硼进行掺杂</td>
+</tr>
+<tr class="odd">
+<td>籽晶</td>
+<td>作为晶体生长起点的单晶</td>
+</tr>
+<tr class="even">
+<td>晶棒</td>
+<td>从熔体中提拉生长的单晶硅棒</td>
+</tr>
+<tr class="odd">
+<td>固 / 液，\(C_s/C_l\)</td>
+<td>固液界面杂质分凝</td>
+</tr>
+<tr class="even">
+<td>n⁻、n⁺、p⁺⁺</td>
+<td>不同导电类型及掺杂浓度</td>
+</tr>
+<tr class="odd">
+<td>C、O 杂质</td>
+<td>单晶生长时需要控制的碳氧杂质</td>
+</tr>
+<tr class="even">
+<td>切片</td>
+<td>将晶棒切割成薄晶圆</td>
+</tr>
+<tr class="odd">
+<td>机械抛光 / CMP</td>
+<td>改善表面平整度与损伤状态</td>
+</tr>
+<tr class="even">
+<td>磨角</td>
+<td>晶圆边缘磨削、倒圆</td>
+</tr>
+</tbody>
+</table>
+<p>把它们按实际制造过程排列：</p>
+<p><strong>石英 SiO₂</strong></p>
+<p>还原制备工业硅 → 提纯为高纯多晶硅</p>
+<p>熔化多晶硅，加入适量掺杂剂</p>
+<p>籽晶提拉，生长单晶硅棒</p>
+<p>晶棒整形、切片、边缘倒圆</p>
+<p>研磨、腐蚀、CMP、清洗</p>
+<p><strong>得到可用于器件制造的单晶晶圆</strong></p>
+<p>这条流程与晶圆制造商 Siltronic 公布的生产工序基本一致。</p>
+<hr />
+<h4 id="hist-468fb073-二中间的大图直拉法cz生长单晶">二、中间的大图：直拉法（CZ）生长单晶</h4>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p>你画的是<strong>直拉法（Czochralski method，CZ 法）</strong>。它的核心不是简单把液态硅拉长，而是使硅原子按照籽晶原有的晶格取向，逐渐凝固形成一个大的单晶体。</p>
+<h5 id="hist-468fb073-1-为什么需要籽晶">1. 为什么需要籽晶？</h5>
+<p>想象液态硅中有大量不断运动的硅原子。</p>
+<p>如果让整个熔体随意冷却，可能在不同位置同时形成晶核，各晶核沿不同取向生长，最终出现多个晶粒。</p>
+<p>而籽晶本身已经具有确定的晶体取向，例如 Si(100) 或 Si(111)。</p>
+<p>当籽晶接触硅熔体并缓慢向上提拉时，原子在固液界面处逐渐排列到已有晶格上，使晶体沿籽晶的取向继续生长。</p>
+<h5 id="hist-468fb073-2-实际生长过程">2. 实际生长过程</h5>
+<figure class="history-source-figure" style="max-width:620px"><svg viewBox="0 0 340 233" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M58 86 L58 206 Q58 218 72 218 H268 Q282 218 282 206 V86" stroke="#7A8995" stroke-width="8" fill="none" stroke-linecap="round" /><path d="M65 152 Q114 146 170 152 T275 152 L275 207 Q275 212 268 212 H72 Q65 212 65 207Z" fill="#A5CBE4" stroke="#5489AD" stroke-width="1" /><path d="M152 12 V63 Q152 73 144 83 Q137 92 144 100 L151 110 Q158 118 158 151 H182 Q182 118 189 110 L196 100 Q203 92 196 83 Q188 73 188 63 V12" fill="#D5E5F3" stroke="#537D9D" stroke-width="1.5" /><path d="M170 4 V26" stroke="#4B708F" stroke-width="2" /><path d="M166 11 L170 4 L174 11" stroke="#4B708F" stroke-width="2" fill="none" /><line x1="158" y1="151" x2="182" y2="151" stroke="#CE8B51" stroke-width="3" /><g fill="currentColor" font-size="11"><text x="199" y="33">籽晶及提拉杆</text><path d="M195 37 L183 49" stroke="currentColor" fill="none" /><text x="208" y="90">生长中的单晶棒</text><path d="M204 95 L192 102" stroke="currentColor" fill="none" /><text x="203" y="144">固液界面</text><path d="M200 147 L184 152" stroke="currentColor" fill="none" /><text x="220" y="192" fill="#244F73">硅熔体</text><text x="18" y="183">石英坩埚</text><path d="M54 185 L61 185" stroke="currentColor" fill="none" /></g><text x="170" y="230" text-anchor="middle" fill="currentColor" font-size="10">CZ 法原理示意，未按比例绘制</text></svg><figcaption>原讲解结构示意图</figcaption></figure>
+<p>其工作顺序为：</p>
+<ol type="1">
+<li>将高纯多晶硅放入石英坩埚，加热至硅的熔点（约 1414 ℃）以上。</li>
+<li>加入确定量的掺杂剂，例如磷或硼。</li>
+<li>籽晶下降并接触硅熔体。</li>
+<li>控制温度、提拉速度、籽晶与坩埚的旋转，形成细颈、肩部和等径晶棒。</li>
+<li>继续生长，最后形成完整的单晶硅棒。</li>
+</ol>
+<p>提拉速度、温度梯度和旋转条件共同影响固液界面的形状、生长稳定性与晶体缺陷。</p>
+<hr />
+<h4 id="hist-468fb073-三左上角nnp-到底表示什么">三、左上角：n⁻、n⁺、p⁺⁺ 到底表示什么？</h4>
+<p>这三个符号都在描述半导体中的掺杂状态。</p>
+<p>硅原子有 4 个价电子，通过共价键形成晶体结构。掺入不同的杂质元素，会改变晶体中可移动电子和空穴的数量。</p>
+<table>
+<thead>
+<tr class="header">
+<th>符号</th>
+<th>通常掺入的杂质</th>
+<th>主要载流子</th>
+<th>掺杂程度</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>n⁻</td>
+<td>P、As 等施主</td>
+<td>电子</td>
+<td>较低</td>
+</tr>
+<tr class="even">
+<td>n⁺</td>
+<td>P、As 等施主</td>
+<td>电子</td>
+<td>较高</td>
+</tr>
+<tr class="odd">
+<td>p⁺⁺</td>
+<td>B 等受主</td>
+<td>空穴</td>
+<td>很高</td>
+</tr>
+</tbody>
+</table>
+<p>其中，P 是元素<strong>磷（Phosphorus）</strong>，B 是元素<strong>硼（Boron）</strong>。</p>
+<p>为什么磷形成 N 型，硼形成 P 型？</p>
+<ul>
+<li>磷有 5 个价电子，替代一个硅原子后，除了参与 4 个共价键，还多出一个容易被激发的电子。</li>
+<li>硼只有 3 个价电子，替代硅原子后形成一个受主能级，容易接受电子，从而产生可移动空穴。</li>
+</ul>
+<p>所以你笔记最下面写的：</p>
+<div class="math-block">\[\boxed{n^+\longrightarrow\text{掺 P（磷）}}\]</div>
+<p>是正确的，但需要补上“掺杂浓度较高”这一条件。只说掺 P 不能直接确定属于 n⁻ 还是 n⁺。</p>
+<h5 id="hist-468fb073-掺杂浓度与电阻率">掺杂浓度与电阻率</h5>
+<p>为什么高掺杂的 n⁺ 区通常比 n⁻ 区更容易导电？</p>
+<p>半导体电导率：</p>
+<div class="math-block">\[\sigma=q(n\mu_n+p\mu_p)\]</div>
+<p>其中 \(n,p\) 分别是电子和空穴浓度，\(\mu_n,\mu_p\) 是迁移率。</p>
+<p>对于常温下近似完全电离、施主占主导的 N 型半导体：</p>
+<div class="math-block">\[n\approx N_D\]</div>
+<p>因此：</p>
+<div class="math-block">\[\boxed{
+\rho\approx\frac{1}{q\mu_nN_D}
+}\]</div>
+<p>这说明，其他条件相同时：</p>
+<ul>
+<li>掺杂浓度 \(N_D\) 增大，电阻率通常降低。</li>
+<li>掺杂浓度降低，电阻率通常升高。</li>
+</ul>
+<p>实际高掺杂时迁移率也会改变，因此不能认为电阻率与浓度始终严格成反比。</p>
+<p>这与前面 SiC MOSFET 的结构直接对应：</p>
+<p><strong>N⁺ 衬底</strong>需要低电阻，而 <strong>N⁻ 漂移层</strong>需要较低掺杂，以在关断时扩展耗尽区并承担高电压。</p>
+<hr />
+<h4 id="hist-468fb073-四右上角的小图分凝系数">四、右上角的小图：分凝系数</h4>
+<p>这是笔记中值得重点补充的公式。</p>
+<p>你在小图中画出了固液界面，并在旁边写了一个杂质浓度比值和“分凝系数”。</p>
+<h5 id="hist-468fb073-1-为什么液体凝固后杂质浓度会变化">1. 为什么液体凝固后，杂质浓度会变化？</h5>
+<p>假设在硅熔体中加入磷。</p>
+<p>当一部分液态硅开始凝固时，磷原子并不一定按原来的比例进入固体。</p>
+<p>这是因为磷在固态硅和液态硅中的热力学稳定性不同。</p>
+<p>因此，在固液界面达到局部平衡时，固体与液体中的磷浓度一般并不相等。</p>
+<p>定义平衡分凝系数：</p>
+<div class="math-block">\[\boxed{k_0=\frac{C_s}{C_l}}\]</div>
+<p>其中：</p>
+<ul>
+<li>\(C_s\)：界面处固相中的杂质浓度。</li>
+<li>\(C_l\)：界面处液相中的杂质浓度。</li>
+<li>\(k_0\)：平衡分凝系数，无量纲。</li>
+</ul>
+<p>示意分凝系数小于 1 时，液相相对富集杂质。</p>
+<h5 id="hist-468fb073-2-磷和硼的分凝系数有何区别">2. 磷和硼的分凝系数有何区别？</h5>
+<p>在硅的凝固过程中，常见的近似平衡分凝系数为：</p>
+<table>
+<thead>
+<tr class="header">
+<th>杂质</th>
+<th>\(k_0\) 约为</th>
+<th>意义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>磷 P</td>
+<td>0.35</td>
+<td>相对较多磷留在熔体中</td>
+</tr>
+<tr class="even">
+<td>硼 B</td>
+<td>0.80</td>
+<td>硼在固液两相间的分配差别较小</td>
+</tr>
+<tr class="odd">
+<td>碳 C</td>
+<td>0.07</td>
+<td>更明显倾向于留在液相</td>
+</tr>
+<tr class="even">
+<td>氧 O</td>
+<td>0.25</td>
+<td>存在明显分凝，实际还受挥发、对流影响</td>
+</tr>
+</tbody>
+</table>
+<p>数据来自香港城市大学晶体生长课程资料。</p>
+<p>例如，假设界面液相中的磷浓度为：</p>
+<div class="math-block">\[C_l=1\times10^{16}\ \mathrm{cm^{-3}}\]</div>
+<p>那么：</p>
+<div class="math-block">\[\begin{aligned}
+C_s&=k_0C_l\\
+&=0.35\times10^{16}\\
+&=\boxed{3.5\times10^{15}\ \mathrm{cm^{-3}}}
+\end{aligned}\]</div>
+<p>即在这一局部平衡状态下，固体中磷的浓度只有液体中的 35%。</p>
+<h5 id="hist-468fb073-3-为什么越往后生长晶棒中的掺杂可能越多">3. 为什么越往后生长，晶棒中的掺杂可能越多？</h5>
+<p>当 \(k_0<1\) 时，固体每凝固一部分硅，通常会把相对更多的杂质留在熔体中。</p>
+<p>随着晶棒不断生长，剩余熔体的杂质浓度可能逐步升高。</p>
+<p>由于：</p>
+<div class="math-block">\[C_s=k_0C_l\]</div>
+<p>后续凝固的硅也可能含有更高的杂质浓度。</p>
+<p>在理想的熔体完全混合、固体内无反扩散、分凝系数恒定且不补充熔料的条件下，可以得到 Scheil 关系：</p>
+<div class="math-block">\[\boxed{C_s(f)=k_0C_0(1-f)^{k_0-1}}\]</div>
+<p>其中 \(f\) 是已凝固的比例，\(C_0\) 为初始熔体浓度。</p>
+<figure class="history-source-figure" data-history-chart="line" style="max-width:720px"><figcaption>理想分凝模型：晶棒生长进程中的相对掺杂浓度。纵轴为固相杂质浓度与初始熔体浓度之比。（按原对话图表数据重绘，数据见下表。）</figcaption><svg viewBox="0 0 640 330" width="100%" role="img" aria-label="理想分凝模型：晶棒生长进程中的相对掺杂浓度" xmlns="http://www.w3.org/2000/svg"><title>理想分凝模型：晶棒生长进程中的相对掺杂浓度</title><path d="M65 38 V246 H615" stroke="currentColor" fill="none" opacity=".6"/><path d="M65 246.00 H615" stroke="currentColor" opacity=".15"/><text x="55" y="250.00" text-anchor="end" font-size="13" fill="currentColor">0</text><path d="M65 204.40 H615" stroke="currentColor" opacity=".15"/><text x="55" y="208.40" text-anchor="end" font-size="13" fill="currentColor">0.32</text><path d="M65 162.80 H615" stroke="currentColor" opacity=".15"/><text x="55" y="166.80" text-anchor="end" font-size="13" fill="currentColor">0.64</text><path d="M65 121.20 H615" stroke="currentColor" opacity=".15"/><text x="55" y="125.20" text-anchor="end" font-size="13" fill="currentColor">0.96</text><path d="M65 79.60 H615" stroke="currentColor" opacity=".15"/><text x="55" y="83.60" text-anchor="end" font-size="13" fill="currentColor">1.28</text><path d="M65 38.00 H615" stroke="currentColor" opacity=".15"/><text x="55" y="42.00" text-anchor="end" font-size="13" fill="currentColor">1.6</text><text x="65.00" y="267" text-anchor="middle" font-size="13" fill="currentColor">0%</text><text x="187.22" y="267" text-anchor="middle" font-size="13" fill="currentColor">20%</text><text x="309.44" y="267" text-anchor="middle" font-size="13" fill="currentColor">40%</text><text x="431.67" y="267" text-anchor="middle" font-size="13" fill="currentColor">60%</text><text x="553.89" y="267" text-anchor="middle" font-size="13" fill="currentColor">80%</text><text x="615.00" y="267" text-anchor="middle" font-size="13" fill="currentColor">90%</text><polyline points="65.00,200.50 187.22,193.35 309.44,182.56 431.67,163.45 553.89,116.52 615.00,42.68" stroke="#3b82b8" stroke-width="3" fill="none"/><circle cx="65.00" cy="200.50" r="4" fill="#3b82b8"><title>0% 磷 P（k=0.35）: 0.35</title></circle><circle cx="187.22" cy="193.35" r="4" fill="#3b82b8"><title>20% 磷 P（k=0.35）: 0.405</title></circle><circle cx="309.44" cy="182.56" r="4" fill="#3b82b8"><title>40% 磷 P（k=0.35）: 0.488</title></circle><circle cx="431.67" cy="163.45" r="4" fill="#3b82b8"><title>60% 磷 P（k=0.35）: 0.635</title></circle><circle cx="553.89" cy="116.52" r="4" fill="#3b82b8"><title>80% 磷 P（k=0.35）: 0.996</title></circle><circle cx="615.00" cy="42.68" r="4" fill="#3b82b8"><title>90% 磷 P（k=0.35）: 1.564</title></circle><rect x="90" y="292" width="23" height="8" fill="#3b82b8"/><text x="120" y="301" fill="currentColor" font-size="14">磷 P（k=0.35）</text><polyline points="65.00,142.00 187.22,137.19 309.44,130.82 431.67,121.07 553.89,102.48 615.00,81.16" stroke="#dc812d" stroke-width="3" fill="none"/><circle cx="65.00" cy="142.00" r="4" fill="#dc812d"><title>0% 硼 B（k=0.80）: 0.8</title></circle><circle cx="187.22" cy="137.19" r="4" fill="#dc812d"><title>20% 硼 B（k=0.80）: 0.837</title></circle><circle cx="309.44" cy="130.82" r="4" fill="#dc812d"><title>40% 硼 B（k=0.80）: 0.886</title></circle><circle cx="431.67" cy="121.07" r="4" fill="#dc812d"><title>60% 硼 B（k=0.80）: 0.961</title></circle><circle cx="553.89" cy="102.48" r="4" fill="#dc812d"><title>80% 硼 B（k=0.80）: 1.104</title></circle><circle cx="615.00" cy="81.16" r="4" fill="#dc812d"><title>90% 硼 B（k=0.80）: 1.268</title></circle><rect x="335" y="292" width="23" height="8" fill="#dc812d"/><text x="365" y="301" fill="currentColor" font-size="14">硼 B（k=0.80）</text></svg><table class="compact-table"><thead><tr><th>已凝固比例</th><th>磷 P（k=0.35）</th><th>硼 B（k=0.80）</th></tr></thead><tbody><tr><td>0%</td><td>0.35</td><td>0.8</td></tr><tr><td>20%</td><td>0.405</td><td>0.837</td></tr><tr><td>40%</td><td>0.488</td><td>0.886</td></tr><tr><td>60%</td><td>0.635</td><td>0.961</td></tr><tr><td>80%</td><td>0.996</td><td>1.104</td></tr><tr><td>90%</td><td>1.564</td><td>1.268</td></tr></tbody></table></figure>
+<p>按理想 Scheil 方程计算的定性教学模型，不是某根实际晶棒的测量数据。 <span>（独立复算：90% 凝固时 P 的相对浓度约为 1.56339；原图 1.564 是近似值，原图数据保留。）</span>实际 CZ 生长还存在熔体对流、蒸发和温度变化。</p>
+<p>这解释了为什么晶棒不同轴向位置的电阻率可能不完全一样，需要在生长中严格控制掺杂。</p>
+<hr />
+<h4 id="hist-468fb073-五co-杂质是怎么进入晶棒的">五、C、O 杂质是怎么进入晶棒的？</h4>
+<p>你左上角写了“C、O 杂质”，它们分别是：</p>
+<ul>
+<li>C：碳。</li>
+<li>O：氧。</li>
+</ul>
+<p>这里要区分两种完全不同的东西：</p>
+<p><strong>有意掺杂</strong>：人为加入 P 或 B，以获得所需导电类型与电阻率。</p>
+<p><strong>非有意杂质</strong>：在生产过程中由原料、坩埚、加热器或环境引入的 C、O 等元素。</p>
+<h5 id="hist-468fb073-1-氧主要来自石英坩埚">1. 氧主要来自石英坩埚</h5>
+<p>石英坩埚的主要成分是 SiO₂。</p>
+<p>在高温下，熔融硅与石英接触，会发生界面反应，其中一个重要反应可写为：</p>
+<div class="math-block">\[\mathrm{Si(l)+SiO_2(s)\rightleftharpoons2SiO(g)}\]</div>
+<p>部分氧会进入硅熔体，并进一步进入生长中的晶体。</p>
+<p>氧并非在所有情况下都有害。适当的氧含量可以改善晶圆某些机械性能，也可通过受控热处理形成用于内部吸杂的氧沉淀；但氧析出、热施主和相关缺陷也可能损害器件性能。</p>
+<h5 id="hist-468fb073-2-碳主要来自哪里">2. 碳主要来自哪里？</h5>
+<p>碳可能来自多晶硅原料，也可能来自高温生长设备内的石墨材料。</p>
+<p>例如，含氧气体与高温石墨反应所产生的 CO，可以参与碳向熔体中的迁移。</p>
+<p>因此，即使原料硅本身已经非常纯净，晶体生长设备仍可能成为杂质来源。</p>
+<h4 id="hist-468fb073-六下半部分切片磨角抛光">六、下半部分：切片、磨角、抛光</h4>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<h5 id="hist-468fb073-1-切片slicing">1. 切片（Slicing）</h5>
+<p>生长出来的晶棒尺寸很大，必须将它切割成薄片。</p>
+<p>现代生产通常使用多线切割工艺。</p>
+<p>典型硅晶圆的尺寸例如：</p>
+<table>
+<thead>
+<tr class="header">
+<th>晶圆直径</th>
+<th>常见厚度</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>150 mm（6 英寸）</td>
+<td>675 μm</td>
+</tr>
+<tr class="even">
+<td>200 mm（8 英寸）</td>
+<td>725 μm</td>
+</tr>
+<tr class="odd">
+<td>300 mm（12 英寸）</td>
+<td>775 μm</td>
+</tr>
+</tbody>
+</table>
+<p>这些是常见产品规格，不是全部晶圆的固定厚度。</p>
+<h5 id="hist-468fb073-2-磨角为什么边缘要倒圆">2. 磨角：为什么边缘要倒圆？</h5>
+<p>你笔记右下角写的“磨角”，在晶圆工艺中通常指<strong>边缘倒圆（Edge Rounding）</strong>。</p>
+<p>切割后的晶圆边缘如果非常尖锐，在后续搬运和加工时容易出现崩边、微裂纹及颗粒脱落。</p>
+<p>因此需要通过磨削形成适当的边缘轮廓。</p>
+<figure class="history-source-figure" style="max-width:620px"><svg viewBox="0 0 145 90" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M20 23 H120 V65 H20 Z" fill="#C8DDEE" stroke="#537E9E" stroke-width="2" /><circle cx="120" cy="23" r="5" fill="#DFA285" stroke="#B46848" /><circle cx="120" cy="65" r="5" fill="#DFA285" stroke="#B46848" /></svg><figcaption>原讲解结构示意图</figcaption></figure>
+<p>示意：尖锐边角</p>
+<figure class="history-source-figure" style="max-width:620px"><svg viewBox="0 0 145 90" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M20 23 H103 Q121 23 121 41 V47 Q121 65 103 65 H20 Z" fill="#C8DDEE" stroke="#537E9E" stroke-width="2" /></svg><figcaption>原讲解结构示意图</figcaption></figure>
+<p>示意：倒圆边缘</p>
+<p>这里的“磨角”与晶圆上用于表示晶向的定位缺口（Notch）并不是同一回事。</p>
+<h5 id="hist-468fb073-3-为什么切片后不能直接制造器件">3. 为什么切片后不能直接制造器件？</h5>
+<p>因为切割过程会在晶圆表面引入：</p>
+<ul>
+<li>切割损伤层及微裂纹。</li>
+<li>表面粗糙度。</li>
+<li>厚度不均匀。</li>
+<li>颗粒和其他污染物。</li>
+</ul>
+<p>所以需要进一步研磨、腐蚀与抛光。</p>
+<h5 id="hist-468fb073-4-机械抛光与-cmp-有什么区别">4. 机械抛光与 CMP 有什么区别？</h5>
+<p><strong>机械抛光</strong>主要通过磨粒或抛光工具对材料进行物理去除。</p>
+<p>**CMP（Chemical Mechanical Polishing，化学机械抛光）**则结合化学反应与机械去除。</p>
+<p>例如硅晶圆表面在特定化学环境下发生反应，使表层材料更容易被抛光颗粒移除，从而实现高质量平坦表面。</p>
+<p>CMP 不是单纯把表面磨亮，而是要同时控制表面粗糙度、材料去除均匀性、晶体损伤和污染。晶圆制造中经常需要结合多种工艺，不能简单认为 CMP 一步就能去除全部损伤。</p>
+<h4 id="hist-468fb073-七特别提醒这张笔记画的是硅不是-sic-的标准单晶生长工艺">七、特别提醒：这张笔记画的是硅，不是 SiC 的标准单晶生长工艺</h4>
+<p>这与你前面学过的 1200 V SiC MOSFET 直接相关。</p>
+<p>虽然 Si 和 SiC 都能制造半导体器件，但它们的常用单晶生长方法不同。</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>Si（硅）</th>
+<th>SiC（碳化硅）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>主要工业单晶生长方法</td>
+<td>CZ 直拉法，也有 FZ 区熔法</td>
+<td>PVT 物理气相传输法</td>
+</tr>
+<tr class="even">
+<td>晶体生长物质来源</td>
+<td>硅熔体</td>
+<td>升华形成的气相组分</td>
+</tr>
+<tr class="odd">
+<td>典型生长温度</td>
+<td>硅熔点约 1414 ℃，熔体略高于此温度</td>
+<td>常用约 2000–2500 ℃</td>
+</tr>
+<tr class="even">
+<td>主要技术难点</td>
+<td>杂质、缺陷和电阻率均匀性</td>
+<td>晶型、位错、微管等缺陷以及生长效率</td>
+</tr>
+</tbody>
+</table>
+<p>SiC 在常规条件下无法像硅那样利用稳定的化学计量熔体进行 CZ 提拉，因此工业上主要通过 PVT 法进行单晶生长。</p>
+<p>而且，对于高压硅功率器件，<strong>FZ 区熔硅</strong>同样值得重点学习，因为它能够制造低氧、高电阻率材料。</p>
+<h4 id="hist-468fb073-八这张笔记还有一个需要修正的地方">八、这张笔记还有一个需要修正的地方</h4>
+<p>你在最下面画了一个截面，里面同时标了 n⁺、p⁺⁺、n⁻。</p>
+<p>如果这幅图是用来表示“切片后得到的晶圆”，就容易产生误解。</p>
+<p>普通的晶棒切片和表面抛光，<strong>不会自动在一片均匀掺杂的硅晶圆内部生成不同的 PN 结区域</strong>。</p>
+<ul>
+<li>生长晶棒时的均匀掺杂主要决定整个衬底的基本导电类型和电阻率。</li>
+<li>后续芯片制造时，才通过外延、扩散、离子注入等工艺形成复杂的 n⁺、p⁺⁺、n⁻ 区域。</li>
+</ul>
+<p>这一点必须与你上一页的“材料制造 → 芯片制造”对应起来。</p>
+<hr />
+<h4 id="hist-468fb073-本页速记">本页速记</h4>
+<p>材料制造的五条核心因果关系</p>
+<p><strong>SiO₂ → 高纯 Si</strong>：还原与提纯，获得半导体原材料。</p>
+<p><strong>籽晶 → 单晶棒</strong>：在固液界面按已有晶格取向生长。</p>
+<p><strong>P / B 掺杂 → N / P 型</strong>：通过改变载流子浓度控制导电性。</p>
+<p><strong>分凝系数 → 轴向浓度变化</strong>：杂质在固液两相中分配不均匀。</p>
+<p><strong>切片 → 研磨 → CMP</strong>：将晶棒加工为平整、低损伤的晶圆。</p>
+<p>真正应当掌握的是三件事：<strong>晶体为什么能从籽晶生长、掺杂浓度为什么会沿晶棒变化，以及为什么切片后还需要复杂的表面加工。</strong> 这三点理解透了，后面学习外延、扩散、离子注入和 PN 结制造就有了基础。</p>
+</div>
+<div class="history-source-original" id="history-bd4da02b" data-history-block="bd4da02b"><h3 id="hist-bd4da02b-硅单晶制造区熔法fz与掺杂技术">硅单晶制造：区熔法（FZ）与掺杂技术</h3>
+<p>这张笔记接着上一页的直拉法（CZ），讲的是另一种重要的硅单晶制造方法：<strong>悬浮区熔法（Float Zone，FZ）</strong>，以及两种掺杂方式。</p>
+<p>右侧内容可以辨认为：</p>
+<ol type="1">
+<li><strong>Gas</strong>：气相掺杂。</li>
+<li><strong>中子嬗变掺杂（NTD）</strong>：利用中子照射，在硅晶体内部生成掺杂元素。</li>
+</ol>
+<p>下方的 B、C、N / Al、Si、P / Ga、Ge、As，则是在用元素周期表说明为什么不同元素会形成 P 型或 N 型半导体。</p>
+<h4 id="hist-bd4da02b-一左侧结构图悬浮区熔法fz">一、左侧结构图：悬浮区熔法（FZ）</h4>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<h5 id="hist-bd4da02b-1-物理原理">1. 物理原理</h5>
+<p>前面学过的 CZ 法，是把硅放在石英坩埚中全部熔化，再从熔体中拉出晶棒。</p>
+<p>FZ 法则不同：</p>
+<p><strong>不需要把整根硅棒全部熔化，而是只熔化其中很窄的一段，然后让这段熔融区域沿晶棒移动。</strong></p>
+<p>左侧图中：</p>
+<ul>
+<li>上下两个固定装置：夹持硅棒与籽晶，并可控制移动、旋转。</li>
+<li>中间的环形结构：高频感应加热线圈。</li>
+<li>线圈附近的局部熔融区域：熔区（Molten Zone）。</li>
+<li>竖直箭头：表示晶棒或加热区域的相对运动。</li>
+<li>外部的长方形：可以理解为晶体生长设备的腔体。</li>
+</ul>
+<p>FZ 法核心结构示意</p>
+<figure class="history-source-figure" style="max-width:620px"><svg viewBox="0 0 340 265" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="22" y="15" width="296" height="229" rx="10" fill="none" stroke="currentColor" stroke-opacity=".27" stroke-width="1.5" stroke-dasharray="5 4" /><rect x="125" y="20" width="90" height="89" rx="7" fill="#C2D7E8" stroke="#5D86A8" stroke-width="1.4" /><rect x="125" y="144" width="90" height="86" rx="7" fill="#D5E5F2" stroke="#5D86A8" stroke-width="1.4" /><path d="M125 109 Q131 121 125 132 Q125 139 125 144 H215 Q215 138 215 132 Q209 121 215 109 Z" fill="#E6B66D" stroke="#C8873D" stroke-width="1.5" /><ellipse cx="170" cy="125" rx="62" ry="12" fill="none" stroke="#B66D43" stroke-width="5" /><ellipse cx="170" cy="133" rx="62" ry="12" fill="none" stroke="#B66D43" stroke-width="3" stroke-dasharray="4 3" /><g fill="currentColor" font-size="11"><text x="61" y="53" text-anchor="middle">多晶硅棒</text><path d="M94 57 L123 57" stroke="currentColor" fill="none" /><text x="272" y="118" text-anchor="middle">高频线圈</text><path d="M242 121 L234 125" stroke="currentColor" fill="none" /><text x="280" y="158" text-anchor="middle">熔区</text><path d="M257 153 L212 137" stroke="currentColor" fill="none" /><text x="67" y="190" text-anchor="middle">单晶硅棒</text><path d="M100 191 L123 191" stroke="currentColor" fill="none" /><text x="170" y="256" text-anchor="middle" font-size="10">局部熔化 → 界面结晶 → 熔区移动</text></g><path d="M47 153 V85 M42 94 L47 85 L52 94" stroke="#367FA6" stroke-width="2" fill="none" /><text x="40" y="125" text-anchor="middle" fill="#367FA6" font-size="10" transform="rotate(-90 40 125)">相对运动</text></svg><figcaption>原讲解结构示意图</figcaption></figure>
+<p>教学示意，不按比例绘制。熔区借助表面张力维持，具体上、下夹具及运动方向依设备设计而变化。</p>
+<p>其过程是：</p>
+<ol type="1">
+<li>高频电流通过感应线圈，产生交变磁场。</li>
+<li>硅材料中产生感应电流并发热，使局部区域熔化。</li>
+<li>熔区的一侧接触单晶籽晶，硅原子在凝固界面按籽晶取向排列。</li>
+<li>熔区沿硅棒逐渐移动，使多晶硅转变为单晶硅。</li>
+</ol>
+<p>注意：实际设备在启动熔区时可能还需要辅助加热，因为低温硅的电阻率较高，直接感应加热不一定容易。</p>
+<hr />
+<h4 id="hist-bd4da02b-二右侧①gas-气相掺杂">二、右侧①：Gas 气相掺杂</h4>
+<p>前面已经知道，FZ 法不使用熔融硅坩埚。那么，想制造 N 型或 P 型单晶硅，掺杂剂怎么加入？</p>
+<p>一种方法就是<strong>把含有掺杂元素的气体送到局部熔区，使掺杂原子进入液态硅，再随凝固过程进入晶格</strong>。</p>
+<p>气相掺杂原理示意。工业实际使用气体输送和流量控制系统。</p>
+<p>常见掺杂气体包括：</p>
+<table>
+<thead>
+<tr class="header">
+<th>气体</th>
+<th>掺杂元素</th>
+<th>形成类型</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PH₃（磷烷）</td>
+<td>P（磷）</td>
+<td>N 型</td>
+</tr>
+<tr class="even">
+<td>B₂H₆（乙硼烷）</td>
+<td>B（硼）</td>
+<td>P 型</td>
+</tr>
+</tbody>
+</table>
+<p>气相掺杂通常可以通过调节掺杂剂供给量来控制晶体电阻率，但掺杂均匀性仍受到熔区流动、界面形状及杂质分凝等因素影响。</p>
+<p>它和上一页的分凝系数直接联系起来：</p>
+<div class="math-block">\[C_s=k_0C_l\]</div>
+<p>即使控制了熔体中的杂质浓度 \(C_l\)，固体中的实际杂质浓度 \(C_s\) 还取决于分凝行为。</p>
+<hr />
+<h4 id="hist-bd4da02b-三右侧②中子嬗变掺杂ntd">三、右侧②：中子嬗变掺杂（NTD）</h4>
+<p>这是这张笔记中最值得深入的知识点。</p>
+<p>气相掺杂是从外部加入杂质；<strong>中子嬗变掺杂则利用核反应，把晶体中原有的部分硅原子转变成磷原子。</strong></p>
+<h5 id="hist-bd4da02b-1-为什么硅能变成磷">1. 为什么硅能变成磷？</h5>
+<p>自然界中的硅主要有三种稳定同位素：</p>
+<table>
+<thead>
+<tr class="header">
+<th>同位素</th>
+<th>质子数</th>
+<th>中子数</th>
+<th>天然丰度约</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>²⁸Si</td>
+<td>14</td>
+<td>14</td>
+<td>92.2%</td>
+</tr>
+<tr class="even">
+<td>²⁹Si</td>
+<td>14</td>
+<td>15</td>
+<td>4.7%</td>
+</tr>
+<tr class="odd">
+<td>³⁰Si</td>
+<td>14</td>
+<td>16</td>
+<td>3.1%</td>
+</tr>
+</tbody>
+</table>
+<p>其中，³⁰Si 能俘获一个热中子，变成具有放射性的 ³¹Si：</p>
+<div class="math-block">\[{}^{30}_{14}\mathrm{Si}+{}^{1}_{0}\mathrm n
+\longrightarrow{}^{31}_{14}\mathrm{Si}+\gamma\]</div>
+<p>这里的 \(\gamma\) 是核反应释放的伽马光子。</p>
+<p>由于 ³¹Si 不稳定，它会发生 β⁻ 衰变：</p>
+<div class="math-block">\[{}^{31}_{14}\mathrm{Si}
+\longrightarrow
+{}^{31}_{15}\mathrm P+
+{}^{0}_{-1}\mathrm e+
+\bar{\nu}_e\]</div>
+<p>也就是：</p>
+<p><strong>³⁰Si（14 个质子）</strong></p>
+<p>俘获热中子</p>
+<p><strong>³¹Si（14 个质子）</strong></p>
+<p>β⁻ 衰变：一个中子变为质子</p>
+<p><strong>³¹P（15 个质子）</strong></p>
+<p>³¹Si 的半衰期约为 2.62 小时。最终形成的 ³¹P 是稳定的磷同位素，作为施主掺杂原子可以提供电子。</p>
+<p>注意：这不是通常意义上的化学反应，而是<strong>原子核发生变化，元素种类随之改变</strong>。</p>
+<h5 id="hist-bd4da02b-2-为什么中子嬗变掺杂均匀性好">2. 为什么中子嬗变掺杂均匀性好？</h5>
+<p>气相掺杂时，杂质必须先进入熔区，再经历固液界面分凝。</p>
+<p>而 NTD 可以直接对已制成的高纯硅晶棒进行中子照射。中子能穿透材料，使晶棒内部原有的 ³⁰Si 原子有机会发生核反应。</p>
+<p>在中子通量分布比较均匀的条件下，各处转化生成的磷浓度也会比较均匀。</p>
+<p>对于转化比例很低的情况，可近似得到：</p>
+<div class="math-block">\[\boxed{N_P\approx N_{30}\sigma_n\Phi_n}\]</div>
+<p>其中：</p>
+<ul>
+<li>\(N_P\)：生成的磷原子浓度。</li>
+<li>\(N_{30}\)：原有 ³⁰Si 原子的浓度。</li>
+<li>\(\sigma_n\)：³⁰Si 的中子俘获截面。</li>
+<li>\(\Phi_n\)：中子注量，即中子通量率对时间的积分。</li>
+</ul>
+<p>由此可以看到：</p>
+<div class="math-block">\[\text{中子注量增加}
+\ \Rightarrow\
+\text{生成的磷浓度增加}
+\ \Rightarrow\
+\text{电阻率通常降低}\]</div>
+<p>这也是为什么可以通过受控中子照射调节硅材料的电阻率。</p>
+<p>实际中子通量并非天然完全均匀，照射还可能造成晶格损伤，所以需要专门的均匀照射设计、退火和质量检测。</p>
+<p>日本原子能研究开发机构（JAEA）及澳大利亚 ANSTO 均将 NTD 硅用于高均匀性、高压功率半导体材料生产。</p>
+<h4 id="hist-bd4da02b-四gas-与-ntd-的区别">四、Gas 与 NTD 的区别</h4>
+<table>
+<thead>
+<tr class="header">
+<th>对比</th>
+<th>气相掺杂</th>
+<th>中子嬗变掺杂</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>掺杂时间</td>
+<td>晶体生长过程中</td>
+<td>通常在晶体生长完成后</td>
+</tr>
+<tr class="even">
+<td>掺杂方式</td>
+<td>从外部引入原子</td>
+<td>将部分硅原子转变为磷</td>
+</tr>
+<tr class="odd">
+<td>掺杂元素</td>
+<td>典型为磷、硼</td>
+<td>硅 NTD 主要生成磷</td>
+</tr>
+<tr class="even">
+<td>可形成类型</td>
+<td>N 型或 P 型</td>
+<td>主要用于 N 型</td>
+</tr>
+<tr class="odd">
+<td>均匀性</td>
+<td>受分凝、熔体流动影响</td>
+<td>通常具有更好的体掺杂均匀性</td>
+</tr>
+<tr class="even">
+<td>额外要求</td>
+<td>气体供给与安全控制</td>
+<td>核反应堆照射、退火及辐射检测</td>
+</tr>
+</tbody>
+</table>
+<p>两者也不是绝对互斥。2019 年《Journal of Crystal Growth》的一项研究将气相掺杂和 NTD 相结合，在 200 mm FZ 硅晶圆上报告了约 2% 的径向电阻率变化。</p>
+<hr />
+<h4 id="hist-bd4da02b-五为什么笔记下面画了一个-33-元素表">五、为什么笔记下面画了一个 3×3 元素表？</h4>
+<p>你写的是：</p>
+<table>
+<thead>
+<tr class="header">
+<th>第 13 族（ⅢA）</th>
+<th>第 14 族（ⅣA）</th>
+<th>第 15 族（ⅤA）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B</td>
+<td>C</td>
+<td>N</td>
+</tr>
+<tr class="even">
+<td>Al</td>
+<td>Si</td>
+<td>P</td>
+</tr>
+<tr class="odd">
+<td>Ga</td>
+<td>Ge</td>
+<td>As</td>
+</tr>
+</tbody>
+</table>
+<p>这个表的目的，是说明<strong>价电子数量怎样影响半导体的导电类型</strong>。</p>
+<p>对于硅来说：</p>
+<ul>
+<li>第 13 族元素通常有 3 个价电子。例如 B、Al、Ga，替代硅晶格位置时可形成受主。</li>
+<li>第 14 族元素有 4 个价电子。例如 Si、Ge，与硅同族。</li>
+<li>第 15 族元素通常有 5 个价电子。例如 P、As，替代硅晶格位置时可形成施主。</li>
+</ul>
+<p>但要注意：<strong>元素属于第 15 族，不代表它在硅中一定是实用的浅施主。</strong> 例如氮在硅中的行为较复杂，不能简单等同于磷和砷。</p>
+<p>这也将笔记与 NTD 联系起来：</p>
+<div class="math-block">\[\mathrm{Si}\xrightarrow{\text{核嬗变}}\mathrm P\]</div>
+<p>硅原本是第 14 族元素，嬗变生成的磷属于第 15 族，因此可以成为 N 型施主。</p>
+<hr />
+<h4 id="hist-bd4da02b-六czfzntd-应该如何放在同一个知识框架里">六、CZ、FZ、NTD 应该如何放在同一个知识框架里？</h4>
+<p>这三个名称不是同一级别的概念：</p>
+<table>
+<thead>
+<tr class="header">
+<th>技术</th>
+<th>本质</th>
+<th>主要作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CZ 直拉法</td>
+<td>晶体生长方法</td>
+<td>从坩埚中的硅熔体生长单晶</td>
+</tr>
+<tr class="even">
+<td>FZ 悬浮区熔法</td>
+<td>晶体生长方法</td>
+<td>利用局部熔区生长高纯单晶</td>
+</tr>
+<tr class="odd">
+<td>NTD 中子嬗变掺杂</td>
+<td>掺杂方法</td>
+<td>在生长后的硅中生成均匀分布的磷</td>
+</tr>
+</tbody>
+</table>
+<p>因此完整工艺可以是：</p>
+<div class="math-block">\[\boxed{
+\text{高纯多晶硅}
+\xrightarrow{\mathrm{FZ}}
+\text{高纯单晶硅}
+\xrightarrow{\mathrm{NTD}}
+\text{均匀 N 型单晶硅}
+}\]</div>
+<p>FZ 因为不使用石英坩埚，能够有效降低坩埚引入的氧污染，适合制造高电阻率硅材料。配合 NTD 后，可以得到电阻率均匀性较好的晶圆，用于高压功率器件等领域。</p>
+<p>这张笔记最重要的理解顺序是：</p>
+<p><strong>先通过 FZ 制造高纯、晶格连续的单晶硅，再通过 Gas 或 NTD 控制导电类型和掺杂浓度。</strong></p>
+<p>对于你前面学习的高压 SCR、功率二极管等器件，这决定了后续漂移区材料的电阻率、均匀性和耐压潜力。</p>
+<p>而 SiC MOSFET 需要另外区分：工业 SiC 单晶主要使用 PVT 等生长方法，不能直接把这里的硅 FZ 工艺当作 SiC 的标准制造流程。</p>
+</div>
+<div class="history-source-original" id="history-0c3d04e8" data-history-block="0c3d04e8"><h3>Si、SiC 与 C 的化学键及 PVT</h3><p>这张笔记主要讲的是：<strong>Si、SiC 和 C 的化学键强度与耐高温特性的关系，以及为什么碳化硅（SiC）单晶通常采用 PVT 法生长。</strong></p>
+<h4 id="hist-0c3d04e8-一上半部分三种化学键的比较">一、上半部分：三种化学键的比较</h4>
+<p>图片写的是：</p>
+<div class="math-block">\[\boxed{\mathrm{Si-Si<Si-C<C-C}}\]</div>
+<p>表示三种共价键的键能大致满足：</p>
+<div class="math-block">\[E_{\mathrm{Si-Si}}<E_{\mathrm{Si-C}}<E_{\mathrm{C-C}}\]</div>
+<p>相应涉及三种材料：</p>
+<table>
+<thead>
+<tr class="header">
+<th>材料</th>
+<th>化学键</th>
+<th>温度特征</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>硅 Si</td>
+<td>Si—Si</td>
+<td>熔点约 1414°C</td>
+</tr>
+<tr class="even">
+<td>碳化硅 SiC</td>
+<td>Si—C</td>
+<td>PVT 生长常在 2100–2500°C 左右</td>
+</tr>
+<tr class="odd">
+<td>碳 C</td>
+<td>C—C</td>
+<td>石墨在常压下约 3600°C 附近升华</td>
+</tr>
+</tbody>
+</table>
+<p><strong>注意：笔记中的温度不能全部理解为熔点。</strong></p>
+<ul>
+<li><strong>Si：</strong> 可以在常压下熔化，因此能够采用直拉法（CZ）生长单晶。</li>
+<li><strong>SiC：</strong> 在常用生长条件下不能像硅一样直接从化学计量比熔体中拉晶，而是采用高温升华、气相输运再结晶的方法。</li>
+<li><strong>C：</strong> 石墨具有很高的耐热性，因此常用来制造 SiC 单晶生长设备中的坩埚。</li>
+</ul>
+<p>另外，单个化学键的键能并不能直接决定材料的熔点，还需要考虑晶体结构、热力学稳定性及压力。</p>
+<h4 id="hist-0c3d04e8-二下半部分pvt-是什么">二、下半部分：PVT 是什么？</h4>
+<p>PVT = Physical Vapor Transport，<strong>物理气相传输法</strong>，也称籽晶升华法。</p>
+<p>这是生长 SiC 单晶的主流方法之一。</p>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p>它的原理可以概括为：</p>
+<p><strong>上部：SiC 籽晶（温度较低）</strong></p>
+<p>气相组分在籽晶表面重新结晶，形成单晶</p>
+<p><strong>中部：气相传输区域</strong></p>
+<p>主要气相组分：Si、Si₂C、SiC₂</p>
+<p><strong>下部：高温 SiC 粉末源</strong></p>
+<p>在低压、高温条件下发生升华及分解反应</p>
+<p>整体位于高温石墨坩埚内，依靠温度梯度实现物质输运。</p>
+<p>关键在于：</p>
+<ol type="1">
+<li>高温使 SiC 粉末产生气相组分。</li>
+<li>气相组分从高温源区向温度稍低的籽晶区域传输。</li>
+<li>在籽晶表面重新结晶，逐渐长成 SiC 单晶。</li>
+</ol>
+<p>文献中常见的源区与籽晶温差约为 20–50°C，具体由工艺决定。</p>
+<h4 id="hist-0c3d04e8-三把整张笔记联系起来">三、把整张笔记联系起来</h4>
+<p>这张笔记实际上想建立一条逻辑：</p>
+<p><strong>Si—C 键较强 → SiC 耐高温、难以采用普通熔体拉晶 → 利用高温升华和气相再结晶 → PVT 生长 SiC 单晶。</strong></p>
+<p>而石墨耐高温、能够作为坩埚材料，又是 PVT 工艺得以实现的重要条件。</p>
+<p>还有一个很值得理解的问题：<strong>既然 Si—C 键很强，为什么 SiC 在高温下仍然能升华？</strong></p>
+<p>因为键强不等于永远不会断键。高温改变气固两相的热力学平衡，在特定温度和压力下，SiC 会产生足够的气相组分；低压还能有利于气相输运。这正是 PVT 技术的物理基础。</p>
+</div>
+<div class="history-source-original" id="history-5afb1270" data-history-block="5afb1270"><h3 id="hist-5afb1270-碳化硅sic单晶的不同制备工艺">碳化硅（SiC）单晶的不同制备工艺</h3>
+<p>制备碳化硅单晶主要有三条技术路线：<strong>物理气相传输法（PVT）、顶部籽晶溶液生长法（TSSG）和高温化学气相沉积法（HTCVD）</strong>。</p>
+<p>它们的根本区别是：<strong>硅和碳以什么形式提供、通过什么介质输运、最后如何在籽晶表面形成单晶。</strong></p>
+<h4 id="hist-5afb1270-一三种主要工艺对比">一、三种主要工艺对比</h4>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p><strong>1. PVT：物理气相传输法</strong></p>
+<p>固态 SiC 粉末 → 高温升华形成气相 → 籽晶表面结晶。</p>
+<p>典型温度：2100–2400°C</p>
+<p>技术成熟，是目前 SiC 衬底晶体的主流量产方法。</p>
+<hr />
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p><strong>2. TSSG：顶部籽晶溶液生长法</strong></p>
+<p>碳溶解于富硅液体 → 液相输运 → 在籽晶表面析出 SiC。</p>
+<p>典型温度：1700–2200°C，随溶液体系变化</p>
+<p>有利于获得低位错密度晶体，但溶液控制和杂质管理更困难。</p>
+<hr />
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p><strong>3. HTCVD：高温化学气相沉积法</strong></p>
+<p>含硅和含碳的前驱体气体 → 高温反应 → 籽晶表面沉积生长。</p>
+<p>典型温度：2200–2500°C</p>
+<p>可以连续供应气相原料，但设备与气相反应控制比较复杂。</p>
+<p>温度为文献中的典型工艺范围，并非固定值，也不是 SiC 的熔点。参考：2025 年晶体生长研究及相关综述。</p>
+<table>
+<thead>
+<tr class="header">
+<th>比较维度</th>
+<th>PVT</th>
+<th>TSSG</th>
+<th>HTCVD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>生长介质</td>
+<td>气相</td>
+<td>液相</td>
+<td>气相</td>
+</tr>
+<tr class="even">
+<td>原料</td>
+<td>SiC 固体粉末</td>
+<td>富硅熔液与碳源</td>
+<td>含 Si、C 的气体</td>
+</tr>
+<tr class="odd">
+<td>核心驱动力</td>
+<td>温差与气相输运</td>
+<td>溶质过饱和</td>
+<td>气相反应与沉积</td>
+</tr>
+<tr class="even">
+<td>主要优势</td>
+<td>成熟、适合量产</td>
+<td>低位错潜力</td>
+<td>连续供料</td>
+</tr>
+<tr class="odd">
+<td>主要困难</td>
+<td>热应力、缺陷、长晶尺寸</td>
+<td>杂质、夹杂、流场控制</td>
+<td>反应器复杂、寄生沉积</td>
+</tr>
+<tr class="even">
+<td>应用定位</td>
+<td>主流衬底制备</td>
+<td>高质量晶体技术路线</td>
+<td>特定晶体生长与研发</td>
+</tr>
+</tbody>
+</table>
+<h4 id="hist-5afb1270-二为什么要采用不同的工艺">二、为什么要采用不同的工艺？</h4>
+<p>最关键的物理区别是<strong>SiC 能否形成适合晶体生长的液相</strong>。</p>
+<h5 id="hist-5afb1270-1-硅si为什么可以直接拉晶">1. 硅（Si）为什么可以直接拉晶？</h5>
+<p>硅在约 1414°C 熔化：</p>
+<div class="math-block">\[\mathrm{Si(s)\rightleftharpoons Si(l)}\]</div>
+<p>因此可以采用直拉法（CZ）：</p>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p>将籽晶接触硅熔液，通过控制温度、拉速和旋转，使硅原子不断在固液界面结晶。</p>
+<p>但 SiC 在常规压力下不能像硅一样形成适合直接拉晶的化学计量比熔体。</p>
+<h5 id="hist-5afb1270-2-pvt-的生长驱动力是什么">2. PVT 的生长驱动力是什么？</h5>
+<p>高温 SiC 源产生含 Si、C 的气相组分。气相输运至温度较低的籽晶表面，在那里达到过饱和并结晶。</p>
+<p>核心是：</p>
+<div class="math-block">\[\boxed{\text{气相过饱和}\;\longrightarrow\;\text{晶体生长}}\]</div>
+<p>PVT 的难点是温度场控制。温差太小会限制生长速率；温度梯度过大则可能引起热应力和缺陷。</p>
+<h5 id="hist-5afb1270-3-tssg-为什么温度可以更低">3. TSSG 为什么温度可以更低？</h5>
+<p>因为它不需要把 SiC 整体熔化，而是让碳溶解在液态硅或富硅合金溶液中。</p>
+<p>当籽晶附近碳的实际浓度超过该处的平衡溶解度：</p>
+<div class="math-block">\[\boxed{C_{\mathrm{actual}}>C_{\mathrm{eq}}(T)}\]</div>
+<p>溶液便对 SiC 生长处于过饱和状态，SiC 可以析出并长到籽晶上。</p>
+<p>但碳在液态硅中的溶解度较低，因此需要优化溶剂成分、温度场及液体对流。</p>
+<h4 id="hist-5afb1270-三cvd-与-htcvd-不要混淆">三、CVD 与 HTCVD 不要混淆</h4>
+<p>虽然都叫化学气相沉积，它们的主要用途不同。</p>
+<table>
+<thead>
+<tr class="header">
+<th>工艺</th>
+<th>HTCVD</th>
+<th>常规 SiC 外延 CVD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>主要目的</td>
+<td>生长较厚的体单晶</td>
+<td>在衬底上生长外延层</td>
+</tr>
+<tr class="even">
+<td>典型温度</td>
+<td>2200–2500°C</td>
+<td>1500–1650°C</td>
+</tr>
+<tr class="odd">
+<td>产物</td>
+<td>可进一步加工成衬底的晶体</td>
+<td>用于器件制造的外延晶圆</td>
+</tr>
+<tr class="even">
+<td>重点</td>
+<td>晶体生长尺寸、纯度、缺陷</td>
+<td>外延厚度、掺杂、表面质量</td>
+</tr>
+</tbody>
+</table>
+<p>因此，对于 SiC MOSFET，实际制造流程通常是：</p>
+<p><strong>PVT 生长 SiC 单晶锭</strong></p>
+<p><strong>切片、研磨、化学机械抛光（CMP）</strong></p>
+<p>形成单晶衬底</p>
+<p><strong>CVD 生长 SiC 外延层</strong></p>
+<p>精确控制厚度和掺杂浓度</p>
+<p><strong>器件制造</strong></p>
+<p>离子注入、氧化、刻蚀、金属化等</p>
+<h4 id="hist-5afb1270-四学习时重点记住">四、学习时重点记住</h4>
+<ul>
+<li><strong>CZ：</strong> 从纯硅熔液中拉晶，主要用于 Si。</li>
+<li><strong>PVT：</strong> 固体源升华、气相输运、籽晶结晶，是 SiC 衬底主流工艺。</li>
+<li><strong>TSSG：</strong> 碳溶解在富硅液体中，依靠过饱和析晶，具有降低缺陷密度的潜力。</li>
+<li><strong>HTCVD：</strong> 利用高温气相反应生长 SiC 体单晶。</li>
+<li><strong>常规 CVD：</strong> 主要用于 SiC 外延层制造，不能简单等同于衬底单晶生长。</li>
+</ul>
+<p><strong>最重要的区分是：PVT 和 TSSG 主要解决“如何长出 SiC 单晶衬底”，常规 CVD 主要解决“如何在衬底上制备符合器件要求的外延层”。</strong></p>
+</div>
+</div>
+<h3>原有 LN 补充讲解与拓展</h3>
 <p>回看<a href="#course/power-semiconductors/vdmos-structure/fig-vdmos-structure">VDMOS 截面</a>。n⁺ 衬底和 n⁻ 漂移区同为硅，电学任务却不同。衬底给芯片机械支撑，提供低阻背面接触。外延层给器件所需的掺杂和厚度。将晶圆和外延分开设计，可以在同一片晶体上同时实现这两个要求。</p>
 <h3>从单晶棒到可加工的表面</h3>
 <p>直拉法（CZ）以籽晶从熔硅中旋转提拉并长成单晶棒。熔硅接触坩埚，氧含量与热工条件相关。区熔法（FZ）用移动的局部熔区重结晶，无需坩埚接触熔区，适用于需要较低氧含量或高电阻率的硅材料。选哪条路线取决于目标直径、均匀性、纯度和成本。高电阻率材料也可采用中子嬗变掺杂改善施主均匀性。硅中的 \(^{30}\mathrm{Si}\) 捕获中子后形成 \(^{31}\mathrm{Si}\)，经 β 衰变得到 \(^{31}\mathrm P\)。这个方法调节体掺杂，与用掩模局部注入杂质不同。</p>
@@ -27,6 +925,1112 @@
 </section>
 <section data-lesson="wafer-fabrication">
 <h2>把元胞截面变成晶圆上的工艺步骤</h2>
+<div class="ln-source-reading"><p>历史课堂讲解原文。原对话中可获取的原始图表与公式保留；缺原图或私有引用组件处注明限制。下方原有 LN 内容和交互仍可使用。</p><nav aria-label="历史原文目录"><ul><li><a href="#course/power-semiconductors/wafer-fabrication/history-e754db97">1200 V SiC MOSFET 截面与制造工序</a></li><li><a href="#course/power-semiconductors/wafer-fabrication/history-398a2bec">1200 V SiC MOSFET 的实际结构尺寸</a></li><li><a href="#course/power-semiconductors/wafer-fabrication/history-57d79d6f">SiC 制造园区布局及产业案例</a></li><li><a href="#course/power-semiconductors/wafer-fabrication/history-773c9e92">半导体芯片厂的洁净室标准</a></li><li><a href="#course/power-semiconductors/wafer-fabrication/history-0df7fbeb">晶圆厂内部流转与洁净室</a></li><li><a href="#course/power-semiconductors/wafer-fabrication/history-8575d1e8">DUV 与 EUV 光刻技术</a></li><li><a href="#course/power-semiconductors/wafer-fabrication/history-cb8a9153">光刻、掺杂、PN 结与晶格</a></li><li><a href="#course/power-semiconductors/wafer-fabrication/history-e05d908a">选择性离子注入、退火及 CVD</a></li><li><a href="#course/power-semiconductors/wafer-fabrication/history-eb57c2dd">等离子体：半导体制造中的原理与应用</a></li></ul></nav><div class="history-source-original" id="history-e754db97" data-history-block="e754db97"><h3>1200 V SiC MOSFET 截面与制造工序</h3><p>这张新照片补充了上一张黑板中缺失的关键部分：<strong>1200 V SiC MOSFET 的纵向器件结构，以及从 SiC 单晶、外延生长到正面和背面加工的制造流程。</strong></p>
+<p>它还纠正了一个重要的理解：右下角的三幅截面图并不是场限环、场板、JTE 三种结终端结构，而是同一种器件在不同加工阶段的示意图。</p>
+<h4 id="hist-e754db97-一这张板书的文字还原">一、这张板书的文字还原</h4>
+<table>
+<thead>
+<tr class="header">
+<th>黑板位置</th>
+<th>文字或符号</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>中上</td>
+<td>1200V. SiC MOSFET</td>
+<td>额定耐压等级为 1200 V 的碳化硅 MOSFET</td>
+</tr>
+<tr class="even">
+<td>左侧结构顶部</td>
+<td>S、G</td>
+<td>源极、栅极</td>
+</tr>
+<tr class="odd">
+<td>左侧内部</td>
+<td>p-base</td>
+<td>P 型体区，也叫 P-body</td>
+</tr>
+<tr class="even">
+<td>左侧中部</td>
+<td>n⁻</td>
+<td>低掺杂 N 型漂移区</td>
+</tr>
+<tr class="odd">
+<td>左侧底部</td>
+<td>n⁺</td>
+<td>高掺杂 N 型衬底</td>
+</tr>
+<tr class="even">
+<td>左侧尺寸标记</td>
+<td>50 nm、1 μm</td>
+<td>可能分别用于说明栅氧化层厚度和表面结构的微米级尺寸</td>
+</tr>
+<tr class="odd">
+<td>右下第一幅</td>
+<td>① 单晶＋外延</td>
+<td>SiC 衬底及 N⁻ 外延层</td>
+</tr>
+<tr class="even">
+<td>右下第二幅</td>
+<td>② 正面</td>
+<td>器件正面结构加工</td>
+</tr>
+<tr class="odd">
+<td>右下第三幅</td>
+<td>③ 背面</td>
+<td>器件背面加工及金属化</td>
+</tr>
+<tr class="even">
+<td>右下第三幅底部</td>
+<td>Ti/Ni/Ag</td>
+<td>钛、镍、银金属层组合</td>
+</tr>
+</tbody>
+</table>
+<p>部分粉色尺寸数字较模糊，尤其是厚度和掺杂浓度旁注，暂时不能当作确定的工艺参数。</p>
+<hr />
+<h4 id="hist-e754db97-二左侧大图1200-v-sic-mosfet-的内部结构">二、左侧大图：1200 V SiC MOSFET 的内部结构</h4>
+<p>左边画的是一种<strong>纵向 N 沟道 SiC 功率 MOSFET</strong> 的简化截面。它与普通数字电路中的小信号 MOSFET 有重要区别：源极和栅极在上方，漏极在背面，导通电流主要沿晶片厚度方向流动。</p>
+<p>纵向平面栅 SiC MOSFET · 规范化截面</p>
+<figure class="history-source-figure" style="max-width:620px"><svg viewBox="0 0 340 278" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="33" y="76" width="274" height="143" fill="#DCEBFA" stroke="#6990B4" stroke-width="1.4" /><rect x="33" y="219" width="274" height="29" fill="#B5D3E9" stroke="#6990B4" stroke-width="1.4" /><rect x="33" y="248" width="274" height="10" fill="#8196AD" /><rect x="44" y="76" width="151" height="53" fill="#F1CFB0" stroke="#B6834F" stroke-width="1.4" /><rect x="52" y="76" width="42" height="16" fill="#A5CEF0" stroke="#578AB3" stroke-width="1" /><rect x="94" y="76" width="21" height="16" fill="#EBA788" stroke="#B96D4D" stroke-width="1" /><rect x="51" y="59" width="64" height="17" rx="2" fill="#71869C" /><rect x="116" y="67" width="139" height="9" fill="#D2D8DC" stroke="#87949D" stroke-width="0.8" /><rect x="141" y="49" width="114" height="18" rx="2" fill="#8497AD" stroke="#60788E" /><path d="M87 95 C128 95 167 84 208 103 S247 164 247 199" stroke="#227F9C" stroke-width="3" fill="none" stroke-dasharray="6 4" /><path d="M242 191 L247 202 L252 191" stroke="#227F9C" stroke-width="2" fill="none" /><g font-size="12" text-anchor="middle"><text x="84" y="53" fill="currentColor">S</text><text x="197" y="42" fill="currentColor">G</text><text x="73" y="89" fill="#295C85" font-size="10">N⁺</text><text x="104" y="88" fill="#8E4631" font-size="9">P⁺</text><text x="118" y="116" fill="#814A24">P-body</text><text x="154" y="174" fill="#345F85" font-size="13">N⁻ 漂移区</text><text x="170" y="237" fill="#295C85">N⁺ SiC 衬底</text><text x="170" y="273" fill="currentColor">D（漏极）</text></g><text x="264" y="65" fill="currentColor" font-size="10">栅氧化层</text><path d="M259 69 L242 70" stroke="currentColor" stroke-width="0.9" /><text x="220" y="138" fill="#17748D" font-size="10">电子流</text></svg><figcaption>原讲解结构示意图</figcaption></figure>
+<p>示意图补全了黑板中省略的 N⁺ 源区、P⁺ 体接触区与底部漏极。蓝色虚线表示导通时电子由源极向漏极运动的路径，不是关断时的电场线。未按比例绘制。</p>
+<p>该结构可与 Toshiba 对纵向 MOSFET 的结构说明，以及 SiC DMOSFET 的器件截面研究相互印证。</p>
+<h5 id="hist-e754db97-1-为什么栅极不直接接触半导体">1. 为什么栅极不直接接触半导体？</h5>
+<p>栅极与半导体之间隔着很薄的绝缘层，通常是 SiO₂。</p>
+<p>当栅极相对于源极施加足够高的正电压时，电场穿过氧化层，改变下面 P-body 表面的载流子分布。</p>
+<p>开始时，P-body 以空穴为多数载流子，并不能为 N⁺ 源区与 N⁻ 漂移区提供连续的电子导电通路。</p>
+<p>施加正栅压后：</p>
+<div class="math-block">\[V_{GS}>V_{\mathrm{th}}\]</div>
+<p>栅极下方的 P-body 表面形成电子反型层，即 <strong>N 沟道</strong>，从而连通源区与漂移区。</p>
+<p>因此可以把导通过程理解为：</p>
+<p><strong>栅极施加正电压</strong></p>
+<p>P-body 表面形成电子反型沟道</p>
+<p>N⁺ 源区与 N⁻ 漂移区连通</p>
+<p>电子经过沟道、漂移区和衬底流向漏极</p>
+<p><strong>MOSFET 导通</strong></p>
+<p>这里特别注意电流方向：</p>
+<ul>
+<li>电子运动方向：S → D。</li>
+<li>约定的正电流方向：D → S。</li>
+</ul>
+<p>黑板中的几条向下箭头，结合导通的结构来看，更像是在示意载流子流动路径。不过，仅凭粉笔线条无法完全排除它同时在表示电流扩展区域。</p>
+<h5 id="hist-e754db97-2-关断时1200-v-是由哪里承担的">2. 关断时，1200 V 是由哪里承担的？</h5>
+<p>不是由那层几十纳米的栅氧化层直接承担。</p>
+<p>关断时没有连续的反型沟道，P-body 与 N⁻ 漂移区之间的 PN 结处于反向偏置。</p>
+<p>随着漏源电压增加，空间电荷区主要向低掺杂漂移区扩展，反向电压主要由该区域及其电场分布承担。</p>
+<p>所以：</p>
+<div class="math-block">\[\boxed{\text{1200 V 是漏源耐压等级，而不是栅源驱动电压}}\]</div>
+<p>栅极驱动电压通常只是十几伏至二十伏左右，具体必须按器件数据手册执行。</p>
+<h5 id="hist-e754db97-3-为什么特别标注-50-nm-和-1-μm">3. 为什么特别标注 50 nm 和 1 μm？</h5>
+<p>这两个数量级对应着不同的器件设计问题。</p>
+<p><strong>50 nm</strong> 很可能是栅氧化层厚度的示例。其厚度直接影响栅极对沟道的控制能力，以及氧化层承受的电场。</p>
+<p>如果粗略以 20 V 全部落在 50 nm 氧化层上估算：</p>
+<div class="math-block">\[E_{\mathrm{ox}}\approx\frac{20}{50\times10^{-7}}
+=4\times10^6\ \mathrm{V/cm}\]</div>
+<p>即约 \(4\ \mathrm{MV/cm}\)。实际氧化层电场还受半导体表面电势等因素影响。50 nm 的量级也能在 1200 V SiC MOSFET 的研究中找到对应实例。</p>
+<p><strong>1 μm</strong> 在黑板上靠近 P-base 的纵向括号，更可能代表表面体区或局部器件结构的微米级尺寸，不应仅凭照片直接认定为沟道长度。</p>
+<hr />
+<h4 id="hist-e754db97-三右下角三幅图sic-mosfet-是怎样制造出来的">三、右下角三幅图：SiC MOSFET 是怎样制造出来的？</h4>
+<p>这三幅图的真正价值，是把最终器件与制造工艺联系起来。</p>
+<p>①</p>
+<p><strong>单晶 + 外延</strong></p>
+<figure class="history-source-figure" style="max-width:620px"><svg viewBox="0 0 340 112" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="44" y="14" width="252" height="43" fill="#DAE9F7" stroke="#688BA9" stroke-width="1.2" /><rect x="44" y="57" width="252" height="39" fill="#B1CEE5" stroke="#688BA9" stroke-width="1.2" /><text x="170" y="39" text-anchor="middle" fill="#345F85" font-size="13">N⁻ SiC 外延层（epi）</text><text x="170" y="80" text-anchor="middle" fill="#345F85" font-size="13">N⁺ SiC 单晶衬底</text></svg><figcaption>原讲解结构示意图</figcaption></figure>
+<p>首先制备 SiC 单晶，并加工为晶圆。在高掺杂 N⁺ SiC 衬底的表面，通过外延生长形成较低掺杂的 N⁻ SiC 层。</p>
+<p><strong>为什么不直接使用整块 N⁺ 单晶？</strong> 因为高浓度掺杂的衬底导电性好，却不适合独自承担很高的反向电压。需要在上面生长低掺杂漂移层。</p>
+<p>外延层的厚度、掺杂浓度和缺陷水平，会影响器件耐压、导通电阻及可靠性。</p>
+<hr />
+<p>②</p>
+<p><strong>正面加工</strong></p>
+<figure class="history-source-figure" style="max-width:620px"><svg viewBox="0 0 340 128" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="44" y="25" width="252" height="43" fill="#DAE9F7" stroke="#688BA9" /><rect x="44" y="68" width="252" height="39" fill="#B1CEE5" stroke="#688BA9" /><rect x="78" y="25" width="61" height="15" fill="#F1CFB0" stroke="#AE7D4A" /><rect x="92" y="25" width="19" height="7" fill="#89BCE5" /><rect x="180" y="14" width="82" height="11" fill="#71869C" /><rect x="170" y="25" width="94" height="5" fill="#CFD8DF" /><rect x="72" y="14" width="42" height="11" fill="#71869C" /><g font-size="11" text-anchor="middle"><text x="94" y="11" fill="currentColor">S</text><text x="219" y="11" fill="currentColor">G</text><text x="200" y="54" fill="#345F85">N⁻ epi</text><text x="170" y="92" fill="#345F85">N⁺ 衬底</text></g></svg><figcaption>原讲解结构示意图</figcaption></figure>
+<p>在外延晶圆正面制造控制结构，包括 P-body、N⁺ 源区、P⁺ 体接触区、栅氧化层、栅电极及源电极，并完成需要的结终端与保护层。</p>
+<p>典型工艺涉及光刻、离子注入、高温激活退火、氧化、薄膜沉积和刻蚀。这是一系列加工步骤，并非一次完成。</p>
+<hr />
+<p>③</p>
+<p><strong>背面加工</strong></p>
+<figure class="history-source-figure" style="max-width:620px"><svg viewBox="0 0 340 127" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="44" y="25" width="252" height="43" fill="#DAE9F7" stroke="#688BA9" /><rect x="44" y="68" width="252" height="34" fill="#B1CEE5" stroke="#688BA9" /><rect x="44" y="102" width="252" height="9" fill="#8196AD" /><rect x="78" y="25" width="61" height="15" fill="#F1CFB0" stroke="#AE7D4A" /><rect x="92" y="25" width="19" height="7" fill="#89BCE5" /><rect x="72" y="14" width="42" height="11" fill="#71869C" /><rect x="170" y="25" width="94" height="5" fill="#CFD8DF" /><rect x="180" y="14" width="82" height="11" fill="#71869C" /><text x="170" y="49" text-anchor="middle" fill="#345F85" font-size="11">N⁻ epi</text><text x="170" y="89" text-anchor="middle" fill="#345F85" font-size="11">N⁺ 衬底</text><path d="M253 106 L274 119" stroke="currentColor" stroke-width="1" /><text x="275" y="121" fill="currentColor" font-size="10">Ti/Ni/Ag</text></svg><figcaption>原讲解结构示意图</figcaption></figure>
+<p>对晶圆背面进行所需的减薄、表面处理和金属化，形成漏极接触。</p>
+<p>黑板标出的 Ti/Ni/Ag 是一种可能的背面金属组合。金属层需要综合考虑导电、附着、扩散阻挡以及后续封装连接。部分工艺还会先形成用于欧姆接触的镍硅化物，再制备背面金属叠层。</p>
+<p>要注意，①②③ 是教学中的<strong>三大加工阶段</strong>，不是全部工艺步骤，更不是所有厂商都采用完全相同的流程。完成晶圆加工之后，还需要测试、划片、封装和成品检测。</p>
+<hr />
+<h4 id="hist-e754db97-四把两张黑板连起来有源区与结终端区">四、把两张黑板连起来：有源区与结终端区</h4>
+<p>上一张黑板讲场限环、场板和 JTE，这张讲 MOSFET 的纵向导电结构及制造流程。它们并不矛盾，而是在讨论一颗功率芯片的不同位置。</p>
+<p><strong>有源区（Active Area）</strong> 的主要任务是控制电流通断，重点研究栅极、沟道、JFET 区、漂移区，以及它们产生的导通电阻。</p>
+<p>对于纵向 SiC MOSFET，可以近似写出：</p>
+<div class="math-block">\[R_{\mathrm{DS(on)}}\approx
+R_{\mathrm{ch}}+R_{\mathrm{JFET}}+
+R_{\mathrm{drift}}+R_{\mathrm{sub}}+
+R_{\mathrm{other}}\]</div>
+<p>这些分别对应沟道电阻、JFET 收缩区电阻、漂移区电阻、衬底电阻及其他串联电阻。具体模型还可单独列出积累层与接触电阻。</p>
+<p><strong>结终端区（Termination Area）</strong> 的主要任务是保证关断耐压，重点研究 P-body/N⁻ 主结边缘的电场集中，以及通过 JTE、场限环和场板改善电场的方法。</p>
+<p>因此，两张黑板的核心联系是：</p>
+<div class="math-block">\[\boxed{
+\text{功率 MOSFET 设计}
+=
+\text{导通结构设计}
++
+\text{关断耐压设计}
++
+\text{制造工艺实现}
+}\]</div>
+<h4 id="hist-e754db97-五这部分最容易考错的地方">五、这部分最容易考错的地方</h4>
+<table>
+<thead>
+<tr class="header">
+<th>常见误解</th>
+<th>正确理解</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1200 V 加在栅极上</td>
+<td>1200 V 是漏源耐压等级</td>
+</tr>
+<tr class="even">
+<td>N⁺ 和 N⁻ 是正电区、负电区</td>
+<td>两者均为 N 型，只是掺杂浓度不同</td>
+</tr>
+<tr class="odd">
+<td>外延层就是衬底</td>
+<td>外延层生长在单晶衬底上，两者功能不同</td>
+</tr>
+<tr class="even">
+<td>栅极需要电流来持续导通 MOSFET</td>
+<td>稳态主要依靠栅压维持沟道，栅极驱动电流主要用于电容充放电</td>
+</tr>
+<tr class="odd">
+<td>SiC 临界击穿电场高，器件就一定能达到理论耐压</td>
+<td>还必须考虑边缘终端、氧化层与材料缺陷</td>
+</tr>
+<tr class="even">
+<td>Ti/Ni/Ag 是所有 SiC 器件的标准背面结构</td>
+<td>只是可选金属化方案之一，实际工艺取决于器件设计</td>
+</tr>
+</tbody>
+</table>
+<h5 id="hist-e754db97-这一张照片最重要的三个知识点">这一张照片最重要的三个知识点</h5>
+<p><strong>第一，为什么 N⁺ 衬底上要生长 N⁻ 外延层？</strong> 因为 N⁺ 衬底用于低电阻导电及机械支撑，而低掺杂 N⁻ 外延层主要负责承受反向高压。</p>
+<p><strong>第二，为什么源极在正面、漏极在背面？</strong> 因为纵向结构可以利用晶片厚度方向承受电压、输送电流，适合高压大电流器件。</p>
+<p><strong>第三，为什么制造工艺直接影响电气性能？</strong> 因为外延厚度及掺杂决定漂移区特性，离子注入决定 PN 结结构，栅氧化层质量影响沟道和可靠性，而背面金属化又影响接触电阻与封装连接。</p>
+<p>这张补充照片让原先的知识链更加完整了：</p>
+<p><strong>SiC 单晶 → N⁻ 外延 → 正面 MOS 结构 → 结终端 → 背面漏极金属化 → 1200 V 功率 MOSFET。</strong></p>
+<p>后续最值得深入的是把这张图中的 <strong>P-body、N⁺ 源区、栅氧化层、JFET 区和 N⁻ 漂移区</strong> 分别展开，比较导通与关断时的电子路径、耗尽区和电场分布。这样才能真正从结构推导出 MOSFET 的工作原理，而不是只记住器件名称。</p>
+</div>
+<div class="history-source-original" id="history-398a2bec" data-history-block="398a2bec"><h3>1200 V SiC MOSFET 的实际结构尺寸</h3><p>这张黑板画的是 <strong>1200 V SiC MOSFET 的截面结构</strong>。实际尺寸差异非常大：栅氧化层只有几十纳米，P-body 大约 1 微米，漂移区约 10 微米，而整颗芯片厚度通常达到数百微米。</p>
+<h4 id="hist-398a2bec-一各部分的实际尺寸">一、各部分的实际尺寸</h4>
+<p>下面综合了已制造的 1200 V 4H-SiC MOSFET 样品、器件设计论文及商业芯片数据手册。</p>
+<table>
+<thead>
+<tr class="header">
+<th>结构</th>
+<th>参考尺寸</th>
+<th>换算或说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>栅氧化层 SiO₂</td>
+<td>40–60 nm</td>
+<td>常见设计取 50 nm，即 0.05 μm</td>
+</tr>
+<tr class="even">
+<td>P-body 深度</td>
+<td>0.6–1 μm</td>
+<td>黑板标注约 1 μm</td>
+</tr>
+<tr class="odd">
+<td>N⁺ 源区深度</td>
+<td>0.2–0.5 μm</td>
+<td>具体由离子注入决定</td>
+</tr>
+<tr class="even">
+<td>沟道长度</td>
+<td>0.4–0.6 μm</td>
+<td>栅极控制的有效导电长度</td>
+</tr>
+<tr class="odd">
+<td>JFET 区宽度</td>
+<td>1–2 μm</td>
+<td>位于相邻 P-body 之间</td>
+</tr>
+<tr class="even">
+<td>N⁻ 外延漂移区厚度</td>
+<td>10–13 μm</td>
+<td>1200 V 器件常见设计</td>
+</tr>
+<tr class="odd">
+<td>N⁺ SiC 衬底厚度</td>
+<td>100–350 μm</td>
+<td>取决于背面减薄工艺</td>
+</tr>
+<tr class="even">
+<td>单元间距 Cell Pitch</td>
+<td>约 4–9 μm</td>
+<td>平面栅示例，沟槽栅可更紧凑</td>
+</tr>
+<tr class="odd">
+<td>正面金属层</td>
+<td>约 4–5 μm</td>
+<td>商用裸芯片示例</td>
+</tr>
+<tr class="even">
+<td>背面金属层</td>
+<td>约 1 μm</td>
+<td>特定商用品例，非统一标准</td>
+</tr>
+</tbody>
+</table>
+<p>注意：这些是<strong>不同具体器件的参考尺寸</strong>，不能直接视为黑板所画芯片的一套唯一尺寸。</p>
+<h4 id="hist-398a2bec-二一个真实制造过的-1200-v-sic-mosfet">二、一个真实制造过的 1200 V SiC MOSFET</h4>
+<p>2023 年发表的 1.2 kV 平面栅 SiC MOSFET 实验研究给出了如下参数：</p>
+<p>实际制造样品的部分结构参数</p>
+<p>栅氧化层</p>
+<h3 id="hist-398a2bec-50-nm">50 nm</h3>
+<p>N⁻ 外延厚度</p>
+<h3 id="hist-398a2bec-10-μm">10 μm</h3>
+<p>沟道长度</p>
+<h3 id="hist-398a2bec-04-μm">0.4 μm</h3>
+<p>单元间距</p>
+<h3 id="hist-398a2bec-82-μm">8.2 μm</h3>
+<hr />
+<p>N⁻ 外延层掺杂浓度为 \(9\times10^{15}\ \mathrm{cm^{-3}}\)，JFET 区宽度为 1.8 μm。这是具体实验器件的数据，而不是任意估计。</p>
+<h4 id="hist-398a2bec-三实际有多小按尺度比较">三、实际有多小？按尺度比较</h4>
+<p>从栅氧化层到芯片整体</p>
+<p>长度差异过大，条形采用示意比例而非线性比例。</p>
+<p class="history-source-note">原对话的尺度条形图未随文本传回；其完整尺寸与单位换算已保留，原有 LN 补充中的结构/尺度矢量图可继续阅读。</p>
+<p>其中：</p>
+<div class="math-block">\[\begin{aligned}
+50\ \mathrm{nm}&=0.05\ \mu\mathrm m\\
+1\ \mu\mathrm m&=1000\ \mathrm{nm}\\
+10\ \mu\mathrm m&=10\,000\ \mathrm{nm}\\
+200\ \mu\mathrm m&=0.2\ \mathrm{mm}
+\end{aligned}\]</div>
+<p>所以 200 μm 厚的芯片，大约是 50 nm 栅氧化层的 <strong>4000 倍厚</strong>。</p>
+<h4 id="hist-398a2bec-四整颗芯片到底有多大">四、整颗芯片到底有多大？</h4>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p><strong>onsemi NTC160N120SC1</strong></p>
+<p>芯片长宽：2.07 × 2.42 mm</p>
+<p>厚度：200 μm（典型值）</p>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p><strong>Coherent TBM30116120</strong></p>
+<p>芯片长宽：5.1 × 6.5 mm</p>
+<p>1200 V 裸芯片</p>
+<p>芯片尺寸取自厂商数据手册。 图片仅用于展示裸芯片外观，不用来测量实际尺寸。</p>
+<p>尺寸相差这么大，是因为即使耐压等级同为 1200 V，不同型号的导通电阻、电流能力和芯片单元数量也不同。</p>
+<h4 id="hist-398a2bec-五对应你的黑板最重要的尺寸关系">五、对应你的黑板，最重要的尺寸关系</h4>
+<p><strong>1200 V SiC MOSFET 的典型纵向层次</strong></p>
+<p>栅极金属或多晶硅</p>
+<p>栅氧化层 ≈ 50 nm</p>
+<p>P-body ≈ 0.6–1 μm</p>
+<p>N⁻ 外延漂移区 ≈ 10 μm</p>
+<p>N⁺ SiC 衬底 ≈ 100–350 μm</p>
+<p>背面漏极金属</p>
+<p>层次示意，并非严格比例；P-body 位于外延层上部，不是独立覆盖整个截面的连续层。</p>
+<p><strong>最关键的物理结论：</strong> 1200 V 的高压主要由约 10 μm 厚的 N⁻ 漂移区承担，而不是由 200 μm 厚的整个芯片平均承担。N⁺ 衬底虽然更厚，但其高掺杂使其主要承担导电和机械支撑作用。</p>
+<p>这也解释了为什么老师在板书中特别标注了 <strong>50 nm、1 μm 和外延层厚度</strong>：它们分别对应栅极绝缘、沟道形成区域和高压阻断区域，是决定 SiC MOSFET 性能的关键几何尺度。</p>
+</div>
+<div class="history-source-original" id="history-57d79d6f" data-history-block="57d79d6f"><h3>SiC 制造园区布局及产业案例</h3><p class="history-source-note">产业数据保留自 2026 年 11 月原对话，属于当时的说明；原引用链接未传回，本次没有重新核验厂商产能、商业时间及客户验证，不据此判断当前产量或投资。</p>
+<p>结合前面讨论的碳化硅（SiC）制备工艺，<strong>芯片厂布局可以从两个角度理解：一是工厂内部生产线如何安排，二是各大厂商如何布局产业链与制造基地。</strong></p>
+<h4 id="hist-57d79d6f-一sic-芯片厂内部如何布局">一、SiC 芯片厂内部如何布局？</h4>
+<p>一座完整的 SiC 功率芯片制造园区，通常可以划分为四个生产区域。</p>
+<p>SiC 芯片制造园区功能布局示意（非实际厂区平面图）</p>
+<p><strong>A区 · 单晶及衬底厂</strong></p>
+<p>PVT 长晶炉、晶锭加工、切片、研磨、CMP 抛光</p>
+<p><strong>B区 · 外延厂</strong></p>
+<p>CVD 外延炉、表面清洗、厚度与缺陷检测</p>
+<p><strong>C区 · 晶圆制造厂</strong></p>
+<p>光刻、刻蚀、离子注入、高温退火、薄膜沉积、金属化</p>
+<p><strong>D区 · 封装测试厂</strong></p>
+<p>晶圆测试、划片、贴片、互连、模块封装、可靠性测试</p>
+<p>配套公用工程及辅助设施</p>
+<p>变配电站、超纯水、特气站、洁净空调、冷却系统、废气废水处理、物流与仓储</p>
+<p>这是功能分区，不代表真实工厂必须按 A→B→C→D 直线摆放。实际上，各区域可以分布在不同建筑，甚至不同城市。</p>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p>晶体与衬底制造区</p>
+<p>高温设备、晶体加工和材料检测</p>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p>芯片前道制造洁净厂房</p>
+<p>晶圆在多个工艺设备之间反复流转</p>
+<p>工程上需要特别注意：</p>
+<ul>
+<li><strong>单晶厂与芯片厂环境不同：</strong> PVT 长晶需要高温、大功率供电和热管理；芯片制造则更加依赖洁净度和精密工艺控制。</li>
+<li><strong>前道工艺不是一条简单流水线：</strong> 同一片晶圆可能多次经历光刻、刻蚀、沉积等工艺。</li>
+<li><strong>厂务系统非常重要：</strong> 晶圆厂通常有支撑洁净室运行的 Subfab 区域，配置真空泵、尾气处理、冷却和气体供应等设施。</li>
+</ul>
+<h4 id="hist-57d79d6f-二国内外-sic-芯片厂商布局截至2026年11月">二、国内外 SiC 芯片厂商布局（截至2026年11月）</h4>
+<table>
+<thead>
+<tr class="header">
+<th>企业</th>
+<th>主要制造基地</th>
+<th>重点环节</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>天岳先进 SICC</td>
+<td>山东济南、上海临港</td>
+<td>SiC 单晶、衬底，向 8 英寸及更大尺寸发展</td>
+</tr>
+<tr class="even">
+<td>天科合达 TanKeBlue</td>
+<td>北京等</td>
+<td>SiC 衬底、外延</td>
+</tr>
+<tr class="odd">
+<td>三安光电 / 安意法</td>
+<td>湖南长沙、重庆</td>
+<td>衬底、外延、功率器件</td>
+</tr>
+<tr class="even">
+<td>Wolfspeed</td>
+<td>美国北卡罗来纳州、纽约州</td>
+<td>衬底、SiC MOSFET 等器件</td>
+</tr>
+<tr class="odd">
+<td>意法半导体 ST</td>
+<td>意大利卡塔尼亚、中国重庆</td>
+<td>衬底、外延、器件、模块</td>
+</tr>
+<tr class="even">
+<td>英飞凌 Infineon</td>
+<td>奥地利菲拉赫、马来西亚居林</td>
+<td>SiC 功率器件、模块，多来源采购衬底</td>
+</tr>
+<tr class="odd">
+<td>安森美 onsemi</td>
+<td>美国、韩国富川等</td>
+<td>衬底、SiC 功率器件</td>
+</tr>
+</tbody>
+</table>
+<p>资料依据：企业2026年披露信息及制造基地介绍。</p>
+<h4 id="hist-57d79d6f-三重点看重庆三安意法的实际布局">三、重点看重庆：三安—意法的实际布局</h4>
+<p>重庆的 SiC 项目很适合作为理解完整产业链的实例。</p>
+<p><strong>重庆三安（衬底工厂）</strong> (已具产能)</p>
+<p>长晶 → 切片 → 研磨 → 抛光 → SiC 衬底</p>
+<h3 id="hist-57d79d6f-6-万片年">6 万片/年</h3>
+<p>2026年上半年披露的8英寸衬底产能</p>
+<p>供应衬底</p>
+<p><strong>安意法（合资晶圆厂）</strong> (产能爬坡)</p>
+<p>SiC 外延 → 晶圆制造 → 芯片测试</p>
+<h3 id="hist-57d79d6f-104-万片年">10.4 万片/年</h3>
+<p>2026年上半年披露的8英寸外延、芯片产能</p>
+<hr />
+<p>两项目规划达产规模均为约48万片/年，但当前产能不等于实际产量，也不代表已全面达产。</p>
+<p>据意法半导体披露，重庆合资项目在2026年第二季度进入生产爬坡阶段。三安光电同期披露，安意法已有4款产品通过客户验证。</p>
+<h4 id="hist-57d79d6f-四当前产业布局的核心趋势">四、当前产业布局的核心趋势</h4>
+<p><strong>第一是8英寸化。</strong> SiC 产业正在从150 mm（6英寸）向200 mm（8英寸）制造转变。更大的晶圆理论上能够提高单片可制造的芯片数量，但经济性仍取决于缺陷密度、良率及设备成本。</p>
+<p><strong>第二是纵向一体化。</strong> 厂商希望打通衬底、外延、器件乃至模块制造，以控制材料质量、供应链和制造成本。意法的意大利 SiC 园区就是典型例子。</p>
+<p><strong>第三是专业化分工仍然重要。</strong> 例如英飞凌虽然拥有功率器件晶圆厂，但仍与 Wolfspeed 等衬底供应商合作。2026年10月15日，双方又签订了200 mm SiC 衬底供货协议。</p>
+<p>对于电气工程方向，理解芯片厂不应只停留在光刻和制程上。<strong>SiC 芯片厂的关键技术岗位还包括长晶设备、电源与温控、自动化控制、工艺设备、功率器件研发、封装和可靠性测试。</strong> 其中长晶炉控制、高温工艺装备和功率模块测试，与电气工程专业知识联系尤其紧密。</p>
+</div>
+<div class="history-source-original" id="history-773c9e92" data-history-block="773c9e92"><h3 id="hist-773c9e92-半导体芯片厂的洁净室标准">半导体芯片厂的洁净室标准</h3>
+<p>芯片厂洁净室的核心标准是 <strong>ISO 14644</strong>。它并不是按照地面有多干净来划分，而是根据空气中悬浮颗粒的浓度划分等级。</p>
+<p><strong>等级数字越小，洁净度越高。</strong> 对半导体制造而言，洁净度不仅影响产品外观，更直接影响光刻、薄膜沉积和器件良率。</p>
+<h4 id="hist-773c9e92-一iso-洁净度等级对照表">一、ISO 洁净度等级对照表</h4>
+<p>按照现行 ISO 14644-1:2015：</p>
+<table>
+<thead>
+<tr class="header">
+<th>ISO 等级</th>
+<th>≥0.5 μm 颗粒上限（个/m³）</th>
+<th>旧美标俗称</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ISO 1</td>
+<td>不适用此粒径分级</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>ISO 2</td>
+<td>不适用此粒径分级</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>ISO 3</td>
+<td>35</td>
+<td>约1级</td>
+</tr>
+<tr class="even">
+<td>ISO 4</td>
+<td>352</td>
+<td>约10级</td>
+</tr>
+<tr class="odd">
+<td>ISO 5</td>
+<td>3,520</td>
+<td>约100级</td>
+</tr>
+<tr class="even">
+<td>ISO 6</td>
+<td>35,200</td>
+<td>约1,000级</td>
+</tr>
+<tr class="odd">
+<td>ISO 7</td>
+<td>352,000</td>
+<td>约10,000级</td>
+</tr>
+<tr class="even">
+<td>ISO 8</td>
+<td>3,520,000</td>
+<td>约100,000级</td>
+</tr>
+</tbody>
+</table>
+<p>数值表示每立方米空气中，粒径大于或等于0.5 μm的颗粒最大允许数量。旧美标 FED-STD-209E 已撤销，俗称只作近似对照。</p>
+<p>例如，ISO 5（俗称百级洁净室）要求每立方米空气中，≥0.5 μm 的颗粒不超过3520个。</p>
+<p>ISO 1级则主要使用更小的粒径判断，例如 ≥0.1 μm 的颗粒上限为10个/m³。<strong>不能只看一个等级数字，必须同时看检测粒径。</strong></p>
+<h4 id="hist-773c9e92-二芯片厂不同区域的要求">二、芯片厂不同区域的要求</h4>
+<table>
+<thead>
+<tr class="header">
+<th>制造区域</th>
+<th>典型洁净度范围</th>
+<th>主要控制对象</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>先进工艺关键晶圆暴露区域</td>
+<td>ISO 1–3（局部微环境）</td>
+<td>微小颗粒、分子污染</td>
+</tr>
+<tr class="even">
+<td>光刻及关键工艺区</td>
+<td>ISO 3–5</td>
+<td>颗粒、温湿度、化学污染</td>
+</tr>
+<tr class="odd">
+<td>常规晶圆工艺区</td>
+<td>ISO 4–6</td>
+<td>颗粒及工艺交叉污染</td>
+</tr>
+<tr class="even">
+<td>特色工艺、部分 SiC 制造区</td>
+<td>ISO 4–7</td>
+<td>按器件与工艺确定</td>
+</tr>
+<tr class="odd">
+<td>更衣、缓冲及部分辅助区</td>
+<td>ISO 7–8</td>
+<td>人员和物料带入的颗粒</td>
+</tr>
+</tbody>
+</table>
+<p>以上是工程中可能采用的范围，<strong>不是 ISO 强制规定每一种工序必须达到的等级</strong>。实际要求取决于工艺节点、晶圆搬运方式、设备密闭程度以及产品良率目标。</p>
+<p>对于前面讨论的 SiC 工厂，PVT 长晶炉所在车间通常不需要达到光刻室那样的洁净度；晶圆抛光后的清洗、外延和器件制造环节，对污染控制则更加严格。</p>
+<h4 id="hist-773c9e92-三洁净室是怎样实现洁净的">三、洁净室是怎样实现洁净的？</h4>
+<p>典型洁净室垂直送风原理</p>
+<p><strong>顶部 FFU + HEPA / ULPA 过滤器</strong></p>
+<p>过滤循环空气中的微小颗粒</p>
+<p>工艺设备</p>
+<p>晶圆工作区</p>
+<hr />
+<p>架空穿孔地板 / 回风区</p>
+<p>空气经回风系统再次过滤、循环</p>
+<p>这是典型垂直单向流设计，并非所有等级洁净室都采用这种气流组织。</p>
+<h4 id="hist-773c9e92-四颗粒数量以外还有哪些重要标准">四、颗粒数量以外，还有哪些重要标准？</h4>
+<p>半导体制造不仅要防尘，还要控制多种环境参数。</p>
+<table>
+<thead>
+<tr class="header">
+<th>参数</th>
+<th>主要要求与原因</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>温度</td>
+<td>保证光刻尺寸精度、设备和工艺稳定性</td>
+</tr>
+<tr class="even">
+<td>相对湿度</td>
+<td>控制静电、材料吸湿和光刻胶性能</td>
+</tr>
+<tr class="odd">
+<td>压差</td>
+<td>控制不同区域之间的空气流向，防止污染扩散</td>
+</tr>
+<tr class="even">
+<td>AMC 分子污染</td>
+<td>控制酸、碱、可凝结有机物和掺杂污染物</td>
+</tr>
+<tr class="odd">
+<td>静电 ESD</td>
+<td>防止静电放电损伤电子器件</td>
+</tr>
+<tr class="even">
+<td>微振动</td>
+<td>避免精密曝光、检测及定位设备受到干扰</td>
+</tr>
+<tr class="odd">
+<td>超纯水与特气</td>
+<td>防止离子、金属及其他杂质污染晶圆</td>
+</tr>
+</tbody>
+</table>
+<p>温湿度、压差并没有一个适用于所有半导体洁净室的统一数值，必须根据工艺要求确定。对于光刻，温湿度稳定性尤其重要。</p>
+<p>特别要注意，<strong>ISO 3级洁净室并不等于化学污染物也合格</strong>。颗粒洁净度与空气化学洁净度是不同指标，后者可依据 ISO 14644-8:2022 评价。</p>
+<h4 id="hist-773c9e92-五中国实际采用哪些标准">五、中国实际采用哪些标准？</h4>
+<table>
+<thead>
+<tr class="header">
+<th>标准</th>
+<th>主要内容</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ISO 14644-1:2015</td>
+<td>空气颗粒洁净度分级</td>
+</tr>
+<tr class="even">
+<td>GB/T 25915.1-2021</td>
+<td>中国现行颗粒洁净度分级标准</td>
+</tr>
+<tr class="odd">
+<td>GB 50073-2013</td>
+<td>洁净厂房总体设计、净化空调、压差及电气等</td>
+</tr>
+<tr class="even">
+<td>GB 50472-2008</td>
+<td>电子工业洁净厂房设计要求</td>
+</tr>
+<tr class="odd">
+<td>ISO 14644-2:2015</td>
+<td>洁净度监测</td>
+</tr>
+<tr class="even">
+<td>ISO 14644-3:2019</td>
+<td>洁净室检测方法</td>
+</tr>
+</tbody>
+</table>
+<p>其中，洁净室等级验收还要说明检测状态：</p>
+<ul>
+<li><strong>空态：</strong> 设施建成运行，但未安装生产设备。</li>
+<li><strong>静态：</strong> 设备已安装并按约定状态运行，但无人员。</li>
+<li><strong>动态：</strong> 生产设备和人员按规定正常工作。</li>
+</ul>
+<p>同一洁净室在三种状态下的颗粒浓度可能不同，不能混淆。</p>
+<p>从芯片厂设计角度看，最需要掌握的是：<strong>ISO 等级决定颗粒控制目标，空气净化系统负责实现它，而工艺设备、超纯介质、静电和振动控制共同决定最终的芯片制造质量。</strong></p>
+</div>
+<div class="history-source-original" id="history-0df7fbeb" data-history-block="0df7fbeb"><h3>晶圆厂内部流转与洁净室</h3><p>我们先从<strong>芯片厂的内部布局、洁净室和生产设备</strong>开始，结合你上传的《半导体制造技术》学习。</p>
+<h4 id="hist-0df7fbeb-第一部分一片晶圆如何在工厂中流转">第一部分：一片晶圆如何在工厂中流转？</h4>
+<p>教材 <strong>PDF 第30页，图1.18</strong> 是一个很好的切入点。</p>
+<p>图中把晶圆制造划分成了不同生产区域，包括光刻、离子注入、扩散等，每个区域又设有生产设备和检查环节。不同区域之间通过晶圆运输衔接。</p>
+<p>根据教材图1.18整理的简化流程</p>
+<p><strong>晶圆运输通道</strong></p>
+<p>连接各生产区域</p>
+<p>教学用功能布局示意，并非教材原图或真实厂房施工图。</p>
+<p class="history-source-note">历史文本未传回该布局示意的全部图形及节点；此处保留原文，下文仍可独立阅读。</p>
+<p>这里有三个重要概念：</p>
+<p><strong>1. 生产区不等于单台设备。</strong> 比如光刻区可能包括涂胶显影设备、曝光设备以及检测设备。</p>
+<p><strong>2. 晶圆不是从左到右走一遍就结束。</strong> 它可能多次返回光刻区，在不同工艺层上形成图案。</p>
+<p><strong>3. 洁净室不等于设备内部。</strong> 洁净室控制整个生产环境，而刻蚀、沉积等设备还有独立的真空或工艺气氛控制系统。</p>
+<h4 id="hist-0df7fbeb-第二部分为什么洁净室要求这么严格">第二部分：为什么洁净室要求这么严格？</h4>
+<p>教材第6章《硅片制造中的沾污控制》从 PDF 第121页开始，着重讨论颗粒、金属杂质等污染及其控制。</p>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p><strong>洁净室环境</strong></p>
+<p>控制晶圆周围空气中的颗粒和其他污染物。</p>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p><strong>工艺设备腔体</strong></p>
+<p>控制腔体内部压力、气体成分、温度及等离子体等条件。</p>
+<p>对于现代晶圆厂，还需要理解洁净生产层、设备辅助层（Subfab）及厂务层之间的关系。这是对教材内容的现代工程补充，不是图1.18直接给出的结构。</p>
+<h4 id="hist-0df7fbeb-第三部分快速检查理解">第三部分：快速检查理解</h4>
+<p><strong>问题：为什么一片晶圆在芯片制造过程中可能多次进入光刻区？</strong></p>
+<p>A. 因为一次光刻无法把晶圆清洗干净</p>
+<p>B. 因为芯片有多个结构层，需要多次形成不同图案</p>
+<p>C. 因为每次光刻都会消耗整片晶圆</p>
+<p>D. 因为光刻设备只能加工晶圆的一半</p>
+<details class="history-source-note"><summary>提交答案（展开核对）</summary><p><strong>B。</strong> 多个结构层需多次形成图案。原题干和选项已恢复；此处为根据讲解制作的答案揭示，并非原平台提交组件。</p></details>
+<p>后面可以沿着教材第6章（污染控制）、第8章（工艺腔体）和第9章（CMOS制造流程），逐步把每一种实际设备、工作原理及工厂布局联系起来。</p>
+</div>
+<div class="history-source-original" id="history-8575d1e8" data-history-block="8575d1e8"><h3 id="hist-8575d1e8-duv-与-euv-光刻技术原理设备与工艺对比">DUV 与 EUV 光刻技术：原理、设备与工艺对比</h3>
+<p><strong>DUV（深紫外光刻）和 EUV（极紫外光刻）都是通过光学投影，把掩模版上的微细图案转移到晶圆光刻胶上的技术。</strong></p>
+<p>它们最大的差别是：<strong>DUV 主要采用193 nm或248 nm紫外光和透镜系统，EUV采用13.5 nm极紫外光和反射镜系统。</strong></p>
+<h4 id="hist-8575d1e8-一核心参数对比">一、核心参数对比</h4>
+<table>
+<thead>
+<tr class="header">
+<th>对比项目</th>
+<th>DUV</th>
+<th>EUV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>英文</td>
+<td>Deep Ultraviolet</td>
+<td>Extreme Ultraviolet</td>
+</tr>
+<tr class="even">
+<td>典型波长</td>
+<td>248 nm、193 nm</td>
+<td>13.5 nm</td>
+</tr>
+<tr class="odd">
+<td>光源</td>
+<td>KrF、ArF 准分子激光器</td>
+<td>激光激发锡等离子体</td>
+</tr>
+<tr class="even">
+<td>光学系统</td>
+<td>透射式透镜</td>
+<td>多层膜反射镜</td>
+</tr>
+<tr class="odd">
+<td>掩模版</td>
+<td>透射式</td>
+<td>反射式</td>
+</tr>
+<tr class="even">
+<td>工作环境</td>
+<td>空气或氮气环境，部分采用浸没液</td>
+<td>光路需要高真空</td>
+</tr>
+<tr class="odd">
+<td>典型数值孔径 NA</td>
+<td>ArF浸没式最高约1.35</td>
+<td>常规0.33，高NA为0.55</td>
+</tr>
+<tr class="even">
+<td>核心优势</td>
+<td>成熟、产能高、成本较低</td>
+<td>单次曝光可形成更精细图形</td>
+</tr>
+<tr class="odd">
+<td>主要挑战</td>
+<td>超细图案需要多重图形化</td>
+<td>光源、反射镜、掩模、随机缺陷及成本</td>
+</tr>
+</tbody>
+</table>
+<p>数据依据：ASML 光刻技术资料。</p>
+<h4 id="hist-8575d1e8-二duv-与-euv-的内部光路为什么不同">二、DUV 与 EUV 的内部光路为什么不同？</h4>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p>DUV：透射式光学系统</p>
+<p>激光经过掩模和透镜，最终在晶圆上曝光。</p>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p>EUV：反射式光学系统</p>
+<p>极紫外光由反射镜收集和投影，不能使用普通透镜。</p>
+<h5 id="hist-8575d1e8-1-duv为什么能用透镜">1. DUV：为什么能用透镜？</h5>
+<p>193 nm 紫外光可以通过专门的光学材料，例如高纯度熔融石英和氟化钙。</p>
+<p>因此，DUV 可以使用高精度投影物镜，把掩模图案缩小投影到光刻胶上。</p>
+<p>浸没式 DUV（ArFi）还在末端镜片与晶圆之间引入超纯水，使数值孔径能够超过1，从而进一步提升分辨率。</p>
+<h5 id="hist-8575d1e8-2-euv为什么必须用反射镜">2. EUV：为什么必须用反射镜？</h5>
+<p>13.5 nm 的光很容易被空气和常见光学材料吸收。</p>
+<p>所以 EUV 系统必须采用：</p>
+<ul>
+<li>真空光路，降低气体吸收。</li>
+<li>特殊多层膜反射镜，用于收集和聚焦光线。</li>
+<li>反射式掩模版，而不是传统透射式掩模。</li>
+</ul>
+<p>EUV 并不是把 DUV 的光源简单换成更短波长，而是<strong>整套光源、光学、掩模、真空和污染控制技术都发生了变化</strong>。</p>
+<h4 id="hist-8575d1e8-三为什么波长越短能制造的图形通常越精细">三、为什么波长越短，能制造的图形通常越精细？</h4>
+<p>光刻分辨率常用瑞利公式近似描述：</p>
+<div class="math-block">\[\boxed{R=k_1\frac{\lambda}{NA}}\]</div>
+<p>其中：</p>
+<ul>
+<li>\(R\)：最小可分辨特征尺寸。</li>
+<li>\(\lambda\)：曝光光的波长。</li>
+<li>\(NA\)：投影光学系统的数值孔径。</li>
+<li>\(k_1\)：与光源、掩模、工艺优化有关的系数。</li>
+</ul>
+<p>在其他条件相同时，波长越短、数值孔径越大，能够分辨的图形越精细。</p>
+<p>分辨率计算示例</p>
+<p>假设三种技术的 k₁ 都取 0.30，仅用于比较光学分辨能力。</p>
+<figure class="history-source-figure" data-history-chart="bar" style="max-width:720px"><figcaption>分辨率计算示例。数值越小，表示可分辨的特征尺寸越小。仅为理想化瑞利公式计算。（按原对话图表数据重绘，数据见下表。）</figcaption><svg viewBox="0 0 640 330" width="100%" role="img" aria-label="分辨率计算示例" xmlns="http://www.w3.org/2000/svg"><title>分辨率计算示例</title><path d="M65 38 V246 H615" stroke="currentColor" fill="none" opacity=".6"/><path d="M65 246.00 H615" stroke="currentColor" opacity=".15"/><text x="55" y="250.00" text-anchor="end" font-size="13" fill="currentColor">0</text><path d="M65 204.40 H615" stroke="currentColor" opacity=".15"/><text x="55" y="208.40" text-anchor="end" font-size="13" fill="currentColor">10</text><path d="M65 162.80 H615" stroke="currentColor" opacity=".15"/><text x="55" y="166.80" text-anchor="end" font-size="13" fill="currentColor">20</text><path d="M65 121.20 H615" stroke="currentColor" opacity=".15"/><text x="55" y="125.20" text-anchor="end" font-size="13" fill="currentColor">30</text><path d="M65 79.60 H615" stroke="currentColor" opacity=".15"/><text x="55" y="83.60" text-anchor="end" font-size="13" fill="currentColor">40</text><path d="M65 38.00 H615" stroke="currentColor" opacity=".15"/><text x="55" y="42.00" text-anchor="end" font-size="13" fill="currentColor">50</text><text x="156.67" y="267" text-anchor="middle" font-size="13" fill="currentColor">DUV 浸没式</text><text x="340.00" y="267" text-anchor="middle" font-size="13" fill="currentColor">EUV 0.33 NA</text><text x="523.33" y="267" text-anchor="middle" font-size="13" fill="currentColor">EUV 0.55 NA</text><rect x="122.67" y="67.54" width="68" height="178.46" fill="#3b82b8"><title>DUV 浸没式 42.9 nm</title></rect><text x="156.67" y="61.54" fill="currentColor" text-anchor="middle" font-size="15">42.9</text><rect x="306.00" y="194.83" width="68" height="51.17" fill="#3b82b8"><title>EUV 0.33 NA 12.3 nm</title></rect><text x="340.00" y="188.83" fill="currentColor" text-anchor="middle" font-size="15">12.3</text><rect x="489.33" y="215.22" width="68" height="30.78" fill="#3b82b8"><title>EUV 0.55 NA 7.4 nm</title></rect><text x="523.33" y="209.22" fill="currentColor" text-anchor="middle" font-size="15">7.4</text><rect x="90" y="292" width="23" height="8" fill="#3b82b8"/><text x="120" y="301" fill="currentColor" font-size="14">估算分辨尺寸</text></svg><table class="compact-table"><thead><tr><th>技术</th><th>估算分辨尺寸 nm</th></tr></thead><tbody><tr><td>DUV 浸没式</td><td>42.9 nm</td></tr><tr><td>EUV 0.33 NA</td><td>12.3 nm</td></tr><tr><td>EUV 0.55 NA</td><td>7.4 nm</td></tr></tbody></table></figure>
+<p>注意：<strong>7 nm、5 nm、3 nm、2 nm等芯片工艺节点名称，不等于光刻机的分辨率，也不等于晶体管的实际栅长。</strong></p>
+<h4 id="hist-8575d1e8-四既然-euv-更精细为什么还要使用-duv">四、既然 EUV 更精细，为什么还要使用 DUV？</h4>
+<p>因为芯片并不是每一层都需要最高的分辨率。</p>
+<p>对于线宽较大的结构，使用DUV就足够了。EUV设备成本高、维护复杂，因此先进芯片厂一般会根据不同的制造层选择不同设备。</p>
+<p>另外，DUV还能通过**多重图形化（Multiple Patterning）**制造单次曝光无法分辨的密集结构。</p>
+<p>多重图形化的概念示意</p>
+<p>目标：形成间距很小的密集线条</p>
+<p>第一次形成</p>
+<p>第二次填充</p>
+<p>两组图案交错后，可获得比单次曝光更密集的结构。实际多重图形化流程涉及多次曝光、刻蚀或自对准侧墙等工艺，并非简单叠加。</p>
+<p>多重图形化的代价是增加工艺步骤、制造周期和套刻误差风险。EUV的优势之一，就是在某些关键层上减少这些步骤。</p>
+<h4 id="hist-8575d1e8-五从设备角度看euv-难在哪里">五、从设备角度看，EUV 难在哪里？</h4>
+<p>EUV光源的制造非常复杂。以ASML的激光等离子体光源为例，设备向真空环境喷射微小液态锡滴，先用预脉冲整形，再用高功率激光激发等离子体，使其辐射13.5 nm的极紫外光。</p>
+<p>其锡滴激光激发过程可达到每秒约50,000次。随后EUV光经过收集镜、照明镜、反射掩模及投影镜，最终到达晶圆。</p>
+<p>这意味着光刻机必须协调控制激光系统、液滴发生器、超精密光学、真空系统、晶圆台和测量反馈系统。</p>
+<h4 id="hist-8575d1e8-六与你的教材和-sic-芯片厂有什么关系">六、与你的教材和 SiC 芯片厂有什么关系？</h4>
+<p>你上传的《半导体制造技术》<strong>第15章15.6节，PDF第409页（教材页394），图15.10</strong> 已介绍EUV光刻概念。图中包含等离子体光源、反射镜、反射式掩模、真空室和晶圆台。</p>
+<p>但教材出版于2004年，当时EUV还处于技术研发阶段。如今13.5 nm EUV已经用于先进逻辑及存储芯片制造，高NA EUV设备也在推进应用。</p>
+<p>对前面讨论的<strong>SiC功率器件工厂</strong>来说，情况不同：典型SiC MOSFET并不依赖EUV制造。相比追求极小晶体管尺寸，它更重视高压阻断能力、外延层质量、沟道性能、缺陷控制和高温工艺。</p>
+<p>因此可以这样理解：</p>
+<p><strong>先进逻辑芯片制造：DUV + EUV 协同。</strong></p>
+<p><strong>SiC 功率芯片制造：主要采用 DUV 等较成熟的光刻工艺，EUV并非通常的必要条件。</strong></p>
+<p>这也是为什么不能单凭一座芯片厂有没有EUV设备，就判断其制造技术是否先进。不同类型的芯片，工艺目标本来就不同。</p>
+</div>
+<div class="history-source-original" id="history-cb8a9153" data-history-block="cb8a9153"><h3>光刻、掺杂、PN 结与晶格</h3><p>这张板书主要在讲<strong>半导体晶圆制造流程，以及掺杂、PN结和晶体结构之间的关系</strong>。它比刚才的 DUV、EUV 光刻涉及的范围更广。</p>
+<h4 id="hist-cb8a9153-一板书内容辨认">一、板书内容辨认</h4>
+<p>从照片中可以辨认出几组内容：</p>
+<table>
+<thead>
+<tr class="header">
+<th>黑板位置</th>
+<th>图示内容</th>
+<th>对应知识</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>上方中间</td>
+<td>圆形晶圆、带网格的晶圆</td>
+<td>晶圆与芯片阵列</td>
+</tr>
+<tr class="even">
+<td>上方右侧</td>
+<td>设备或工艺示意图、层状结构</td>
+<td>晶圆制造和薄膜结构，具体文字不清</td>
+</tr>
+<tr class="odd">
+<td>左侧</td>
+<td>多个编号的工艺名称</td>
+<td>半导体制造步骤，部分字迹无法确认</td>
+</tr>
+<tr class="even">
+<td>下方中间</td>
+<td>标有 p、n 的半导体截面</td>
+<td>掺杂、PN结、电场</td>
+</tr>
+<tr class="odd">
+<td>下方右侧</td>
+<td>原子规则排列的结构图</td>
+<td>晶格、杂质原子与电子</td>
+</tr>
+</tbody>
+</table>
+<p>其中，左侧具体步骤名称和下方中间的部分文字较模糊，不能保证逐字还原正确。</p>
+<h4 id="hist-cb8a9153-二把这些内容联系起来">二、把这些内容联系起来</h4>
+<p><strong>单晶硅 → 晶圆</strong></p>
+<p>晶体生长、切片、抛光</p>
+<p><strong>光刻：DUV / EUV</strong></p>
+<p>决定晶圆表面哪些位置需要加工</p>
+<p><strong>刻蚀、沉积、掺杂</strong></p>
+<p>改变材料结构、形成薄膜及不同导电区域</p>
+<p><strong>晶体管、二极管等器件结构</strong></p>
+<p>通过多道工艺循环制造</p>
+<p>这张板书中最值得理解的是：<strong>光刻本身通常不负责改变半导体的导电类型。</strong></p>
+<p>例如，在硅片上制造一个局部的 n 型区域：</p>
+<ol type="1">
+<li>先通过光刻定义需要掺杂的位置。</li>
+<li>通过刻蚀等工序打开相应区域。</li>
+<li>利用离子注入等方法引入施主杂质。</li>
+<li>通过适当退火激活杂质并修复部分晶格损伤。</li>
+<li>在适当的 p 型衬底中形成局部 n 型区域，从而构成 PN结。</li>
+</ol>
+<h4 id="hist-cb8a9153-三下方右侧的晶格图">三、下方右侧的晶格图</h4>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p>硅原子有4个价电子，通常与邻近硅原子形成4个共价键。</p>
+<p>如果引入磷（P）等五价施主杂质：</p>
+<ul>
+<li>其中4个价电子参与成键。</li>
+<li>第5个价电子较容易被激发为导带电子。</li>
+<li>自由电子成为多数载流子，形成 n 型半导体。</li>
+</ul>
+<p>如果引入硼（B）等三价受主杂质，则可以形成以空穴为多数载流子的 p 型半导体。</p>
+<p>这也解释了为什么板书中会同时出现晶格示意和 p、n 型区域的截面图。</p>
+<h4 id="hist-cb8a9153-四与-duveuv-的关系">四、与 DUV、EUV 的关系</h4>
+<p>DUV 和 EUV 解决的是<strong>图案的空间分辨率问题</strong>；掺杂解决的是<strong>半导体电学性质问题</strong>。</p>
+<p>二者配合，才能在晶圆不同位置制造出具有预定尺寸和电学性能的器件。</p>
+<p>这张照片的整体知识联系已经可以解释，但如果你希望我像还原教材板书一样，把<strong>每个编号、每个图形、每个 p/n 标注逐一复原并严格核对</strong>，需要一张距离更近、字迹更清晰的黑板照片。</p>
+</div>
+<div class="history-source-original" id="history-e05d908a" data-history-block="e05d908a"><h3>选择性离子注入、退火及 CVD</h3><p>这张笔记把前面黑板上的内容补充清楚了，主要讲的是<strong>半导体制造中的选择性离子注入，以及后续高温退火工艺</strong>。</p>
+<h4 id="hist-e05d908a-一笔记内容还原">一、笔记内容还原</h4>
+<table>
+<thead>
+<tr class="header">
+<th>步骤</th>
+<th>笔记原文</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>①</td>
+<td>涂胶</td>
+<td>在晶圆表面涂覆光刻胶</td>
+</tr>
+<tr class="even">
+<td>②</td>
+<td>曝光</td>
+<td>通过光照将掩模图案转移到光刻胶</td>
+</tr>
+<tr class="odd">
+<td>③</td>
+<td>显影</td>
+<td>去除特定区域的光刻胶，形成图案</td>
+</tr>
+<tr class="even">
+<td>④</td>
+<td>离子注入</td>
+<td>向指定区域注入掺杂离子</td>
+</tr>
+<tr class="odd">
+<td>⑤</td>
+<td>去胶</td>
+<td>去除剩余光刻胶</td>
+</tr>
+<tr class="even">
+<td>⑥</td>
+<td>激活（高温）</td>
+<td>使掺杂原子进入有效晶格位置，并修复晶格损伤</td>
+</tr>
+<tr class="odd">
+<td>⑦</td>
+<td>扩散（高温）</td>
+<td>掺杂原子在晶体内部发生迁移</td>
+</tr>
+</tbody>
+</table>
+<p>右侧还写有“耐压、激活、导电、电流”等关键词，应该是在联系器件的电学性能。</p>
+<p><strong>这里需要特别区分：①—⑤是图案化与离子注入流程，⑥和⑦是高温处理涉及的不同物理过程。</strong></p>
+<h3 id="hist-e05d908a-cvd化学气相沉积">CVD：化学气相沉积</h3>
+<p><strong>CVD（Chemical Vapor Deposition）是半导体制造中用气态化学原料，在晶圆表面通过化学反应形成固体薄膜的工艺。</strong></p>
+<p>它与刚才的 DUV/EUV 光刻、离子注入属于不同工序：</p>
+<ul>
+<li><strong>光刻：</strong> 决定在哪里加工。</li>
+<li><strong>CVD：</strong> 在晶圆上增加一层材料。</li>
+<li><strong>刻蚀：</strong> 去除指定区域的材料。</li>
+<li><strong>离子注入：</strong> 改变半导体局部的掺杂浓度。</li>
+</ul>
+<h4 id="hist-e05d908a-一cvd-设备如何工作">一、CVD 设备如何工作？</h4>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p>典型 CVD 工艺包含五个主要过程：</p>
+<p><strong>① 反应气体进入腔体</strong></p>
+<p>例如 SiH₄、NH₃、N₂O 等</p>
+<p><strong>② 气体向晶圆表面输运</strong></p>
+<p><strong>③ 表面吸附、分解及化学反应</strong></p>
+<p><strong>④ 固体沉积形成薄膜</strong></p>
+<p><strong>⑤ 副产物脱附并由排气系统带走</strong></p>
+<p>例如，用硅烷沉积硅：</p>
+<div class="math-block">\[\boxed{\mathrm{SiH_4(g)\rightarrow Si(s)+2H_2(g)}}\]</div>
+<p>硅烷在适当条件下发生热分解，生成的硅沉积在晶圆上，而氢气作为气态产物排出。实际沉积膜可能是非晶硅或多晶硅，取决于工艺条件。</p>
+<h4 id="hist-e05d908a-二cvd-的不同工艺">二、CVD 的不同工艺</h4>
+<table>
+<thead>
+<tr class="header">
+<th>工艺</th>
+<th>原理特点</th>
+<th>常见用途</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>APCVD</td>
+<td>常压下进行反应</td>
+<td>部分氧化物薄膜</td>
+</tr>
+<tr class="even">
+<td>LPCVD</td>
+<td>低压热化学反应</td>
+<td>多晶硅、Si₃N₄</td>
+</tr>
+<tr class="odd">
+<td>PECVD</td>
+<td>使用等离子体促进反应，降低沉积温度</td>
+<td>钝化层、介质层</td>
+</tr>
+<tr class="even">
+<td>MOCVD</td>
+<td>使用金属有机前驱体</td>
+<td>GaN、LED 等化合物半导体</td>
+</tr>
+<tr class="odd">
+<td>外延 CVD</td>
+<td>控制沉积层沿衬底晶格取向生长</td>
+<td>Si、SiC 外延层</td>
+</tr>
+</tbody>
+</table>
+<p>一个重要区别是：<strong>普通 CVD 不保证生成单晶，外延 CVD 则要求生长的晶体层与衬底具有特定晶体取向关系。</strong></p>
+<h4 id="hist-e05d908a-三联系前面的-sic-芯片制造">三、联系前面的 SiC 芯片制造</h4>
+<p>SiC 制造中，PVT 和 CVD 发挥不同作用：</p>
+<p><strong>PVT 长晶</strong></p>
+<p>制造厚的 SiC 单晶锭</p>
+<p><strong>切片、抛光</strong></p>
+<p>形成 SiC 衬底</p>
+<p><strong>CVD 外延生长</strong></p>
+<p>在 SiC 衬底上形成掺杂和厚度可控的单晶外延层</p>
+<p>SiC 同质外延 CVD 的典型温度约为 <strong>1500–1650°C</strong>，常使用含硅和含碳的前驱体，例如 SiH₄ 和 C₂H₄，以及 H₂ 载气。</p>
+<p>这一步对高压 SiC MOSFET 尤其重要，因为外延层的<strong>厚度和掺杂浓度</strong>是决定器件耐压能力的重要参数。</p>
+<h4 id="hist-e05d908a-四cvd-和-pvd-有什么区别">四、CVD 和 PVD 有什么区别？</h4>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>CVD</th>
+<th>PVD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>全称</td>
+<td>化学气相沉积</td>
+<td>物理气相沉积</td>
+</tr>
+<tr class="even">
+<td>主要机制</td>
+<td>气态前驱体化学反应</td>
+<td>蒸发、溅射等物理过程</td>
+</tr>
+<tr class="odd">
+<td>常见材料</td>
+<td>SiO₂、Si₃N₄、多晶硅等</td>
+<td>Al、Ti、部分金属薄膜等</td>
+</tr>
+<tr class="even">
+<td>设备</td>
+<td>反应气体、加热或等离子体系统</td>
+<td>真空蒸发或溅射设备</td>
+</tr>
+<tr class="odd">
+<td>特点</td>
+<td>部分工艺有较好台阶覆盖率</td>
+<td>某些工艺方向性较强</td>
+</tr>
+</tbody>
+</table>
+<p><strong>教材对应位置：</strong> 你上传的《半导体制造技术》第11章，特别是11.3“化学气相淀积”和11.4“CVD淀积系统”。</p>
+<p>理解 CVD 时最关键的问题是：气体为什么只在合适条件下形成薄膜，以及<strong>沉积速率究竟受表面化学反应控制，还是受反应物输运控制</strong>。这两个机制决定了温度、气体流量、压力对薄膜均匀性和质量的影响。</p>
+</div>
+<div class="history-source-original" id="history-eb57c2dd" data-history-block="eb57c2dd"><h3 id="hist-eb57c2dd-等离子体plasma半导体制造中的原理与应用">等离子体（Plasma）：半导体制造中的原理与应用</h3>
+<p><strong>等离子体是物质的一种状态，通常称为物质的第四态。</strong> 它由电子、离子和中性粒子等组成，具有集体电磁行为。</p>
+<p>在半导体制造中，等离子体非常重要，尤其应用于：</p>
+<ul>
+<li><strong>PECVD：</strong> 等离子体增强化学气相沉积。</li>
+<li><strong>RIE：</strong> 反应离子刻蚀。</li>
+<li><strong>等离子体清洗：</strong> 去除表面有机污染物和残留物。</li>
+<li><strong>溅射沉积：</strong> 利用离子轰击靶材，产生沉积所需的原子。</li>
+</ul>
+<h4 id="hist-eb57c2dd-一普通气体是如何变成等离子体的">一、普通气体是如何变成等离子体的？</h4>
+<p>普通气体</p>
+<p>主要是电中性原子或分子</p>
+<p>等离子体</p>
+<p>电子、正离子及中性粒子共存</p>
+<p>示意图只表现主要粒子种类，并非实际浓度或空间比例。</p>
+<p>以氩气 Ar 为例，气体中的电子受到电场加速，获得足够能量后，与氩原子发生碰撞电离：</p>
+<div class="math-block">\[\boxed{e^-+\mathrm{Ar}\rightarrow \mathrm{Ar^+}+2e^-}\]</div>
+<p>这个反应表示：</p>
+<ol type="1">
+<li>一个高速电子撞击氩原子。</li>
+<li>氩原子失去一个电子，形成正离子。</li>
+<li>碰撞后产生两个自由电子。</li>
+<li>这些电子继续受电场加速，可能引起更多碰撞电离。</li>
+</ol>
+<p>当电离、激发等过程与粒子损失达到适当平衡时，就可以维持稳定的气体放电等离子体。</p>
+<p><strong>注意：等离子体不等于所有粒子全部电离。</strong> 半导体工艺中常使用弱电离、非热平衡等离子体，电子的平均能量可以远高于中性气体分子的热运动能量，因此不必把整腔气体加热到极高温度。</p>
+<h4 id="hist-eb57c2dd-二等离子体为什么能用于-pecvd">二、等离子体为什么能用于 PECVD？</h4>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p>典型 PECVD 设备：RF 射频电源、匹配网络、气体喷淋头、等离子体、晶圆托盘和真空腔室。</p>
+<p>普通热 CVD 主要依靠热能促进前驱体发生反应。PECVD 则多了一种能量输入方式：<strong>通过射频电场向电子传递能量，使电子碰撞分解反应气体，产生化学活性更强的粒子。</strong></p>
+<p>例如：</p>
+<div class="math-block">\[e^-+\mathrm{SiH_4}\rightarrow\mathrm{SiH_3^\bullet}+H^\bullet+e^-\]</div>
+<p>这是硅烷在等离子体中的一种简化解离通道。</p>
+<p>生成的活性粒子参与后续表面反应，因此可以在相对较低的晶圆温度下沉积薄膜。</p>
+<table>
+<thead>
+<tr class="header">
+<th>对比</th>
+<th>热 CVD</th>
+<th>PECVD</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>主要能量来源</td>
+<td>加热</td>
+<td>射频等离子体及加热</td>
+</tr>
+<tr class="even">
+<td>反应物活化</td>
+<td>主要靠热反应</td>
+<td>电子碰撞、表面反应</td>
+</tr>
+<tr class="odd">
+<td>工艺温度</td>
+<td>依材料与工艺而定</td>
+<td>通常可以更低</td>
+</tr>
+<tr class="even">
+<td>常见应用</td>
+<td>多晶硅、氮化硅等</td>
+<td>低温介质膜、钝化膜</td>
+</tr>
+</tbody>
+</table>
+<p>降低温度并不代表薄膜一定更好。PECVD 薄膜可能含有较多氢，致密度、缺陷和电学性能需要根据应用优化。</p>
+<h4 id="hist-eb57c2dd-三为什么等离子体还能刻蚀晶圆">三、为什么等离子体还能刻蚀晶圆？</h4>
+<p>这是等离子体特别有价值的地方：它能同时提供<strong>化学反应能力</strong>和<strong>方向性离子轰击</strong>。</p>
+<p class="history-source-note"><strong>原图待核：</strong>历史对话此处为外部图片组；原图文件及公开使用权未取得，故不转载。相邻原文说明与现有 LN 图示保留。</p>
+<p>以等离子体刻蚀为例：</p>
+<p><strong>化学作用：</strong> 高能电子可以把含氟气体分解为活性基团，例如：</p>
+<div class="math-block">\[e^-+\mathrm{CF_4}\rightarrow \mathrm{CF_3^\bullet}+F^\bullet+e^-\]</div>
+<p>氟自由基与硅表面反应，可以形成挥发性产物：</p>
+<div class="math-block">\[\mathrm{Si+4F^\bullet\rightarrow SiF_4(g)}\]</div>
+<p><strong>物理作用：</strong> 在晶圆表面的等离子体鞘层中，电场可以加速正离子，使其主要沿晶圆表面法线方向轰击。离子轰击能够促进表面化学反应，并有利于形成方向性刻蚀。</p>
+<p>这也是为什么 RIE 能制造较陡直的沟槽，而普通各向同性湿法刻蚀更容易向侧面腐蚀。</p>
+<h4 id="hist-eb57c2dd-四等离子体与离子注入有什么区别">四、等离子体与离子注入有什么区别？</h4>
+<p>这里很容易混淆。</p>
+<table>
+<thead>
+<tr class="header">
+<th></th>
+<th>等离子体刻蚀</th>
+<th>离子注入</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>主要目的</td>
+<td>去除材料</td>
+<td>引入掺杂原子</td>
+</tr>
+<tr class="even">
+<td>使用带电粒子</td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr class="odd">
+<td>是否依靠离子加速</td>
+<td>通常需要</td>
+<td>需要</td>
+</tr>
+<tr class="even">
+<td>加工结果</td>
+<td>改变表面几何形状</td>
+<td>改变掺杂分布和电学性质</td>
+</tr>
+</tbody>
+</table>
+<p>虽然两者都涉及离子，但<strong>离子注入不等于等离子体刻蚀</strong>。传统束线式离子注入机需要离子源、离子提取、加速及剂量控制系统，将离子注入晶格内部。</p>
+<h4 id="hist-eb57c2dd-五从电气工程角度需要掌握什么">五、从电气工程角度需要掌握什么？</h4>
+<p>这里有两个特别重要的物理概念。</p>
+<p><strong>1. 等离子体整体近似电中性</strong></p>
+<p>在等离子体主体区域：</p>
+<div class="math-block">\[n_e\approx \sum_i Z_i n_i\]</div>
+<p>其中 \(n_e\) 为电子密度，\(n_i\) 为各类正离子密度，\(Z_i\) 为其电荷数。这里暂时忽略负离子。</p>
+<p><strong>2. 等离子体与晶圆之间存在鞘层（Sheath）</strong></p>
+<p>由于电子质量远小于离子，电子运动通常更快，壁面附近容易形成非电中性的鞘层区域。</p>
+<p>鞘层内的电场使离子加速，离子获得的能量近似与其穿越的电势差有关：</p>
+<div class="math-block">\[\boxed{\Delta E_k \approx q\Delta V}\]</div>
+<p>这一近似忽略了鞘层中的碰撞和能量损失。</p>
+<p>因此工程上可以利用射频功率、偏置电压、气体压力等参数，调节等离子体密度和离子轰击特性。实际设备中，ICP 和 CCP 等不同放电结构具有不同的控制能力。</p>
+<p>你上传的《半导体制造技术》对应 <strong>第8章8.6节“等离子体”</strong>，以及第16章16.3—16.4节“干法刻蚀”和“等离子体刻蚀反应器”。</p>
+<p><strong>最重要的一条思路：</strong></p>
+<p>等离子体不是单纯利用高温加工，而是利用电场向电子提供能量，通过电子碰撞产生自由基和离子，再利用这些粒子与晶圆表面的相互作用，实现低温沉积或精细刻蚀。</p>
+</div>
+</div>
+<h3>原有 LN 补充讲解与拓展</h3>
 <p>从图2.1逆着看：上方要有彼此绝缘的栅与源，下方要把 n⁺ 和 p⁺ 选择性地接给源金属，边缘还要留下浮置 p⁺ 区。实现这些关系的关键，是把「哪里加工」和「加工什么」分开。光刻在胶上定义位置，刻蚀移走选定区域的材料，注入或扩散改变硅内掺杂，淀积或生长添加薄膜。工艺循环反复进行，前一轮留下的结构成为下一轮的边界条件。</p>
 <table id="table-process" class="compact-table">
 <caption>表3.1　从层或区域反推可用工艺</caption>
@@ -61,6 +2065,490 @@
 </section>
 <section data-lesson="junction-termination">
 <h2>从结终端到封装与电热测试</h2>
+<div class="ln-source-reading"><p>历史课堂讲解原文。原对话中可获取的原始图表与公式保留；缺原图或私有引用组件处注明限制。下方原有 LN 内容和交互仍可使用。</p><div class="history-source-original" id="history-eb2dd749" data-history-block="eb2dd749"><h3 id="hist-eb2dd749-功率半导体器件与结终端技术">功率半导体器件与结终端技术</h3>
+<p>课堂板书完整整理 · 结构还原 · 物理机理 · 公式推导 · 工程应用</p>
+<p>这张黑板并不是几个独立知识点，而是在讲一条完整的技术主线：</p>
+<p><strong>从 PN 结出发，发展出不同的功率半导体器件；随着耐压要求提高，需要设计器件内部的漂移区和边缘的结终端结构；而 SiC 材料进一步提高了器件的耐压与效率潜力。</strong></p>
+<h4 id="hist-eb2dd749-一先还原黑板上的内容">一、先还原黑板上的内容</h4>
+<p>板书知识结构（按原图位置整理）</p>
+<p>右侧上半块：器件发展</p>
+<p>PN 结 → PN 二极管</p>
+<p>BJT → SCR / GTO / GCT</p>
+<p>MOSFET → Power MOSFET</p>
+<p><strong>IGBT：MOS 控制 + 双极型导电</strong></p>
+<hr />
+<p>Si → SiC</p>
+<p>材料发展方向</p>
+<p>右侧中下部：高压器件结构</p>
+<p><strong>主结（Main Junction）</strong></p>
+<p>P 区 / N⁻ 漂移区及边缘电场分布</p>
+<p><strong>结终端技术（Junction Termination）</strong></p>
+<p>场限环（Field Limiting Rings）</p>
+<p>场板（Field Plate）</p>
+<p>JTE（Junction Termination Extension，结终端扩展）</p>
+<p>左侧整块：晶圆与器件截面</p>
+<p>圆形晶圆 → 晶圆表面网格分割 → 器件截面 → PN 结边缘结构 → 电场集中及改善</p>
+<h5 id="hist-eb2dd749-板书识别说明">板书识别说明</h5>
+<p>能够较清楚辨认的内容包括 PN 结、BJT、SCR、GTO、GCT、MOSFET、Power MOSFET、IGBT、Si→SiC、主结、结终端技术、场板和 JTE。</p>
+<p>左侧图形中，可以确认有圆形晶圆、网格化晶圆及多幅横截面示意，右下图还画出了主结两侧的局部结构。不过，部分层区标识、数字和旁注被拍摄角度、粉笔反光或遮挡影响，不能保证逐字还原。</p>
+<p>因此下面的结构图会<strong>依据半导体器件物理重新规范绘制</strong>，而不是把模糊的粉笔线条臆测成确定的掺杂结构。</p>
+<p>另外，板书中 BJT→SCR/GTO/GCT→IGBT 的箭头适合理解为技术路线关联，并不表示 SCR 是由 BJT 简单改造而成，或 IGBT 是 GTO 与 MOSFET 的直接组合。</p>
+<hr />
+<h4 id="hist-eb2dd749-二左侧图形从晶圆到功率器件">二、左侧图形：从晶圆到功率器件</h4>
+<p>左侧几幅图可以按照半导体制造过程来理解。</p>
+<p>依据左侧两个圆形粉笔图整理。实际晶圆可能使用定位平边或缺口，不能凭照片确定具体晶圆规格。</p>
+<p>晶圆（Wafer）是制造半导体器件的基底。通常不是一片晶圆只制造一个开关，而是通过光刻、离子注入、薄膜沉积等工艺，在上面重复制造大量芯片单元。</p>
+<p>晶圆切割之后，每颗芯片再经过封装、电极连接和可靠性测试，形成我们看到的功率二极管、MOSFET 或 IGBT 等器件。</p>
+<figure class="history-source-figure" style="max-width:620px"><svg viewBox="0 0 340 172" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="32" y="31" width="276" height="91" rx="2" fill="#D9E9FA" stroke="#587B9D" stroke-width="1.5" /><rect x="32" y="105" width="276" height="17" fill="#AEC7DC" stroke="#587B9D" stroke-width="1.2" /><rect x="67" y="31" width="156" height="22" rx="3" fill="#F1C8A3" stroke="#B97843" stroke-width="1.3" /><rect x="85" y="23" width="120" height="8" rx="2" fill="#8196AD" /><rect x="78" y="122" width="184" height="7" rx="2" fill="#8196AD" /><g font-size="12" text-anchor="middle"><text x="146" y="18" fill="currentColor">顶部电极</text><text x="145" y="47" fill="#75441C">P⁺</text><text x="269" y="71" fill="#274D73">N⁻ 漂移区</text><text x="267" y="117" fill="#274D73">N⁺</text><text x="170" y="151" fill="currentColor">底部电极</text></g></svg><figcaption>原讲解结构示意图</figcaption></figure>
+<p>规范化的高压垂直 PIN 二极管截面示意。并非照片中某一幅截面的逐线复制，且厚度不按真实比例。</p>
+<p>注意图中的三个半导体区域：</p>
+<ul>
+<li><strong>P⁺ 区</strong>：高浓度 P 型掺杂，提供空穴。</li>
+<li><strong>N⁻ 区</strong>：低浓度 N 型漂移区，主要承担反向电压。</li>
+<li><strong>N⁺ 区</strong>：高浓度 N 型区域，便于形成低电阻接触。</li>
+</ul>
+<p>其中上标 <code>+</code>、<code>−</code> 表示相对掺杂浓度高低，而不是该区域带正电或负电。</p>
+<p>这也解释了高压器件为什么不能只有一个简单 PN 结：需要有足够厚、适当低掺杂的区域来承受反向电压。</p>
+<h4 id="hist-eb2dd749-三功率半导体器件如何发展">三、功率半导体器件如何发展</h4>
+<p>先明确所有器件要解决的共同问题。</p>
+<p>一个理想功率开关应该同时满足：</p>
+<ul>
+<li>导通时，电阻极低，尽量不发热。</li>
+<li>关断时，可以承受很高的电压。</li>
+<li>开关动作快，开关损耗低。</li>
+<li>控制简单，驱动功率小。</li>
+</ul>
+<p>困难在于，这些目标存在矛盾。例如，为提高耐压而采用较厚、较低掺杂的漂移区，通常又会增加单极型器件的导通电阻。</p>
+<h5 id="hist-eb2dd749-1-主要器件的结构和差别">1. 主要器件的结构和差别</h5>
+<table>
+<thead>
+<tr class="header">
+<th>器件</th>
+<th>物理特征</th>
+<th>控制方式</th>
+<th>典型特点</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PN/PIN 二极管</td>
+<td>PN 结整流</td>
+<td>电路电压决定导通</td>
+<td>不能像晶体管一样由独立控制端开关</td>
+</tr>
+<tr class="even">
+<td>BJT</td>
+<td>电子与空穴共同参与</td>
+<td>基极电流驱动</td>
+<td>双极型，驱动电流要求较高</td>
+</tr>
+<tr class="odd">
+<td>SCR</td>
+<td>PNPN 四层结构</td>
+<td>门极触发导通</td>
+<td>普通 SCR 不能靠常规门极控制直接关断</td>
+</tr>
+<tr class="even">
+<td>GTO</td>
+<td>可关断晶闸管</td>
+<td>大负门极电流关断</td>
+<td>适合大功率，驱动要求高</td>
+</tr>
+<tr class="odd">
+<td>GCT/IGCT</td>
+<td>改良的门极换流晶闸管技术</td>
+<td>强门极换流驱动</td>
+<td>高压大电流，驱动与器件紧密配合</td>
+</tr>
+<tr class="even">
+<td>Power MOSFET</td>
+<td>绝缘栅控制沟道，多数载流子导电</td>
+<td>栅源电压驱动</td>
+<td>开关快，无少数载流子存储尾电流</td>
+</tr>
+<tr class="odd">
+<td>IGBT</td>
+<td>MOS 栅极 + 双极型载流子注入</td>
+<td>栅极电压驱动</td>
+<td>高耐压、大电流能力，存在关断尾电流</td>
+</tr>
+</tbody>
+</table>
+<p>器件分类和工作机制依据 Infineon、Toshiba 与 ABB 技术资料核对。</p>
+<h5 id="hist-eb2dd749-2-为什么-igbt-要结合-mosfet-和-bjt">2. 为什么 IGBT 要结合 MOSFET 和 BJT？</h5>
+<p>先分别看两种晶体管的不足。</p>
+<p><strong>MOSFET：控制方便，开关速度快。</strong></p>
+<p>栅极与半导体之间隔着绝缘层。施加栅源电压后，电场改变表面载流子分布，形成或关闭导电沟道。</p>
+<p>但传统硅功率 MOSFET 提高耐压时，N⁻ 漂移区的电阻往往明显增大。</p>
+<p><strong>BJT：可以借助双极型导电降低高压区的电阻。</strong></p>
+<p>通过电子和空穴的注入，漂移区中的自由载流子浓度增加，电导率随之提高。这称为<strong>电导调制</strong>。</p>
+<p>代价是必须处理注入并存储的少数载流子，关断过程不像普通 MOSFET 那么迅速。</p>
+<p>因此 IGBT 采用以下思路：</p>
+<figure class="history-source-figure" style="max-width:620px"><svg viewBox="0 0 340 176" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="62" y="23" width="216" height="28" rx="5" fill="#D5E4F4" stroke="#6689A8" /><rect x="62" y="61" width="216" height="28" rx="5" fill="#DDEBDD" stroke="#6C9C7A" /><rect x="62" y="99" width="216" height="43" rx="5" fill="#F5D8BC" stroke="#B8834D" /><g text-anchor="middle" font-size="13"><text x="170" y="41" fill="#29496A">MOS 栅极控制沟道</text><text x="170" y="79" fill="#2B623F">电子进入漂移区</text><text x="170" y="117" fill="#825328">P⁺ 集电极注入空穴</text><text x="170" y="133" fill="#825328" font-size="11">形成电导调制</text></g><path d="M170 51 V59 M170 89 V97" stroke="currentColor" stroke-width="1.6" fill="none" /><path d="M166 55 L170 61 L174 55 M166 93 L170 99 L174 93" stroke="currentColor" stroke-width="1.6" fill="none" /><text x="170" y="163" text-anchor="middle" font-size="12" fill="currentColor">电压控制 + 低导通压降</text></svg><figcaption>原讲解结构示意图</figcaption></figure>
+<p>IGBT 的输入控制方式像 MOSFET，主电流导电机制又具有双极型晶体管的特点。其实际结构还包含防止寄生晶闸管锁存的设计。</p>
+<p>但它仍有一个重要缺点：关断时漂移区中的存储载流子需要被抽取或复合，因此可能形成<strong>尾电流</strong>，增加关断损耗。</p>
+<p>所以不能笼统认为 IGBT 比 MOSFET 更先进、在任何场景都更好。两者适合不同的电压、电流和开关频率要求。</p>
+<hr />
+<h4 id="hist-eb2dd749-四核心高压-pn-结为什么会在边缘提前击穿">四、核心：高压 PN 结为什么会在边缘提前击穿？</h4>
+<p>这一部分是整张黑板最重要的物理问题，也是理解场限环、场板和 JTE 的基础。</p>
+<h5 id="hist-eb2dd749-1-反向加压时pn-结内部发生了什么">1. 反向加压时，PN 结内部发生了什么？</h5>
+<p>考虑一个 P⁺N⁻ 结。</p>
+<p>在反向偏置下：</p>
+<ol type="1">
+<li>外加电压使多数载流子远离 PN 结附近。</li>
+<li>原本由自由载流子中和的离化杂质电荷暴露出来，形成空间电荷区，也叫耗尽区。</li>
+<li>空间电荷形成内部电场。</li>
+<li>反向电压增大，耗尽区通常向低掺杂 N⁻ 区进一步扩展。</li>
+<li>当局部电场足够强时，载流子可能通过碰撞电离引发雪崩击穿。</li>
+</ol>
+<p>注意：<strong>耐压能力本质上不是看材料厚不厚，而是看给定电压下，器件内部的最大电场有没有超过相应的击穿条件。</strong> 材料厚度、掺杂浓度和电极形状都会影响这个最大电场。</p>
+<h5 id="hist-eb2dd749-2-从泊松方程推导内部电场">2. 从泊松方程推导内部电场</h5>
+<p>从最基本的高斯定律出发：</p>
+<div class="math-block">\[\nabla\cdot\mathbf D=\rho\]</div>
+<p>对于均匀、线性、各向同性介质，\(\mathbf D=\varepsilon_s\mathbf E\)，于是：</p>
+<div class="math-block">\[\nabla\cdot\mathbf E=\frac{\rho}{\varepsilon_s}\]</div>
+<p>若假设无限大的平面 PN 结，忽略边缘影响，电场只沿深度 \(x\) 方向变化：</p>
+<div class="math-block">\[\frac{dE}{dx}=\frac{\rho}{\varepsilon_s}\]</div>
+<p>其中：</p>
+<ul>
+<li>\(E\)：电场强度，单位 V/cm。</li>
+<li>\(\rho\)：空间电荷体密度，单位 C/cm³。</li>
+<li>\(\varepsilon_s\)：半导体介电常数，单位 F/cm。</li>
+</ul>
+<p>对于单边突变 P⁺N⁻ 结，在耗尽近似下，N⁻ 区内的空间电荷密度约为 \(qN_D\)。</p>
+<p>因此：</p>
+<div class="math-block">\[\frac{dE}{dx}=\frac{qN_D}{\varepsilon_s}\]</div>
+<p>设耗尽区在 N⁻ 侧的宽度为 \(W\)，其外边界电场近似为零，并采用电场幅值表示，可得到：</p>
+<div class="math-block">\[\boxed{
+E(x)=\frac{qN_D}{\varepsilon_s}(W-x)
+}\]</div>
+<p>这意味着：<strong>电场从 PN 结界面处达到最大，然后近似线性减小到零。</strong></p>
+<p class="history-source-note"><strong>符号核对：</strong>上式的高斯定律导数为带方向的电场分量；若坐标从 PN 结向 N⁻ 区增加，带符号的电场为负。随后给出的正值 E(x) 为幅值，其导数为负。这一约定不改变后续积分、耗尽区和最大场结果。</p>
+<figure class="history-source-figure" style="max-width:620px"><svg viewBox="0 0 340 182" width="100%" xmlns="http://www.w3.org/2000/svg"><line x1="53" y1="139" x2="311" y2="139" stroke="currentColor" stroke-width="1.6" /><line x1="53" y1="139" x2="53" y2="16" stroke="currentColor" stroke-width="1.6" /><path d="M307 135 L313 139 L307 143 M49 22 L53 16 L57 22" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M65 31 L272 139 L65 139 Z" fill="#C7DAED" fill-opacity="0.65" stroke="#4879A5" stroke-width="2" /><line x1="65" y1="31" x2="65" y2="139" stroke="#4879A5" stroke-dasharray="3 3" /><line x1="272" y1="139" x2="272" y2="148" stroke="#4879A5" /><g fill="currentColor" font-size="12"><text x="29" y="23">|E|</text><text x="61" y="23">Emax</text><text x="279" y="133">x</text><text x="62" y="154">0</text><text x="269" y="154">W</text><text x="170" y="174" text-anchor="middle">N⁻ 区深度</text></g><text x="152" y="109" text-anchor="middle" fill="#355F88" font-size="11">电场积分 = 电压</text></svg><figcaption>原讲解结构示意图</figcaption></figure>
+<p>理想单边突变、未穿通的一维 PN 结电场分布。蓝色三角形面积对应耗尽区上的电势差。</p>
+<p>因为电压等于电场沿路径的积分，所以：</p>
+<div class="math-block">\[\begin{aligned}
+V_{\mathrm{bi}}+V_R
+&=\int_0^W E(x)\,dx\\
+&=\int_0^W\frac{qN_D}{\varepsilon_s}(W-x)\,dx\\
+&=\frac{qN_DW^2}{2\varepsilon_s}
+\end{aligned}\]</div>
+<p>连续整理得到：</p>
+<div class="math-block">\[\boxed{
+W=\sqrt{\frac{2\varepsilon_s(V_{\mathrm{bi}}+V_R)}
+{qN_D}}
+}\]</div>
+<p>其中 \(V_{\mathrm{bi}}\) 是内建电势，\(V_R\) 是外加反向电压。</p>
+<p>再代入最大电场：</p>
+<div class="math-block">\[\begin{aligned}
+E_{\max}
+&=\frac{qN_DW}{\varepsilon_s}\\
+&=\frac{qN_D}{\varepsilon_s}
+\sqrt{\frac{2\varepsilon_s(V_{\mathrm{bi}}+V_R)}{qN_D}}\\
+&=\boxed{\sqrt{\frac{2qN_D(V_{\mathrm{bi}}+V_R)}
+{\varepsilon_s}}}
+\end{aligned}\]</div>
+<p>这样就得出了一个非常重要的结论：</p>
+<p><strong>相同反向电压下，漂移区掺杂浓度越低，耗尽区越宽，理想一维情况下最大电场越小。</strong></p>
+<p>但漂移区掺杂太低又会增加电阻，因此设计高压器件必须在导通损耗和耐压之间折中。</p>
+<h5 id="hist-eb2dd749-3-为什么实际器件不能照搬上面的结果">3. 为什么实际器件不能照搬上面的结果？</h5>
+<p>上面的推导有一个关键前提：PN 结是<strong>无限宽的平面结</strong>。</p>
+<p>实际晶圆上的 PN 结必须有边缘。</p>
+<figure class="history-source-figure" style="max-width:620px"><svg viewBox="0 0 340 176" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="32" width="292" height="111" rx="2" fill="#D9E8F7" stroke="#6284A6" stroke-width="1.5" /><path d="M45 32 H170 V51 H45 Z" fill="#EFCAA7" stroke="#B97D48" stroke-width="1.5" /><path d="M170 51 C199 51 216 69 221 91" stroke="#4D8DB9" stroke-width="2" fill="none" /><path d="M170 51 C190 54 199 67 203 82" stroke="#4D8DB9" stroke-width="1.5" fill="none" /><path d="M170 51 C192 45 223 51 238 64" stroke="#4D8DB9" stroke-width="1.5" fill="none" /><circle cx="170" cy="51" r="7" fill="none" stroke="#C65B45" stroke-width="2" /><line x1="179" y1="46" x2="234" y2="17" stroke="#C65B45" stroke-width="1.5" /><g font-size="11"><text x="83" y="47" fill="#7A4B28">P⁺ 主结</text><text x="260" y="119" fill="#325D85">N⁻</text><text x="235" y="15" fill="#B34C36">边缘高场区</text><text x="46" y="158" fill="currentColor">内部：近似平面结</text><text x="197" y="158" fill="currentColor">边缘：二维电场</text></g></svg><figcaption>原讲解结构示意图</figcaption></figure>
+<p>普通平面结终止于半导体内部时的局部截面。曲线示意边缘附近场分布发生弯曲，不代表精确仿真等势线。</p>
+<p>在主结的中间位置，电场主要沿竖直方向。</p>
+<p>但到达主结边缘时，PN 结不再能沿水平方向无限延伸，电场必须发生弯曲，同时出现明显的横向分量。</p>
+<p>其结果就是容易发生<strong>电场拥挤（Field Crowding）</strong>：</p>
+<div class="math-block">\[E_{\max,\mathrm{edge}}>E_{\max,\mathrm{planar}}\]</div>
+<p>这是常见未优化器件的情况，而不是对所有几何结构都必然成立的数学定理。</p>
+<p>从电磁场角度看，问题是原来的一维泊松方程已经不够，需要考虑二维空间分布：</p>
+<div class="math-block">\[\boxed{
+\frac{\partial^2\varphi}{\partial x^2}
++\frac{\partial^2\varphi}{\partial y^2}
+=-\frac{\rho}{\varepsilon_s}
+}\]</div>
+<p>并满足：</p>
+<div class="math-block">\[\mathbf E=-\nabla\varphi\]</div>
+<p>也就是说，<strong>边缘电场不能只通过掺杂浓度决定，还受到横向几何形状、电极边界条件和表面电荷的影响。</strong></p>
+<p>一个形象的理解是：</p>
+<p>同样的总电压，如果被迫集中在很短的一段空间内发生变化，那么局部电势梯度就会很大，即电场会很强。</p>
+<p>因此，可能出现这样的情况：</p>
+<ul>
+<li>主结内部设计可以承受 1200 V。</li>
+<li>但实际边缘结构没有优化，在远低于 1200 V 时局部电场就已达到击穿条件。</li>
+<li>整个器件因此提前击穿。</li>
+</ul>
+<p>这里的 1200 V 是举例，不是照片中的器件参数。</p>
+<p><strong>结终端技术，就是让高电压不要集中落在主结边缘的很小区域内。</strong></p>
+<hr />
+<h4 id="hist-eb2dd749-五三种结终端技术场限环场板jte">五、三种结终端技术：场限环、场板、JTE</h4>
+<p>现在回到黑板右下角的三个名词。</p>
+<p>它们解决的是同一个问题，但方法不同：</p>
+<p>① 场限环（FLR）：把一个高场区域分散成多个区域</p>
+<figure class="history-source-figure" style="max-width:620px"><svg viewBox="0 0 340 142" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="25" width="308" height="93" rx="2" fill="#D9E8F7" stroke="#6284A6" /><rect x="32" y="25" width="131" height="24" rx="2" fill="#EECBAA" stroke="#BD844F" /><rect x="188" y="25" width="27" height="15" rx="2" fill="#EECBAA" stroke="#BD844F" /><rect x="233" y="25" width="24" height="15" rx="2" fill="#EECBAA" stroke="#BD844F" /><rect x="275" y="25" width="20" height="15" rx="2" fill="#EECBAA" stroke="#BD844F" /><g fill="#8A5029" text-anchor="middle" font-size="11"><text x="94" y="41">P⁺ 主结</text><text x="201" y="36">P⁺</text><text x="245" y="36">P⁺</text><text x="285" y="36">P⁺</text></g><path d="M163 49 Q180 79 211 58 M215 40 Q230 72 255 54 M257 40 Q275 69 294 52" stroke="#5089B9" fill="none" stroke-width="1.5" stroke-dasharray="4 3" /><text x="169" y="101" fill="#345F85" font-size="12" text-anchor="middle">N⁻ 漂移区</text><text x="238" y="15" fill="currentColor" font-size="11" text-anchor="middle">多个浮空 P⁺ 环</text><text x="170" y="135" fill="currentColor" font-size="11" text-anchor="middle">电场峰值分布到主结及不同环附近</text></svg><figcaption>原讲解结构示意图</figcaption></figure>
+<p>主结周围放置多个与主电极不直接连接的 P⁺ 环。这些环在俯视图里通常是围绕主结的闭合环，在截面图中才表现为一块块间隔的 P⁺ 区域。</p>
+<p>反向加压时，环附近的耗尽区相互作用，浮空环建立不同的电位，原本集中在主结边缘的电场重新分布。</p>
+<p><strong>注意</strong>：不是每个环都平均承担相同电压。环的间距、宽度、数量与掺杂深度都要优化。设计不当时，最大电场可能转移到最外侧环，造成新的击穿点。</p>
+<hr />
+<p>② 场板（Field Plate）：用电极改变电势边界条件</p>
+<figure class="history-source-figure" style="max-width:620px"><svg viewBox="0 0 340 153" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="56" width="308" height="72" rx="2" fill="#D9E8F7" stroke="#6284A6" /><rect x="31" y="56" width="127" height="21" fill="#EFCAA7" stroke="#BD844F" /><rect x="135" y="42" width="155" height="14" fill="#D7DFE4" stroke="#8D9EA7" /><rect x="31" y="33" width="233" height="9" rx="2" fill="#7189A3" /><path d="M31 42 V56" stroke="#7189A3" stroke-width="6" /><g font-size="11"><text x="101" y="27" text-anchor="middle" fill="currentColor">主电极与场板</text><text x="279" y="39" text-anchor="middle" fill="currentColor">金属</text><text x="290" y="53" text-anchor="middle" fill="#65727A">氧化层</text><text x="92" y="72" text-anchor="middle" fill="#805027">P⁺</text><text x="194" y="111" text-anchor="middle" fill="#345F85">N⁻ 漂移区</text><text x="170" y="146" text-anchor="middle" fill="currentColor">金属向外延伸，但与半导体之间有绝缘层</text></g></svg><figcaption>原讲解结构示意图</figcaption></figure>
+<p>场板是由导电层构成、通常位于绝缘层上方的延伸结构。它可以与主电极相连，也有其他偏置方式。</p>
+<p>其作用不是向半导体里加入额外掺杂区域，而是通过电极电势改变附近的电场分布，让主结边缘不再独自承受最高场强。</p>
+<p>它的代价是：绝缘层本身也会承受电场，因此必须控制氧化层厚度、介质电场和界面电荷。高压 SiC 设计尤其需要注意这些问题。</p>
+<hr />
+<p>③ JTE：让主结的低掺杂区域向外延伸</p>
+<figure class="history-source-figure" style="max-width:620px"><svg viewBox="0 0 340 142" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="16" y="29" width="308" height="92" rx="2" fill="#D9E8F7" stroke="#6284A6" /><rect x="32" y="29" width="125" height="26" rx="2" fill="#EECBAA" stroke="#BD844F" /><rect x="157" y="29" width="135" height="12" fill="#F6DFCC" stroke="#BD844F" /><g font-size="12" text-anchor="middle"><text x="94" y="46" fill="#825028">P⁺ 主结</text><text x="225" y="39" fill="#825028">P⁻ JTE</text><text x="173" y="100" fill="#345F85">N⁻ 漂移区</text></g><path d="M157 55 Q191 81 226 58 T290 53" fill="none" stroke="#518CBC" stroke-width="1.8" stroke-dasharray="5 3" /><text x="170" y="137" fill="currentColor" font-size="11" text-anchor="middle">低掺杂 P 型区向外延伸，扩大电势变化范围</text></svg><figcaption>原讲解结构示意图</figcaption></figure>
+<p>JTE 在主结边缘延伸出与主结相同导电类型、但通常掺杂更低的区域。</p>
+<p>当施加反向电压时，JTE 区域逐渐耗尽，使电场在更宽的横向空间中重新分布，从而降低主结边缘的峰值电场。</p>
+<p>它不是简单把主结做大，而是<strong>有意控制掺杂电荷，使边缘形成适当的耗尽电荷分布</strong>。</p>
+<h5 id="hist-eb2dd749-三种终端结构如何比较">三种终端结构如何比较？</h5>
+<table>
+<thead>
+<tr class="header">
+<th>比较点</th>
+<th>场限环 FLR</th>
+<th>场板 FP</th>
+<th>JTE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>核心手段</td>
+<td>多个浮空掺杂环</td>
+<td>金属/绝缘层电极结构</td>
+<td>低掺杂横向延伸区</td>
+</tr>
+<tr class="even">
+<td>主要调节对象</td>
+<td>浮空环电位与耗尽区</td>
+<td>电势边界条件</td>
+<td>空间电荷分布</td>
+</tr>
+<tr class="odd">
+<td>关键参数</td>
+<td>环数、环间距、掺杂</td>
+<td>场板长度、介质厚度</td>
+<td>掺杂剂量、长度</td>
+</tr>
+<tr class="even">
+<td>主要风险</td>
+<td>局部电场重新集中</td>
+<td>介质电场及可靠性</td>
+<td>剂量和表面电荷敏感性</td>
+</tr>
+<tr class="odd">
+<td>组合使用</td>
+<td>可以</td>
+<td>可以</td>
+<td>可以</td>
+</tr>
+</tbody>
+</table>
+<p>工程设计中，这三种方法不是互斥的。高压器件可以采用 JTE 配合辅助场限环、场板或其他终端结构。</p>
+<h5 id="hist-eb2dd749-为什么-jte-的掺杂不是越低越好">为什么 JTE 的掺杂不是越低越好？</h5>
+<p>这是非常重要的设计问题。</p>
+<p>JTE 的掺杂存在一个最佳范围：</p>
+<ul>
+<li><strong>掺杂不足</strong>：JTE 提供的电荷不够，不能充分展开原本集中在主结边缘的电场。</li>
+<li><strong>掺杂适当</strong>：横向空间电荷分布合理，主结和终端处的电场得到良好协调。</li>
+<li><strong>掺杂过高</strong>：JTE 不容易按预期充分耗尽，终端外侧可能重新出现强电场。</li>
+</ul>
+<p>所以 JTE 设计通常需要联合优化掺杂浓度、注入剂量、区域深度、横向长度和表面电荷。</p>
+<p>理解性示意：以下曲线表示常见的优化趋势，不是某一特定器件的实测数据。</p>
+<figure class="history-source-figure" style="max-width:620px"><svg viewBox="0 0 340 180" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M43 16 V145 H318" stroke="currentColor" stroke-width="1.5" fill="none" /><path d="M49 43 C94 112 126 132 178 132 C224 132 255 104 311 42" stroke="#5087B2" fill="none" stroke-width="2.8" /><path d="M132 145 V36 H225 V145" fill="#D9E8F7" fill-opacity="0.38" stroke="none" /><path d="M132 145 V36 M225 145 V36" stroke="#8B9DAD" stroke-dasharray="3 4" /><text x="10" y="12" fill="currentColor" font-size="11">峰值电场</text><text x="183" y="26" text-anchor="middle" fill="currentColor" font-size="11">较合适的掺杂窗口</text><text x="50" y="160" fill="currentColor" font-size="11">低剂量</text><text x="170" y="160" fill="currentColor" font-size="11" text-anchor="middle">JTE 有效掺杂剂量</text><text x="313" y="160" fill="currentColor" font-size="11" text-anchor="end">高剂量</text><text x="170" y="176" text-anchor="middle" fill="currentColor" font-size="10">只展示定性趋势，非定量关系</text></svg><figcaption>原讲解结构示意图</figcaption></figure>
+<p>更精确地说，真正需要优化的是整个半导体与绝缘层中的电场峰值及可靠性，而不只是某一个位置的电场。</p>
+<h4 id="hist-eb2dd749-六si--sic为什么碳化硅能提高功率器件性能">六、Si → SiC：为什么碳化硅能提高功率器件性能？</h4>
+<p>黑板右上方写了：</p>
+<div class="math-block">\[\mathrm{Si}\longrightarrow\mathrm{SiC}\]</div>
+<p>这是材料发展方向，并不是说所有硅器件都会被 SiC 器件替代。</p>
+<h5 id="hist-eb2dd749-1-首先比较材料性质">1. 首先比较材料性质</h5>
+<p>以常用的 4H-SiC 为例：</p>
+<table>
+<thead>
+<tr class="header">
+<th>物理性质</th>
+<th>Si（硅）</th>
+<th>4H-SiC（碳化硅）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>禁带宽度</td>
+<td>约 1.12 eV</td>
+<td>约 3.26 eV</td>
+</tr>
+<tr class="even">
+<td>临界击穿电场</td>
+<td>约 0.3 MV/cm</td>
+<td>约 3 MV/cm</td>
+</tr>
+<tr class="odd">
+<td>热导率</td>
+<td>约 1.3 W/(cm·K)</td>
+<td>约 3.7 W/(cm·K)</td>
+</tr>
+</tbody>
+</table>
+<p>典型材料参数，实际值随温度、晶体质量及测试条件变化。来源：Texas Instruments。</p>
+<p>其中最重要的是第二行：</p>
+<div class="math-block">\[\boxed{E_{\mathrm{crit,SiC}}\approx10E_{\mathrm{crit,Si}}}\]</div>
+<p>这表示 SiC 的典型临界击穿场强显著高于 Si。</p>
+<p>在相同耐压要求下，它有条件采用更薄、掺杂更高的漂移区，从而降低漂移区导通电阻。</p>
+<h5 id="hist-eb2dd749-2-为什么更高的临界电场可以降低导通电阻">2. 为什么更高的临界电场可以降低导通电阻？</h5>
+<p>以前面的理想单边突变结模型为基础，当内部最大电场达到临界值 \(E_{\mathrm{crit}}\) 时：</p>
+<div class="math-block">\[E_{\mathrm{crit}}=\frac{qN_DW}{\varepsilon_s}\]</div>
+<p>又因为临界击穿电压近似等于电场三角形面积：</p>
+<div class="math-block">\[V_B\approx\frac12 E_{\mathrm{crit}}W\]</div>
+<p>联立可得：</p>
+<div class="math-block">\[W\approx\frac{2V_B}{E_{\mathrm{crit}}}\]</div>
+<p>以及：</p>
+<div class="math-block">\[N_D\approx\frac{\varepsilon_sE_{\mathrm{crit}}^2}{2qV_B}\]</div>
+<p>对于单极型漂移区，在简单均匀导电近似下：</p>
+<div class="math-block">\[R_{\mathrm{on,sp}}=\frac{W}{q\mu_n N_D}\]</div>
+<p>依次代入：</p>
+<div class="math-block">\[\begin{aligned}
+R_{\mathrm{on,sp}}
+&=\frac{2V_B/E_{\mathrm{crit}}}
+{q\mu_n\left(\varepsilon_sE_{\mathrm{crit}}^2/(2qV_B)\right)}\\
+&=\boxed{\frac{4V_B^2}
+{\mu_n\varepsilon_sE_{\mathrm{crit}}^3}}
+\end{aligned}\]</div>
+<p>这里：</p>
+<ul>
+<li>\(R_{\mathrm{on,sp}}\)：漂移区比导通电阻，单位 Ω·cm²。</li>
+<li>\(V_B\)：目标击穿电压。</li>
+<li>\(\mu_n\)：电子迁移率。</li>
+<li>\(E_{\mathrm{crit}}\)：临界击穿电场。</li>
+</ul>
+<p>这个简化关系揭示：对给定耐压，临界电场越高，单极型漂移区的理论导通电阻就越有利。</p>
+<p>但不能直接据此认定实际 SiC MOSFET 的总电阻一定是相同耐压 Si MOSFET 的千分之一，因为迁移率、沟道电阻、接触电阻、边缘设计和实际击穿条件都没有在这个简化模型中完整体现。</p>
+<h5 id="hist-eb2dd749-3-sic-为什么尤其需要研究-jte">3. SiC 为什么尤其需要研究 JTE？</h5>
+<p>因为 SiC 器件内部可以承受更强的电场，器件设计往往希望充分发挥这一材料潜力。</p>
+<p>但半导体表面、氧化层及其界面并不会自动具备同等的耐场能力。如果主结边缘电场集中，或者绝缘层中电场过高，实际器件仍可能提前失效。</p>
+<p>另外，SiC 的掺杂剂扩散很慢，不能简单沿用硅器件中常用的深扩散终端工艺。因此，离子注入形成的 JTE、场限环，以及与刻蚀工艺结合的终端结构十分重要。</p>
+<p>这正是照片上两个内容块之间最重要的联系：</p>
+<p><strong>SiC 材料提高临界电场 → 理论耐压潜力提高 → 边缘电场设计要求更高 → 需要更精确的 JTE、场限环等终端技术。</strong></p>
+<hr />
+<h4 id="hist-eb2dd749-七实际算例理想耐压足够为什么仍会提前击穿">七、实际算例：理想耐压足够，为什么仍会提前击穿？</h4>
+<p>假设设计一个硅高压二极管，其参数为：</p>
+<div class="math-block">\[\begin{aligned}
+V_R&=600\ \mathrm V\\
+N_D&=2\times10^{14}\ \mathrm{cm^{-3}}\\
+\varepsilon_s&=11.7\varepsilon_0
+\end{aligned}\]</div>
+<p>其中真空介电常数：</p>
+<div class="math-block">\[\varepsilon_0=8.854\times10^{-14}\ \mathrm{F/cm}\]</div>
+<p>忽略内建电势，采用前面的一维单边突变结近似。</p>
+<p><strong>第一步：求耗尽区宽度</strong></p>
+<div class="math-block">\[\begin{aligned}
+W
+&=\sqrt{\frac{2\varepsilon_sV_R}{qN_D}}\\
+&=\sqrt{\frac{2\times11.7\times8.854\times10^{-14}\times600}
+{1.602\times10^{-19}\times2\times10^{14}}}\\
+&\approx\boxed{62.3\ \mu\mathrm m}
+\end{aligned}\]</div>
+<p><strong>第二步：求内部最大电场</strong></p>
+<div class="math-block">\[\begin{aligned}
+E_{\max}
+&=\frac{2V_R}{W}\\
+&=\frac{1200}{62.3\times10^{-4}}\\
+&\approx\boxed{1.93\times10^5\ \mathrm{V/cm}}
+\end{aligned}\]</div>
+<p>相当于：</p>
+<div class="math-block">\[E_{\max}\approx0.193\ \mathrm{MV/cm}\]</div>
+<p>小于硅的典型临界击穿电场约 \(0.3\ \mathrm{MV/cm}\)。</p>
+<p>从这个理想一维计算看，600 V 下尚未达到雪崩击穿条件。</p>
+<p>但如果边缘电场因几何结构而显著增强，边缘位置仍可能先于内部发生击穿。</p>
+<p>这说明：</p>
+<p><strong>仅仅把漂移区设计得能够承受目标电压，不代表整颗芯片已经满足耐压要求。</strong></p>
+<p>还必须验证结终端、氧化层、器件表面以及芯片边缘的二维或三维电场分布。</p>
+<p>计算说明：这个例子假设 N⁻ 区足够厚，没有发生穿通，并忽略场依赖的电离系数、温度变化及其他非理想因素。真实耐压应通过器件仿真和击穿测试确定。</p>
+<h4 id="hist-eb2dd749-八最后对应回黑板上的每一幅图">八、最后对应回黑板上的每一幅图</h4>
+<table>
+<thead>
+<tr class="header">
+<th>黑板位置</th>
+<th>较可靠的还原</th>
+<th>课堂上想建立的联系</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>左上圆形、带横线</td>
+<td>晶圆或晶圆几何示意</td>
+<td>器件建立在晶圆上</td>
+</tr>
+<tr class="even">
+<td>左上长条剖面</td>
+<td>晶圆/半导体层截面</td>
+<td>从平面转到截面理解器件</td>
+</tr>
+<tr class="odd">
+<td>左中圆形网格</td>
+<td>晶圆上的芯片阵列</td>
+<td>一片晶圆制造多个芯片</td>
+</tr>
+<tr class="even">
+<td>左下带 X 的长条</td>
+<td>未优化的简化结构，具体含义不清</td>
+<td>可能在说明普通平面结构的不足</td>
+</tr>
+<tr class="odd">
+<td>左下右侧凹入结构</td>
+<td>局部结或掺杂区截面</td>
+<td>从普通结构转到实际局部结</td>
+</tr>
+<tr class="even">
+<td>左下最底层多凹入结构</td>
+<td>带有多个边缘局部结构的剖面</td>
+<td>与结终端及电场集中问题相联系</td>
+</tr>
+<tr class="odd">
+<td>右上器件名称</td>
+<td>PN、BJT、SCR、GTO、GCT、MOSFET、IGBT</td>
+<td>功率器件的结构与控制方式</td>
+</tr>
+<tr class="even">
+<td>右侧中间 P/N⁻ 图</td>
+<td>主结与漂移区</td>
+<td>反向电压由耗尽区承担</td>
+</tr>
+<tr class="odd">
+<td>右下三个名词</td>
+<td>场限环、场板、JTE</td>
+<td>改善边缘电场，提升实际耐压</td>
+</tr>
+<tr class="even">
+<td>右上 Si→SiC</td>
+<td>半导体材料升级</td>
+<td>更高临界电场及不同工艺要求</td>
+</tr>
+</tbody>
+</table>
+<p>右侧还有一处模糊汉字，看起来可能是“信息器件”，但不能确定。若确实如此，老师可能还在对比用于信号处理的小功率器件和用于能量变换的功率器件。</p>
+<h4 id="hist-eb2dd749-九把整堂课串成一条因果链">九、把整堂课串成一条因果链</h4>
+<p><strong>PN 结与半导体材料</strong></p>
+<p>形成整流和可控导电结构</p>
+<p><strong>发展功率器件</strong></p>
+<p>SCR / GTO / GCT / MOSFET / IGBT</p>
+<p><strong>提高电压、电流和开关性能</strong></p>
+<p>漂移区掺杂、厚度与导电方式优化</p>
+<p><strong>出现边缘电场集中问题</strong></p>
+<p>实际有限尺寸 PN 结不等于理想平面结</p>
+<p><strong>通过结终端控制电场</strong></p>
+<p>场限环 / 场板 / JTE</p>
+<p><strong>发挥 SiC 等材料的耐压潜力</strong></p>
+<p>同时改善损耗、面积及可靠性</p>
+<h5 id="hist-eb2dd749-这一课最需要真正掌握的五个判断">这一课最需要真正掌握的五个判断</h5>
+<p>1. <strong>功率器件为什么需要 N⁻ 漂移区？</strong> 因为低掺杂区域有利于扩展耗尽层、降低给定电压下的峰值电场，从而承担高反向电压。</p>
+<p>2. <strong>为什么 PN 结中心能耐压，不代表边缘也能？</strong> 因为中心近似一维电场，边缘受到二维几何形状影响，可能出现更高峰值电场。</p>
+<p>3. <strong>场限环和 JTE 有什么本质区别？</strong> 场限环利用多个通常浮空的掺杂环重新分布电势，JTE 主要利用连续或分区的低掺杂延伸区调节空间电荷分布。</p>
+<p>4. <strong>为什么 SiC 能降低高压 MOSFET 的导通损耗？</strong> 因为其较高临界电场允许在相同目标耐压下采用更有利的漂移区厚度和掺杂组合。</p>
+<p>5. <strong>为什么 IGBT 和 SiC MOSFET 都有应用价值？</strong> IGBT 依赖双极型电导调制改善高压大电流导通特性，SiC MOSFET 则利用宽禁带材料和单极型导电实现低损耗、高速开关；实际选择取决于工作电压、电流、频率、热设计及成本。</p>
+<p>如果继续学习这部分，我建议下一步重点研究<strong>主结、耗尽层与结终端的二维电场分布</strong>。把不同结构放到同一电压条件下比较电势线、电场峰值、耗尽区扩展和击穿位置，就能真正看懂老师左下角那些结构图，而不只是记住 FLR、FP、JTE 三个名词。</p>
+</div>
+</div>
+<h3>原有 LN 补充讲解与拓展</h3>
 <p>器件中心的一维耐压计算在<a href="#course/power-semiconductors/vdmos-blocking/fig-vdmos-blocking">图2.5</a>中很清楚，但芯片边缘的结要转弯并接近表面。若电位在较短距离内变化，局部电场就更大。中心尚未到达临界场，边缘就可能先击穿，因此需要单独设计终端。</p>
 <p>浮置场限环用多个 p 型区域分散边缘的电势变化。场板是跨在绝缘层上的导体延伸，可通过电容耦合调节表面场。结终端扩展（JTE）则利用邻接主结的浅掺杂区重新分布空间电荷。三者都改变二维场，却分别依赖环的位置、介质和场板几何、扩展区的剂量。钝化还影响表面界面电荷和环境稳定性。用中心区的一维式可以核对数量级，具体二维线形需要结构参数和场求解。</p>
 

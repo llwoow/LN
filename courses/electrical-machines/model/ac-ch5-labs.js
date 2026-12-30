@@ -81,6 +81,31 @@
    const v=weakfieldCalc(fr);return fmtSVG('弱磁趋势曲线，蓝线允许转矩、绿线允许功率、橙线最大转矩',g,175)+'<p>蓝 · 电流约束允许转矩 '+f(v.allowed,3)+'；绿 · 允许功率 '+f(v.power,3)+'；橙 · 最大电磁转矩 '+f(v.maximum,3)+'。</p><p>各自除以基频值；三条曲线不是同一转矩基准。真实允许转矩还不能超过失稳转矩并需安全裕量，低频压降与热限制未建模。</p>';
   });
  }
- function mount(root){root.querySelectorAll('[data-em-ch5]').forEach(el=>({slip,power,torque,vf,efficiency,kloss,weakfield}[el.dataset.emCh5]||(()=>{}))(el));}
+ function historySlip(el){
+  if(el.dataset.mounted)return;el.dataset.mounted='1';el.innerHTML='<strong>转差率与转子频率（历史模型重建）</strong><label>电源频率 <select aria-label="电源频率"><option>50</option><option>60</option></select> Hz</label><label>磁极对数 p <select aria-label="磁极对数"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label><label>转差率 s（%） <input type="range" min="-50" max="150" step="1" value="4" aria-label="转差率"><span></span></label><button class="secondary-button" type="button">重置</button><output aria-live="polite"></output>';
+  const [fr,p]=el.querySelectorAll('select'),x=el.querySelector('input'),out=el.querySelector('output');
+  function paint(){const ns=60*+fr.value/+p.value,s=+x.value/100,n=(1-s)*ns,rel=s*ns;x.nextElementSibling.textContent=x.value+'%';const status=s<0?'发电运行':s===0?'同步点（感应转子电流为零）':s===1?'静止/起动':s>1?'反接制动':'电动运行';out.textContent='同步转速 '+f(ns,1)+' r/min；转子转速 '+f(n,1)+' r/min；相对转速 '+f(rel,1)+' r/min；转子电流频率 '+f(abs(s)*+fr.value,2)+' Hz；'+status+'。';}
+  el.addEventListener('input',paint);el.addEventListener('change',paint);el.querySelector('button').addEventListener('click',()=>{fr.value='50';p.value='2';x.value='4';paint()});paint();
+ }
+ function historyBalance(el){
+  setup(el,'磁动势平衡（归一化）',control('em5-hm','转子磁动势幅值',0,100,5,40),[40],a=>{const u=100+a;return fmtSVG('定子正向、转子去磁分量与合成磁动势',label(5,20,'F₁')+line(47,18,47+u*1.3,18,'#6579d9',5)+label(5,70,'F₂')+line(47+a*1.3,68,47,68,'#db7939',5)+label(5,120,'Fₘ')+line(47,118,177,118,'#149d90',5))+'<p>定子 F₁='+u+'，转子 F₂=−'+a+'，合成 Fₘ=100；固定方向为纯去磁的教学特例。</p>';});
+ }
+ function hAngle(phi){const a=phi*PI/180,fx=-Math.sin(a),fy=-Math.cos(a),ux=1-fx,uy=-fy;return {fx,fy,ux,uy,ang:Math.acos(Math.max(-1,Math.min(1,(fx*ux+fy*uy)/Math.hypot(ux,uy))))*180/PI};}
+ function angleDraw(phi){const {fx,fy,ux,uy,ang}=hAngle(phi),X=105,Y=80,k=87;
+   const arrow=(x,y,c)=>{const a=Math.atan2(-y,x),ex=X+k*x,ey=Y-k*y;return line(X,Y,ex,ey,c,3)+'<path d="M'+(ex-9*Math.cos(a-.42))+' '+(ey-9*Math.sin(a-.42))+'L'+ex+' '+ey+'L'+(ex-9*Math.cos(a+.42))+' '+(ey-9*Math.sin(a+.42))+'" stroke="'+c+'" fill="none" stroke-width="2"/>';};
+   return fmtSVG('逆时针为正、F₂滞后Fₘ、F₁补偿转子磁动势',arrow(fx,fy,'#db7939')+arrow(ux,uy,'#6579d9')+arrow(1,0,'#149d90')+label(X-22+fx*k,Y-fy*k+14,'F₂','#db7939')+label(X+ux*k,Y-uy*k-5,'F₁','#6579d9')+label(X+k+9,Y-4,'Fₘ','#149d90'),190)+'<p>转子与合成磁动势夹角 '+f(90+phi,1)+'°；固定 |F₂|=|Fₘ|=1 的示例中，定、转子磁动势夹角 '+f(ang,2)+'°；去磁分量 '+f(-100*fx,1)+'%；正交/转矩有效分量 '+f(-100*fy,1)+'%。</p>';}
+ function historyAngle(el){setup(el,'磁动势空间夹角（固定模长示例）',control('em5-ha','转子阻抗角 φ₂（°）',0,89,1,30),[30],angleDraw);}
+ function historyTorqueAngle(el){setup(el,'转矩有效分量与去磁分量',control('em5-hta','转子阻抗角 φ₂（°）',0,90,1,30),[30],angleDraw);}
+ function historyFrequency(el){setup(el,'频率归算与功率转换实验（E₂₀=100 V、R₂=.15 Ω、X₂₀=4 Ω）',control('em5-hfreq','转差率 s',.005,1,.005,.04),[.04],s=>{const I=100/Math.hypot(.15/s,4),pa=3*I*I*.15/s,pc=pa*s,pm=pa-pc;return '<p>转子每相电流 '+f(I,3)+' A；电磁功率 '+f(pa,2)+' W；转子铜耗 '+f(pc,2)+' W（'+f(s*100,1)+'%）；总机械功率 '+f(pm,2)+' W（'+f(100*(1-s),1)+'%）。</p>'+fmtSVG('气隙功率分配',label(5,25,'铜耗')+label(5,70,'总机械')+'<rect x="82" y="9" width="'+240*s+'" height="25" fill="#db7939"/><rect x="82" y="54" width="'+240*(1-s)+'" height="25" fill="#149d90"/>',85);});}
+ function historyPower(el){
+  if(el.dataset.mounted)return;el.dataset.mounted='1';el.innerHTML='<strong>气隙电磁功率分配（固定电磁功率的教学模型）</strong><label>电磁功率 <select aria-label="电磁功率"><option>5</option><option selected>10</option><option>20</option></select> kW</label><label>转差率 s（%） <input aria-label="转差率" type="range" min="1" max="100" step="1" value="4"><span></span></label><button class="secondary-button" type="button">重置</button><output aria-live="polite"></output>';
+  const a=el.querySelector('select'),x=el.querySelector('input'),out=el.querySelector('output');
+  function paint(){const P=+a.value,s=+x.value/100;x.nextElementSibling.textContent=x.value+'%';out.innerHTML='<p>电磁功率 '+P+' kW；转子铜耗 '+f(P*s,2)+' kW；总机械功率 '+f(P*(1-s),2)+' kW。</p>'+fmtSVG('气隙功率分配',label(5,25,'铜耗')+label(5,70,'机械')+'<rect x="82" y="9" width="'+240*s+'" height="25" fill="#db7939"/><rect x="82" y="54" width="'+240*(1-s)+'" height="25" fill="#149d90"/>',85);}
+  el.addEventListener('input',paint);el.addEventListener('change',paint);el.querySelector('button').addEventListener('click',()=>{a.value='10';x.value='4';paint()});paint();
+ }
+ function historyReduction(el){setup(el,'两种归算交互计算器（相数相同）',control('em5-hr-r','实际转子电阻 R₂（Ω）',.1,1,.1,.2)+control('em5-hr-k','电动势变比 kₑ',1,5,.5,3)+control('em5-hr-s','转差率（%）',1,100,1,10),[.2,3,10],(r,k,x)=>{const R=k*k*r,s=x/100;return '<p>R₂′='+f(R,3)+' Ω；R₂′/s='+f(R/s,3)+' Ω；虚拟机械电阻='+f((1-s)*R/s,3)+' Ω。</p><p>铜耗比例 '+x+'%；总机械比例 '+(100-x)+'%。</p>';});}
+ function historyResistor(el){setup(el,'转差率与等效电阻（R₂′=2 Ω）',control('em5-hrr','转差率（%）',5,100,5,20),[20],x=>'<p>总电阻 '+f(200/x,2)+' Ω = 铜耗电阻 2 Ω + 机械电阻 '+f(200/x-2,2)+' Ω；铜耗占 '+x+'%；机械占 '+(100-x)+'%。</p>');}
+ function historySeries(el){setup(el,'恒转矩、忽略定子压降的串阻调速教学模型',control('em5-hser','转子总电阻倍数',1,5,.1,2),[2],a=>{const s=.04*a;return '<p>以 n₁=1500 r/min、原转差率4%为教学起点：n='+f(1500*(1-s),1)+' r/min，s='+f(s*100,1)+'%；转子电流与电磁转矩保持100%。</p><p>假设总电阻与转差率同比例变化，稳定工作区；不代表任意电机参数。</p>';});}
+ function mount(root){root.querySelectorAll('[data-em-ch5]').forEach(el=>({slip,power,torque,vf,efficiency,kloss,weakfield,historySlip,historyBalance,historyAngle,historyTorqueAngle,historyFrequency,historyPower,historyReduction,historyResistor,historySeries}[el.dataset.emCh5]||(()=>{}))(el));}
  window.LN_ACCh5={mount,torqueCalc,klossCalc,weakfieldCalc};
 })();

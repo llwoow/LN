@@ -557,7 +557,7 @@
       if (course.id === 'electromagnetic-compatibility' && ['emc-1-2','emc-1-3'].includes(selected.id)) await loadScript('courses/electromagnetic-compatibility/model/emc1-depth.js');
       if (selected.id === 'emc-5-5') await loadScript('courses/electromagnetic-compatibility/lessons/emc-5-5-interactions.js');
       if (['emc-7-1','emc-7-4','emc-7-review'].includes(selected.id)) await loadScript('courses/electromagnetic-compatibility/lessons/emc-7-interactions.js');
-      if (['nem-4-1','nem-4-2','nem-4-4','nem-4-6'].includes(selected.id)) await loadScript('courses/new-energy-materials/lessons/nem-4-interactions.js');
+      if (course.id === 'new-energy-materials') await loadScript('courses/new-energy-materials/lessons/nem-4-interactions.js');
       if (course.id === 'electrical-materials' && ['em-8-1','em-8-4'].includes(selected.id)) await loadScript('courses/electrical-materials/emat8-labs.js');
       if (course.id === 'electrical-materials' && ['em-2-2','em-2-4','em-2-5'].includes(selected.id)) await loadScript('courses/electrical-materials/emat2-labs.js');
       if (course.id === 'electrical-materials' && selected.id === 'em-1-1') await loadScript('courses/electrical-materials/emat1-labs.js');
@@ -656,6 +656,11 @@
         if (course.id === 'automatic-control') {
           await loadStyle('courses/automatic-control/control-lab.css');
           if (!body.isConnected || body.dataset.lessonKey !== key) return;
+          if (body.querySelector('[data-ac-history], [data-ac-history-quiz]')) {
+            await loadScript('courses/automatic-control/history-labs.js');
+            if (!body.isConnected || body.dataset.lessonKey !== key) return;
+            window.LN_MOUNT_AC_HISTORY?.(body);
+          }
           if (['ac-3-3', 'ac-3-5', 'ac-3-6'].includes(selected.id)) {
             await loadScript('courses/automatic-control/control-lab.js');
             if (!body.isConnected || body.dataset.lessonKey !== key) return;

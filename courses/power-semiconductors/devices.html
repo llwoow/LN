@@ -1,5 +1,92 @@
 <section data-lesson="power-diodes">
 <h2>功率二极管的储存电荷与反向恢复</h2>
+<div class="ln-source-reading"><p>历史课堂讲解原文。原对话中可获取的原始图表与公式保留；缺原图或私有引用组件处注明限制。下方原有 LN 内容和交互仍可使用。</p><div class="history-source-original" id="history-4f23e6a2" data-history-block="4f23e6a2"><h3>FRED 与 FRD：反向恢复的原始讲解</h3><p>图中写的是 <strong>FRED 和 FRD</strong>，两者都属于功率半导体中的快速恢复二极管，但命名侧重点不同。</p>
+<h4 id="hist-4f23e6a2-一fred-与-frd-的区别">一、FRED 与 FRD 的区别</h4>
+<table>
+<thead>
+<tr class="header">
+<th>对比</th>
+<th>FRD</th>
+<th>FRED</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>英文全称</td>
+<td>Fast Recovery Diode</td>
+<td>Fast Recovery Epitaxial Diode</td>
+</tr>
+<tr class="even">
+<td>中文</td>
+<td>快速恢复二极管</td>
+<td>快速恢复外延二极管</td>
+</tr>
+<tr class="odd">
+<td>强调重点</td>
+<td>反向恢复速度快</td>
+<td>快速恢复 + 外延制造技术</td>
+</tr>
+<tr class="even">
+<td>制造工艺</td>
+<td>可以采用不同工艺</td>
+<td>强调外延层结构</td>
+</tr>
+<tr class="odd">
+<td>反向恢复</td>
+<td>比普通整流二极管快</td>
+<td>通常针对低恢复电荷、软恢复等进行优化</td>
+</tr>
+<tr class="even">
+<td>关系</td>
+<td>广义类别</td>
+<td>通常属于 FRD 的一种</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键：FRED 并不是与 FRD 完全并列的两种器件。</strong> FRD 主要描述功能特性，FRED 还强调制造结构。实际上，某些制造商也将 FRED 作为特定产品系列的名称。</p>
+<h4 id="hist-4f23e6a2-二为什么需要快速恢复">二、为什么需要快速恢复？</h4>
+<p>普通硅 PN 二极管正向导通时，会向半导体内部注入电子和空穴。</p>
+<p>当外加电压突然由正向变为反向时，内部还储存着少数载流子，二极管<strong>不能立即阻断反向电流</strong>。</p>
+<p>必须先将储存载流子抽取或使其复合，才逐渐恢复反向阻断能力。</p>
+<p>二极管反向恢复电流波形</p>
+<figure class="history-source-figure" style="max-width:620px"><svg viewBox="0 0 340 184" width="100%" xmlns="http://www.w3.org/2000/svg"><path d="M25 92 H325 M40 18 V164" stroke="currentColor" stroke-width="1.2" fill="none" /><path d="M319 88 L326 92 L319 96 M36 23 L40 16 L44 23" stroke="currentColor" stroke-width="1.2" fill="none" /><path d="M41 47 H100 Q113 47 119 66 L137 92 Q159 144 187 147 Q223 148 255 100 Q265 92 319 92" stroke="#D1844B" fill="none" stroke-width="2.6" /><path d="M41 47 H100 Q113 47 119 66 L137 92 Q152 122 165 125 Q182 126 193 99 Q196 92 319 92" stroke="#3985A9" fill="none" stroke-width="2.6" /><line x1="137" y1="92" x2="137" y2="164" stroke="currentColor" stroke-dasharray="4 3" stroke-opacity=".4" /><line x1="193" y1="92" x2="193" y2="164" stroke="#3985A9" stroke-dasharray="3 3" /><line x1="255" y1="92" x2="255" y2="164" stroke="#D1844B" stroke-dasharray="3 3" /><g fill="currentColor" font-size="11"><text x="10" y="20">I</text><text x="325" y="82">t</text><text x="51" y="37">正向导通</text><text x="180" y="176" text-anchor="middle">反向恢复过程</text><text x="169" y="110" fill="#3985A9">FRD</text><text x="227" y="140" fill="#D1844B">普通整流管</text></g></svg><figcaption>原讲解结构示意图</figcaption></figure>
+<p>定性比较，非实测波形。实际反向电流大小和恢复形状取决于器件及测试条件。</p>
+<p>衡量反向恢复主要看三个参数：</p>
+<ul>
+<li>\(t_{rr}\)：反向恢复时间，越短通常越有利于高速开关。</li>
+<li>\(I_{RRM}\)：反向恢复峰值电流。</li>
+<li>\(Q_{rr}\)：反向恢复电荷。</li>
+</ul>
+<p>其中：</p>
+<div class="math-block">\[\boxed{Q_{rr}=\int_{\text{反向恢复期间}}|i_R(t)|\,dt}\]</div>
+<p>\(Q_{rr}\) 越小，通常意味着换流时需要处理的储存电荷越少，有助于降低开关损耗。</p>
+<p>普通整流二极管的反向恢复时间可能达到数微秒至数十微秒，而 FRD 常见为数十至数百纳秒。</p>
+<h4 id="hist-4f23e6a2-三fred-为什么特别强调外延">三、FRED 为什么特别强调外延？</h4>
+<p>这与你前面学习的“单晶生长 → 外延 → 芯片制造”直接联系起来。</p>
+<p>典型硅功率 FRED 可以采用以下纵向结构：</p>
+<p>P⁺ 阳极区</p>
+<p>N⁻ 外延漂移区</p>
+<p>控制耐压、载流子存储与导通特性</p>
+<p>N⁺ 衬底</p>
+<p>阴极金属</p>
+<p>简化 PIN 类结构，未画出结终端与钝化层。</p>
+<p>外延工艺能够较精确地控制漂移区的厚度和掺杂浓度。</p>
+<p>但是要特别注意：</p>
+<p><strong>外延本身不等于快速恢复。</strong> 真正的恢复性能还与载流子寿命控制、掺杂分布、器件结构等有关。</p>
+<p>例如，通过金、铂掺杂或其他寿命控制技术，能够缩短少数载流子的有效寿命，减少储存电荷；但同时可能增加正向压降。因此必须权衡导通损耗与开关损耗。</p>
+<p>部分 FRED 还特别追求<strong>软恢复（Soft Recovery）</strong>，避免反向电流过于突然地降至零。这有利于减小寄生电感造成的电压尖峰和电磁干扰。</p>
+<h4 id="hist-4f23e6a2-四考试与工程上怎么区分">四、考试与工程上怎么区分？</h4>
+<p>记住：</p>
+<div class="math-block">\[\boxed{\mathrm{FRED}\subseteq\mathrm{FRD}\quad\text{（通常的分类理解）}}\]</div>
+<p>但不能仅凭名称就认定：</p>
+<div class="math-block">\[t_{rr,\mathrm{FRED}}<t_{rr,\mathrm{FRD}}\]</div>
+<p>这不是普遍成立的关系。实际比较时必须查看相同测试条件下的 \(t_{rr}\)、\(Q_{rr}\)、\(I_{RRM}\)、正向压降及恢复软度。</p>
+<p>结合你现在学习的功率器件制造章节，最应该掌握的区别是：</p>
+<p><strong>FRD 说的是器件要实现什么性能；FRED 进一步指出其采用了外延技术路线。</strong></p>
+<p>而研究它们的目的，是解决高频整流、逆变器续流以及功率开关换流过程中的反向恢复损耗问题。</p>
+</div>
+</div>
+<h3>原有 LN 补充讲解与拓展</h3>
 <p>低功率 PN 结讲的是势垒，高压功率二极管还要讲一层足够厚的材料。硅 PiN 功率二极管通常用 p⁺／n⁻／n⁺ 结构，其中厚而轻掺杂的 n⁻ 区承担反偏电压，字母 i 指它承担近本征层的作用。大电流正向导通时，两端向漂移区注入载流子。电子和空穴的浓度同时升高，电导率随之上升，这就是<strong>电导调制</strong>。它降低了厚漂移区的正向压降，也使漂移区留下过剩电荷。</p>
 <p>稳态正向损耗可以按 \(P_{\mathrm F}=\langle v_{\mathrm F}i_{\mathrm F}\rangle\) 算。常电流 10 A 导通半个周期，假定该电流下压降为 1.2 V，则平均 6 W。若电流随时间变化，应按波形积分或用 \(v_{\mathrm F}\approx V_0+r_{\mathrm d}i_{\mathrm F}\) 作分段线性近似。\(V_0\) 和 \(r_{\mathrm d}\) 取自同一结温的正向曲线。</p>
 <h3>看换流时电流穿过零点以后发生什么</h3>

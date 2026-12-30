@@ -33,7 +33,7 @@ jobs:
   build:
     needs: privacy
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -66,6 +66,12 @@ jobs:
           python tests/usage-audit.browser.py
           python tests/print-and-paper.browser.py
           python tests/english2027.browser.py --dist
+          python tests/emc-history.browser.py
+          python tests/machines-history.browser.py
+          python tests/nem-history.browser.py --dist
+          python tests/english-history.browser.py --dist
+          python tests/control-history.browser.py
+          python tests/materials-semiconductor-history.browser.py
       - name: Attach audit review screenshots to the PR run
         if: always() && github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4

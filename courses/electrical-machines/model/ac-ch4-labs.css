@@ -9,3 +9,7 @@
 #lesson-body .em-ch4-lab .table-wrap table{min-width:0;table-layout:fixed;width:100%}
 #lesson-body .em-ch4-lab .table-wrap table th:first-child{width:15%}
 @media(max-width:480px){#lesson-body .em-ch4-lab .table-wrap table td,#lesson-body .em-ch4-lab .table-wrap table th{font-size:12px;padding:.45em .15em}}
+
+#lesson-body .em-ch4-lab[data-em-ch4="historyQuiz"] fieldset{border:1px solid #66889866;border-radius:8px;margin:.8em 0;padding:.8em;min-width:0}
+#lesson-body .em-ch4-lab[data-em-ch4="historyQuiz"] legend{max-width:100%;overflow-wrap:anywhere;font-weight:600}
+#lesson-body .em-ch4-lab[data-em-ch4="historyQuiz"] label{display:block;white-space:normal;text-align:left;}

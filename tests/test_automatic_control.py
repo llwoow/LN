@@ -26,6 +26,17 @@ class Parser(HTMLParser):
         if tag == "math":
             self.math_close += 1
 
+def original_ln_html(lesson):
+    """Inspect the unchanged pre-restoration LN section, not newly restored source blocks."""
+    begin = '<div class="ln-source-reading ac-history-reading">'
+    end = '<h3>原有 LN 补充讲解与拓展（保留）</h3>'
+    if begin not in lesson:
+        return lesson
+    start = lesson.index(begin)
+    finish = lesson.index(end, start) + len(end)
+    return lesson[:start] + lesson[finish:]
+
+
 class AutomaticControlTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -106,7 +117,9 @@ class AutomaticControlTests(unittest.TestCase):
         self.assertEqual(len(self.index["automatic-control"]["sections"]["ac-homework4"]["figures"]), 10)
 
     def test_cubic_synthesis_lesson(self):
-        lesson = assignment(ROOT / "courses/automatic-control/lessons/ac-4-3-1.js")["html"]
+        whole = assignment(ROOT / "courses/automatic-control/lessons/ac-4-3-1.js")["html"]
+        lesson = original_ln_html(whole)
+        self.assertIn("ac-history-reading", whole)
         for phrase in ("−1+j", "dG/ds", "ωn", "ωd", "虚轴交点",
                        "data-ac-synthesis", "data-ac-syn-quiz", "data-ac-tex"):
             self.assertIn(phrase, lesson)
@@ -116,8 +129,10 @@ class AutomaticControlTests(unittest.TestCase):
         self.assertEqual(lesson.count("<figure"), 2)
         self.assertEqual(lesson.count('data-equation="U.4.3.1.'), 17)
         refs = self.index["automatic-control"]["sections"]["ac-4-3-1"]
-        self.assertEqual(len(refs["equations"]), 17)
-        self.assertEqual(len(refs["figures"]), 2)
+        self.assertEqual(len([e for e in refs["equations"] if e["number"].startswith("U.4.3.1.")]), 17)
+        self.assertEqual(len([f for f in refs["figures"] if f["number"].startswith("4.3.1.")]), 2)
+        self.assertGreater(len([e for e in refs["equations"] if e["number"].startswith("U.90.4.3.1.")]), 0)
+        self.assertGreater(len([f for f in refs["figures"] if f["number"].startswith("H.90.4.3.1.")]), 0)
         self.assertEqual(refs["equations"][-1]["number"], "U.4.3.1.17")
         glossary = assignment(ROOT / "courses/automatic-control/glossary-index.js")
         scoped = [e for e in glossary["entries"] if e.get("source", {}).get("section") == "ac-4-3-1"]
@@ -228,8 +243,10 @@ class AutomaticControlTests(unittest.TestCase):
             asymptotic = 2*t/21 + 40/441
             self.assertAlmostEqual(exact-asymptotic,-(40/441)*math.exp(-21*t),places=11)
         second = assignment(ROOT/"courses/automatic-control/lessons/ac-3-3.js")["html"]
-        self.assertIn("ξ",second)
-        self.assertNotIn("<mi>ζ</mi>",second)
+        self.assertIn("ξ",original_ln_html(second))
+        self.assertNotIn("<mi>ζ</mi>",original_ln_html(second))
+        self.assertIn("<mi>ζ</mi>",second)  # historical manuscript notation retained
+        self.assertIn("两符号在本节均指同一阻尼比",second)
 
 
     def test_disturbance_position_analytic_response(self):

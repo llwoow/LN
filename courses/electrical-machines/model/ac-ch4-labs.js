@@ -119,6 +119,42 @@
   function paint(){el.querySelector('output').textContent=boxes.filter(b=>b.checked).length+'/'+items.length+'（仅自查，不等同于正式掌握度）';try{localStorage.setItem(key,JSON.stringify(boxes.map(b=>b.checked)));}catch{}}
   el.addEventListener('change',paint);paint();
  }
- function mount(root){root.querySelectorAll('[data-em-ch4]').forEach(el=>{if(el.dataset.emCh4==='sourceChecklist')sourceChecklist(el);else if(el.dataset.emCh4==='star36')star36(el);else if(el.dataset.emCh4==='winding36')winding36(el);else if(el.dataset.emCh4==='factors36')factors36(el);else if(el.dataset.emCh4==='pulsation')pulsation(el);else if(el.dataset.emCh4==='winding')winding(el);else if(el.dataset.emCh4==='harmonic')harmonic(el);else if(el.dataset.emCh4==='torque')torque(el);});}
+ function historyFactors(el){
+  if(el.dataset.mounted)return;el.dataset.mounted='1';
+  el.innerHTML='<strong>绕组因数交互计算（历史模型重建）</strong><label>总槽数 Q <select aria-label="总槽数"><option>24</option><option selected>36</option><option>48</option><option>72</option></select></label><label>极对数 p <select aria-label="极对数"><option>1</option><option selected>2</option><option>4</option></select></label><label>线圈节距 y₁ <input type="range" min="1" step="1" value="7" aria-label="线圈节距"><span></span></label><button type="button" class="secondary-button">恢复课件例题参数</button><output aria-live="polite"></output>';
+  const [q,p]=el.querySelectorAll('select'),y=el.querySelector('input'),out=el.querySelector('output');
+  function paint(){const Q=+q.value,P=+p.value,t=Q/(2*P),n=Q/(6*P),a=360*P/Q;
+    y.max=Math.floor(t);y.value=Math.min(+y.value,+y.max);y.nextElementSibling.textContent=y.value+' 槽';
+    const kp=sin(PI*+y.value/(2*t)),kd=sin(n*rad(a)/2)/(n*sin(rad(a)/2));
+    out.textContent='极距 τ='+fmt(t,2)+' 槽；每极每相槽数 q='+fmt(n,2)+'；槽距电角 α='+fmt(a,2)+'°。'+(Number.isInteger(n)?'kp₁='+fmt(kp)+'；kd₁='+fmt(kd)+'；kw₁='+fmt(kp*kd):'分数槽绕组，不能直接使用此整数槽公式。');
+  }
+  el.addEventListener('input',paint);el.addEventListener('change',paint);el.querySelector('button').addEventListener('click',()=>{q.value='36';p.value='2';y.value='7';paint()});paint();
+ }
+ function historyRotate(el){
+  if(el.dataset.mounted)return;el.dataset.mounted='1';el.innerHTML='<strong>三相磁动势空间矢量叠加（历史模型重建）</strong><label>电源相序 <select aria-label="电源相序"><option value="1">ABC正相序</option><option value="-1">ACB反相序</option></select></label><label>时间电角度 <input type="range" min="0" max="360" step="5" value="0" aria-label="时间电角度"><span></span></label><label><input type="checkbox" checked> 显示三相分量</label><button class="secondary-button" type="button">重置</button><output aria-live="polite"></output>';
+  const seq=el.querySelector('select'),[t,show]=el.querySelectorAll('input'),out=el.querySelector('output');
+  function paint(){const a=rad(+t.value),d=+seq.value,axis=[0,2*PI/3,4*PI/3],v=axis.map(b=>[cos(a-d*b)*cos(b),cos(a-d*b)*sin(b)]);const [x,y]=v.reduce(([x,y],[u,w])=>[x+u,y+w],[0,0]);t.nextElementSibling.textContent=t.value+'°';
+    const vec=(u,w,c)=>{const X=170+75*u,Y=120-75*w,L=Math.hypot(u,w);if(L<1e-9)return '';const b=Math.atan2(-w,u);return '<path d="M170 120L'+X+' '+Y+' M'+(X-8*cos(b-.4))+' '+(Y-8*sin(b-.4))+'L'+X+' '+Y+'L'+(X-8*cos(b+.4))+' '+(Y-8*sin(b+.4))+'" fill="none" stroke="'+c+'" stroke-width="2.5"/>';};
+    out.innerHTML='<svg viewBox="0 0 340 240" role="img" aria-label="三相空间矢量与合成磁动势"><circle cx="170" cy="120" r="112.5" fill="none" stroke="currentColor" opacity=".25"/><path d="M15 120H325M170 5V235" opacity=".3" stroke="currentColor"/>'+ (show.checked?v.map(([u,w],i)=>vec(u,w,['#6579d9','#db7939','#9b7cd4'][i])).join(''):'')+vec(x,y,'#149d90')+'</svg><p>合成幅值 '+fmt(Math.hypot(x,y),2)+' Fφ₁；空间电角 '+fmt((Math.atan2(y,x)*180/PI+360)%360,1)+'°；'+(d===1?'逆时针（A→B→C）':'顺时针（A→C→B）')+'。</p>';
+  }
+  el.addEventListener('input',paint);el.addEventListener('change',paint);el.querySelector('button').addEventListener('click',()=>{seq.value='1';t.value=0;show.checked=true;paint()});paint();
+ }
+ function historyQuiz(el){
+  if(el.dataset.mounted)return;el.dataset.mounted='1';
+  const qs=JSON.parse(el.dataset.historyQuestions),box=document.createElement('div'),result=document.createElement('output');
+  const selected=new Map(),sets=qs.map((q,i)=>{const fs=document.createElement('fieldset');const legend=document.createElement('legend');legend.textContent=(i+1)+'. '+q.q;fs.append(legend);
+    q.opts.forEach(o=>{const lab=document.createElement('label');const input=document.createElement('input');input.type='radio';input.name='emhist-'+el.dataset.historyExam+'-'+i;input.value=o.label;input.addEventListener('change',()=>{selected.set(i,o.label);result.textContent='已答 '+selected.size+'/'+qs.length;btn.disabled=selected.size!==qs.length;});lab.append(input,document.createTextNode(' '+o.label+'. '+o.text));fs.append(lab);});
+    const details=document.createElement('div');details.hidden=true;fs.append(details);box.append(fs);return {fs,details};});
+  const btn=document.createElement('button'),reset=document.createElement('button');btn.type=reset.type='button';btn.className=reset.className='secondary-button';btn.textContent='提交并批改';btn.disabled=true;reset.textContent='重做';reset.hidden=true;el.append(box,result,btn,reset);
+  const init=()=>{result.textContent='已答 0/'+qs.length;};init();
+  btn.addEventListener('click',()=>{let n=0;qs.forEach((q,i)=>{const a=selected.get(i),{fs,details}=sets[i];if(a===q.answer)n++;fs.disabled=true;details.hidden=false;
+      const h=document.createElement('p');h.textContent=(a===q.answer?'正确':'错误')+'；正确答案：'+q.answer;details.append(h);
+      q.opts.forEach(o=>{const p=document.createElement('p');p.textContent=o.label+'. '+o.feedback;details.append(p);});if(q.hint){const p=document.createElement('p');p.textContent='提示：'+q.hint;details.append(p);}});
+    result.textContent='答对 '+n+'/'+qs.length+' 题'+(el.dataset.historyExam==='ch4'?'，'+n*10+'/100 分':'');btn.hidden=true;reset.hidden=false;});
+  reset.addEventListener('click',()=>{selected.clear();sets.forEach(({fs,details})=>{fs.disabled=false;fs.querySelectorAll('input').forEach(x=>x.checked=false);details.replaceChildren();details.hidden=true;});btn.hidden=false;btn.disabled=true;reset.hidden=true;init();});
+ }
+ function historyPulse(el){setup(el,'单相绕组脉振磁动势（空间形状随时间改变幅值）',slider('em4-hp-t','时间电角度（°）',0,360,5,0),[0],t=>{const v=cos(rad(t)),X=i=>22+296*i/120,Y=y=>80-55*y;const pts=Array.from({length:121},(_,i)=>X(i)+','+Y(v*cos(2*PI*i/120))).join(' ');return '<svg viewBox="0 0 340 160" role="img" aria-label="单相脉振磁动势空间余弦分布"><path d="M22 12V147M22 80H318" fill="none" stroke="currentColor" opacity=".5"/><polyline points="'+pts+'" stroke="#149d90" stroke-width="2.5" fill="none"/><text x="25" y="152" fill="currentColor" font-size="11">0°</text><text x="159" y="152" fill="currentColor" font-size="11">180°</text><text x="298" y="152" fill="currentColor" font-size="11">360°</text></svg><p>相电流瞬时值/峰值='+fmt(v,3)+'；沿固定正轴的磁动势/最大幅值='+fmt(v,3)+'。</p>';});}
+ function historyPulseDecomp(el){setup(el,'脉振磁动势分解为正、反向两个恒幅旋转分量',slider('em4-hpd-t','时间电角度（°）',0,360,5,45),[45],t=>{const x=cos(rad(t))/2,y=sin(rad(t))/2;const vec=(u,w,c)=>'<path d="M170 100L'+(170+120*u)+' '+(100-120*w)+'" stroke="'+c+'" stroke-width="3" fill="none"/><circle cx="'+(170+120*u)+'" cy="'+(100-120*w)+'" r="3" fill="'+c+'"/>';return '<svg viewBox="0 0 340 200" role="img" aria-label="正、反向旋转磁动势及其合成"><path d="M20 100H320M170 15V185" opacity=".3" stroke="currentColor"/><circle cx="170" cy="100" r="60" fill="none" stroke="currentColor" opacity=".3"/>'+vec(x,y,'#6579d9')+vec(x,-y,'#db7939')+vec(2*x,0,'#149d90')+'</svg><p>正/反向分量各0.5；合成磁动势沿固定轴='+fmt(2*x,3)+' Fφ₁，垂直分量相消。</p>';});}
+ function mount(root){root.querySelectorAll('[data-em-ch4]').forEach(el=>{if(el.dataset.emCh4==='historyPulse')historyPulse(el);else if(el.dataset.emCh4==='historyPulseDecomp')historyPulseDecomp(el);else if(el.dataset.emCh4==='historyFactors')historyFactors(el);else if(el.dataset.emCh4==='historyRotate')historyRotate(el);else if(el.dataset.emCh4==='historyQuiz')historyQuiz(el);else if(el.dataset.emCh4==='sourceChecklist')sourceChecklist(el);else if(el.dataset.emCh4==='star36')star36(el);else if(el.dataset.emCh4==='winding36')winding36(el);else if(el.dataset.emCh4==='factors36')factors36(el);else if(el.dataset.emCh4==='pulsation')pulsation(el);else if(el.dataset.emCh4==='winding')winding(el);else if(el.dataset.emCh4==='harmonic')harmonic(el);else if(el.dataset.emCh4==='torque')torque(el);});}
  window.LN_ACCh4={mount,factorCalc,pair36,star36Angle,pulseCalc};
 })();

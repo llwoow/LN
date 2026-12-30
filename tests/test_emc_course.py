@@ -7,7 +7,8 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / "courses" / "electromagnetic-compatibility"
-ASSIGN = runpy.run_path(str(ROOT / "scripts" / "build-reference-index.py"))["assignment"]
+INDEX = runpy.run_path(str(ROOT / "scripts" / "build-reference-index.py"))
+ASSIGN = INDEX["assignment"]
 
 
 class EMCCourseIntegrity(unittest.TestCase):
@@ -42,8 +43,12 @@ class EMCCourseIntegrity(unittest.TestCase):
                 payload = ASSIGN(ROOT / section["src"])
                 content = payload["html"]
                 self.assertNotIn('class="reading-reference"', content)
-                self.assertNotIn("印刷第", content)
-                self.assertNotIn("课件对应", content)
+                regular_doc=INDEX["Document"](content).root
+                for node in reversed(list(regular_doc.walk())):
+                    if 'ln-source-reading' in node.attrs.get('class','').split() and node.parent is not None: node.parent.children.remove(node)
+                regular=regular_doc.text()
+                self.assertNotIn("印刷第", regular)
+                self.assertNotIn("课件对应", regular)
                 self.assertIn(entry["number"] + " " + entry["title"], content)
                 for item in entry["subsections"]:
                     anchor = "part-" + item["number"].replace(".", "-")
@@ -113,7 +118,10 @@ class EMCCourseIntegrity(unittest.TestCase):
             # Only numbered display equations belong in the reference index.
             numbered = re.findall(r'\bdata-equation="([^"]+)"', html)
             self.assertEqual(len(numbered), len(ref["sections"][section_id]["equations"]))
-            self.assertEqual({n for n in numbered if n.startswith("U.")}, {eq["number"] for eq in ref["sections"][section_id]["equations"] if str(eq["number"]).startswith("U.")})
+            self.assertEqual({n for n in numbered if n.startswith("U.")}, {eq["number"] for eq in ref["sections"][section_id]["equations"] if str(eq["number"]).startswith("U.") and not str(eq["number"]).startswith("U.91.")})
+            history = [eq for eq in ref["sections"][section_id]["equations"] if str(eq["number"]).startswith("U.91.")]
+            self.assertEqual(len(history), sum(n.startswith("H.") for n in numbered))
+            self.assertEqual(len({eq["anchor"] for eq in history}), len(history))
             for display in displays:
                 ET.fromstring(display.group(0))
             self.assertIn("<figure ", html)
@@ -131,9 +139,9 @@ class EMCCourseIntegrity(unittest.TestCase):
         self.assertIn('data-emc-lab', html)
         self.assertIn('id="emc55-cancellation-figure"', html)
         ref = ASSIGN(ROOT / "generated/reference-index.js")["electromagnetic-compatibility"]
-        self.assertEqual([x["number"] for x in ref["sections"]["emc-5-5"]["equations"]],
+        self.assertEqual([x["number"] for x in ref["sections"]["emc-5-5"]["equations"] if (x["number"] or "").startswith("D.5.5.")],
                          ["D.5.5.1", "D.5.5.2", "D.5.5.3", "D.5.5.4", "D.5.5.5"])
-        self.assertEqual([x["number"] for x in ref["sections"]["emc-5-5"]["figures"]],
+        self.assertEqual([x["number"] for x in ref["sections"]["emc-5-5"]["figures"] if (x["number"] or "").startswith("5.5.")],
                          ["5.5.1", "5.5.2", "5.5.3", "5.5.4"])
         glossary = json.loads((DIR / "glossary.json").read_text(encoding="utf-8"))
         self.assertTrue({"active-filter", "active-inductor-filter", "active-capacitor-filter",

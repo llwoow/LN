@@ -98,10 +98,24 @@ def build_index():
                 if node.attrs.get('data-knowledge-terms'):
                     target['terms'] = node.attrs['data-knowledge-terms']
                 current[{'equation':'equations','figure':'figures','table':'tables'}[kind]].append(target); output['targets'].append(target)
+            # New history blocks are imported as a separate reading layer.
+            # Their generated labels must never renumber the previously published
+            # lesson's equations, figures or tables.
+            def historical(node):
+                while node is not None:
+                    if node.attrs.get('data-history-block') is not None:
+                        return True
+                    node = node.parent
+                return False
+            hist_counts = collections.Counter()
+            hist_prefix = str(course['sections'].index(section) + 1)
             source_equation_index = 0
             for i, node in enumerate(displays):
                 tags = [n for n in node.walk() if 'katex-tag' in n.classes or 'tag' in n.classes]
                 number = label(node.attrs.get('data-equation', '')) or node.attrs.get('data-equation-source-label') or (label(tags[0].text()) if tags else None)
+                if historical(node) and not (number or '').startswith('U.90.'):
+                    hist_counts['equation'] += 1
+                    number = 'U.91.' + hist_prefix + '.' + str(hist_counts['equation'])
                 aliases = []
                 siblings = [n for n in node.parent.children if isinstance(n,Element)]
                 position = siblings.index(node)
@@ -126,6 +140,9 @@ def build_index():
                         captions = [n for n in node.walk() if n.tag in {'figcaption', 'caption'}]
                         match = re.match(r'\s*(?:图|表)\s*(' + NUMBER + ')', captions[0].text()) if captions else None
                         number = normalize(match[1]) if match else None
+                    if historical(node) and not (number or '').startswith('H.90.'):
+                        hist_counts[kind] += 1
+                        number = 'H.91.' + hist_prefix + '.' + str(hist_counts[kind])
                     counter_key = (section['group'], prefix, kind)
                     if number and number.startswith(prefix + '.') and number.split('.')[-1].isdigit(): counters[counter_key] = max(counters[counter_key], int(number.split('.')[-1]))
                     if not number:
