@@ -3,7 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from playwright.sync_api import sync_playwright
 import threading
-ROOT=Path(__file__).resolve().parents[1]
+ROOT=Path(__file__).resolve().parents[1]/'dist'
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*args):pass
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)));threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -15,7 +15,7 @@ with sync_playwright() as p:
   page=b.new_page(viewport={'width':w,'height':840})
   errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   for name in pages:
-   page.goto(base+name,wait_until='domcontentloaded');main=page.locator('#lesson-body[data-lesson-key="automatic-control/'+name+'"] .ac-history-reading');main.wait_for(timeout=30000)
+   page.goto(base+name,wait_until='domcontentloaded');main=page.locator('#lesson-body[data-lesson-key="automatic-control/'+name+'"][aria-busy=false] .ac-history-reading');main.wait_for(timeout=30000)
    page.wait_for_function("document.querySelectorAll('[data-ac-history]:not([data-ac-history-mounted])').length === 0 && document.querySelectorAll('[data-ac-history-quiz]:not([data-ac-quiz-ready])').length===0",timeout=30000)
    page.evaluate('document.fonts.ready')
    controls=main.locator('[data-ac-history]')

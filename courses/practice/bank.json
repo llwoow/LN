@@ -14685,37 +14685,42 @@
       ],
       "prompt": "朋友邀请你今晚去看电影，但你有作业。哪句话最自然？",
       "promptHtml": "<p>朋友邀请你今晚去看电影，但你有作业。哪句话最自然？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "hint": "语境是朋友邀约，不是正式拒绝程序；拒绝邀请不必否认参加的意愿。",
+      "transfer": "如果朋友改约周六而仍有考试，先肯定邀请，再说明原因并提出另一时间。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "I refuse your invitation.",
-          "feedback": "此项不符合题目要求。I'd love to, but… 先表示接受邀请的意愿，再说明不便；A、C 生硬，D 的搭配不自然。"
+          "feedback": "补充误区辨析：refuse 语气过于正式生硬，未交代作业冲突。"
         },
         {
           "id": "B",
           "text": "I’d love to, but I have an assignment to finish.",
-          "feedback": "正确：I'd love to, but… 先表示接受邀请的意愿，再说明不便；A、C 生硬，D 的搭配不自然。"
+          "feedback": "补充解析（正确）：I'd love to 先表示愿意，but 再说明要完成作业，礼貌自然。"
         },
         {
           "id": "C",
           "text": "I can’t. Don’t ask me again.",
-          "feedback": "此项不符合题目要求。I'd love to, but… 先表示接受邀请的意愿，再说明不便；A、C 生硬，D 的搭配不自然。"
+          "feedback": "补充误区辨析：Don't ask me again 带有禁止再次邀请的意思，题目并无此意。"
         },
         {
           "id": "D",
           "text": "I am tied by homework.",
-          "feedback": "此项不符合题目要求。I'd love to, but… 先表示接受邀请的意愿，再说明不便；A、C 生硬，D 的搭配不自然。"
+          "feedback": "补充误区辨析：tied up with homework 才是忙于作业的常见搭配；tied by 不是这里的习语。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。I'd love to, but… 先表示接受邀请的意愿，再说明不便；A、C 生硬，D 的搭配不自然。"
+        "正确选项：B。I'd love to, but… 先表示接受邀请的意愿，再说明不便；A、C 生硬，D 的搭配不自然。",
+        "补充辨析：语境是朋友邀约，不是正式拒绝程序；拒绝邀请不必否认参加的意愿。",
+        "补充解析 · A：refuse 语气过于正式生硬，未交代作业冲突。",
+        "补充解析 · B：I'd love to 先表示愿意，but 再说明要完成作业，礼貌自然。",
+        "补充解析 · C：Don't ask me again 带有禁止再次邀请的意思，题目并无此意。",
+        "补充解析 · D：tied up with homework 才是忙于作业的常见搭配；tied by 不是这里的习语。"
       ]
     },
     {
@@ -14734,18 +14739,21 @@
       "prompt": "找出并改正下面句子的错误：\nI’d love going, but I’m tied up with a project.",
       "promptHtml": "<p>找出并改正下面句子的错误：</p>\n<p><em>I’d love going, but I’m tied up with a project.</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "transfer": "改正 I'd love seeing you, but I'm tied up in an assignment，并说明何处需改。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：I'd love to go, but I'm tied up with a project.",
         "would love to do 表示针对具体邀请的意愿；be tied up with 表示忙于。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：保留想参加与正忙于项目的转折关系。",
+        "补充自评要点：把 would love 后的 going 改为适合具体邀请的 to go。",
+        "补充自评要点：解释 be tied up with a project 的习语，不能逐字译为被绑住。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "保留想参加与正忙于项目的转折关系。",
+        "把 would love 后的 going 改为适合具体邀请的 to go。",
+        "解释 be tied up with a project 的习语，不能逐字译为被绑住。"
       ]
     },
     {
@@ -14764,18 +14772,21 @@
       "prompt": "用 2–3 句英语表达：\n“谢谢邀请！我很想去，但这周末得准备考试。我们能不能改到下周？”",
       "promptHtml": "<p>用 2–3 句英语表达：</p>\n<p>“谢谢邀请！我很想去，但这周末得准备考试。我们能不能改到下周？”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "transfer": "把下周改为周五下午，对另一种朋友邀约作出完整三步回应。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：Thanks for inviting me! I'd love to, but I have to study for an exam this weekend. Could we do it sometime next week instead?",
         "表达感谢、原因与明确的替代时间；不要求逐字一致。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：写出感谢对方邀请和自己想去。",
+        "补充自评要点：说明本周末需备考，不暗示不愿见面。",
+        "补充自评要点：用疑问句提出改至下周的具体替代安排。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "写出感谢对方邀请和自己想去。",
+        "说明本周末需备考，不暗示不愿见面。",
+        "用疑问句提出改至下周的具体替代安排。"
       ]
     },
     {
@@ -14793,32 +14804,36 @@
       ],
       "prompt": "同学说：“Could you send me the draft by Thursday?” 哪个理解正确？",
       "promptHtml": "<p>同学说：“Could you send me the draft by Thursday?” 哪个理解正确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "hint": "将行为 send 和时间边界 Thursday 分开理解。",
+      "transfer": "比较 send by Monday、send on Monday、send after Monday 分别允许哪几天发送。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "只能在周四发送",
-          "feedback": "此项不符合题目要求。by Thursday 表示最迟周四，通常包括周四；on Thursday 才专指周四。"
+          "feedback": "补充误区辨析：只能周四发送相当于 on Thursday；by 允许提早。"
         },
         {
           "id": "B",
           "text": "最迟周四发送",
-          "feedback": "正确：by Thursday 表示最迟周四，通常包括周四；on Thursday 才专指周四。"
+          "feedback": "补充解析（正确）：by Thursday 表示不晚于周四，周三发送也满足。"
         },
         {
           "id": "C",
           "text": "周四之后发送",
-          "feedback": "此项不符合题目要求。by Thursday 表示最迟周四，通常包括周四；on Thursday 才专指周四。"
+          "feedback": "补充误区辨析：周四之后应是 after Thursday，与 by 相反。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。by Thursday 表示最迟周四，通常包括周四；on Thursday 才专指周四。"
+        "正确选项：B。by Thursday 表示最迟周四，通常包括周四；on Thursday 才专指周四。",
+        "补充辨析：将行为 send 和时间边界 Thursday 分开理解。",
+        "补充解析 · A：只能周四发送相当于 on Thursday；by 允许提早。",
+        "补充解析 · B：by Thursday 表示不晚于周四，周三发送也满足。",
+        "补充解析 · C：周四之后应是 after Thursday，与 by 相反。"
       ]
     },
     {
@@ -14837,18 +14852,21 @@
       "prompt": "修改下面句子，使其语法正确、表达自然：\nCould you explain me what you mean?",
       "promptHtml": "<p>修改下面句子，使其语法正确、表达自然：</p>\n<p><em>Could you explain me what you mean?</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "transfer": "把 Explain me why the sensor failed 改写为礼貌疑问句。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：Could you explain to me what you mean?",
         "explain + 内容 + to + 人；也可说 Could you clarify what you mean?。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：保留请求解释原意的礼貌语气。",
+        "补充自评要点：使用 explain ... to me 或 explain to me ... 正确介词结构。",
+        "补充自评要点：不能把 explain me 当成 explain 的双宾语结构。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "保留请求解释原意的礼貌语气。",
+        "使用 explain ... to me 或 explain to me ... 正确介词结构。",
+        "不能把 explain me 当成 explain 的双宾语结构。"
       ]
     },
     {
@@ -14867,18 +14885,21 @@
       "prompt": "用2–3句英文表达：\n“我可以帮你检查报告，但想先确认一下：你希望我检查计算结果，还是只检查格式？我周四之前可以完成。”",
       "promptHtml": "<p>用2–3句英文表达：</p>\n<p>“我可以帮你检查报告，但想先确认一下：你希望我检查计算结果，还是只检查格式？我周四之前可以完成。”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "transfer": "改写为检查数据还是图表、最迟周三交付的项目协作消息。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：I can help you check the report, but I'd like to clarify something first. Do you want me to check the calculations or just the formatting? I can get it done by Thursday.",
         "保留愿意帮忙、确认工作范围、明确截止时间三个信息。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：表达愿意帮助检查报告。",
+        "补充自评要点：用 whether 或 or 询问对方要求检查计算结果还是格式。",
+        "补充自评要点：明确最迟周四完成，区分 by 与 on。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "表达愿意帮助检查报告。",
+        "用 whether 或 or 询问对方要求检查计算结果还是格式。",
+        "明确最迟周四完成，区分 by 与 on。"
       ]
     },
     {
@@ -14896,32 +14917,36 @@
       ],
       "prompt": "I’ll get back to you by seven.\n这句话最准确的含义是什么？",
       "promptHtml": "<p><em>I’ll get back to you by seven.</em></p>\n<p>这句话最准确的含义是什么？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "hint": "get back to someone 是稍后回复某人，与完成整项工作是不同的事件。",
+      "transfer": "区分 I'll get back to you by nine 与 I'll finish the task by nine 的承诺对象。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "我七点一定完成任务。",
-          "feedback": "此项不符合题目要求。get back to you 是回复你，by seven 表示最迟七点。"
+          "feedback": "补充误区辨析：get back 并不承诺完成任务，by 也不是必须七点整。"
         },
         {
           "id": "B",
           "text": "我最迟七点回复你。",
-          "feedback": "正确：get back to you 是回复你，by seven 表示最迟七点。"
+          "feedback": "补充解析（正确）：by seven 修饰回复的最后期限，不晚于七点。"
         },
         {
           "id": "C",
           "text": "我七点之后再联系你。",
-          "feedback": "此项不符合题目要求。get back to you 是回复你，by seven 表示最迟七点。"
+          "feedback": "补充误区辨析：七点之后是 after seven，不符合截止表达。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。get back to you 是回复你，by seven 表示最迟七点。"
+        "正确选项：B。get back to you 是回复你，by seven 表示最迟七点。",
+        "补充辨析：get back to someone 是稍后回复某人，与完成整项工作是不同的事件。",
+        "补充解析 · A：get back 并不承诺完成任务，by 也不是必须七点整。",
+        "补充解析 · B：by seven 修饰回复的最后期限，不晚于七点。",
+        "补充解析 · C：七点之后是 after seven，不符合截止表达。"
       ]
     },
     {
@@ -14940,18 +14965,21 @@
       "prompt": "找出并改正下面句子中的错误：\nI’ll get back to you until Friday.",
       "promptHtml": "<p>找出并改正下面句子中的错误：</p>\n<p><em>I’ll get back to you until Friday.</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "transfer": "分别写“最迟周五回复”和“周五前不会回复”。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：I'll get back to you by Friday.",
         "by 表示截止；until 一般用于延续，也可用于否定句 I won't get back to you until Friday。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：保留稍后回复对方的意思。",
+        "补充自评要点：用 by Friday 标明最迟回复的时间点。",
+        "补充自评要点：解释 until 适合持续状态或否定结构，不能在本题直接替换 by。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "保留稍后回复对方的意思。",
+        "用 by Friday 标明最迟回复的时间点。",
+        "解释 until 适合持续状态或否定结构，不能在本题直接替换 by。"
       ]
     },
     {
@@ -14970,18 +14998,21 @@
       "prompt": "同学希望你今晚帮忙检查代码。请用2–3句英文表达：\n“我今天手头事情很多。你觉得大概要花多久？如果只需要半小时，我应该能在晚饭后抽出时间。”",
       "promptHtml": "<p>同学希望你今晚帮忙检查代码。请用2–3句英文表达：</p>\n<p>“我今天手头事情很多。你觉得大概要花多久？如果只需要半小时，我应该能在晚饭后抽出时间。”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "transfer": "将晚饭后替换为下课后，只有任务不超过一小时才承诺协助。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：I've got a lot on my plate today. How long do you think it'll take? If it only takes half an hour, I should be able to fit it in after dinner.",
         "说明目前任务、预计耗时和条件性安排；if 从句用一般现在时。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：使用 have a lot on one's plate 等表达说明当前手头事多。",
+        "补充自评要点：询问对方预计任务耗时而非立即承诺。",
+        "补充自评要点：以只需半小时为真实可能条件，说晚餐后预计可以安排。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "使用 have a lot on one's plate 等表达说明当前手头事多。",
+        "询问对方预计任务耗时而非立即承诺。",
+        "以只需半小时为真实可能条件，说晚餐后预计可以安排。"
       ]
     },
     {
@@ -14999,32 +15030,36 @@
       ],
       "prompt": "你想把有问题的耳机换成新的一副，哪句最合适？",
       "promptHtml": "<p>你想把有问题的耳机换成新的一副，哪句最合适？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "先确定请求是更换实物而非返回货款。",
+      "transfer": "分别向店员提出换同型号耳机和退回付款的请求。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "Could I exchange these for a new pair?",
-          "feedback": "正确：exchange A for B 表示把 A 换成 B；refund 指退款。"
+          "feedback": "补充解析（正确）：exchange A for B 表示用原来这件换一件新的，符合目的。"
         },
         {
           "id": "B",
           "text": "Could I refund these into a new pair?",
-          "feedback": "此项不符合题目要求。exchange A for B 表示把 A 换成 B；refund 指退款。"
+          "feedback": "补充误区辨析：refund 指归还货款，不能用 refund ... into a new pair 表示换货。"
         },
         {
           "id": "C",
           "text": "Could I change these to money?",
-          "feedback": "此项不符合题目要求。exchange A for B 表示把 A 换成 B；refund 指退款。"
+          "feedback": "补充误区辨析：change these to money 含义偏向变成钱，既不符合目的也不自然。"
         }
       ],
       "answer": [
         "A"
       ],
       "steps": [
-        "正确选项：A。exchange A for B 表示把 A 换成 B；refund 指退款。"
+        "正确选项：A。exchange A for B 表示把 A 换成 B；refund 指退款。",
+        "补充辨析：先确定请求是更换实物而非返回货款。",
+        "补充解析 · A：exchange A for B 表示用原来这件换一件新的，符合目的。",
+        "补充解析 · B：refund 指归还货款，不能用 refund ... into a new pair 表示换货。",
+        "补充解析 · C：change these to money 含义偏向变成钱，既不符合目的也不自然。"
       ]
     },
     {
@@ -15043,18 +15078,21 @@
       "prompt": "修改句子中的错误：\nSomething seems wrong with this headphones.",
       "promptHtml": "<p>修改句子中的错误：</p>\n<p><em>Something seems wrong with this headphones.</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "在 this charger、these earphones 与 this pair of earphones 三个语境中分别描述故障。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：Something seems wrong with these headphones.",
         "headphones 是复数；指一副耳机仍可用 these；也可说 this pair of headphones。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：保持耳机有问题的原意。",
+        "补充自评要点：使用复数 these headphones，或单数 this pair of headphones。",
+        "补充自评要点：句子的系动词 seems 与主语 something 一致，不能误改。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "保持耳机有问题的原意。",
+        "使用复数 these headphones，或单数 this pair of headphones。",
+        "句子的系动词 seems 与主语 something 一致，不能误改。"
       ]
     },
     {
@@ -15073,18 +15111,21 @@
       "prompt": "用2–3句英语向店员说明：\n“我昨天买了这个充电器，但它不能正常工作。我有收据。请问可以退款吗？”",
       "promptHtml": "<p>用2–3句英语向店员说明：</p>\n<p>“我昨天买了这个充电器，但它不能正常工作。我有收据。请问可以退款吗？”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "把产品换成上周购买的鼠标，改为请求换一件而非退款。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：I bought this charger yesterday, but it isn't working properly. I have the receipt. Could I get a refund?",
         "明确购买时间、问题、收据、退款请求。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：说明购买时间是昨天且充电器无法正常工作。",
+        "补充自评要点：说明保留收据（receipt）。",
+        "补充自评要点：礼貌询问退款而不是换货。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "说明购买时间是昨天且充电器无法正常工作。",
+        "说明保留收据（receipt）。",
+        "礼貌询问退款而不是换货。"
       ]
     },
     {
@@ -15102,32 +15143,36 @@
       ],
       "prompt": "Could we push the meeting back to three?\n这句话最准确的含义是什么？",
       "promptHtml": "<p><em>Could we push the meeting back to three?</em></p>\n<p>这句话最准确的含义是什么？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "时间副词 back 在日程语境下表示往后移，不是向更早移。",
+      "transfer": "原定下午两点，改为一点或四点，分别用 move up 与 push back 表达。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "能把会议提前到三点吗？",
-          "feedback": "此项不符合题目要求。push back 表示推迟，move up 表示提前。"
+          "feedback": "补充误区辨析：提前到三点应使用 move the meeting up to three。"
         },
         {
           "id": "B",
           "text": "能把会议推迟到三点吗？",
-          "feedback": "正确：push back 表示推迟，move up 表示提前。"
+          "feedback": "补充解析（正确）：push the meeting back to three 表示把会议推迟到三点。"
         },
         {
           "id": "C",
           "text": "能把会议取消三次吗？",
-          "feedback": "此项不符合题目要求。push back 表示推迟，move up 表示提前。"
+          "feedback": "补充误区辨析：to three 标明新的时间点，不表示三次，也没有取消。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。push back 表示推迟，move up 表示提前。"
+        "正确选项：B。push back 表示推迟，move up 表示提前。",
+        "补充辨析：时间副词 back 在日程语境下表示往后移，不是向更早移。",
+        "补充解析 · A：提前到三点应使用 move the meeting up to three。",
+        "补充解析 · B：push the meeting back to three 表示把会议推迟到三点。",
+        "补充解析 · C：to three 标明新的时间点，不表示三次，也没有取消。"
       ]
     },
     {
@@ -15146,18 +15191,21 @@
       "prompt": "将下面这句不自然的英语改成地道表达：\nDoes seven thirty convenient for you?",
       "promptHtml": "<p>将下面这句不自然的英语改成地道表达：</p>\n<p><em>Does seven thirty convenient for you?</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "分别用 work for 和 convenient 询问八点是否方便。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：Does seven thirty work for you?",
         "work for 表示对某人方便；也可说 Is seven thirty convenient for you?，convenient 是形容词。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：询问七点半对对方是否方便。",
+        "补充自评要点：使用 Does seven thirty work for you? 或 Is seven thirty convenient for you?。",
+        "补充自评要点：避免 does 直接支配形容词 convenient，说明句法。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "询问七点半对对方是否方便。",
+        "使用 Does seven thirty work for you? 或 Is seven thirty convenient for you?。",
+        "避免 does 直接支配形容词 convenient，说明句法。"
       ]
     },
     {
@@ -15176,18 +15224,21 @@
       "prompt": "请用2–3句英语告诉朋友：\n“抱歉，我临时有点事，可能会迟到。我们能把见面时间推迟到下午四点吗？如果不方便，我们可以改天。”",
       "promptHtml": "<p>请用2–3句英语告诉朋友：</p>\n<p>“抱歉，我临时有点事，可能会迟到。我们能把见面时间推迟到下午四点吗？如果不方便，我们可以改天。”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "原约三点，可能晚到半小时；提出改到四点或择日。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：Sorry, something came up, and I might be late. Could we push our meeting back to four? If that doesn't work for you, can we take a rain check?",
         "说明临时有事、可能迟到、推迟至四点和另择日期。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：表达歉意、临时有事并可能迟到。",
+        "补充自评要点：提出把见面推迟到下午四点，用 push back 或等效表达。",
+        "补充自评要点：若四点不便，应提出另一天；时间和不确定程度不能遗漏。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "表达歉意、临时有事并可能迟到。",
+        "提出把见面推迟到下午四点，用 push back 或等效表达。",
+        "若四点不便，应提出另一天；时间和不确定程度不能遗漏。"
       ]
     },
     {
@@ -15205,32 +15256,36 @@
       ],
       "prompt": "The restaurant is a bit pricey, but the portions are generous.\n这句话的准确含义是？",
       "promptHtml": "<p><em>The restaurant is a bit pricey, but the portions are generous.</em></p>\n<p>这句话的准确含义是？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "句中的 but 连接价格与分量两方面评价。",
+      "transfer": "用 a bit pricey but worth trying 表达自己对一家餐厅的评价，并指出不同于分量评价。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "餐厅有点贵，但分量很足。",
-          "feedback": "正确：pricey 表示价格较高，generous portions 表示分量充足。"
+          "feedback": "补充解析（正确）：pricey 是有点贵；generous portions 是分量较足。"
         },
         {
           "id": "B",
           "text": "餐厅很便宜，而且服务很热情。",
-          "feedback": "此项不符合题目要求。pricey 表示价格较高，generous portions 表示分量充足。"
+          "feedback": "补充误区辨析：价格和服务都与原句不符；generous 在此修饰 portions，不表示服务热情。"
         },
         {
           "id": "C",
           "text": "餐厅价格合理，但分量很少。",
-          "feedback": "此项不符合题目要求。pricey 表示价格较高，generous portions 表示分量充足。"
+          "feedback": "补充误区辨析：pricey 不是价格合理，generous 也不是分量少。"
         }
       ],
       "answer": [
         "A"
       ],
       "steps": [
-        "正确选项：A。pricey 表示价格较高，generous portions 表示分量充足。"
+        "正确选项：A。pricey 表示价格较高，generous portions 表示分量充足。",
+        "补充辨析：句中的 but 连接价格与分量两方面评价。",
+        "补充解析 · A：pricey 是有点贵；generous portions 是分量较足。",
+        "补充解析 · B：价格和服务都与原句不符；generous 在此修饰 portions，不表示服务热情。",
+        "补充解析 · C：pricey 不是价格合理，generous 也不是分量少。"
       ]
     },
     {
@@ -15249,18 +15304,21 @@
       "prompt": "改正句子中的语法错误：\nThis restaurant is worth to try.",
       "promptHtml": "<p>改正句子中的语法错误：</p>\n<p><em>This restaurant is worth to try.</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "将 restaurant 换成 method，分别用 worth 和 worthwhile 改写。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：This restaurant is worth trying.",
         "worth + doing，不是 worth + to do。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：完整保留餐厅值得尝试的意思。",
+        "补充自评要点：使用 worth trying 或等效 worthwhile 结构。",
+        "补充自评要点：说明 worth 与 to try 直接搭配的问题。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "完整保留餐厅值得尝试的意思。",
+        "使用 worth trying 或等效 worthwhile 结构。",
+        "说明 worth 与 to try 直接搭配的问题。"
       ]
     },
     {
@@ -15279,18 +15337,21 @@
       "prompt": "用2–3句英文表达：\n“我听说那家餐厅评价不错，但看起来有点贵。如果分量很足，我愿意试试。”",
       "promptHtml": "<p>用2–3句英文表达：</p>\n<p>“我听说那家餐厅评价不错，但看起来有点贵。如果分量很足，我愿意试试。”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "把餐厅改为新的咖啡店，评价不错但远，若环境安静则愿意去。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：I've heard good things about that restaurant, but it looks a bit pricey. If the portions are generous, I'd be willing to give it a try.",
         "交代评价、顾虑和愿意尝试的条件。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：说明听说餐厅评价不错但价格偏高。",
+        "补充自评要点：用 if 条件句指出分量充足时愿意试。",
+        "补充自评要点：自然使用 give it a try、be willing to 等，不误写客观价格结论。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "说明听说餐厅评价不错但价格偏高。",
+        "用 if 条件句指出分量充足时愿意试。",
+        "自然使用 give it a try、be willing to 等，不误写客观价格结论。"
       ]
     },
     {
@@ -15308,32 +15369,36 @@
       ],
       "prompt": "I’m more of a sci-fi person, but I’m in the mood for a comedy tonight.\n这句话说明什么？",
       "promptHtml": "<p><em>I’m more of a sci-fi person, but I’m in the mood for a comedy tonight.</em></p>\n<p>这句话说明什么？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "区分 generally prefer 与今晚的一时兴致，but 是转折线索。",
+      "transfer": "用 I'm more of a ... person, but I'm in the mood for ... tonight 描述日常饮食与今晚选择。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "平时更喜欢科幻片，但今晚想看喜剧。",
-          "feedback": "正确：be more of a sci-fi person 表示通常偏爱科幻片；be in the mood for 表示当下想要。"
+          "feedback": "补充解析（正确）：more of a sci-fi person 描述一般偏好；tonight 明确当下想看喜剧。"
         },
         {
           "id": "B",
           "text": "平时只看喜剧，今晚想看科幻片。",
-          "feedback": "此项不符合题目要求。be more of a sci-fi person 表示通常偏爱科幻片；be in the mood for 表示当下想要。"
+          "feedback": "补充误区辨析：把长期偏好与今晚选择互换，还把 more of 误读为 only。"
         },
         {
           "id": "C",
           "text": "既不喜欢科幻片，也不喜欢喜剧。",
-          "feedback": "此项不符合题目要求。be more of a sci-fi person 表示通常偏爱科幻片；be in the mood for 表示当下想要。"
+          "feedback": "补充误区辨析：原话正面表达科幻片偏好及喜剧意愿，并不表示两者都不喜欢。"
         }
       ],
       "answer": [
         "A"
       ],
       "steps": [
-        "正确选项：A。be more of a sci-fi person 表示通常偏爱科幻片；be in the mood for 表示当下想要。"
+        "正确选项：A。be more of a sci-fi person 表示通常偏爱科幻片；be in the mood for 表示当下想要。",
+        "补充辨析：区分 generally prefer 与今晚的一时兴致，but 是转折线索。",
+        "补充解析 · A：more of a sci-fi person 描述一般偏好；tonight 明确当下想看喜剧。",
+        "补充解析 · B：把长期偏好与今晚选择互换，还把 more of 误读为 only。",
+        "补充解析 · C：原话正面表达科幻片偏好及喜剧意愿，并不表示两者都不喜欢。"
       ]
     },
     {
@@ -15352,18 +15417,21 @@
       "prompt": "修改下面的句子，使其正确、自然：\nI’d rather to watch a comedy tonight.",
       "promptHtml": "<p>修改下面的句子，使其正确、自然：</p>\n<p><em>I’d rather to watch a comedy tonight.</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "用 I'd rather read a novel than watch TV 表达另一项偏好，比较 than 后的动词。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：I'd rather watch a comedy tonight.",
         "would rather 后接动词原形。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：表达今晚更想看喜剧。",
+        "补充自评要点：使用 would rather + 动词原形 watch，而非 rather to watch。",
+        "补充自评要点：自然保留 tonight 的时间限定。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "表达今晚更想看喜剧。",
+        "使用 would rather + 动词原形 watch，而非 rather to watch。",
+        "自然保留 tonight 的时间限定。"
       ]
     },
     {
@@ -15382,18 +15450,21 @@
       "prompt": "请用2–3句英文告诉朋友：\n“我平时更喜欢科幻电影，但今晚没心情看太严肃的东西。我更想看一部轻松的喜剧，你觉得怎么样？”",
       "promptHtml": "<p>请用2–3句英文告诉朋友：</p>\n<p>“我平时更喜欢科幻电影，但今晚没心情看太严肃的东西。我更想看一部轻松的喜剧，你觉得怎么样？”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "用 more of ... 与 in the mood for ... 表达日常与今晚不同的运动偏好并征求同伴意见。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：I'm more of a sci-fi person, but I'm not in the mood for anything too serious tonight. I'd rather watch a light comedy. What do you think?",
         "对比一般偏好与当晚意愿，并询问对方想法。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：说明平时偏爱科幻片。",
+        "补充自评要点：说明今晚不想看严肃内容、更愿意看轻松喜剧。",
+        "补充自评要点：以提问方式询问对方，而非替对方决定。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "说明平时偏爱科幻片。",
+        "说明今晚不想看严肃内容、更愿意看轻松喜剧。",
+        "以提问方式询问对方，而非替对方决定。"
       ]
     },
     {
@@ -15411,32 +15482,36 @@
       ],
       "prompt": "I see your point, but I’m not sure we have enough time.\n说话者主要想表达什么？",
       "promptHtml": "<p><em>I see your point, but I’m not sure we have enough time.</em></p>\n<p>说话者主要想表达什么？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "先认可理解，再看 but 后提出的限制。",
+      "transfer": "把时间不足改为预算不足，仍先认可观点再提出顾虑。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "完全赞同，没有任何顾虑。",
-          "feedback": "此项不符合题目要求。I see your point 表示理解，but 引出时间不足的顾虑。"
+          "feedback": "补充误区辨析：I see your point 不等于同意全部方案，not sure 表示有顾虑。"
         },
         {
           "id": "B",
           "text": "理解对方观点，但担心时间不足。",
-          "feedback": "正确：I see your point 表示理解，but 引出时间不足的顾虑。"
+          "feedback": "补充解析（正确）：先表示理解观点，再委婉质疑准备时间是否充足。"
         },
         {
           "id": "C",
           "text": "认为对方的观点完全错误。",
-          "feedback": "此项不符合题目要求。I see your point 表示理解，but 引出时间不足的顾虑。"
+          "feedback": "补充误区辨析：原句针对时间条件，并没有宣称对方观点完全错误。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。I see your point 表示理解，but 引出时间不足的顾虑。"
+        "正确选项：B。I see your point 表示理解，but 引出时间不足的顾虑。",
+        "补充辨析：先认可理解，再看 but 后提出的限制。",
+        "补充解析 · A：I see your point 不等于同意全部方案，not sure 表示有顾虑。",
+        "补充解析 · B：先表示理解观点，再委婉质疑准备时间是否充足。",
+        "补充解析 · C：原句针对时间条件，并没有宣称对方观点完全错误。"
       ]
     },
     {
@@ -15455,18 +15530,21 @@
       "prompt": "修改下面的句子：\nMy concern is we don’t have enough time for prepare.",
       "promptHtml": "<p>修改下面的句子：</p>\n<p><em>My concern is we don’t have enough time for prepare.</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "造句说明预算不足，改用 enough money to buy the equipment。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：My concern is that we don't have enough time to prepare.",
         "enough time to do；that 引导表语从句，此处可省略。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：完整保留担忧的是准备时间不足。",
+        "补充自评要点：用 enough time to prepare，或 enough time for preparing。",
+        "补充自评要点：使用 My concern is (that) 引出担忧内容，避免 for prepare。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "完整保留担忧的是准备时间不足。",
+        "用 enough time to prepare，或 enough time for preparing。",
+        "使用 My concern is (that) 引出担忧内容，避免 for prepare。"
       ]
     },
     {
@@ -15485,18 +15563,21 @@
       "prompt": "同学建议在项目展示中加入复杂的现场演示。请用2–3句英语表达：\n“我理解你的想法，这确实能让展示更有吸引力。但我担心我们准备时间不够。要不我们提前录制一段演示？”",
       "promptHtml": "<p>同学建议在项目展示中加入复杂的现场演示。请用2–3句英语表达：</p>\n<p>“我理解你的想法，这确实能让展示更有吸引力。但我担心我们准备时间不够。要不我们提前录制一段演示？”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "若同学建议增加现场实验但设备不稳定，认可优点并提出预录制方案。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：I see your point; it would make the presentation more engaging. My concern is that we don't have enough time to prepare. What if we recorded a demo in advance?",
         "认可好处、提出准备时间顾虑并给出替代方案。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：先认可现场演示能提升展示吸引力。",
+        "补充自评要点：指出准备时间不够，不把顾虑说成对观点的否定。",
+        "补充自评要点：提出提前录制演示这一具体替代方案，语气建设性。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "先认可现场演示能提升展示吸引力。",
+        "指出准备时间不够，不把顾虑说成对观点的否定。",
+        "提出提前录制演示这一具体替代方案，语气建设性。"
       ]
     },
     {
@@ -15514,32 +15595,36 @@
       ],
       "prompt": "I thought the exam would be difficult, but it turned out to be quite easy.",
       "promptHtml": "<p><em>I thought the exam would be difficult, but it turned out to be quite easy.</em></p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "thought 表示原先看法，turned out 引出后来确认的实际情况。",
+      "transfer": "用 I thought ... but it turned out ... 比较预计很轻松、实际很难的一次作业。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "我觉得考试很难，所以最终放弃了。",
-          "feedback": "此项不符合题目要求。thought 是原先的想法，turned out to be 表示最终揭示的实际情况。"
+          "feedback": "补充误区辨析：原文没有放弃考试的动作；quit 也没有出现。"
         },
         {
           "id": "B",
           "text": "我原以为考试很难，结果却相当简单。",
-          "feedback": "正确：thought 是原先的想法，turned out to be 表示最终揭示的实际情况。"
+          "feedback": "补充解析（正确）：原先认为会困难，实际发现却相当简单。"
         },
         {
           "id": "C",
           "text": "我原以为考试很简单，结果却很难。",
-          "feedback": "此项不符合题目要求。thought 是原先的想法，turned out to be 表示最终揭示的实际情况。"
+          "feedback": "补充误区辨析：把 difficult 和 quite easy 的时间先后关系颠倒。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。thought 是原先的想法，turned out to be 表示最终揭示的实际情况。"
+        "正确选项：B。thought 是原先的想法，turned out to be 表示最终揭示的实际情况。",
+        "补充辨析：thought 表示原先看法，turned out 引出后来确认的实际情况。",
+        "补充解析 · A：原文没有放弃考试的动作；quit 也没有出现。",
+        "补充解析 · B：原先认为会困难，实际发现却相当简单。",
+        "补充解析 · C：把 difficult 和 quite easy 的时间先后关系颠倒。"
       ]
     },
     {
@@ -15558,18 +15643,21 @@
       "prompt": "I ended up to spend two hours fixing the problem.",
       "promptHtml": "<p><em>I ended up to spend two hours fixing the problem.</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "改正 We ended up to spend an hour check the report。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：I ended up spending two hours fixing the problem.",
         "end up doing 表示最终做了某事。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：表达最终为修问题花费两小时。",
+        "补充自评要点：把 end up 后的不定式换成 spending。",
+        "补充自评要点：保留 spend time doing 结构，用 fixing 表示所花时间做的事。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "表达最终为修问题花费两小时。",
+        "把 end up 后的不定式换成 spending。",
+        "保留 spend time doing 结构，用 fixing 表示所花时间做的事。"
       ]
     },
     {
@@ -15588,18 +15676,21 @@
       "prompt": "用英语表达下面两句话：\n“我原以为是软件的问题。后来发现，我只是忽略了一个重要细节。”",
       "promptHtml": "<p>用英语表达下面两句话：</p>\n<p>“我原以为是软件的问题。后来发现，我只是忽略了一个重要细节。”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "原以为电池故障，后来发现是连接线没插好，用 thought 与 turned out 叙述。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：I thought it was a software problem. It turned out that I'd just overlooked an important detail.",
         "区分原先推测与后来发现；过去完成时用于早于发现的忽略。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：先表述原本以为是软件问题。",
+        "补充自评要点：用 turned out 或 later found out 表达随后发现。",
+        "补充自评要点：说明其实是自己忽略了重要细节，前后时间逻辑清楚。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "先表述原本以为是软件问题。",
+        "用 turned out 或 later found out 表达随后发现。",
+        "说明其实是自己忽略了重要细节，前后时间逻辑清楚。"
       ]
     },
     {
@@ -15617,32 +15708,36 @@
       ],
       "prompt": "A: Do you think he’ll finish the project tonight?\nB: I wouldn’t count on it.\nB 真正想表达什么？",
       "promptHtml": "<p>A: Do you think he’ll finish the project tonight?</p>\n<p>B: I wouldn’t count on it.</p>\n<p>B 真正想表达什么？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "count on 在这里表示指望某事发生。",
+      "transfer": "区分 I wouldn't count on it、I doubt it 和 I'm sure he won't 的确信程度。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "他肯定无法完成项目。",
-          "feedback": "此项不符合题目要求。I wouldn't count on it 表示不要过度指望，不等于绝对不可能。"
+          "feedback": "补充误区辨析：wouldn't count on it 表示不大可靠，不是断言不可能。"
         },
         {
           "id": "B",
           "text": "我认为他会按时完成项目。",
-          "feedback": "此项不符合题目要求。I wouldn't count on it 表示不要过度指望，不等于绝对不可能。"
+          "feedback": "补充误区辨析：原句明确不愿指望按时完成，因此不能推出很有把握。"
         },
         {
           "id": "C",
           "text": "他可能完成，但最好不要指望这一点。",
-          "feedback": "正确：I wouldn't count on it 表示不要过度指望，不等于绝对不可能。"
+          "feedback": "补充解析（正确）：保留事情仍可能完成、但不宜依赖的推测强度。"
         }
       ],
       "answer": [
         "C"
       ],
       "steps": [
-        "正确选项：C。I wouldn't count on it 表示不要过度指望，不等于绝对不可能。"
+        "正确选项：C。I wouldn't count on it 表示不要过度指望，不等于绝对不可能。",
+        "补充辨析：count on 在这里表示指望某事发生。",
+        "补充解析 · A：wouldn't count on it 表示不大可靠，不是断言不可能。",
+        "补充解析 · B：原句明确不愿指望按时完成，因此不能推出很有把握。",
+        "补充解析 · C：保留事情仍可能完成、但不宜依赖的推测强度。"
       ]
     },
     {
@@ -15661,18 +15756,21 @@
       "prompt": "找出并修改下面句子中的错误：\nAs far as I know, nothing has confirmed yet.",
       "promptHtml": "<p>找出并修改下面句子中的错误：</p>\n<p><em>As far as I know, nothing has confirmed yet.</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "比较 The team hasn't confirmed it yet 与 It hasn't been confirmed yet 的主被动关系。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：As far as I know, nothing has been confirmed yet.",
         "nothing 为 confirm 的承受者，用现在完成时被动结构 has been confirmed。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：保持“据我所知，截至目前没有确认的消息”。",
+        "补充自评要点：使用 present perfect passive：has been confirmed。",
+        "补充自评要点：nothing 为 confirm 的承受者；yet 强调截止当前未发生。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "保持“据我所知，截至目前没有确认的消息”。",
+        "使用 present perfect passive：has been confirmed。",
+        "nothing 为 confirm 的承受者；yet 强调截止当前未发生。"
       ]
     },
     {
@@ -15691,18 +15789,21 @@
       "prompt": "用两句英文表达：\n“据说考试可能会延期，但据我所知，还没有任何消息得到确认。”",
       "promptHtml": "<p>用两句英文表达：</p>\n<p>“据说考试可能会延期，但据我所知，还没有任何消息得到确认。”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "转述传闻实验改期，同时说明尚未看到正式通知。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：Apparently, the exam may be postponed. As far as I know, nothing has been confirmed yet.",
         "区分听闻/推测与尚未确认的事实状态。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：区分听闻的延期传言与已证实的事实。",
+        "补充自评要点：用 apparently / may / might 表达延期不确定。",
+        "补充自评要点：用 as far as I know 和 haven't been confirmed yet 表达当前未确认，不作绝对断言。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "区分听闻的延期传言与已证实的事实。",
+        "用 apparently / may / might 表达延期不确定。",
+        "用 as far as I know 和 haven't been confirmed yet 表达当前未确认，不作绝对断言。"
       ]
     },
     {
@@ -15720,32 +15821,36 @@
       ],
       "prompt": "朋友对你说：\nSorry about yesterday. I’ll make it up to you.\n他想表达什么？",
       "promptHtml": "<p>朋友对你说：</p>\n<p><em>Sorry about yesterday. I’ll make it up to you.</em></p>\n<p>他想表达什么？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "Sorry about yesterday 表示已承认造成不便，句中行动是未来补偿。",
+      "transfer": "若弄坏朋友的物品，用 sorry about 和 make it up to someone 表达承担责任。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "他想编造一个理由解释昨天的事情。",
-          "feedback": "此项不符合题目要求。make it up to someone 是弥补对某人造成的不便，并非编造理由。"
+          "feedback": "补充误区辨析：make up an excuse 才是编造借口；make it up to you 是弥补。"
         },
         {
           "id": "B",
           "text": "他想让你忘记昨天发生的事情。",
-          "feedback": "此项不符合题目要求。make it up to someone 是弥补对某人造成的不便，并非编造理由。"
+          "feedback": "补充误区辨析：不是要求对方忘记，而是承诺通过行动补偿。"
         },
         {
           "id": "C",
           "text": "他为昨天的事情道歉，并打算弥补你。",
-          "feedback": "正确：make it up to someone 是弥补对某人造成的不便，并非编造理由。"
+          "feedback": "补充解析（正确）：Sorry + make it up to you 组合完成道歉及补偿承诺。"
         }
       ],
       "answer": [
         "C"
       ],
       "steps": [
-        "正确选项：C。make it up to someone 是弥补对某人造成的不便，并非编造理由。"
+        "正确选项：C。make it up to someone 是弥补对某人造成的不便，并非编造理由。",
+        "补充辨析：Sorry about yesterday 表示已承认造成不便，句中行动是未来补偿。",
+        "补充解析 · A：make up an excuse 才是编造借口；make it up to you 是弥补。",
+        "补充解析 · B：不是要求对方忘记，而是承诺通过行动补偿。",
+        "补充解析 · C：Sorry + make it up to you 组合完成道歉及补偿承诺。"
       ]
     },
     {
@@ -15764,18 +15869,21 @@
       "prompt": "修改下面的句子：\nWe were supposed meeting at six.",
       "promptHtml": "<p>修改下面的句子：</p>\n<p><em>We were supposed meeting at six.</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "用 be supposed to 表达原本应在九点交报告却尚未交。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：We were supposed to meet at six.",
         "be supposed to do 表示预定或应该做某事。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：保留原定六点见面这一安排。",
+        "补充自评要点：使用 were supposed to meet；to 后接原形。",
+        "补充自评要点：准确区别计划与实际发生，不把原定见面说成已确定见到。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "保留原定六点见面这一安排。",
+        "使用 were supposed to meet；to 后接原形。",
+        "准确区别计划与实际发生，不把原定见面说成已确定见到。"
       ]
     },
     {
@@ -15794,18 +15902,21 @@
       "prompt": "朋友临时取消约定，请用英文回应：\n“我理解你最近事情很多，但下次请提前告诉我一声。”",
       "promptHtml": "<p>朋友临时取消约定，请用英文回应：</p>\n<p>“我理解你最近事情很多，但下次请提前告诉我一声。”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "同伴临时取消实验时，写一个既体谅又要求提前通知的回应。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：I understand you've had a lot on your plate lately, but please give me a heads-up next time.",
         "先表示理解，再明确希望提前通知。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：先承认朋友近期很忙，语气理解。",
+        "补充自评要点：明确提出下次提前告知的要求。",
+        "补充自评要点：用 give me a heads-up 或 let me know in advance，不强行添加责备。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "先承认朋友近期很忙，语气理解。",
+        "明确提出下次提前告知的要求。",
+        "用 give me a heads-up 或 let me know in advance，不强行添加责备。"
       ]
     },
     {
@@ -15823,32 +15934,36 @@
       ],
       "prompt": "The new design is more accurate, but it requires twice as much computing power. Whether it’s worth adopting comes down to the application’s requirements.\n作者的核心观点是什么？",
       "promptHtml": "<p><em>The new design is more accurate, but it requires twice as much computing power. Whether it’s worth adopting comes down to the application’s requirements.</em></p>\n<p>作者的核心观点是什么？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "前半句比较准确性与算力，后半句提出采用条件。",
+      "transfer": "如果旧设计已达到精度目标，而设备算力有限，会如何用 depends on 和 trade-off 分析？",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "新设计精度更高，因此一定更好。",
-          "feedback": "此项不符合题目要求。精度换取更高算力成本；是否采用取决于具体应用要求。"
+          "feedback": "补充误区辨析：更高准确度只是好处之一，不能忽略算力成本与具体需求。"
         },
         {
           "id": "B",
           "text": "新设计消耗更多算力，因此不值得采用。",
-          "feedback": "此项不符合题目要求。精度换取更高算力成本；是否采用取决于具体应用要求。"
+          "feedback": "补充误区辨析：两倍算力是代价，但原文没有断言一定不值得。"
         },
         {
           "id": "C",
           "text": "新设计存在精度与算力的取舍，是否采用取决于应用需求。",
-          "feedback": "正确：精度换取更高算力成本；是否采用取决于具体应用要求。"
+          "feedback": "补充解析（正确）：准确识别精度收益与算力代价，最后依据应用需求决定。"
         }
       ],
       "answer": [
         "C"
       ],
       "steps": [
-        "正确选项：C。精度换取更高算力成本；是否采用取决于具体应用要求。"
+        "正确选项：C。精度换取更高算力成本；是否采用取决于具体应用要求。",
+        "补充辨析：前半句比较准确性与算力，后半句提出采用条件。",
+        "补充解析 · A：更高准确度只是好处之一，不能忽略算力成本与具体需求。",
+        "补充解析 · B：两倍算力是代价，但原文没有断言一定不值得。",
+        "补充解析 · C：准确识别精度收益与算力代价，最后依据应用需求决定。"
       ]
     },
     {
@@ -15867,18 +15982,21 @@
       "prompt": "修改下面的句子：\nI’m still on the fence about buy a new laptop.",
       "promptHtml": "<p>修改下面的句子：</p>\n<p><em>I’m still on the fence about buy a new laptop.</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "用 on the fence about doing 说明仍在犹豫是否选择另一门课程。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：I'm still on the fence about buying a new laptop.",
         "about 为介词，后接动名词 buying。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：保持尚在犹豫买新笔记本的意思。",
+        "补充自评要点：用 be on the fence about buying；about 是介词。",
+        "补充自评要点：动名词 buying 后的新笔记本对象保留。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "保持尚在犹豫买新笔记本的意思。",
+        "用 be on the fence about buying；about 是介词。",
+        "动名词 buying 后的新笔记本对象保留。"
       ]
     },
     {
@@ -15897,18 +16015,21 @@
       "prompt": "用英语表达：\n“这台电脑性能更好，但我不确定多花这笔钱是否值得。归根结底还是取决于我的需求。”",
       "promptHtml": "<p>用英语表达：</p>\n<p>“这台电脑性能更好，但我不确定多花这笔钱是否值得。归根结底还是取决于我的需求。”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "考虑贵一点的平板，权衡屏幕、便携与额外成本。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：This laptop performs better, but I'm not sure the extra cost is justified. Ultimately, it comes down to what I need.",
         "比较性能与价格，说明取决于实际需求。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：明确电脑性能更好，但额外费用是否值得尚不确定。",
+        "补充自评要点：用 justify the extra cost / be worth the extra money 等表达权衡。",
+        "补充自评要点：强调取决于自己的实际需求而非普遍优劣。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "明确电脑性能更好，但额外费用是否值得尚不确定。",
+        "用 justify the extra cost / be worth the extra money 等表达权衡。",
+        "强调取决于自己的实际需求而非普遍优劣。"
       ]
     },
     {
@@ -15926,32 +16047,36 @@
       ],
       "prompt": "The experimental results were inaccurate. Although electrical noise may account for some of the errors, other possible causes cannot be ruled out.\n作者认为：",
       "promptHtml": "<p><em>The experimental results were inaccurate. Although electrical noise may account for some of the errors, other possible causes cannot be ruled out.</em></p>\n<p>作者认为：</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "hint": "although 引出让步，may、some 限定因果推断的范围。",
+      "transfer": "用 may account for 和 cannot be ruled out 表述温度也可能影响测量精度。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "电气噪声是唯一的误差来源。",
-          "feedback": "此项不符合题目要求。may、some、cannot be ruled out 限制因果结论的确定程度。"
+          "feedback": "补充误区辨析：把 some of the errors 扩大为 all，还把 may 错读为已证实。"
         },
         {
           "id": "B",
           "text": "电气噪声可能解释部分误差，但仍存在其他可能原因。",
-          "feedback": "正确：may、some、cannot be ruled out 限制因果结论的确定程度。"
+          "feedback": "补充解析（正确）：噪声可能是部分原因，其他原因尚未排除，符合三处限定。"
         },
         {
           "id": "C",
           "text": "已经排除了电气噪声造成误差的可能性。",
-          "feedback": "此项不符合题目要求。may、some、cannot be ruled out 限制因果结论的确定程度。"
+          "feedback": "补充误区辨析：cannot be ruled out 指其他原因未排除；原文并未排除噪声本身。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。may、some、cannot be ruled out 限制因果结论的确定程度。"
+        "正确选项：B。may、some、cannot be ruled out 限制因果结论的确定程度。",
+        "补充辨析：although 引出让步，may、some 限定因果推断的范围。",
+        "补充解析 · A：把 some of the errors 扩大为 all，还把 may 错读为已证实。",
+        "补充解析 · B：噪声可能是部分原因，其他原因尚未排除，符合三处限定。",
+        "补充解析 · C：cannot be ruled out 指其他原因未排除；原文并未排除噪声本身。"
       ]
     },
     {
@@ -15970,18 +16095,21 @@
       "prompt": "从 accurate、accuracy、accurately 中选择合适的词，依次填空。\n(1) The results are highly _____.\n(2) This method improves measurement _____.\n(3) The sensor measures voltage _____.",
       "promptHtml": "<p>从 accurate、accuracy、accurately 中选择合适的词，依次填空。</p>\n<p>(1) The results are highly _____.</p>\n<p>(2) This method improves measurement _____.</p>\n<p>(3) The sensor measures voltage _____.</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "transfer": "把 temperature is ...、improve measurement ...、report data ... 分别用 accurate、accuracy、accurately 填空。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：accurate, accuracy, accurately",
         "highly 修饰形容词 accurate；measurement accuracy 是名词短语；准确地测量使用副词 accurately。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：第一空 highly accurate：副词后形容词。",
+        "补充自评要点：第二空 measurement accuracy：名词短语。",
+        "补充自评要点：第三空 measures voltage accurately：副词修饰测量动作。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "第一空 highly accurate：副词后形容词。",
+        "第二空 measurement accuracy：名词短语。",
+        "第三空 measures voltage accurately：副词修饰测量动作。"
       ]
     },
     {
@@ -16000,18 +16128,21 @@
       "prompt": "用两句英文表达：\n“温度可能影响测量准确度，但我们还不能排除其他原因。”",
       "promptHtml": "<p>用两句英文表达：</p>\n<p>“温度可能影响测量准确度，但我们还不能排除其他原因。”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "transfer": "把温度换成机械振动，仍保留不排除其他原因的限定。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：Temperature may affect measurement accuracy, but we can't rule out other possible causes.",
         "也可说 Temperature may have an impact on measurement accuracy, but we can't rule out other factors.",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：表述温度可能影响测量准确性而非必然导致误差。",
+        "补充自评要点：affect measurement accuracy 或 have an impact on ... 搭配正确。",
+        "补充自评要点：用 can't rule out other causes 明确其他原因仍未排除。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "表述温度可能影响测量准确性而非必然导致误差。",
+        "affect measurement accuracy 或 have an impact on ... 搭配正确。",
+        "用 can't rule out other causes 明确其他原因仍未排除。"
       ]
     },
     {
@@ -16029,32 +16160,36 @@
       ],
       "prompt": "Although the salary is attractive, you should also take the workload and long-term career prospects into account.\n说话者的主要建议是什么？",
       "promptHtml": "<p><em>Although the salary is attractive, you should also take the workload and long-term career prospects into account.</em></p>\n<p>说话者的主要建议是什么？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "hint": "although 承认高薪有吸引力，also 表明需要增加其他考量。",
+      "transfer": "如果比较两份工作，用 take ... into account 同时考虑薪资、通勤与发展。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "薪资高就值得接受这份工作。",
-          "feedback": "此项不符合题目要求。although 引入让步，高薪不是唯一需要考虑的因素。"
+          "feedback": "补充误区辨析：只看薪资遗漏 workload 和 long-term career prospects。"
         },
         {
           "id": "B",
           "text": "除了薪资，还需要综合考虑工作负担和长期发展。",
-          "feedback": "正确：although 引入让步，高薪不是唯一需要考虑的因素。"
+          "feedback": "补充解析（正确）：合并薪资、工作负担、长期职业前景三项，不武断排序。"
         },
         {
           "id": "C",
           "text": "长期职业发展比任何因素都重要。",
-          "feedback": "此项不符合题目要求。although 引入让步，高薪不是唯一需要考虑的因素。"
+          "feedback": "补充误区辨析：原句没有最高级或优先级排序，不能断言发展比一切更重要。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。although 引入让步，高薪不是唯一需要考虑的因素。"
+        "正确选项：B。although 引入让步，高薪不是唯一需要考虑的因素。",
+        "补充辨析：although 承认高薪有吸引力，also 表明需要增加其他考量。",
+        "补充解析 · A：只看薪资遗漏 workload 和 long-term career prospects。",
+        "补充解析 · B：合并薪资、工作负担、长期职业前景三项，不武断排序。",
+        "补充解析 · C：原句没有最高级或优先级排序，不能断言发展比一切更重要。"
       ]
     },
     {
@@ -16073,18 +16208,21 @@
       "prompt": "下面的句子有两处语法错误，请修改：\nI was wondering if you could gave me some advices.",
       "promptHtml": "<p>下面的句子有两处语法错误，请修改：</p>\n<p><em>I was wondering if you could gave me some advices.</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "transfer": "改正 Could you gave me a few advices?，并写一句用 pieces of advice 的正确表达。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：I was wondering if you could give me some advice.",
         "情态动词 could 后动词原形；advice 为不可数名词。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：保持委婉请求建议的含义。",
+        "补充自评要点：情态动词 could 后用原形 give 而非 gave。",
+        "补充自评要点：advice 为不可数名词；用 some advice（或 pieces of advice）。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "保持委婉请求建议的含义。",
+        "情态动词 could 后用原形 give 而非 gave。",
+        "advice 为不可数名词；用 some advice（或 pieces of advice）。"
       ]
     },
     {
@@ -16103,18 +16241,21 @@
       "prompt": "假设一位已经工作的学长问你有什么事，请用两句英文回复：\n“我最近在了解硬件工程师的就业情况，想请教一下你的工作经验，尤其是工作量和职业发展方面。”",
       "promptHtml": "<p>假设一位已经工作的学长问你有什么事，请用两句英文回复：</p>\n<p>“我最近在了解硬件工程师的就业情况，想请教一下你的工作经验，尤其是工作量和职业发展方面。”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "transfer": "向学长请教电力系统工程师岗位，特别关心轮班和继续学习机会。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：I've been looking into hardware engineering jobs lately. I was wondering if you could share your experience, especially when it comes to the workload and career prospects.",
         "说明了解岗位、请教经历、特别关注工作量和职业发展。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：说明正在了解硬件工程岗位。",
+        "补充自评要点：礼貌请教工作经验。",
+        "补充自评要点：明确特别关注工作负担及长期职业前景，不能只问薪资。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "说明正在了解硬件工程岗位。",
+        "礼貌请教工作经验。",
+        "明确特别关注工作负担及长期职业前景，不能只问薪资。"
       ]
     },
     {
@@ -16132,32 +16273,36 @@
       ],
       "prompt": "You don’t have to make a decision until Monday, but I’d like to hear your thoughts by Friday.\n对方的要求是什么？",
       "promptHtml": "<p><em>You don’t have to make a decision until Monday, but I’d like to hear your thoughts by Friday.</em></p>\n<p>对方的要求是什么？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "hint": "分开识别 make a decision 与 hear your thoughts 是两项要求。",
+      "transfer": "假设 report by Tuesday、decision not until Friday，分别给出两个事件的最迟/最早必要日期。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "周五之前必须作出最终决定。",
-          "feedback": "此项不符合题目要求。by Friday 表示提供意见的截止期限，don't have to decide until Monday 表示周一前无需作最终决定。"
+          "feedback": "补充误区辨析：by Friday 约束提交想法，而不是作最终决定。"
         },
         {
           "id": "B",
           "text": "周一之前不需要提供任何意见。",
-          "feedback": "此项不符合题目要求。by Friday 表示提供意见的截止期限，don't have to decide until Monday 表示周一前无需作最终决定。"
+          "feedback": "补充误区辨析：不必周一前决定，不意味着周五前也不用表达看法。"
         },
         {
           "id": "C",
           "text": "最迟周五提供想法，但可以等到周一再作决定。",
-          "feedback": "正确：by Friday 表示提供意见的截止期限，don't have to decide until Monday 表示周一前无需作最终决定。"
+          "feedback": "补充解析（正确）：don't have to decide until Monday 与 thoughts by Friday 同时成立：可周一决定，周五前给想法。"
         }
       ],
       "answer": [
         "C"
       ],
       "steps": [
-        "正确选项：C。by Friday 表示提供意见的截止期限，don't have to decide until Monday 表示周一前无需作最终决定。"
+        "正确选项：C。by Friday 表示提供意见的截止期限，don't have to decide until Monday 表示周一前无需作最终决定。",
+        "补充辨析：分开识别 make a decision 与 hear your thoughts 是两项要求。",
+        "补充解析 · A：by Friday 约束提交想法，而不是作最终决定。",
+        "补充解析 · B：不必周一前决定，不意味着周五前也不用表达看法。",
+        "补充解析 · C：don't have to decide until Monday 与 thoughts by Friday 同时成立：可周一决定，周五前给想法。"
       ]
     },
     {
@@ -16176,18 +16321,21 @@
       "prompt": "用 by 或 until 填空。\n(1) I’ll stay here _____ you come back.\n(2) Please finish the assignment _____ Friday.\n(3) I didn’t realize my mistake _____ yesterday.",
       "promptHtml": "<p>用 by 或 until 填空。</p>\n<p>(1) I’ll stay here _____ you come back.</p>\n<p>(2) Please finish the assignment _____ Friday.</p>\n<p>(3) I didn’t realize my mistake _____ yesterday.</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "transfer": "分别造句表达“最迟周三发报告”“工作到周三”“周三才看到通知”。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：until, by, until",
         "stay until 持续到；finish by 截止；not … until 表示直到……才。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：第一空 until：待在这里的状态持续到回来。",
+        "补充自评要点：第二空 by：不晚于周五完成作业。",
+        "补充自评要点：第三空 until：否定结构 not ... until 表示直到昨天才意识到。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "第一空 until：待在这里的状态持续到回来。",
+        "第二空 by：不晚于周五完成作业。",
+        "第三空 until：否定结构 not ... until 表示直到昨天才意识到。"
       ]
     },
     {
@@ -16206,18 +16354,21 @@
       "prompt": "用英文表达：\n“不好意思，我没太听清。你的意思是我们需要在周五之前完成这个项目吗？”",
       "promptHtml": "<p>用英文表达：</p>\n<p>“不好意思，我没太听清。你的意思是我们需要在周五之前完成这个项目吗？”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。",
+      "transfer": "把周五换成下周一、项目换成报告，重新确认截止日期。",
+      "origin": "历史英语微课原题。答案与解析：历史讲解与公开化参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：Sorry, I didn't quite catch that. Do you mean we need to finish the project by Friday?",
         "表达没听清、确认要求以及截止期限。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：道歉或礼貌说明没有听清原要求。",
+        "补充自评要点：通过 Do you mean...? 等形式确认而非直接断言。",
+        "补充自评要点：准确表示项目最迟周五完成，不把周五写成持续工作的终点。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "道歉或礼貌说明没有听清原要求。",
+        "通过 Do you mean...? 等形式确认而非直接断言。",
+        "准确表示项目最迟周五完成，不把周五写成持续工作的终点。"
       ]
     },
     {
@@ -16235,32 +16386,36 @@
       ],
       "prompt": "We don’t have to make a final decision until Sunday, but please send me your suggestions by Thursday.\n哪个理解正确？",
       "promptHtml": "<p><em>We don’t have to make a final decision until Sunday, but please send me your suggestions by Thursday.</em></p>\n<p>哪个理解正确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "两个动作分别是作最终决定和发送建议，不是同一个截止任务。",
+      "transfer": "把 Thursday 和 Sunday 交换，再分别解释建议与决定的时间要求。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "最迟周四提供建议，最终决定可以等到周日再作出。",
-          "feedback": "正确：by Thursday 表示建议的截止日；until Sunday 表示可以等到周日才决定。"
+          "feedback": "补充解析（正确）：until Sunday 限定何时需要决定；by Thursday 限定提交建议的截止日期。"
         },
         {
           "id": "B",
           "text": "周日之前不需要提供建议。",
-          "feedback": "此项不符合题目要求。by Thursday 表示建议的截止日；until Sunday 表示可以等到周日才决定。"
+          "feedback": "补充误区辨析：免除提前作决定的义务不免除周四前提交建议的任务。"
         },
         {
           "id": "C",
           "text": "周四必须作出最终决定。",
-          "feedback": "此项不符合题目要求。by Thursday 表示建议的截止日；until Sunday 表示可以等到周日才决定。"
+          "feedback": "补充误区辨析：周四只是建议截止期限，不要求提前最终决定。"
         }
       ],
       "answer": [
         "A"
       ],
       "steps": [
-        "正确选项：A。by Thursday 表示建议的截止日；until Sunday 表示可以等到周日才决定。"
+        "正确选项：A。by Thursday 表示建议的截止日；until Sunday 表示可以等到周日才决定。",
+        "补充辨析：两个动作分别是作最终决定和发送建议，不是同一个截止任务。",
+        "补充解析 · A：until Sunday 限定何时需要决定；by Thursday 限定提交建议的截止日期。",
+        "补充解析 · B：免除提前作决定的义务不免除周四前提交建议的任务。",
+        "补充解析 · C：周四只是建议截止期限，不要求提前最终决定。"
       ]
     },
     {
@@ -16278,32 +16433,36 @@
       ],
       "prompt": "原定周五开会，现在改为周三。哪句话正确？",
       "promptHtml": "<p>原定周五开会，现在改为周三。哪句话正确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "周三在周五之前，因此实际是会议日期提前。",
+      "transfer": "如果周三会议改到次周一，应选 push back 还是 move up？给出完整句。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "We pushed the meeting back to Wednesday.",
-          "feedback": "此项不符合题目要求。move up 表示提前，从周五改到周三；push back 表示推迟。"
+          "feedback": "补充误区辨析：push back 表示推迟，周五改周三正好相反。"
         },
         {
           "id": "B",
           "text": "We kept the meeting on Friday.",
-          "feedback": "此项不符合题目要求。move up 表示提前，从周五改到周三；push back 表示推迟。"
+          "feedback": "补充误区辨析：keep the meeting on Friday 表示仍在周五开会，没有改期。"
         },
         {
           "id": "C",
           "text": "We moved the meeting up to Wednesday.",
-          "feedback": "正确：move up 表示提前，从周五改到周三；push back 表示推迟。"
+          "feedback": "补充解析（正确）：move up 表示把安排提前，to Wednesday 指新日期。"
         }
       ],
       "answer": [
         "C"
       ],
       "steps": [
-        "正确选项：C。move up 表示提前，从周五改到周三；push back 表示推迟。"
+        "正确选项：C。move up 表示提前，从周五改到周三；push back 表示推迟。",
+        "补充辨析：周三在周五之前，因此实际是会议日期提前。",
+        "补充解析 · A：push back 表示推迟，周五改周三正好相反。",
+        "补充解析 · B：keep the meeting on Friday 表示仍在周五开会，没有改期。",
+        "补充解析 · C：move up 表示把安排提前，to Wednesday 指新日期。"
       ]
     },
     {
@@ -16322,18 +16481,21 @@
       "prompt": "用英文表达：\n“我们能把会议推迟一个小时吗？”",
       "promptHtml": "<p>用英文表达：</p>\n<p>“我们能把会议推迟一个小时吗？”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "把会议改为提前30分钟，用 move up by half an hour 造句。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：Could we push the meeting back by an hour?",
         "push back by + 时间长度表示推迟多久；to 引出新的时间点。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：清楚表达请求推迟会议而非提前。",
+        "补充自评要点：用 push the meeting back 或 reschedule 等地道表达。",
+        "补充自评要点：一小时表示时间长度，可用 by an hour；不是新的时间点 to one o'clock。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "清楚表达请求推迟会议而非提前。",
+        "用 push the meeting back 或 reschedule 等地道表达。",
+        "一小时表示时间长度，可用 by an hour；不是新的时间点 to one o'clock。"
       ]
     },
     {
@@ -16351,32 +16513,36 @@
       ],
       "prompt": "Apparently, the new method is more accurate, but we haven’t verified the results yet.\n哪个理解最准确？",
       "promptHtml": "<p><em>Apparently, the new method is more accurate, but we haven’t verified the results yet.</em></p>\n<p>哪个理解最准确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "apparently 提示尚属表面现象或据传；haven't verified 说明尚未核实。",
+      "transfer": "用 apparently 和 haven't verified 表达初步测试中运行时间变短但未核实。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "已经证实新方法更加准确。",
-          "feedback": "此项不符合题目要求。Apparently 表示目前看来，haven't verified 表示仍未验证。"
+          "feedback": "补充误区辨析：把尚待验证的判断升级为已经证实，超出原文。"
         },
         {
           "id": "B",
           "text": "已经证实新方法不够准确。",
-          "feedback": "此项不符合题目要求。Apparently 表示目前看来，haven't verified 表示仍未验证。"
+          "feedback": "补充误区辨析：原话目前看来更准确，没有证实不准确。"
         },
         {
           "id": "C",
           "text": "目前看来新方法更加准确，但结果尚未得到验证。",
-          "feedback": "正确：Apparently 表示目前看来，haven't verified 表示仍未验证。"
+          "feedback": "补充解析（正确）：同时保留更准确的初步印象和未验证状态。"
         }
       ],
       "answer": [
         "C"
       ],
       "steps": [
-        "正确选项：C。Apparently 表示目前看来，haven't verified 表示仍未验证。"
+        "正确选项：C。Apparently 表示目前看来，haven't verified 表示仍未验证。",
+        "补充辨析：apparently 提示尚属表面现象或据传；haven't verified 说明尚未核实。",
+        "补充解析 · A：把尚待验证的判断升级为已经证实，超出原文。",
+        "补充解析 · B：原话目前看来更准确，没有证实不准确。",
+        "补充解析 · C：同时保留更准确的初步印象和未验证状态。"
       ]
     },
     {
@@ -16394,32 +16560,36 @@
       ],
       "prompt": "You don’t have to confirm your decision until Friday, but please verify the information by Wednesday.\n对方希望你什么时候完成信息核实？",
       "promptHtml": "<p><em>You don’t have to confirm your decision until Friday, but please verify the information by Wednesday.</em></p>\n<p>对方希望你什么时候完成信息核实？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "题目问 verify the information 的日期，而非 confirm the decision。",
+      "transfer": "用 verify by Tuesday 与 confirm not until Thursday 描述两个独立任务。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "最迟周三。",
-          "feedback": "正确：by Wednesday 是核实信息的截止时间，until Friday 是确认决定的时间条件。"
+          "feedback": "补充解析（正确）：by Wednesday 指核实信息不晚于周三。"
         },
         {
           "id": "B",
           "text": "最迟周五。",
-          "feedback": "此项不符合题目要求。by Wednesday 是核实信息的截止时间，until Friday 是确认决定的时间条件。"
+          "feedback": "补充误区辨析：Friday 只与确定决定相关，不能挪用给核实。"
         },
         {
           "id": "C",
           "text": "周三之后、周五之前。",
-          "feedback": "此项不符合题目要求。by Wednesday 是核实信息的截止时间，until Friday 是确认决定的时间条件。"
+          "feedback": "补充误区辨析：by Wednesday 允许周三当天及之前，不是周三之后。"
         }
       ],
       "answer": [
         "A"
       ],
       "steps": [
-        "正确选项：A。by Wednesday 是核实信息的截止时间，until Friday 是确认决定的时间条件。"
+        "正确选项：A。by Wednesday 是核实信息的截止时间，until Friday 是确认决定的时间条件。",
+        "补充辨析：题目问 verify the information 的日期，而非 confirm the decision。",
+        "补充解析 · A：by Wednesday 指核实信息不晚于周三。",
+        "补充解析 · B：Friday 只与确定决定相关，不能挪用给核实。",
+        "补充解析 · C：by Wednesday 允许周三当天及之前，不是周三之后。"
       ]
     },
     {
@@ -16438,18 +16608,21 @@
       "prompt": "用英文表达：\n“我觉得他今天不太可能完成这个项目。”",
       "promptHtml": "<p>用英文表达：</p>\n<p>“我觉得他今天不太可能完成这个项目。”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "用 I suspect 和 I doubt 分别表达他可能知道及不太可能知道结果。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：I doubt that he'll finish the project today.",
         "I doubt that 表达怀疑，亦可说 He's unlikely to finish the project today.",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：保留主语“他”、对象“这个项目”、时间“今天”。",
+        "补充自评要点：用 I doubt that ... 或 unlikely 表达低可能性，而非确定失败。",
+        "补充自评要点：从句或谓语语法正确，保持判断方向。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "保留主语“他”、对象“这个项目”、时间“今天”。",
+        "用 I doubt that ... 或 unlikely 表达低可能性，而非确定失败。",
+        "从句或谓语语法正确，保持判断方向。"
       ]
     },
     {
@@ -16467,32 +16640,36 @@
       ],
       "prompt": "I see your point, but I’m having second thoughts about the plan. We might have overlooked some potential risks.\n说话者表达了什么态度？",
       "promptHtml": "<p><em>I see your point, but I’m having second thoughts about the plan. We might have overlooked some potential risks.</em></p>\n<p>说话者表达了什么态度？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "认可论点不等于认同计划；second thoughts 是开始重新考虑。",
+      "transfer": "用 I see your point, but I'm having second thoughts ... 表达对预算方案的重新考虑。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "完全认同原计划，不需要修改。",
-          "feedback": "此项不符合题目要求。have second thoughts 表示重新考虑，might have overlooked 表示过去可能忽略。"
+          "feedback": "补充误区辨析：having second thoughts 明确有疑虑，与完全认同矛盾。"
         },
         {
           "id": "B",
           "text": "已经证实原计划存在严重风险。",
-          "feedback": "此项不符合题目要求。have second thoughts 表示重新考虑，might have overlooked 表示过去可能忽略。"
+          "feedback": "补充误区辨析：might have overlooked 指过去可能漏掉，不表示风险已证实。"
         },
         {
           "id": "C",
           "text": "开始重新考虑原计划，认为可能忽略了一些风险。",
-          "feedback": "正确：have second thoughts 表示重新考虑，might have overlooked 表示过去可能忽略。"
+          "feedback": "补充解析（正确）：完整保留理解观点、重新考虑、可能忽略风险三层态度。"
         }
       ],
       "answer": [
         "C"
       ],
       "steps": [
-        "正确选项：C。have second thoughts 表示重新考虑，might have overlooked 表示过去可能忽略。"
+        "正确选项：C。have second thoughts 表示重新考虑，might have overlooked 表示过去可能忽略。",
+        "补充辨析：认可论点不等于认同计划；second thoughts 是开始重新考虑。",
+        "补充解析 · A：having second thoughts 明确有疑虑，与完全认同矛盾。",
+        "补充解析 · B：might have overlooked 指过去可能漏掉，不表示风险已证实。",
+        "补充解析 · C：完整保留理解观点、重新考虑、可能忽略风险三层态度。"
       ]
     },
     {
@@ -16510,32 +16687,36 @@
       ],
       "prompt": "“我们昨天可能忽略了一个重要细节。”\n选择最准确的英文表达。",
       "promptHtml": "<p>“我们昨天可能忽略了一个重要细节。”</p>\n<p>选择最准确的英文表达。</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "昨天的事需要过去推测形式 might have + 过去分词。",
+      "transfer": "将 overlook 换为 forget 和 miss，各写一个对昨天行为的推测。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "We might have overlooked an important detail yesterday.",
-          "feedback": "正确：might have + 过去分词 overlook → overlooked。"
+          "feedback": "补充解析（正确）：overlooked 为过去分词，与 might have 组成过去的不确定推测。"
         },
         {
           "id": "B",
           "text": "We might have overlook an important detail yesterday.",
-          "feedback": "此项不符合题目要求。might have + 过去分词 overlook → overlooked。"
+          "feedback": "补充误区辨析：have 后需要过去分词，不是动词原形 overlook。"
         },
         {
           "id": "C",
           "text": "We might overlooking an important detail yesterday.",
-          "feedback": "此项不符合题目要求。might have + 过去分词 overlook → overlooked。"
+          "feedback": "补充误区辨析：might 后不能直接接 overlooking；也没有指向过去的 have。"
         }
       ],
       "answer": [
         "A"
       ],
       "steps": [
-        "正确选项：A。might have + 过去分词 overlook → overlooked。"
+        "正确选项：A。might have + 过去分词 overlook → overlooked。",
+        "补充辨析：昨天的事需要过去推测形式 might have + 过去分词。",
+        "补充解析 · A：overlooked 为过去分词，与 might have 组成过去的不确定推测。",
+        "补充解析 · B：have 后需要过去分词，不是动词原形 overlook。",
+        "补充解析 · C：might 后不能直接接 overlooking；也没有指向过去的 have。"
       ]
     },
     {
@@ -16554,18 +16735,21 @@
       "prompt": "补全句子，表达：\n“我理解你的观点，但我认为我们应该换一种方法。”\nI see your point, but I think we should _____.",
       "promptHtml": "<p>补全句子，表达：</p>\n<p>“我理解你的观点，但我认为我们应该换一种方法。”</p>\n<p><em>I see your point, but I think we should _____.</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "用 I see your point, but ... 表示应该用另一种测量方法。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：take a different approach",
         "采用不同的方法；其他符合句法和原意的表达也可。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：保留题干已有的认可观点与后续不同意见。",
+        "补充自评要点：填入 take a different approach 或意思等效且搭配正确的短语。",
+        "补充自评要点：在 should 后接动词原形，不重复或改变句子结构。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "保留题干已有的认可观点与后续不同意见。",
+        "填入 take a different approach 或意思等效且搭配正确的短语。",
+        "在 should 后接动词原形，不重复或改变句子结构。"
       ]
     },
     {
@@ -16583,32 +16767,36 @@
       ],
       "prompt": "Disabling the extension seems to fix the problem, but we haven’t verified whether it’s the actual cause.\n哪个理解最准确？",
       "promptHtml": "<p><em>Disabling the extension seems to fix the problem, but we haven’t verified whether it’s the actual cause.</em></p>\n<p>哪个理解最准确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "seems 表达观测印象，不等于因果归因已经验证。",
+      "transfer": "一个故障在重启后消失，用 seems to fix 和 haven't verified 描述现象与原因。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "已经证实扩展程序是故障的根本原因。",
-          "feedback": "此项不符合题目要求。seems to fix 不等于已经证明故障原因。"
+          "feedback": "补充误区辨析：实际原因未验证，因此不能说扩展程序已被确认根因。"
         },
         {
           "id": "B",
           "text": "禁用扩展程序似乎有效，但真正的故障原因尚未证实。",
-          "feedback": "正确：seems to fix 不等于已经证明故障原因。"
+          "feedback": "补充解析（正确）：禁用后的改善是初步观察，实际原因仍需核查。"
         },
         {
           "id": "C",
           "text": "禁用扩展程序没有任何效果。",
-          "feedback": "此项不符合题目要求。seems to fix 不等于已经证明故障原因。"
+          "feedback": "补充误区辨析：seems to fix 说明暂时有效的可能性，不是没有效果。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。seems to fix 不等于已经证明故障原因。"
+        "正确选项：B。seems to fix 不等于已经证明故障原因。",
+        "补充辨析：seems 表达观测印象，不等于因果归因已经验证。",
+        "补充解析 · A：实际原因未验证，因此不能说扩展程序已被确认根因。",
+        "补充解析 · B：禁用后的改善是初步观察，实际原因仍需核查。",
+        "补充解析 · C：seems to fix 说明暂时有效的可能性，不是没有效果。"
       ]
     },
     {
@@ -16626,32 +16814,36 @@
       ],
       "prompt": "“我试过重新安装软件这个方法，但没有效果。”\n选择最贴切的表达。",
       "promptHtml": "<p>“我试过重新安装软件这个方法，但没有效果。”</p>\n<p>选择最贴切的表达。</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "题意是已经采用重新安装作为尝试方法，重点是结果无效而非无法进行。",
+      "transfer": "比较 I tried restarting it 与 I tried to restart it, but couldn't 表达的操作结果。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "I tried reinstalling the software, but it didn’t help.",
-          "feedback": "正确：try doing 表示试用某种方法并观察效果；try to do 强调努力尝试行动。"
+          "feedback": "补充解析（正确）：try + doing 表示试用方法；didn't help 表明方法做了而无效果。"
         },
         {
           "id": "B",
           "text": "I tried reinstall the software, but it didn’t help.",
-          "feedback": "此项不符合题目要求。try doing 表示试用某种方法并观察效果；try to do 强调努力尝试行动。"
+          "feedback": "补充误区辨析：tried 后不能直接接动词原形 reinstall。"
         },
         {
           "id": "C",
           "text": "I tried to reinstall the software, but I couldn’t.",
-          "feedback": "此项不符合题目要求。try doing 表示试用某种方法并观察效果；try to do 强调努力尝试行动。"
+          "feedback": "补充误区辨析：try to reinstall 强调努力安装，而 couldn't 表示没能完成，与已尝试方法但无效不符。"
         }
       ],
       "answer": [
         "A"
       ],
       "steps": [
-        "正确选项：A。try doing 表示试用某种方法并观察效果；try to do 强调努力尝试行动。"
+        "正确选项：A。try doing 表示试用某种方法并观察效果；try to do 强调努力尝试行动。",
+        "补充辨析：题意是已经采用重新安装作为尝试方法，重点是结果无效而非无法进行。",
+        "补充解析 · A：try + doing 表示试用方法；didn't help 表明方法做了而无效果。",
+        "补充解析 · B：tried 后不能直接接动词原形 reinstall。",
+        "补充解析 · C：try to reinstall 强调努力安装，而 couldn't 表示没能完成，与已尝试方法但无效不符。"
       ]
     },
     {
@@ -16670,18 +16862,21 @@
       "prompt": "补全句子，表达：\n“我们需要缩小可能原因的范围。”\nWe need to _____ the possible causes.",
       "promptHtml": "<p>补全句子，表达：</p>\n<p>“我们需要缩小可能原因的范围。”</p>\n<p><em>We need to _____ the possible causes.</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "用 narrow down 描述排查网络故障时把候选问题缩小到路由器和驱动。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：narrow down",
         "narrow down the possible causes 表示缩小可能原因的范围。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：补全后明确“缩小可能原因的范围”。",
+        "补充自评要点：使用 narrow down 或准确等效的 reduce the range of。",
+        "补充自评要点：need to 后使用正确的动词形式，不改变 possible causes 对象。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "补全后明确“缩小可能原因的范围”。",
+        "使用 narrow down 或准确等效的 reduce the range of。",
+        "need to 后使用正确的动词形式，不改变 possible causes 对象。"
       ]
     },
     {
@@ -16699,32 +16894,36 @@
       ],
       "prompt": "Although I’m leaning toward the cheaper option, I’m not entirely convinced that its benefits outweigh the potential risks.\n说话者的态度是什么？",
       "promptHtml": "<p><em>Although I’m leaning toward the cheaper option, I’m not entirely convinced that its benefits outweigh the potential risks.</em></p>\n<p>说话者的态度是什么？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "lean toward 是倾向而非最终决定；not entirely convinced 表示仍保留疑虑。",
+      "transfer": "用 lean toward 和 not convinced 报告对低成本设备的初步选型态度。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "已经决定选择更便宜的方案。",
-          "feedback": "此项不符合题目要求。lean toward 表示倾向，而不是最终决定；not entirely convinced 仍保留怀疑。"
+          "feedback": "补充误区辨析：倾向于某方案不等于已确定采用。"
         },
         {
           "id": "B",
           "text": "已经确认便宜的方案风险更大。",
-          "feedback": "此项不符合题目要求。lean toward 表示倾向，而不是最终决定；not entirely convinced 仍保留怀疑。"
+          "feedback": "补充误区辨析：对收益能否超过风险不确定，不能断言风险已经更大。"
         },
         {
           "id": "C",
           "text": "倾向于便宜的方案，但仍不确定其收益是否大于风险。",
-          "feedback": "正确：lean toward 表示倾向，而不是最终决定；not entirely convinced 仍保留怀疑。"
+          "feedback": "补充解析（正确）：既保留价格方面倾向，也保留收益与风险权衡的不确定性。"
         }
       ],
       "answer": [
         "C"
       ],
       "steps": [
-        "正确选项：C。lean toward 表示倾向，而不是最终决定；not entirely convinced 仍保留怀疑。"
+        "正确选项：C。lean toward 表示倾向，而不是最终决定；not entirely convinced 仍保留怀疑。",
+        "补充辨析：lean toward 是倾向而非最终决定；not entirely convinced 表示仍保留疑虑。",
+        "补充解析 · A：倾向于某方案不等于已确定采用。",
+        "补充解析 · B：对收益能否超过风险不确定，不能断言风险已经更大。",
+        "补充解析 · C：既保留价格方面倾向，也保留收益与风险权衡的不确定性。"
       ]
     },
     {
@@ -16742,32 +16941,36 @@
       ],
       "prompt": "“这个方法值得进一步研究。”\n选择语法正确且符合原意的句子。",
       "promptHtml": "<p>“这个方法值得进一步研究。”</p>\n<p>选择语法正确且符合原意的句子。</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "worth 是固定结构，后接名词或动名词，表示值得做某事。",
+      "transfer": "用 worth doing 和 It is worthwhile to do 两种结构表达某篇文章值得阅读。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "This method is worth studying further.",
-          "feedback": "正确：worth + 动名词；也可另写 It is worthwhile to study this method further.。"
+          "feedback": "补充解析（正确）：method is worth studying further 自然，studying further 表示值得进一步研究的方法。"
         },
         {
           "id": "B",
           "text": "This method is worth to study further.",
-          "feedback": "此项不符合题目要求。worth + 动名词；也可另写 It is worthwhile to study this method further.。"
+          "feedback": "补充误区辨析：worth 后不接 to study；若用不定式可改 It is worthwhile to study ...。"
         },
         {
           "id": "C",
           "text": "This method is worthwhile of studying further.",
-          "feedback": "此项不符合题目要求。worth + 动名词；也可另写 It is worthwhile to study this method further.。"
+          "feedback": "补充误区辨析：worthwhile of doing 并非这一常见句型；可改 It's worthwhile studying this method further。"
         }
       ],
       "answer": [
         "A"
       ],
       "steps": [
-        "正确选项：A。worth + 动名词；也可另写 It is worthwhile to study this method further.。"
+        "正确选项：A。worth + 动名词；也可另写 It is worthwhile to study this method further.。",
+        "补充辨析：worth 是固定结构，后接名词或动名词，表示值得做某事。",
+        "补充解析 · A：method is worth studying further 自然，studying further 表示值得进一步研究的方法。",
+        "补充解析 · B：worth 后不接 to study；若用不定式可改 It is worthwhile to study ...。",
+        "补充解析 · C：worthwhile of doing 并非这一常见句型；可改 It's worthwhile studying this method further。"
       ]
     },
     {
@@ -16786,18 +16989,21 @@
       "prompt": "补全句子：\n“我们应该在作决定之前权衡利弊。”\nWe should _____ before making a decision.",
       "promptHtml": "<p>补全句子：</p>\n<p>“我们应该在作决定之前权衡利弊。”</p>\n<p><em>We should _____ before making a decision.</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "在决定买电脑还是升级软件前，用 weigh the pros and cons 描述决策过程。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：weigh the pros and cons",
         "权衡利弊；后面 before making a decision 保持原句结构。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：填空表达分析正反两方面，而不是直接选择或忽略风险。",
+        "补充自评要点：weigh the pros and cons 或意义相同的自然短语。",
+        "补充自评要点：should 后接动词原形，并与 before making a decision 衔接。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "填空表达分析正反两方面，而不是直接选择或忽略风险。",
+        "weigh the pros and cons 或意义相同的自然短语。",
+        "should 后接动词原形，并与 before making a decision 衔接。"
       ]
     },
     {
@@ -16815,32 +17021,36 @@
       ],
       "prompt": "Although I’m getting the hang of the calculations, I’m still struggling to understand the underlying principles.\n哪个理解最准确？",
       "promptHtml": "<p><em>Although I’m getting the hang of the calculations, I’m still struggling to understand the underlying principles.</em></p>\n<p>哪个理解最准确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "getting the hang of 表示正在逐渐熟悉，struggling 表示仍有困难。",
+      "transfer": "用 get the hang of 与 struggle to 描述已经逐步掌握代码实现但还不懂算法原理。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "计算能力正在提高，但对基本原理的理解仍存在困难。",
-          "feedback": "正确：get the hang of 表示逐渐找到诀窍；struggling 仍在费力理解。"
+          "feedback": "补充解析（正确）：计算技巧进步，但原理理解还不充分，符合 although 引出的对比。"
         },
         {
           "id": "B",
           "text": "已经完全掌握基本原理，但不会计算。",
-          "feedback": "此项不符合题目要求。get the hang of 表示逐渐找到诀窍；struggling 仍在费力理解。"
+          "feedback": "补充误区辨析：原文恰好相反：计算日益熟练，原理仍有困难。"
         },
         {
           "id": "C",
           "text": "已经熟练掌握计算和基本原理。",
-          "feedback": "此项不符合题目要求。get the hang of 表示逐渐找到诀窍；struggling 仍在费力理解。"
+          "feedback": "补充误区辨析：两处进行状态均不代表已完全掌握，尤其 still struggling。"
         }
       ],
       "answer": [
         "A"
       ],
       "steps": [
-        "正确选项：A。get the hang of 表示逐渐找到诀窍；struggling 仍在费力理解。"
+        "正确选项：A。get the hang of 表示逐渐找到诀窍；struggling 仍在费力理解。",
+        "补充辨析：getting the hang of 表示正在逐渐熟悉，struggling 表示仍有困难。",
+        "补充解析 · A：计算技巧进步，但原理理解还不充分，符合 although 引出的对比。",
+        "补充解析 · B：原文恰好相反：计算日益熟练，原理仍有困难。",
+        "补充解析 · C：两处进行状态均不代表已完全掌握，尤其 still struggling。"
       ]
     },
     {
@@ -16858,32 +17068,36 @@
       ],
       "prompt": "“这篇论文值得阅读，但我需要最迟周五补完落下的课程任务。”\n选择语法和语义均正确的句子。",
       "promptHtml": "<p>“这篇论文值得阅读，但我需要最迟周五补完落下的课程任务。”</p>\n<p>选择语法和语义均正确的句子。</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "本题同时考查 worth 的动词形式和 deadline 的介词。",
+      "transfer": "用 worth doing 和 by Monday 表达一本书值得精读但须先完成作业。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "This paper is worth to read, but I need to catch up on my coursework by Friday.",
-          "feedback": "此项不符合题目要求。worth reading；by Friday 表示完成的截止期限。"
+          "feedback": "补充误区辨析：worth to read 不符合搭配，应为 worth reading。"
         },
         {
           "id": "B",
           "text": "This paper is worth reading, but I need to catch up on my coursework by Friday.",
-          "feedback": "正确：worth reading；by Friday 表示完成的截止期限。"
+          "feedback": "补充解析（正确）：worth reading 与 catch up ... by Friday 两个结构均符合题意。"
         },
         {
           "id": "C",
           "text": "This paper is worth reading, but I need to catch up on my coursework until Friday.",
-          "feedback": "此项不符合题目要求。worth reading；by Friday 表示完成的截止期限。"
+          "feedback": "补充误区辨析：until Friday 侧重活动的持续，by Friday 才明确在此前补完。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。worth reading；by Friday 表示完成的截止期限。"
+        "正确选项：B。worth reading；by Friday 表示完成的截止期限。",
+        "补充辨析：本题同时考查 worth 的动词形式和 deadline 的介词。",
+        "补充解析 · A：worth to read 不符合搭配，应为 worth reading。",
+        "补充解析 · B：worth reading 与 catch up ... by Friday 两个结构均符合题意。",
+        "补充解析 · C：until Friday 侧重活动的持续，by Friday 才明确在此前补完。"
       ]
     },
     {
@@ -16902,18 +17116,21 @@
       "prompt": "补全句子：\n“我仍然觉得理解这个概念比较吃力。”\nI’m still _____ this concept.",
       "promptHtml": "<p>补全句子：</p>\n<p>“我仍然觉得理解这个概念比较吃力。”</p>\n<p><em>I’m still _____ this concept.</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "用 get the hang of 和 struggle with 说明最近学习公式的进展与困难。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：struggling to understand",
         "struggle to do 对具体行动感到吃力，struggle with this concept 也符合语义。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：准确表达自己仍然难以理解这个概念。",
+        "补充自评要点：使用 struggling to understand 或 struggling with 等适合空后 this concept 的结构。",
+        "补充自评要点：保留 I'm still 的现在进行状态和困难程度，不误表达完全无法理解。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "准确表达自己仍然难以理解这个概念。",
+        "使用 struggling to understand 或 struggling with 等适合空后 this concept 的结构。",
+        "保留 I'm still 的现在进行状态和困难程度，不误表达完全无法理解。"
       ]
     },
     {
@@ -16931,32 +17148,36 @@
       ],
       "prompt": "Although we’ve fallen behind schedule, we’re still likely to meet the deadline if we prioritize the remaining tasks.\n哪个理解最准确？",
       "promptHtml": "<p><em>Although we’ve fallen behind schedule, we’re still likely to meet the deadline if we prioritize the remaining tasks.</em></p>\n<p>哪个理解最准确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "句子由当前落后、按时完成的可能性和实现条件三部分构成。",
+      "transfer": "加入条件 if we reduce the scope，表达进度落后但仍可能完成的判断。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "已经确定无法按时完成任务。",
-          "feedback": "此项不符合题目要求。fallen behind 已落后；if 表示依赖条件，仍有望按时完成。"
+          "feedback": "补充误区辨析：still likely 明确尚有较大可能，不是确定无法完成。"
         },
         {
           "id": "B",
           "text": "目前进度落后，但合理安排剩余任务的优先级后，仍有较大可能按时完成。",
-          "feedback": "正确：fallen behind 已落后；if 表示依赖条件，仍有望按时完成。"
+          "feedback": "补充解析（正确）：原文承认落后，且 if 指明合理排序是达到目标的条件。"
         },
         {
           "id": "C",
           "text": "当前进度正常，不需要调整计划。",
-          "feedback": "此项不符合题目要求。fallen behind 已落后；if 表示依赖条件，仍有望按时完成。"
+          "feedback": "补充误区辨析：fallen behind schedule 已明确落后；prioritize 说明需要调整任务。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。fallen behind 已落后；if 表示依赖条件，仍有望按时完成。"
+        "正确选项：B。fallen behind 已落后；if 表示依赖条件，仍有望按时完成。",
+        "补充辨析：句子由当前落后、按时完成的可能性和实现条件三部分构成。",
+        "补充解析 · A：still likely 明确尚有较大可能，不是确定无法完成。",
+        "补充解析 · B：原文承认落后，且 if 指明合理排序是达到目标的条件。",
+        "补充解析 · C：fallen behind schedule 已明确落后；prioritize 说明需要调整任务。"
       ]
     },
     {
@@ -16974,32 +17195,36 @@
       ],
       "prompt": "“我当时以为这项任务只需要两个小时。”\n选择最自然、准确的表达。",
       "promptHtml": "<p>“我当时以为这项任务只需要两个小时。”</p>\n<p>选择最自然、准确的表达。</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "thought 设定过去时间参照点，后续是当时预计的将来。",
+      "transfer": "把 two hours 改成 one week，并对比 I think it will take 与 I thought it would take。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "I thought it would only take two hours.",
-          "feedback": "正确：thought 过去的想法，would take 为过去参照点下的将来，would 后接原形。"
+          "feedback": "补充解析（正确）：would take 表达过去视角下将花费的时间；would 后接原形。"
         },
         {
           "id": "B",
           "text": "I thought it would only took two hours.",
-          "feedback": "此项不符合题目要求。thought 过去的想法，would take 为过去参照点下的将来，would 后接原形。"
+          "feedback": "补充误区辨析：modal would 后必须接原形 take，不能用 took。"
         },
         {
           "id": "C",
           "text": "I thought it will only takes two hours.",
-          "feedback": "此项不符合题目要求。thought 过去的想法，would take 为过去参照点下的将来，would 后接原形。"
+          "feedback": "补充误区辨析：will takes 在形式上错误，也没有协调过去视角；应为 would take。"
         }
       ],
       "answer": [
         "A"
       ],
       "steps": [
-        "正确选项：A。thought 过去的想法，would take 为过去参照点下的将来，would 后接原形。"
+        "正确选项：A。thought 过去的想法，would take 为过去参照点下的将来，would 后接原形。",
+        "补充辨析：thought 设定过去时间参照点，后续是当时预计的将来。",
+        "补充解析 · A：would take 表达过去视角下将花费的时间；would 后接原形。",
+        "补充解析 · B：modal would 后必须接原形 take，不能用 took。",
+        "补充解析 · C：will takes 在形式上错误，也没有协调过去视角；应为 would take。"
       ]
     },
     {
@@ -17018,18 +17243,21 @@
       "prompt": "补全句子：\n“我低估了这项任务需要花费的时间。”\nI _____ how long the task would take.",
       "promptHtml": "<p>补全句子：</p>\n<p>“我低估了这项任务需要花费的时间。”</p>\n<p><em>I _____ how long the task would take.</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "造句说明自己原来低估了实验所需准备时间，用 underestimated。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：underestimated",
         "I underestimated how long ... would take. 过去对耗时估计不足。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：明确过去低估目标任务耗费的时间，而非高估。",
+        "补充自评要点：使用过去式 underestimated，保持时态。",
+        "补充自评要点：与 how long the task would take 正确衔接。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "明确过去低估目标任务耗费的时间，而非高估。",
+        "使用过去式 underestimated，保持时态。",
+        "与 how long the task would take 正确衔接。"
       ]
     },
     {
@@ -17047,32 +17275,36 @@
       ],
       "prompt": "Just to clarify, we need to verify the results by Thursday, but we don’t have to submit the report until Monday.\n哪个理解正确？",
       "promptHtml": "<p><em>Just to clarify, we need to verify the results by Thursday, but we don’t have to submit the report until Monday.</em></p>\n<p>哪个理解正确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "分别确定 verify the results 与 submit the report 的时间条件。",
+      "transfer": "改变核实和提交的日期，使用 by 与 don't have to ... until 表达两项要求。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "周四必须提交最终报告。",
-          "feedback": "此项不符合题目要求。核实结果的截止期与报告提交是两件事，by Thursday 与 not … until Monday 分开理解。"
+          "feedback": "补充误区辨析：周四不是报告提交截止，而是验证结果的截止日期。"
         },
         {
           "id": "B",
           "text": "周一之前不需要验证结果。",
-          "feedback": "此项不符合题目要求。核实结果的截止期与报告提交是两件事，by Thursday 与 not … until Monday 分开理解。"
+          "feedback": "补充误区辨析：until Monday 仅涉及提交报告；核实最迟周四。"
         },
         {
           "id": "C",
           "text": "最迟周四验证结果，报告可以等到周一再提交。",
-          "feedback": "正确：核实结果的截止期与报告提交是两件事，by Thursday 与 not … until Monday 分开理解。"
+          "feedback": "补充解析（正确）：核实最迟周四、报告周一前无需提交，准确对应两个动作。"
         }
       ],
       "answer": [
         "C"
       ],
       "steps": [
-        "正确选项：C。核实结果的截止期与报告提交是两件事，by Thursday 与 not … until Monday 分开理解。"
+        "正确选项：C。核实结果的截止期与报告提交是两件事，by Thursday 与 not … until Monday 分开理解。",
+        "补充辨析：分别确定 verify the results 与 submit the report 的时间条件。",
+        "补充解析 · A：周四不是报告提交截止，而是验证结果的截止日期。",
+        "补充解析 · B：until Monday 仅涉及提交报告；核实最迟周四。",
+        "补充解析 · C：核实最迟周四、报告周一前无需提交，准确对应两个动作。"
       ]
     },
     {
@@ -17090,32 +17322,36 @@
       ],
       "prompt": "哪个句子语法正确？",
       "promptHtml": "<p>哪个句子语法正确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "主句 Could you explain 是问句，why 引导的从句则使用陈述语序。",
+      "transfer": "将 Why does the machine stop? 改写为 Could you explain ... 的完整句子。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "Could you explain why this method works?",
-          "feedback": "正确：间接疑问句使用陈述语序，why this method works。"
+          "feedback": "补充解析（正确）：why + this method + works，主语、谓语顺序及第三人称单数均正确。"
         },
         {
           "id": "B",
           "text": "Could you explain why does this method work?",
-          "feedback": "此项不符合题目要求。间接疑问句使用陈述语序，why this method works。"
+          "feedback": "补充误区辨析：why does ... work 是独立问句语序，不能直接嵌入 explain 后。"
         },
         {
           "id": "C",
           "text": "Could you explain why this method work?",
-          "feedback": "此项不符合题目要求。间接疑问句使用陈述语序，why this method works。"
+          "feedback": "补充误区辨析：method 为第三人称单数，一般现在时应用 works。"
         }
       ],
       "answer": [
         "A"
       ],
       "steps": [
-        "正确选项：A。间接疑问句使用陈述语序，why this method works。"
+        "正确选项：A。间接疑问句使用陈述语序，why this method works。",
+        "补充辨析：主句 Could you explain 是问句，why 引导的从句则使用陈述语序。",
+        "补充解析 · A：why + this method + works，主语、谓语顺序及第三人称单数均正确。",
+        "补充解析 · B：why does ... work 是独立问句语序，不能直接嵌入 explain 后。",
+        "补充解析 · C：method 为第三人称单数，一般现在时应用 works。"
       ]
     },
     {
@@ -17134,18 +17370,21 @@
       "prompt": "用英语表达：\n“你能解释一下为什么这个方法更准确吗？”",
       "promptHtml": "<p>用英语表达：</p>\n<p>“你能解释一下为什么这个方法更准确吗？”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "把“为什么这个方法更快”改成 Could you explain ... 的间接问句。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：Could you explain why this method is more accurate?",
         "间接疑问句陈述语序，why + 主语 + 谓语。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：用礼貌疑问请求解释原因。",
+        "补充自评要点：使用 why this method is more accurate 的陈述语序。",
+        "补充自评要点：正确使用 accurate 的比较级，不用 accuracy 直接充当形容词。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "用礼貌疑问请求解释原因。",
+        "使用 why this method is more accurate 的陈述语序。",
+        "正确使用 accurate 的比较级，不用 accuracy 直接充当形容词。"
       ]
     },
     {
@@ -17163,32 +17402,36 @@
       ],
       "prompt": "Your case has been escalated, but we cannot confirm whether you are entitled to a refund until the review is complete.\n哪个理解最准确？",
       "promptHtml": "<p><em>Your case has been escalated, but we cannot confirm whether you are entitled to a refund until the review is complete.</em></p>\n<p>哪个理解最准确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "has been escalated 说明工单处理级别改变，而 can’t confirm ... until 指出退款决定仍待审核。",
+      "transfer": "用 has been escalated 和 pending review 说明客户还需等待资格确认。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "工单已经升级，退款也已经获批。",
-          "feedback": "此项不符合题目要求。case has been escalated 是已经升级；cannot confirm until 表示仍不能确认资格。"
+          "feedback": "补充误区辨析：escalation 不是批准退款，审核尚未完成。"
         },
         {
           "id": "B",
           "text": "工单已经升级，但需要等待审核完成才能确认退款资格。",
-          "feedback": "正确：case has been escalated 是已经升级；cannot confirm until 表示仍不能确认资格。"
+          "feedback": "补充解析（正确）：工单已升级，但等待审核后才能确认是否符合退款资格。"
         },
         {
           "id": "C",
           "text": "客服已经拒绝退款申请。",
-          "feedback": "此项不符合题目要求。case has been escalated 是已经升级；cannot confirm until 表示仍不能确认资格。"
+          "feedback": "补充误区辨析：cannot confirm 不等于拒绝，可能批准也可能拒绝。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。case has been escalated 是已经升级；cannot confirm until 表示仍不能确认资格。"
+        "正确选项：B。case has been escalated 是已经升级；cannot confirm until 表示仍不能确认资格。",
+        "补充辨析：has been escalated 说明工单处理级别改变，而 can’t confirm ... until 指出退款决定仍待审核。",
+        "补充解析 · A：escalation 不是批准退款，审核尚未完成。",
+        "补充解析 · B：工单已升级，但等待审核后才能确认是否符合退款资格。",
+        "补充解析 · C：cannot confirm 不等于拒绝，可能批准也可能拒绝。"
       ]
     },
     {
@@ -17206,32 +17449,36 @@
       ],
       "prompt": "“您能解释一下为什么我被重复收费了吗？”\n选择语法与语义均正确的表达。",
       "promptHtml": "<p>“您能解释一下为什么我被重复收费了吗？”</p>\n<p>选择语法与语义均正确的表达。</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "被重复收费是被动事件；why 后保留陈述语序。",
+      "transfer": "把 Why was my order cancelled? 改成请求客服解释的间接疑问句。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "Could you explain why was I charged twice?",
-          "feedback": "此项不符合题目要求。间接疑问句 why I was charged；was charged 为一般过去时被动。"
+          "feedback": "补充误区辨析：why was I ... 是直接疑问句倒装，在 explain 后应 why I was ...。"
         },
         {
           "id": "B",
           "text": "Could you explain why I charged twice?",
-          "feedback": "此项不符合题目要求。间接疑问句 why I was charged；was charged 为一般过去时被动。"
+          "feedback": "补充误区辨析：why I charged twice 表示我执行收费，而不是我被收费，主语角色错误。"
         },
         {
           "id": "C",
           "text": "Could you explain why I was charged twice?",
-          "feedback": "正确：间接疑问句 why I was charged；was charged 为一般过去时被动。"
+          "feedback": "补充解析（正确）：why I was charged twice 同时符合被动语义与间接疑问句语序。"
         }
       ],
       "answer": [
         "C"
       ],
       "steps": [
-        "正确选项：C。间接疑问句 why I was charged；was charged 为一般过去时被动。"
+        "正确选项：C。间接疑问句 why I was charged；was charged 为一般过去时被动。",
+        "补充辨析：被重复收费是被动事件；why 后保留陈述语序。",
+        "补充解析 · A：why was I ... 是直接疑问句倒装，在 explain 后应 why I was ...。",
+        "补充解析 · B：why I charged twice 表示我执行收费，而不是我被收费，主语角色错误。",
+        "补充解析 · C：why I was charged twice 同时符合被动语义与间接疑问句语序。"
       ]
     },
     {
@@ -17250,18 +17497,21 @@
       "prompt": "“我写信是为了跟进此前提出的请求。”\nI’m writing to _____ my previous request.",
       "promptHtml": "<p>“我写信是为了跟进此前提出的请求。”</p>\n<p><em>I’m writing to _____ my previous request.</em></p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "写一条简短客服消息，用 follow up on 询问之前工单现在的状态。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：follow up on",
         "follow up on my previous request 表示跟进此前的请求。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：填空后明确跟进此前已经提出的请求。",
+        "补充自评要点：使用 follow up on 或自然等效搭配，注意 on。",
+        "补充自评要点：I'm writing to 后接动词原形，不改变 my previous request。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "填空后明确跟进此前已经提出的请求。",
+        "使用 follow up on 或自然等效搭配，注意 on。",
+        "I'm writing to 后接动词原形，不改变 my previous request。"
       ]
     },
     {
@@ -17279,32 +17529,36 @@
       ],
       "prompt": "Temperature changes may have contributed to the discrepancy, but we cannot rule out other possible causes.\n哪个理解最准确？",
       "promptHtml": "<p><em>Temperature changes may have contributed to the discrepancy, but we cannot rule out other possible causes.</em></p>\n<p>哪个理解最准确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "may have contributed 表示对过去影响的推测，contribute to 不等于唯一根因。",
+      "transfer": "实验数据偏差时，用 may have contributed 描述振动这一候选因素。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "温度变化已经被证实是唯一原因。",
-          "feedback": "此项不符合题目要求。may have contributed 表示过去可能有所贡献，不能排除其他原因。"
+          "feedback": "补充误区辨析：原文不能确定温度变化为唯一原因，cannot rule out 反而保留其他因素。"
         },
         {
           "id": "B",
           "text": "温度变化与实验差异无关。",
-          "feedback": "此项不符合题目要求。may have contributed 表示过去可能有所贡献，不能排除其他原因。"
+          "feedback": "补充误区辨析：原文承认温度可能有贡献，因此不是完全无关。"
         },
         {
           "id": "C",
           "text": "温度变化可能是原因之一，但其他原因尚未排除。",
-          "feedback": "正确：may have contributed 表示过去可能有所贡献，不能排除其他原因。"
+          "feedback": "补充解析（正确）：保留可能性与其他原因尚未排除两方面。"
         }
       ],
       "answer": [
         "C"
       ],
       "steps": [
-        "正确选项：C。may have contributed 表示过去可能有所贡献，不能排除其他原因。"
+        "正确选项：C。may have contributed 表示过去可能有所贡献，不能排除其他原因。",
+        "补充辨析：may have contributed 表示对过去影响的推测，contribute to 不等于唯一根因。",
+        "补充解析 · A：原文不能确定温度变化为唯一原因，cannot rule out 反而保留其他因素。",
+        "补充解析 · B：原文承认温度可能有贡献，因此不是完全无关。",
+        "补充解析 · C：保留可能性与其他原因尚未排除两方面。"
       ]
     },
     {
@@ -17322,32 +17576,36 @@
       ],
       "prompt": "“你能解释一下为什么设备会因为通风不良而过热吗？”\n选择正确的英文表达。",
       "promptHtml": "<p>“你能解释一下为什么设备会因为通风不良而过热吗？”</p>\n<p>选择正确的英文表达。</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "间接问句 why 后用陈述语序；because of 后接名词短语。",
+      "transfer": "分别用 because of + 名词与 because + 从句表达过热原因。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "Could you explain why the device overheats because of poor ventilation?",
-          "feedback": "正确：间接疑问句陈述语序；because of + 名词短语 poor ventilation。"
+          "feedback": "补充解析（正确）：the device overheats 语序与谓语一致；poor ventilation 是名词短语。"
         },
         {
           "id": "B",
           "text": "Could you explain why does the device overheat because of poor ventilation?",
-          "feedback": "此项不符合题目要求。间接疑问句陈述语序；because of + 名词短语 poor ventilation。"
+          "feedback": "补充误区辨析：why does ... overheat 是直接问句语序；嵌入句应 why the device overheats。"
         },
         {
           "id": "C",
           "text": "Could you explain why the device overheats because of the ventilation is poor?",
-          "feedback": "此项不符合题目要求。间接疑问句陈述语序；because of + 名词短语 poor ventilation。"
+          "feedback": "补充误区辨析：because of 后不能接完整陈述句 the ventilation is poor；可用 because the ventilation is poor。"
         }
       ],
       "answer": [
         "A"
       ],
       "steps": [
-        "正确选项：A。间接疑问句陈述语序；because of + 名词短语 poor ventilation。"
+        "正确选项：A。间接疑问句陈述语序；because of + 名词短语 poor ventilation。",
+        "补充辨析：间接问句 why 后用陈述语序；because of 后接名词短语。",
+        "补充解析 · A：the device overheats 语序与谓语一致；poor ventilation 是名词短语。",
+        "补充解析 · B：why does ... overheat 是直接问句语序；嵌入句应 why the device overheats。",
+        "补充解析 · C：because of 后不能接完整陈述句 the ventilation is poor；可用 because the ventilation is poor。"
       ]
     },
     {
@@ -17366,18 +17624,21 @@
       "prompt": "用英语表达：\n“我们还不能排除测量误差的可能性。”",
       "promptHtml": "<p>用英语表达：</p>\n<p>“我们还不能排除测量误差的可能性。”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "把测量误差替换为器件容差，用 cannot rule out 表达尚存可能。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：We can't rule out the possibility of measurement error yet.",
         "不能排除的对象是名词短语；也可说 We can't rule out measurement error yet.",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：保留尚未排除这一不确定状态。",
+        "补充自评要点：用 rule out 与 possibility of measurement error 或 measurement error 搭配。",
+        "补充自评要点：不要断言测量误差已经是唯一原因或已经排除。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "保留尚未排除这一不确定状态。",
+        "用 rule out 与 possibility of measurement error 或 measurement error 搭配。",
+        "不要断言测量误差已经是唯一原因或已经排除。"
       ]
     },
     {
@@ -17395,32 +17656,36 @@
       ],
       "prompt": "A: Would you mind if I sat here?\nB: Not at all. Go ahead.\nB 表达了什么意思？",
       "promptHtml": "<p>A: Would you mind if I sat here?</p>\n<p>B: Not at all. Go ahead.</p>\n<p>B 表达了什么意思？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "Would you mind if ... 问的是对方是否介意，而不是能否提供座位的普通 yes/no。",
+      "transfer": "若别人问 Would you mind if I opened the window? 且你完全不介意，如何回答？",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "不同意对方坐在这里。",
-          "feedback": "此项不符合题目要求。Not at all 回应 mind，表示不介意；Go ahead 是同意。"
+          "feedback": "补充误区辨析：Not at all 否认介意，而 Go ahead 明确同意。"
         },
         {
           "id": "B",
           "text": "不介意，对方可以坐下。",
-          "feedback": "正确：Not at all 回应 mind，表示不介意；Go ahead 是同意。"
+          "feedback": "补充解析（正确）：不介意，所以对方可以坐下。"
         },
         {
           "id": "C",
           "text": "希望对方再等一会儿。",
-          "feedback": "此项不符合题目要求。Not at all 回应 mind，表示不介意；Go ahead 是同意。"
+          "feedback": "补充误区辨析：Go ahead 意为请便/继续，不是要求等候。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。Not at all 回应 mind，表示不介意；Go ahead 是同意。"
+        "正确选项：B。Not at all 回应 mind，表示不介意；Go ahead 是同意。",
+        "补充辨析：Would you mind if ... 问的是对方是否介意，而不是能否提供座位的普通 yes/no。",
+        "补充解析 · A：Not at all 否认介意，而 Go ahead 明确同意。",
+        "补充解析 · B：不介意，所以对方可以坐下。",
+        "补充解析 · C：Go ahead 意为请便/继续，不是要求等候。"
       ]
     },
     {
@@ -17438,32 +17703,36 @@
       ],
       "prompt": "“你介意解释一下为什么这个方法不起作用吗？”",
       "promptHtml": "<p>“你介意解释一下为什么这个方法不起作用吗？”</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "Would you mind 后跟动名词；explain 后的 why 从句用陈述语序。",
+      "transfer": "用 Would you mind explaining ... 询问为什么设备无法启动，并保持正确语序。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "Would you mind explaining why this method doesn’t work?",
-          "feedback": "正确：mind + doing，why 从句使用陈述语序。"
+          "feedback": "补充解析（正确）：mind explaining 结构正确；why this method doesn't work 也是陈述语序。"
         },
         {
           "id": "B",
           "text": "Would you mind to explain why this method doesn’t work?",
-          "feedback": "此项不符合题目要求。mind + doing，why 从句使用陈述语序。"
+          "feedback": "补充误区辨析：mind 后不能接 to explain，应用 explaining。"
         },
         {
           "id": "C",
           "text": "Would you mind explaining why doesn’t this method work?",
-          "feedback": "此项不符合题目要求。mind + doing，why 从句使用陈述语序。"
+          "feedback": "补充误区辨析：explaining 正确，但 why doesn't this method work 为直接问句语序。"
         }
       ],
       "answer": [
         "A"
       ],
       "steps": [
-        "正确选项：A。mind + doing，why 从句使用陈述语序。"
+        "正确选项：A。mind + doing，why 从句使用陈述语序。",
+        "补充辨析：Would you mind 后跟动名词；explain 后的 why 从句用陈述语序。",
+        "补充解析 · A：mind explaining 结构正确；why this method doesn't work 也是陈述语序。",
+        "补充解析 · B：mind 后不能接 to explain，应用 explaining。",
+        "补充解析 · C：explaining 正确，但 why doesn't this method work 为直接问句语序。"
       ]
     },
     {
@@ -17482,18 +17751,21 @@
       "prompt": "朋友邀请你今晚出去吃饭。请用英语回复：\n“我很想去，但我今晚正忙着写报告。明天怎么样？”",
       "promptHtml": "<p>朋友邀请你今晚出去吃饭。请用英语回复：</p>\n<p>“我很想去，但我今晚正忙着写报告。明天怎么样？”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "如果明天也不方便，改为礼貌请求 take a rain check 并给出下周时间。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：I'd love to, but I'm tied up with a report tonight. How about tomorrow?",
         "先表达意愿，再说明原因并提出替代安排。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：回应朋友邀约时先表达愿意。",
+        "补充自评要点：说明今晚忙着写报告而无法参加。",
+        "补充自评要点：提出明天作为可行替代时间，维持友好语气。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "回应朋友邀约时先表达愿意。",
+        "说明今晚忙着写报告而无法参加。",
+        "提出明天作为可行替代时间，维持友好语气。"
       ]
     },
     {
@@ -17511,32 +17783,36 @@
       ],
       "prompt": "In hindsight, we should have verified the data before drawing any conclusions.\n哪个理解最准确？",
       "promptHtml": "<p><em>In hindsight, we should have verified the data before drawing any conclusions.</em></p>\n<p>哪个理解最准确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "in hindsight 标注回顾视角；should have + 过去分词表达对过去行为的不足或遗憾。",
+      "transfer": "事后发现没有保存备份，用 In hindsight, I should have ... 反思。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "我们已经在得出结论之前验证了数据。",
-          "feedback": "此项不符合题目要求。in hindsight 表示事后看来；should have done 表示过去本该做的事情。"
+          "feedback": "补充误区辨析：should have verified 并不表示已经执行核实，通常暗示当时没做或做得不足。"
         },
         {
           "id": "B",
           "text": "事后看来，我们当时本应该先验证数据，再得出结论。",
-          "feedback": "正确：in hindsight 表示事后看来；should have done 表示过去本该做的事情。"
+          "feedback": "补充解析（正确）：事后反思，认为过去的更合理做法应是先核实，再得结论。"
         },
         {
           "id": "C",
           "text": "我们推测自己当时可能验证过数据。",
-          "feedback": "此项不符合题目要求。in hindsight 表示事后看来；should have done 表示过去本该做的事情。"
+          "feedback": "补充误区辨析：过去可能做过是 might have verified，不是 should have verified 的这里用法。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。in hindsight 表示事后看来；should have done 表示过去本该做的事情。"
+        "正确选项：B。in hindsight 表示事后看来；should have done 表示过去本该做的事情。",
+        "补充辨析：in hindsight 标注回顾视角；should have + 过去分词表达对过去行为的不足或遗憾。",
+        "补充解析 · A：should have verified 并不表示已经执行核实，通常暗示当时没做或做得不足。",
+        "补充解析 · B：事后反思，认为过去的更合理做法应是先核实，再得结论。",
+        "补充解析 · C：过去可能做过是 might have verified，不是 should have verified 的这里用法。"
       ]
     },
     {
@@ -17554,32 +17830,36 @@
       ],
       "prompt": "“我最终花了三个小时解决这个问题。”\n选择正确且自然的表达。",
       "promptHtml": "<p>“我最终花了三个小时解决这个问题。”</p>\n<p>选择正确且自然的表达。</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "end up 表示最终结果，后接动名词描述最终做的事。",
+      "transfer": "把三小时改成一个下午、任务改为检查数据，再用 end up doing 造句。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "I ended up to spend three hours solving the problem.",
-          "feedback": "此项不符合题目要求。end up doing，不是 end up to do 或 end up + 原形。"
+          "feedback": "补充误区辨析：end up 后不接 to spend，固定用法是 end up doing。"
         },
         {
           "id": "B",
           "text": "I ended up spend three hours solving the problem.",
-          "feedback": "此项不符合题目要求。end up doing，不是 end up to do 或 end up + 原形。"
+          "feedback": "补充误区辨析：spend 原形不能直接跟在 end up 后，要用 spending。"
         },
         {
           "id": "C",
           "text": "I ended up spending three hours solving the problem.",
-          "feedback": "正确：end up doing，不是 end up to do 或 end up + 原形。"
+          "feedback": "补充解析（正确）：end up spending 后接时间长度及 solving，完整表达耗时和行为。"
         }
       ],
       "answer": [
         "C"
       ],
       "steps": [
-        "正确选项：C。end up doing，不是 end up to do 或 end up + 原形。"
+        "正确选项：C。end up doing，不是 end up to do 或 end up + 原形。",
+        "补充辨析：end up 表示最终结果，后接动名词描述最终做的事。",
+        "补充解析 · A：end up 后不接 to spend，固定用法是 end up doing。",
+        "补充解析 · B：spend 原形不能直接跟在 end up 后，要用 spending。",
+        "补充解析 · C：end up spending 后接时间长度及 solving，完整表达耗时和行为。"
       ]
     },
     {
@@ -17598,18 +17878,21 @@
       "prompt": "用英语表达：\n“事后看来，我当时应该早点开始复习。”",
       "promptHtml": "<p>用英语表达：</p>\n<p>“事后看来，我当时应该早点开始复习。”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "用 should have checked ... earlier 反思某次遗漏检查的实验。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：In hindsight, I should have started reviewing earlier.",
         "should have + 过去分词；started 为 start 的过去分词。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：用 In hindsight 或等效表达明确事后反思视角。",
+        "补充自评要点：使用 should have + 过去分词，指出过去本应更早开始。",
+        "补充自评要点：保留复习这一任务和 earlier 时间比较。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "用 In hindsight 或等效表达明确事后反思视角。",
+        "使用 should have + 过去分词，指出过去本应更早开始。",
+        "保留复习这一任务和 earlier 时间比较。"
       ]
     },
     {
@@ -17627,32 +17910,36 @@
       ],
       "prompt": "Although the device didn’t live up to my expectations, I was relieved to find that the problem could be fixed.\n哪个理解最准确？",
       "promptHtml": "<p><em>Although the device didn’t live up to my expectations, I was relieved to find that the problem could be fixed.</em></p>\n<p>哪个理解最准确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "didn't live up to expectations 说明未达预期；relief 来自发现问题可修复。",
+      "transfer": "用 didn't live up to expectations 和 relieved 描述一次效果一般、但可改进的实验。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "设备完全符合预期，而且没有任何问题。",
-          "feedback": "此项不符合题目要求。didn't live up to expectations 是未达预期，relieved 是得知可修复后的如释重负。"
+          "feedback": "补充误区辨析：原文明确未达预期且存在问题，不能说完全符合预期。"
         },
         {
           "id": "B",
           "text": "设备没有达到预期，但发现问题可以解决后，感到如释重负。",
-          "feedback": "正确：didn't live up to expectations 是未达预期，relieved 是得知可修复后的如释重负。"
+          "feedback": "补充解析（正确）：既表达未达预期，也表达对可修复性的如释重负。"
         },
         {
           "id": "C",
           "text": "设备的问题无法解决，因此非常失望。",
-          "feedback": "此项不符合题目要求。didn't live up to expectations 是未达预期，relieved 是得知可修复后的如释重负。"
+          "feedback": "补充误区辨析：could be fixed 恰好说明可修复；relieved 不是彻底失望。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。didn't live up to expectations 是未达预期，relieved 是得知可修复后的如释重负。"
+        "正确选项：B。didn't live up to expectations 是未达预期，relieved 是得知可修复后的如释重负。",
+        "补充辨析：didn't live up to expectations 说明未达预期；relief 来自发现问题可修复。",
+        "补充解析 · A：原文明确未达预期且存在问题，不能说完全符合预期。",
+        "补充解析 · B：既表达未达预期，也表达对可修复性的如释重负。",
+        "补充解析 · C：could be fixed 恰好说明可修复；relieved 不是彻底失望。"
       ]
     },
     {
@@ -17670,32 +17957,36 @@
       ],
       "prompt": "填入正确的单词：\nThe instructions were so _____ that I felt completely _____.\n说明太令人困惑了，以至于我完全摸不着头脑。",
       "promptHtml": "<p>填入正确的单词：</p>\n<p><em>The instructions were so _____ that I felt completely _____.</em></p>\n<p>说明太令人困惑了，以至于我完全摸不着头脑。</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "说明是引发困惑的事物；我则是感受到困惑的人。",
+      "transfer": "用 interesting/interested 和 disappointing/disappointed 分别写一组事物与感受者对应句。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "confused; confusing",
-          "feedback": "此项不符合题目要求。confusing 描述说明令人困惑；confused 描述感受到困惑的人。"
+          "feedback": "补充误区辨析：第一空把说明当作感到困惑的人，第二空把我当作令人困惑的对象，语义角色相反。"
         },
         {
           "id": "B",
           "text": "confused; confused",
-          "feedback": "此项不符合题目要求。confusing 描述说明令人困惑；confused 描述感受到困惑的人。"
+          "feedback": "补充误区辨析：第二空 confused 正确，但第一空说明应是令人困惑的 confusing。"
         },
         {
           "id": "C",
           "text": "confusing; confused",
-          "feedback": "正确：confusing 描述说明令人困惑；confused 描述感受到困惑的人。"
+          "feedback": "补充解析（正确）：instructions were confusing 说明引起困惑；I felt confused 描述我的感受。"
         }
       ],
       "answer": [
         "C"
       ],
       "steps": [
-        "正确选项：C。confusing 描述说明令人困惑；confused 描述感受到困惑的人。"
+        "正确选项：C。confusing 描述说明令人困惑；confused 描述感受到困惑的人。",
+        "补充辨析：说明是引发困惑的事物；我则是感受到困惑的人。",
+        "补充解析 · A：第一空把说明当作感到困惑的人，第二空把我当作令人困惑的对象，语义角色相反。",
+        "补充解析 · B：第二空 confused 正确，但第一空说明应是令人困惑的 confusing。",
+        "补充解析 · C：instructions were confusing 说明引起困惑；I felt confused 描述我的感受。"
       ]
     },
     {
@@ -17714,18 +18005,21 @@
       "prompt": "用英语表达：\n“虽然结果没有达到我的预期，但我仍然学到了很多。”",
       "promptHtml": "<p>用英语表达：</p>\n<p>“虽然结果没有达到我的预期，但我仍然学到了很多。”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "表达一次面试虽令人失望但收获了反馈，用 Although ...。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：Although the result didn't live up to my expectations, I still learned a lot.",
         "although + 从句，主句不再加 but。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：说明结果未达到预期。",
+        "补充自评要点：强调虽然未达预期，仍学到了很多，保留让步关系。",
+        "补充自评要点：使用 although + 从句，主句不再加 but；live up to expectations 搭配自然。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "说明结果未达到预期。",
+        "强调虽然未达预期，仍学到了很多，保留让步关系。",
+        "使用 although + 从句，主句不再加 but；live up to expectations 搭配自然。"
       ]
     },
     {
@@ -17743,32 +18037,36 @@
       ],
       "prompt": "I wasn’t particularly interested in cooking at first, but I came across a few videos online and ended up really enjoying it.\n哪个理解最准确？",
       "promptHtml": "<p><em>I wasn’t particularly interested in cooking at first, but I came across a few videos online and ended up really enjoying it.</em></p>\n<p>哪个理解最准确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "至少识别 at first、came across、ended up 三个叙事节点及态度变化。",
+      "transfer": "用这三个节点讲述原本对一项技能没兴趣、偶然接触后逐渐喜欢的经历。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "一开始对烹饪兴趣不大，但偶然看到一些视频后，最终喜欢上了烹饪。",
-          "feedback": "正确：at first 表示最初，come across 表示偶然发现，end up enjoying 表示最终喜欢。"
+          "feedback": "补充解析（正确）：最初兴趣不大，偶然遇到视频，最终喜欢上烹饪，顺序准确。"
         },
         {
           "id": "B",
           "text": "一直很喜欢烹饪，但看完视频后失去了兴趣。",
-          "feedback": "此项不符合题目要求。at first 表示最初，come across 表示偶然发现，end up enjoying 表示最终喜欢。"
+          "feedback": "补充误区辨析：原文从不太感兴趣到喜欢，选项倒置态度变化。"
         },
         {
           "id": "C",
           "text": "为了学习烹饪，专门搜索了视频，但最终放弃了。",
-          "feedback": "此项不符合题目要求。at first 表示最初，come across 表示偶然发现，end up enjoying 表示最终喜欢。"
+          "feedback": "补充误区辨析：came across 是偶然遇到，不是特意搜索；ended up enjoying 并非放弃。"
         }
       ],
       "answer": [
         "A"
       ],
       "steps": [
-        "正确选项：A。at first 表示最初，come across 表示偶然发现，end up enjoying 表示最终喜欢。"
+        "正确选项：A。at first 表示最初，come across 表示偶然发现，end up enjoying 表示最终喜欢。",
+        "补充辨析：至少识别 at first、came across、ended up 三个叙事节点及态度变化。",
+        "补充解析 · A：最初兴趣不大，偶然遇到视频，最终喜欢上烹饪，顺序准确。",
+        "补充解析 · B：原文从不太感兴趣到喜欢，选项倒置态度变化。",
+        "补充解析 · C：came across 是偶然遇到，不是特意搜索；ended up enjoying 并非放弃。"
       ]
     },
     {
@@ -17786,32 +18084,36 @@
       ],
       "prompt": "“你怎么改变主意了？”",
       "promptHtml": "<p>“你怎么改变主意了？”</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "How come 相当于 why，但后接陈述语序；改变主意的事件已经发生。",
+      "transfer": "把 Why did the meeting move? 用 How come 改写，不保留 did 倒装。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "How come did you change your mind?",
-          "feedback": "此项不符合题目要求。How come 后接陈述语序；这里用过去时 changed。"
+          "feedback": "补充误区辨析：How come 后一般不使用 did 倒装，应用陈述语序。"
         },
         {
           "id": "B",
           "text": "How come you change your mind yesterday?",
-          "feedback": "此项不符合题目要求。How come 后接陈述语序；这里用过去时 changed。"
+          "feedback": "补充误区辨析：yesterday 与一般过去时 changed 一致，不能用 change 原形。"
         },
         {
           "id": "C",
           "text": "How come you changed your mind?",
-          "feedback": "正确：How come 后接陈述语序；这里用过去时 changed。"
+          "feedback": "补充解析（正确）：How come + you changed ... 使用陈述语序并对应过去已发生的事件。"
         }
       ],
       "answer": [
         "C"
       ],
       "steps": [
-        "正确选项：C。How come 后接陈述语序；这里用过去时 changed。"
+        "正确选项：C。How come 后接陈述语序；这里用过去时 changed。",
+        "补充辨析：How come 相当于 why，但后接陈述语序；改变主意的事件已经发生。",
+        "补充解析 · A：How come 后一般不使用 did 倒装，应用陈述语序。",
+        "补充解析 · B：yesterday 与一般过去时 changed 一致，不能用 change 原形。",
+        "补充解析 · C：How come + you changed ... 使用陈述语序并对应过去已发生的事件。"
       ]
     },
     {
@@ -17830,18 +18132,21 @@
       "prompt": "朋友问你：\nWhat have you been up to lately?\n请用一至两句英文回复，介绍自己最近在忙什么，并尝试反问对方。",
       "promptHtml": "<p>朋友问你：</p>\n<p><em>What have you been up to lately?</em></p>\n<p>请用一至两句英文回复，介绍自己最近在忙什么，并尝试反问对方。</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "把近期学习项目换成运动习惯，用两句自然对话回答并反问。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：I've been working on a project lately. What have you been up to?",
         "结合真实情境作答；示例包含近况和反问，不要求内容与示例一致。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：用英文真实或假设地回答自己近况。",
+        "补充自评要点：用 I've been ... lately 等自然地表示近期持续活动，时态正确。",
+        "补充自评要点：用 What about you? 或 What have you been up to? 等反问对方。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "用英文真实或假设地回答自己近况。",
+        "用 I've been ... lately 等自然地表示近期持续活动，时态正确。",
+        "用 What about you? 或 What have you been up to? 等反问对方。"
       ]
     },
     {
@@ -17859,32 +18164,36 @@
       ],
       "prompt": "Although we’ve found a workaround, we haven’t identified the root cause yet, and the issue may occur again.\n哪个理解最准确？",
       "promptHtml": "<p><em>Although we’ve found a workaround, we haven’t identified the root cause yet, and the issue may occur again.</em></p>\n<p>哪个理解最准确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "workaround 只是绕过或临时解决，root cause 才是根因。",
+      "transfer": "用 workaround 和 root cause 描述软件临时关闭某功能后能运行但仍无法确认原因。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "已经找到根本原因并彻底修复故障。",
-          "feedback": "此项不符合题目要求。workaround 是临时绕过方法，不等于修复根本原因。"
+          "feedback": "补充误区辨析：未找到根因，故障仍可能重现，不能称彻底修复。"
         },
         {
           "id": "B",
           "text": "尚未找到任何解决办法。",
-          "feedback": "此项不符合题目要求。workaround 是临时绕过方法，不等于修复根本原因。"
+          "feedback": "补充误区辨析：已有 workaround，不能夸大为尚无任何解决办法。"
         },
         {
           "id": "C",
           "text": "已找到临时解决办法，但根本原因尚未确定，问题可能再次发生。",
-          "feedback": "正确：workaround 是临时绕过方法，不等于修复根本原因。"
+          "feedback": "补充解析（正确）：准确区分临时方案、根因状态和重现风险。"
         }
       ],
       "answer": [
         "C"
       ],
       "steps": [
-        "正确选项：C。workaround 是临时绕过方法，不等于修复根本原因。"
+        "正确选项：C。workaround 是临时绕过方法，不等于修复根本原因。",
+        "补充辨析：workaround 只是绕过或临时解决，root cause 才是根因。",
+        "补充解析 · A：未找到根因，故障仍可能重现，不能称彻底修复。",
+        "补充解析 · B：已有 workaround，不能夸大为尚无任何解决办法。",
+        "补充解析 · C：准确区分临时方案、根因状态和重现风险。"
       ]
     },
     {
@@ -17902,32 +18211,36 @@
       ],
       "prompt": "朋友的电脑无法连接网络，你建议他试试重启路由器，看看是否有效。\n哪个表达最符合这一意图？",
       "promptHtml": "<p>朋友的电脑无法连接网络，你建议他试试重启路由器，看看是否有效。</p>\n<p>哪个表达最符合这一意图？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "题目要求把重启作为试验性解决办法，关注采用方法后是否有效。",
+      "transfer": "分别向朋友表示试试重新连接网络、努力重启但无法启动。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "Try restarting the router.",
-          "feedback": "正确：try restarting 强调试试某个方法的效果；try to restart 强调努力尝试重启。"
+          "feedback": "补充解析（正确）：try restarting 把重启作为可尝试的方法。"
         },
         {
           "id": "B",
           "text": "Try to restart the router.",
-          "feedback": "此项不符合题目要求。try restarting 强调试试某个方法的效果；try to restart 强调努力尝试重启。"
+          "feedback": "补充误区辨析：try to restart 语法成立，但重点是努力完成重启，而不是试用重启来排障。"
         },
         {
           "id": "C",
           "text": "Try restart the router.",
-          "feedback": "此项不符合题目要求。try restarting 强调试试某个方法的效果；try to restart 强调努力尝试重启。"
+          "feedback": "补充误区辨析：try 后不能直接接 restart 原形；应 try restarting 或 try to restart。"
         }
       ],
       "answer": [
         "A"
       ],
       "steps": [
-        "正确选项：A。try restarting 强调试试某个方法的效果；try to restart 强调努力尝试重启。"
+        "正确选项：A。try restarting 强调试试某个方法的效果；try to restart 强调努力尝试重启。",
+        "补充辨析：题目要求把重启作为试验性解决办法，关注采用方法后是否有效。",
+        "补充解析 · A：try restarting 把重启作为可尝试的方法。",
+        "补充解析 · B：try to restart 语法成立，但重点是努力完成重启，而不是试用重启来排障。",
+        "补充解析 · C：try 后不能直接接 restart 原形；应 try restarting 或 try to restart。"
       ]
     },
     {
@@ -17946,18 +18259,21 @@
       "prompt": "用英语表达：\n“我已经尝试重启电脑，但仍然弄不清楚是什么导致了这个问题。”",
       "promptHtml": "<p>用英语表达：</p>\n<p>“我已经尝试重启电脑，但仍然弄不清楚是什么导致了这个问题。”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "把重启换为检查电缆，说明问题仍存在且未确定根因。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：I've tried restarting the computer, but I still can't figure out what's causing the problem.",
         "已尝试用现在完成时；figure out what is causing ... 间接疑问句。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：说明已经尝试重启电脑。",
+        "补充自评要点：用 present perfect have tried restarting 表达截至当前的尝试。",
+        "补充自评要点：用 can't figure out what's causing ... 表达根因未明，保持间接问句结构。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "说明已经尝试重启电脑。",
+        "用 present perfect have tried restarting 表达截至当前的尝试。",
+        "用 can't figure out what's causing ... 表达根因未明，保持间接问句结构。"
       ]
     },
     {
@@ -17975,32 +18291,36 @@
       ],
       "prompt": "I agree with your conclusion to some extent, but I’m not convinced that there’s enough evidence to back it up.\n哪个理解最准确？",
       "promptHtml": "<p><em>I agree with your conclusion to some extent, but I’m not convinced that there’s enough evidence to back it up.</em></p>\n<p>哪个理解最准确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "to some extent 限定赞同范围，but 引出对证据不足的疑虑。",
+      "transfer": "用 to some extent 和 not convinced 对他人的实验结论作出建设性回应。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "完全反对结论，认为所有证据都是错误的。",
-          "feedback": "此项不符合题目要求。to some extent 表示部分认同；not convinced 表示仍怀疑证据是否充分。"
+          "feedback": "补充误区辨析：部分赞同不等于完全反对，原文也未说所有证据错误。"
         },
         {
           "id": "B",
           "text": "部分认同结论，但对证据是否充分持怀疑态度。",
-          "feedback": "正确：to some extent 表示部分认同；not convinced 表示仍怀疑证据是否充分。"
+          "feedback": "补充解析（正确）：认同一部分结论，但尚未相信支持结论的证据足够。"
         },
         {
           "id": "C",
           "text": "完全认同结论，并认为证据十分充分。",
-          "feedback": "此项不符合题目要求。to some extent 表示部分认同；not convinced 表示仍怀疑证据是否充分。"
+          "feedback": "补充误区辨析：把有限赞同加强为完全赞同，并抹去证据疑虑。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。to some extent 表示部分认同；not convinced 表示仍怀疑证据是否充分。"
+        "正确选项：B。to some extent 表示部分认同；not convinced 表示仍怀疑证据是否充分。",
+        "补充辨析：to some extent 限定赞同范围，but 引出对证据不足的疑虑。",
+        "补充解析 · A：部分赞同不等于完全反对，原文也未说所有证据错误。",
+        "补充解析 · B：认同一部分结论，但尚未相信支持结论的证据足够。",
+        "补充解析 · C：把有限赞同加强为完全赞同，并抹去证据疑虑。"
       ]
     },
     {
@@ -18018,32 +18338,36 @@
       ],
       "prompt": "“尽管这个模型很简单，但它的表现比我们预期的更好。”\n选择正确的表达。",
       "promptHtml": "<p>“尽管这个模型很简单，但它的表现比我们预期的更好。”</p>\n<p>选择正确的表达。</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "despite 后用名词性成分；although 可接从句，但主句通常不再另加 but。",
+      "transfer": "将 Although the device is small, it works well 改成 despite + 名词短语。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "Despite the model is simple, it performs better than we expected.",
-          "feedback": "此项不符合题目要求。despite + 名词短语；although + 从句不与 but 连用。"
+          "feedback": "补充误区辨析：despite 不能直接接 the model is simple 这个完整从句；可用 Despite the model's simplicity。"
         },
         {
           "id": "B",
           "text": "Although the model is simple, but it performs better than we expected.",
-          "feedback": "此项不符合题目要求。despite + 名词短语；although + 从句不与 but 连用。"
+          "feedback": "补充误区辨析：although 从句本已表达让步，标准英语主句不再与 but 并用。"
         },
         {
           "id": "C",
           "text": "Despite its simplicity, the model performs better than we expected.",
-          "feedback": "正确：despite + 名词短语；although + 从句不与 but 连用。"
+          "feedback": "补充解析（正确）：despite its simplicity 为名词短语，主句比较级及让步关系都正确。"
         }
       ],
       "answer": [
         "C"
       ],
       "steps": [
-        "正确选项：C。despite + 名词短语；although + 从句不与 but 连用。"
+        "正确选项：C。despite + 名词短语；although + 从句不与 but 连用。",
+        "补充辨析：despite 后用名词性成分；although 可接从句，但主句通常不再另加 but。",
+        "补充解析 · A：despite 不能直接接 the model is simple 这个完整从句；可用 Despite the model's simplicity。",
+        "补充解析 · B：although 从句本已表达让步，标准英语主句不再与 but 并用。",
+        "补充解析 · C：despite its simplicity 为名词短语，主句比较级及让步关系都正确。"
       ]
     },
     {
@@ -18062,18 +18386,21 @@
       "prompt": "用英语表达：\n“我理解你的观点，但我们可能忽略了一个重要因素。”",
       "promptHtml": "<p>用英语表达：</p>\n<p>“我理解你的观点，但我们可能忽略了一个重要因素。”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "用 I see your point, but we may have overlooked ... 表达对评估成本的建设性疑虑。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：I see your point, but we might have overlooked an important factor.",
         "先认可对方论点，再用 might have + 过去分词表示可能已经忽略。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：先承认理解对方观点。",
+        "补充自评要点：使用 might have overlooked 或其他正确过去可能性结构。",
+        "补充自评要点：明确可能忽略的是重要因素而非断言结论一定错误。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "先承认理解对方观点。",
+        "使用 might have overlooked 或其他正确过去可能性结构。",
+        "明确可能忽略的是重要因素而非断言结论一定错误。"
       ]
     },
     {
@@ -18091,32 +18418,36 @@
       ],
       "prompt": "Your request is still pending, but we’ve escalated the issue and will keep you posted.\n哪个理解最准确？",
       "promptHtml": "<p><em>Your request is still pending, but we’ve escalated the issue and will keep you posted.</em></p>\n<p>哪个理解最准确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "pending 说明状态未决定；escalate 和 keep posted 是处理及沟通安排。",
+      "transfer": "用 pending、escalated 和 keep posted 为尚未解决的退款工单汇报进度。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "请求已经获批，问题已经解决。",
-          "feedback": "此项不符合题目要求。pending 表示待处理，escalated 表示升级，keep posted 表示持续告知。"
+          "feedback": "补充误区辨析：工单虽升级，但 pending 明确还未批准、未完成。"
         },
         {
           "id": "B",
           "text": "请求仍待处理，但问题已升级处理，后续会告知进展。",
-          "feedback": "正确：pending 表示待处理，escalated 表示升级，keep posted 表示持续告知。"
+          "feedback": "补充解析（正确）：状态仍待处理，已升级问题，并将继续告知进度。"
         },
         {
           "id": "C",
           "text": "请求已被拒绝，不会再有回复。",
-          "feedback": "此项不符合题目要求。pending 表示待处理，escalated 表示升级，keep posted 表示持续告知。"
+          "feedback": "补充误区辨析：没有拒绝信息；keep posted 表示之后还会告知。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。pending 表示待处理，escalated 表示升级，keep posted 表示持续告知。"
+        "正确选项：B。pending 表示待处理，escalated 表示升级，keep posted 表示持续告知。",
+        "补充辨析：pending 说明状态未决定；escalate 和 keep posted 是处理及沟通安排。",
+        "补充解析 · A：工单虽升级，但 pending 明确还未批准、未完成。",
+        "补充解析 · B：状态仍待处理，已升级问题，并将继续告知进度。",
+        "补充解析 · C：没有拒绝信息；keep posted 表示之后还会告知。"
       ]
     },
     {
@@ -18135,18 +18466,21 @@
       "prompt": "分别使用 by、within、until 填空，每个词使用一次。\n① Please submit the report _____ Friday.\n② You should receive a response _____ 48 hours.\n③ I’ll be working on this project _____ next Monday.",
       "promptHtml": "<p>分别使用 by、within、until 填空，每个词使用一次。</p>\n<p>① Please submit the report _____ Friday.</p>\n<p>② You should receive a response _____ 48 hours.</p>\n<p>③ I’ll be working on this project _____ next Monday.</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "分别用 by Friday、within two days、until Monday 改写客服响应与项目时间。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：by, within, until",
         "by + 截止时间；within + 时间间隔；until + 持续到的时间点。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：第一空 by：报告提交最迟周五。",
+        "补充自评要点：第二空 within：在 48 小时这一时间间隔内收到回复。",
+        "补充自评要点：第三空 until：项目工作持续到下周一。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "第一空 by：报告提交最迟周五。",
+        "第二空 within：在 48 小时这一时间间隔内收到回复。",
+        "第三空 until：项目工作持续到下周一。"
       ]
     },
     {
@@ -18165,18 +18499,21 @@
       "prompt": "假设你已经等待客服回复三天，请用两至三句英文询问最新进展、预计回复时间，并礼貌说明事情比较紧急。",
       "promptHtml": "<p>假设你已经等待客服回复三天，请用两至三句英文询问最新进展、预计回复时间，并礼貌说明事情比较紧急。</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "把等待时间换成一周、事项换成退款处理，写三句 follow-up 消息。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：I'm following up on my request, as I've been waiting for a response for three days. Could you let me know the current status and when I can expect a response? This is becoming time-sensitive.",
         "礼貌地说明等待时间、询问进展和预计回复、说明紧迫性。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：说明已等待客服回复三天，并礼貌跟进原请求。",
+        "补充自评要点：询问当前进展和预计回应时间，两个问题不可遗漏。",
+        "补充自评要点：说明事情较紧急，不要求无依据的立即批准，语气专业。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "说明已等待客服回复三天，并礼貌跟进原请求。",
+        "询问当前进展和预计回应时间，两个问题不可遗漏。",
+        "说明事情较紧急，不要求无依据的立即批准，语气专业。"
       ]
     },
     {
@@ -18194,32 +18531,36 @@
       ],
       "prompt": "The new method appears promising, but it remains to be seen whether it will work in practice.\n哪个理解最准确？",
       "promptHtml": "<p><em>The new method appears promising, but it remains to be seen whether it will work in practice.</em></p>\n<p>哪个理解最准确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "appears promising 是评价外观或潜力；remains to be seen 要等待实际验证。",
+      "transfer": "用 appear promising 与 remain to be seen 区分一个理论模型的潜力和实测有效性。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "新方法已经被证实有效。",
-          "feedback": "此项不符合题目要求。appears promising 是看起来有前景；remains to be seen 表示仍有待观察。"
+          "feedback": "补充误区辨析：把初步前景描述强行升级为实际已见成效，没有事实依据。"
         },
         {
           "id": "B",
           "text": "新方法看起来很有前景，但实际效果仍有待观察。",
-          "feedback": "正确：appears promising 是看起来有前景；remains to be seen 表示仍有待观察。"
+          "feedback": "补充解析（正确）：看好潜力而未证实实践表现，保留两方面的区别。"
         },
         {
           "id": "C",
           "text": "新方法已经被证实不可行。",
-          "feedback": "此项不符合题目要求。appears promising 是看起来有前景；remains to be seen 表示仍有待观察。"
+          "feedback": "补充误区辨析：原文并未否认方法可行，只说需要观察。"
         }
       ],
       "answer": [
         "B"
       ],
       "steps": [
-        "正确选项：B。appears promising 是看起来有前景；remains to be seen 表示仍有待观察。"
+        "正确选项：B。appears promising 是看起来有前景；remains to be seen 表示仍有待观察。",
+        "补充辨析：appears promising 是评价外观或潜力；remains to be seen 要等待实际验证。",
+        "补充解析 · A：把初步前景描述强行升级为实际已见成效，没有事实依据。",
+        "补充解析 · B：看好潜力而未证实实践表现，保留两方面的区别。",
+        "补充解析 · C：原文并未否认方法可行，只说需要观察。"
       ]
     },
     {
@@ -18238,18 +18579,21 @@
       "prompt": "下面的句子存在语法错误，请改正。\nHe might have forgot to reply to my email.\n原意：他可能忘记回复我的邮件了。",
       "promptHtml": "<p>下面的句子存在语法错误，请改正。</p>\n<p><em>He might have forgot to reply to my email.</em></p>\n<p>原意：他可能忘记回复我的邮件了。</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "分别用 might have missed、might have lost 和 might have forgotten 描述有待确认的过去情况。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：He might have forgotten to reply to my email.",
         "might have + 过去分词，forget 的过去分词是 forgotten。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：保留过去可能忘记回复邮件的推测，而不是事实判断。",
+        "补充自评要点：使用 might have forgotten；forget 的过去分词为 forgotten。",
+        "补充自评要点：to reply to my email 结构保留，reply to 带介词。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "保留过去可能忘记回复邮件的推测，而不是事实判断。",
+        "使用 might have forgotten；forget 的过去分词为 forgotten。",
+        "to reply to my email 结构保留，reply to 带介词。"
       ]
     },
     {
@@ -18268,18 +18612,21 @@
       "prompt": "用英语表达：\n“据我所知，我们还没有找到根本原因，但不能排除硬件问题的可能性。”\n本题综合复习 Day 37 的故障排查表达与今天的推测表达。",
       "promptHtml": "<p>用英语表达：</p>\n<p>“据我所知，我们还没有找到根本原因，但不能排除硬件问题的可能性。”</p>\n<p>本题综合复习 Day 37 的故障排查表达与今天的推测表达。</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "针对电脑故障，用 haven't identified the root cause 和 rule out 软件问题。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：As far as I know, we haven't identified the root cause yet, but we can't rule out a hardware issue.",
         "限定信息范围，区分尚未找到根因和不能排除硬件问题。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：用 as far as I know 限定自己的信息范围。",
+        "补充自评要点：说明根本原因截至目前未找到。",
+        "补充自评要点：不能排除硬件问题这一可能性，而非直接归因于硬件。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "用 as far as I know 限定自己的信息范围。",
+        "说明根本原因截至目前未找到。",
+        "不能排除硬件问题这一可能性，而非直接归因于硬件。"
       ]
     },
     {
@@ -18297,32 +18644,36 @@
       ],
       "prompt": "Although the initial cost is higher, the long-term benefits outweigh the drawbacks.\n哪个理解最准确？",
       "promptHtml": "<p><em>Although the initial cost is higher, the long-term benefits outweigh the drawbacks.</em></p>\n<p>哪个理解最准确？</p>\n",
-      "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "hint": "although 引出更高的初始成本，主句判断长期收益是否超过缺点。",
+      "transfer": "描述节能设备虽然初期贵、但长期节省费用可能超过成本，并用 outweigh 表达权衡。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "options": [
         {
           "id": "A",
           "text": "初始成本较高，因此长期来看不值得。",
-          "feedback": "此项不符合题目要求。although 引出较高初始成本，outweigh 表示长期收益超过缺点。"
+          "feedback": "补充误区辨析：主句明确长期收益 outweigh drawbacks，不是因此不值得。"
         },
         {
           "id": "B",
           "text": "初始成本较低，但长期缺点更多。",
-          "feedback": "此项不符合题目要求。although 引出较高初始成本，outweigh 表示长期收益超过缺点。"
+          "feedback": "补充误区辨析：initial cost is higher 与初始成本低矛盾，长期收益关系也倒置。"
         },
         {
           "id": "C",
           "text": "虽然初始成本较高，但长期好处大于缺点。",
-          "feedback": "正确：although 引出较高初始成本，outweigh 表示长期收益超过缺点。"
+          "feedback": "补充解析（正确）：承认初始投入更高，同时长期收益超过缺点，不混淆时间和方向。"
         }
       ],
       "answer": [
         "C"
       ],
       "steps": [
-        "正确选项：C。although 引出较高初始成本，outweigh 表示长期收益超过缺点。"
+        "正确选项：C。although 引出较高初始成本，outweigh 表示长期收益超过缺点。",
+        "补充辨析：although 引出更高的初始成本，主句判断长期收益是否超过缺点。",
+        "补充解析 · A：主句明确长期收益 outweigh drawbacks，不是因此不值得。",
+        "补充解析 · B：initial cost is higher 与初始成本低矛盾，长期收益关系也倒置。",
+        "补充解析 · C：承认初始投入更高，同时长期收益超过缺点，不混淆时间和方向。"
       ]
     },
     {
@@ -18341,18 +18692,21 @@
       "prompt": "请改正下面的句子：\nI’d rather to spend more money than buying a low-quality product.\n原意：我宁愿多花一些钱，也不愿购买质量差的产品。",
       "promptHtml": "<p>请改正下面的句子：</p>\n<p><em>I’d rather to spend more money than buying a low-quality product.</em></p>\n<p>原意：我宁愿多花一些钱，也不愿购买质量差的产品。</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "用 I'd rather repair ... than replace ... 表达宁愿修复设备而非更换。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 3,
       "steps": [
         "参考答案：I'd rather spend more money than buy a low-quality product.",
         "would rather do than do；两侧动词均用原形。",
-        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。"
+        "3 分参考：满足题干要求、语法/搭配正确、含义自然；多空题每空 1 分。其他正确表达不应因与参考句不同而扣分。",
+        "补充自评要点：保留宁愿花更多钱而不买低质量商品的比较关系。",
+        "补充自评要点：would rather 后接原形 spend，不加 to。",
+        "补充自评要点：than 后与前一动词平行，用 buy 而非 buying。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "保留宁愿花更多钱而不买低质量商品的比较关系。",
+        "would rather 后接原形 spend，不加 to。",
+        "than 后与前一动词平行，用 buy 而非 buying。"
       ]
     },
     {
@@ -18371,18 +18725,21 @@
       "prompt": "用英语表达：\n“我更倾向于第二个方案。虽然它更贵，但从长远来看，它可能更值得选择。”",
       "promptHtml": "<p>用英语表达：</p>\n<p>“我更倾向于第二个方案。虽然它更贵，但从长远来看，它可能更值得选择。”</p>\n",
       "hint": "结合本讲的具体语境和句型判断，先独立作答。",
-      "transfer": "更换人物、时间或交流情境，再用本讲表达重新组织答案。",
-      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。",
+      "transfer": "对比便宜电器与更贵但耐用的电器，用两句表达目前倾向及长期权衡。",
+      "origin": "历史英语微课原题。答案与解析：LN 独立核对的补充参考解析。 本次 LN 补充：逐项辨析、参考评分要点和迁移练习。",
       "scoreStructure": 4,
       "steps": [
         "参考答案：I'm leaning towards the second option. Although it's more expensive, it might be more worthwhile in the long run.",
         "保留倾向、成本、长期价值判断和不确定性。",
-        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。"
+        "4 分参考：准确完整传意 2 分、语法与句型 1 分、自然且符合场景 1 分。意思等效且语言正确的其他表达也可得分。",
+        "补充自评要点：明确倾向第二方案，而非已经作出最终决策。",
+        "补充自评要点：承认价格更高，但长期价值可能更大。",
+        "补充自评要点：使用 lean towards、in the long run、might be worthwhile 等或自然等效表达。"
       ],
       "rubric": [
-        "完整保留题干要求与语义。",
-        "语法、词形、搭配符合语境。",
-        "表达准确、自然；接受意思等效的其他正确答案。"
+        "明确倾向第二方案，而非已经作出最终决策。",
+        "承认价格更高，但长期价值可能更大。",
+        "使用 lean towards、in the long run、might be worthwhile 等或自然等效表达。"
       ]
     },
     {

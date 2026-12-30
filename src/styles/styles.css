@@ -1562,3 +1562,5 @@ dialog[open]::backdrop { animation: ln-fade var(--t-enter) var(--ease-standard);
 .lesson .ln-source-reading .emc-lab { margin-block: 1rem; }
 .lesson .ln-source-reading svg { min-width: 0 !important; max-width: 100% !important; }
 .lesson .ln-source-reading :where(fieldset, .history-source-lab, .emc-lab, .emc-lab-ui, .emc-lab-inputs) { min-width: 0; max-width: 100%; box-sizing: border-box; }
+.lesson .history-source-context { border-inline-start: 2px solid var(--border); padding-inline-start: .75rem; margin-block: 1rem; }
+.lesson .history-source-context::before { content: "原对话当时的资料说明及学习安排"; display:block; color: var(--muted); font-size: .88em; font-weight: 600; }
