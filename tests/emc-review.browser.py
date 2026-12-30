@@ -154,15 +154,20 @@ def main():
                 for section, model, quiz_id in cases:
                     page.goto(base + "#course/electromagnetic-compatibility/" + section)
                     lesson = page.locator(f'#lesson-body[data-lesson-key="electromagnetic-compatibility/{section}"]')
-                    lab = lesson.locator(f'[data-emc-lab="{model}"]')
-                    slider = lab.locator('input[type=range]').first
-                    slider.wait_for()
-                    old = lab.locator('.emc-lab-result').inner_text()
-                    slider.press('End')
-                    assert lab.locator('.emc-lab-result').inner_text() != old, model
-                    if model.startswith(('ch8-', 'ch9-', 'ch10-')):
-                        lab.get_by_role('button', name='恢复初始参数').click()
-                        assert lab.locator('.emc-lab-result').inner_text() == old, model
+                    labs = lesson.locator(f'[data-emc-lab="{model}"]')
+                    labs.first.locator('input[type=range]').first.wait_for()
+                    assert labs.count() >= 1
+                    # Original lecture and retained LN supplement can each have a lab.
+                    # Exercise all instances, not only the first.
+                    for lab in labs.all():
+                        slider = lab.locator('input[type=range]').first
+                        slider.wait_for()
+                        old = lab.locator('.emc-lab-result').inner_text()
+                        slider.press('End')
+                        assert lab.locator('.emc-lab-result').inner_text() != old, model
+                        if model.startswith(('ch8-', 'ch9-', 'ch10-')):
+                            lab.get_by_role('button', name='恢复初始参数').click()
+                            assert lab.locator('.emc-lab-result').inner_text() == old, model
                     quiz = lesson.locator(f'[data-ch6-quiz="{quiz_id}"]')
                     submit = quiz.get_by_role('button', name='提交并批改')
                     submit.wait_for()

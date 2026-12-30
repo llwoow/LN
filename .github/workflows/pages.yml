@@ -59,19 +59,21 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Verify site assets and navigation under the Pages subdirectory
         run: |
-          python tests/browser_smoke_pages.py
-          python tests/emc-segmented.browser.py
-          python tests/emc-review.browser.py
-          python tests/practice-v2.browser.py
-          python tests/usage-audit.browser.py
-          python tests/print-and-paper.browser.py
-          python tests/english2027.browser.py --dist
-          python tests/emc-history.browser.py
-          python tests/machines-history.browser.py
-          python tests/nem-history.browser.py --dist
-          python tests/english-history.browser.py --dist
-          python tests/control-history.browser.py
-          python tests/materials-semiconductor-history.browser.py
+          failed=0
+          python tests/browser_smoke_pages.py || failed=1
+          python tests/emc-segmented.browser.py || failed=1
+          python tests/emc-review.browser.py || failed=1
+          python tests/practice-v2.browser.py || failed=1
+          python tests/usage-audit.browser.py || failed=1
+          python tests/print-and-paper.browser.py || failed=1
+          python tests/english2027.browser.py --dist || failed=1
+          python tests/emc-history.browser.py || failed=1
+          python tests/machines-history.browser.py || failed=1
+          python tests/nem-history.browser.py --dist || failed=1
+          python tests/english-history.browser.py --dist || failed=1
+          python tests/control-history.browser.py || failed=1
+          python tests/materials-semiconductor-history.browser.py || failed=1
+          exit "$failed"
       - name: Attach audit review screenshots to the PR run
         if: always() && github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4
