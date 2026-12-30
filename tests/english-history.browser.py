@@ -22,7 +22,7 @@ try:
     page.evaluate('(id)=>{location.hash="#course/english/day-"+id}',day)
     lesson=page.locator('#lesson-body[data-lesson-key="english/day-'+str(day)+'"][aria-busy=false]')
     lesson.wait_for(timeout=25000);page.evaluate('document.fonts.ready')
-    assert lesson.locator('button[data-open-practice]').count()>=3,(width,day)
+    assert len(set(lesson.locator('a[data-open-practice][data-practice-question]').evaluate_all('(els)=>els.map(e=>e.dataset.practiceQuestion)')))>=3,(width,day)
     assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),(width,day,page.evaluate('document.documentElement.scrollWidth'))
     if day in (17,24,40,41):
      summary=lesson.locator('.ln-source-reading details').first
@@ -34,7 +34,7 @@ try:
    for day,answer in [(8,'B'),(41,'C')]:
     page.evaluate('(id)=>{location.hash="#course/english/day-"+id}',day)
     lesson=page.locator('#lesson-body[data-lesson-key="english/day-'+str(day)+'"][aria-busy=false]')
-    lesson.wait_for();lesson.locator('button[data-practice-question="english-day-'+str(day)+'-q1"]').click()
+    lesson.wait_for();lesson.locator('a[data-practice-question="english-day-'+str(day)+'-q1"]').click()
     panel=page.locator('main [data-practice-panel]')
     panel.locator('[data-question-id="english-day-'+str(day)+'-q1"]').wait_for()
     options=panel.locator('input[name="p-answer"]')

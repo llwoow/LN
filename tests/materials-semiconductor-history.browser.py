@@ -33,6 +33,9 @@ try:
         v=i.get_attribute(attr)
         i.evaluate('(e,v)=>{e.value=v;e.dispatchEvent(new Event("input",{bubbles:true}));}',v)
         assert not re.search('NaN|Infinity|undefined',host.locator('[data-result]').inner_text()),(key,v)
+      for i in host.locator('input[type=radio]').all():
+       i.check();assert i.is_checked()
+       assert not re.search('NaN|Infinity|undefined',host.locator('[data-result]').inner_text()),(key,i.input_value())
       labs+=1
      print(course,w,key,hist.count(),flush=True);cnt+=1
   b.close()

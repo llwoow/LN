@@ -68,7 +68,8 @@ def main():
                 page.locator('[data-build]').click()
                 page.locator('[data-print]:enabled').wait_for(timeout=120000)
                 frame=page.frame_locator('[data-preview]')
-                assert frame.locator('.ln-print-unit').count()==4
+                assert frame.locator('.ln-print-unit').count()==5
+                assert frame.locator('.ln-print-unit h2').last.inner_text()=='第三章历史综合复习'
                 assert frame.locator('.ln-print-unit svg').count()>3
                 assert frame.locator('.ln-print-unit input').count()==0
                 assert frame.locator('.ln-print-unit .emc-lab-result').count()>3
