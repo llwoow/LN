@@ -223,7 +223,7 @@
       open.open=false;
       open.querySelector('summary').focus();
     });
-    const storage=()=>{panel.querySelector('[data-p-storage]').textContent=persistent?'记录仅保存在此浏览器 · 草稿自动保存':'当前浏览器存储不可用，作答可能无法跨页面保留';};
+    const storage=()=>{panel.querySelector('[data-p-storage]').textContent=persistent?'原始作答与草稿保存在此浏览器':'当前浏览器存储不可用，作答可能无法跨页面保留';};
     function summary(){
       const course=panel.querySelector('[data-p-course]').value,items=questions.filter(q=>q.course===course);
       panel.querySelector('[data-p-summary]').innerHTML='<ul>'+skills.map(skill=>{
@@ -319,7 +319,9 @@
           const current=record(q);
           const {selected:options,value:answer,reason,confidence,checks,revealed}=visible;
           Object.assign(current,{selected:options,value:answer,reason,confidence,checks,revealed,submitted:true,lastCorrect:value});
-          appendAttempt(current,attemptFor(current,value,confidence,q));
+          const evidence=attemptFor(current,value,confidence,q);
+          appendAttempt(current,evidence);
+          if(q.type!=='open')window.LNMastery?.record(q.course,q.sections[0],q.id,value,evidence.assisted,'练习');
           rememberDraft(q,current);save();
           if(!body.isConnected || selected!==q.id)return;
           render();
@@ -512,7 +514,11 @@
       try {refresh();}catch{return false;}
       for(const [id,result] of Object.entries(submission.results)){
         const r=record(byId.get(id));
-        if(!r.attempts.some(a=>a.examId===submission.id))appendAttempt(r,{...result,examId:submission.id});
+        if(!r.attempts.some(a=>a.examId===submission.id)){
+          appendAttempt(r,{...result,examId:submission.id});
+          const q=byId.get(id);
+          if(q.type!=='open')window.LNMastery?.record(q.course,q.sections[0],q.id,result.correct,result.assisted,'章节测试');
+        }
       }
       save();
       if(!persistent)return false;
@@ -786,11 +792,12 @@
       '<button type="button" data-practice-mode="sources" aria-pressed="false">精选来源</button>'+
       '<button type="button" data-practice-mode="mistakes" aria-pressed="false">错题集</button>'+
       '<button type="button" data-practice-mode="favorites" aria-pressed="false">收藏集</button></nav>'+
-      '<div data-practice-content></div></section>';
+      '<details class="practice-evidence" data-mastery></details><div data-practice-content></div></section>';
   }
   function mountHub(root,initialCourse,section,initialQuestion){
     const hub=root.querySelector('[data-practice-hub]'),content=hub.querySelector('[data-practice-content]');
     let course=courses.some(c=>c.id===initialCourse)?initialCourse:courses[0].id;
+    window.LNMastery?.mount(hub.querySelector("[data-mastery]"),course);
     let mode=location.hash.endsWith('/mistakes')?'mistakes':questions.some(q=>q.course===course)?'local':'sources';
     function render(){
       stopMedia(content);
@@ -812,7 +819,7 @@
         if(pending.length)html+='<details class="practice-candidates"><summary>候选来源 '+pending.length+'项 · 尚待核验</summary>'+pending.map(s=>sourceHtml(s)).join('')+'</details>';
       }else{
         const native=questions.filter(q=>q.course===course&&(mode==='mistakes'?isMistake(record(q)):record(q).favorite));
-        html+='<p class="practice-note">错题记录和收藏独立保留；重做不会覆盖独立首答。所有数据仅在当前浏览器。</p>'+
+        html+='<p class="practice-note">错题记录和收藏独立保留；重做不会覆盖独立首答。原始记录保存在当前浏览器。</p>'+
           externalCollection(course,mode)+paperCollection(course,mode)+'<h3>站内练习 · '+native.length+'题</h3>'+(native.length?shell(course):'<p>暂无对应的站内题。</p>');
       }
       content.innerHTML=html;

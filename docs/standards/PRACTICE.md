@@ -33,3 +33,11 @@
 
 
 课程差异见[课程约定](COURSES.md)，历次覆盖统计见[习题记录](../history/practice.md)。
+
+## 跨课程掌握度
+
+练习页展开「掌握度档案」。通用练习和章节测试使用题目首个关联小节，DSP 的 history123 和 fft-history 使用当前小节。仅记录接入后客观题的首答，参考后记录不升级。旧草稿、原始答案和考试会话仍独立存放。最近五道不同题至少两道正确、正确率不低于 60% 暂估 L1，其他情况待核实。复核等级保留到下次有证据的人工或 AI 复核。
+
+本地键 ln.mastery.v1。可导入导出 JSON。跨设备需主动合并私有 LN-mastery 仓库 main 的 mastery.json（初始化为 {"version":1,"events":[]}）。使用仅限该私库 Contents 读写的短期授权，仅在可信设备和可信部署上操作。回读成功后显示文件 SHA 前缀。不要将个人档案提交到本项目。
+
+助手读取私库约定后追加事件，保留旧记录。每条含 id、at、course、topic、source、note、kind、level。pending 待核，history 历史，quiz 另含 question、ok、assisted，以上 level 均为 null。review 需 L0–L5 的整数值与 refs 数组，至少两条同课程同考点独立证据。冲突时重读，不覆写。

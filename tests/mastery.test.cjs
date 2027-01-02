@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {merge,grade}=require('../src/practice/mastery.js');
+const a={id:'a',at:'2026-01-01',course:'sample',topic:'s',source:'test',note:'sample',kind:'quiz',level:null,question:'one',ok:true,assisted:false};
+const b={...a,id:'b',question:'two'};
+const doc={version:1,events:[a,b]};
+assert.equal(merge(doc,doc).events.length,2);
+assert.match(grade([a,b]),/L1/);
+assert.doesNotMatch(grade([a,{...b,assisted:true}]),/L1/);
+assert.doesNotMatch(grade([a,a]),/L1/);
+assert.throws(()=>merge(doc,{version:1,events:[{...a,ok:false}]}));
+assert.throws(()=>merge({version:1,events:[{...a,level:5}]}));
+assert.throws(()=>merge(doc,{version:1,events:[{...a,id:'r',kind:'review',level:3,refs:['a','missing']}]}));
